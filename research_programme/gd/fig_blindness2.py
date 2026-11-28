@@ -37,7 +37,7 @@ drop_iou = [max(1.0 - x, eps) for x in iou]
 fig, ax = plt.subplots(1, 2, figsize=(7.0, 2.6))
 
 ax[0].semilogy(w, drop_topo, "o-", color="#d62728", ms=4.5, lw=1.7,
-               label="topology: $1-$frac.\\,single")
+               label="$1-\\mathrm{frac.\\ single}$")
 ax[0].semilogy(w, drop_iou, "s-", color="#2ca02c", ms=3.5, lw=1.3, label="IoU drop")
 ax[0].semilogy(w, drop_acc, "^-", color="#1f77b4", ms=3.5, lw=1.3, label="accuracy drop")
 ax[0].set_xlabel("slit width (voxels)")

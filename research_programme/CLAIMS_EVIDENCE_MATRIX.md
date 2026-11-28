@@ -122,11 +122,15 @@ registered by topology exceeds that registered by accuracy by a factor of ~2.4×
 below.
 
 **Disclosed limitation.** The slit is placed at the object's narrowest cross-section by a
-heuristic, so it is a worst case, not a typical corruption. We attempted the matched
-random-slab control that would bound how invisible a *typical* corruption is, and it did not
-run correctly; **no number from it is reported**. What the paper claims is therefore that
-blindness of this magnitude is *possible* and is what the observed failure mode looks like —
-not how often it occurs in the wild.
+heuristic, so it is a worst case, not a typical corruption. The matched random-slab control
+was run (`data/blindness_control.json`, 96 shapes x 8 repetitions, volume-matched): a
+*non-adversarial* deletion of 1.24% of the object takes single-component fraction from 1.000
+to 0.939 at an accuracy cost of 3.8e-4 — a ratio of 1.6e2 against the slit's 2.5e3 at
+matched volume. The effect therefore does not depend on the adversarial placement; that
+placement buys a factor of ~16 in the ratio, not the effect. The two arms converge as
+removed volume grows (factor 1.31 at 19% removed, 1.06 at 47%), which is what a
+volume-weighted metric predicts. What remains unmeasured is how often natural generator
+failures land in the regime where deletion is small enough to be invisible..
 
 ---
 

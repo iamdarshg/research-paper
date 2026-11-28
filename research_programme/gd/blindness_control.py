@@ -52,7 +52,17 @@ def metrics(pred, ref):
 
 
 def slit(x, width):
-    """Cut a slab of `width` voxels through the object's narrowest cross-section."""
+    """Cut a slab of `width` voxels through the object's narrowest cross-section.
+
+    This MUST match `gd/blindness.py::sever`, because the random-slab control is only
+    meaningful if the adversarial corruption it is being compared against is the same one
+    the paper reports. An earlier version searched `range(lo, hi - w + 2)`, which includes
+    the endpoints: the minimum-cost position was therefore always the object's TIP, so the
+    corruption shaved an end rather than cutting a waist, which does not fragment. That is
+    why the first fixed run reported frac_single = 0.906 identically at every width while
+    `blindness.json` reports 0.000 at every width. The cut must exclude `width` voxels from
+    each end, exactly as `sever` does.
+    """
     v = x.astype(bool).copy()
     if not v.any():
         return v
@@ -65,13 +75,16 @@ def slit(x, width):
         return v
     lo, hi = int(nz.min()), int(nz.max())
     span = hi - lo + 1
-    w = max(1, int(round(width * span)))
-    best = None
-    for start in range(lo, max(lo + 1, hi - w + 2)):
-        cost = prof[start:start + w].sum()
-        if best is None or cost < best[0]:
-            best = (cost, start)
-    _, start = best
+    # `width` is a WIDTH IN VOXELS, not a fraction of the span. The earlier
+    # `int(round(width * span))` treated it as a fraction, so width=1 on a 32-voxel span
+    # produced w=32 and deleted the entire object at every setting -- which is why the
+    # first run of this script returned bit-identical numbers for all six widths.
+    w = max(1, min(int(width), span))
+    # Exclude the ends, mirroring severity's `inner = arange(lo+w, hi-w)`.
+    cand = np.arange(lo + w, hi - w + 1)
+    if cand.size == 0:
+        return v
+    start = int(cand[np.argmin(prof[cand])])
     sl = [slice(None)] * 3
     sl[axis] = slice(start, start + w)
     v[tuple(sl)] = False

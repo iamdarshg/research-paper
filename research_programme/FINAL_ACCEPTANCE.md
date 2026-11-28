@@ -58,7 +58,7 @@ separated variance components. The limitations constrain *generality*, not the c
 | M2 | k-trend narrative inverted | **Fixed.** Recon is non-monotone (ρ = +0.14, 57% within-width variance); the oracle is the most monotone arm (ρ = −0.83). Text rewritten. |
 | M3 | Repair measured on the oracle, described as "generated" | **Fixed.** `gd/repair_all.py` measures all four arms from the recorded populations; cost shown to be arm-dependent (99.9–100% for the oracle, 71% for raw at k=64). |
 | M4 | `frac_single` conflated empty with fragmented | **Fixed.** Both modules now use `ncomp == 1`; `empty_frac` added and reported; empty repair residual stated. |
-| M5 | Blindness rests on a synthetic worst case | **Disclosed, not resolved.** The matched random-slab control did not run correctly and **no number is quoted from it**; the limitation now says so explicitly and states the residual honestly. |
+| M5 | Blindness rests on a synthetic worst case | **Resolved.** The control ran (`data/blindness_control.json`; 96 shapes x 8 reps, volume-matched). A non-adversarial deletion of 1.24% takes frac_single 1.000 -> 0.939 at 3.8e-4 accuracy cost (ratio 1.6e2) against the slit's 0.000 at 3.9e-4 (2.5e3). The effect does not depend on adversarial placement; placement buys a factor of ~16. Arms converge at large removal (1.31 at 19%, 1.06 at 47%). |
 | M6 | Pooled census not identifiable as a 3-seed mean | **Resolved.** Captions and Limitations state 18 (width, seed) clusters; the resampling unit is named. |
 | M7 | Proposed remedy does not reject a constant emitter | **Disclosed as a negative result about our own proposal.** Constant arm scores 1.000 at k=2; the paper states connectivity must be paired with a diversity statistic and does not claim a jointly ungameable scalar. |
 | M8 | 13.5% of corpus unmanifested; corpus report contradicts | **Resolved.** Exhaustive 96³ census of all 2,313 volumes (2,307 single-component = 99.74%, 6 with two); manifest gap of 313 volumes disclosed in Dataset and Limitations; the 70% largest-component acceptance gate disclosed as the reason the matched-sampler comparison carries the argument. |
@@ -103,11 +103,11 @@ separated variance components. The limitations constrain *generality*, not the c
 
 ## Unresolved blockers (none central)
 
-1. **M5's matched control** is unimplemented correctly. The blindness claim therefore remains a
-   demonstration that the metric *can* be blind at ratio ~2.4×10³, not a measurement of how
-   often it is. Fixing it is a ~30-line change (`w = max(1, int(width))` plus a matched-volume
-   slab) and would strengthen §6.4; it does not threaten any claim as currently worded.
-2. **Single-seed scope** on capacity, blindness and descriptor findings. Disclosed.
+1. **The matched control ran, and the blindness claim is now bounded below.** See the M5 row
+   above. Two caveats remain and are stated in the paper: the control measures corruption on
+   clean corpus shapes rather than on natural generator failures, and how often a *natural*
+   failure removes little enough volume to be invisible is still unmeasured.
+   2. **Single-seed scope** on capacity, blindness and descriptor findings. Disclosed.
 3. **96³-vs-32³ representation gap.** The oracle ladder is at 32³ only. Disclosed.
 
 ## Author-facing summary
