@@ -78,8 +78,8 @@ than the failure is dramatic: the defect is real, it is present before any sampl
 it is invisible to the standard metric battery, and because it is cheap to fix, evaluation
 protocols---not generators---are the thing that must change. The slit is a worst case, so we
 ran the matched control: a \emph{random} volume-matched deletion of $1.2\%$ of the object
-still takes the single-component fraction from $1.000$ to $0.939$ at an accuracy cost of
-$3.8\times10^{-4}$. The blindness is a property of the metric, not of the adversarial cut.
+still takes the single-component fraction from $1.000$ to $0.953$ at an accuracy cost of
+$3.7\times10^{-4}$. The blindness is a property of the metric, not of the adversarial cut.
 \end{abstract}
 
 \section{Introduction}
@@ -587,22 +587,25 @@ detached blob takes $\text{frac\_single}$ to $0.365$ at accuracy $0.9767$.
 The slit above is placed at the object's narrowest cross-section, which maximises topological
 damage per voxel removed, so on its own it establishes only that the metrics \emph{can} be
 blind. We therefore ran the matched control: the same number of voxels removed as a random
-contiguous slab at a uniformly random position and orientation, repeated eight times per
-shape over the same $96$ shapes. If the separation came from the adversarial placement, the
+contiguous slab at a uniformly random position and orientation, repeated four times per
+shape over every one of the $831$ held-out shapes. If the separation came from the adversarial placement, the
 control would collapse it. It does not. At matched removed volume the random slab takes
-single-component fraction from $1.000$ to $0.939$ at an accuracy cost of
-$3.8\times10^{-4}$---a ratio of $1.6\times10^{2}$---against the slit's $0.000$ at
-$3.9\times10^{-4}$ ($2.5\times10^{3}$). A deletion of $1.2\%$ of the object, placed
+single-component fraction only from $1.000$ to $0.953$ at an accuracy cost of
+$3.7\times10^{-4}$---a ratio of $1.3\times10^{2}$---against the slit's $0.000$ at
+$3.8\times10^{-4}$ ($2.6\times10^{3}$). A deletion of $1.2\%$ of the object, placed
 anywhere, is already invisible to accuracy at the fourth decimal place while cutting the
-fraction of single-body samples by six percentage points.
+fraction of single-body samples by nearly five percentage points. These numbers are computed on the
+\emph{complete} held-out cohort ($n=831$); the $96$-shape subsample used for
+Figure~\ref{fig:blind} gives $0.939$ and $1.6\times10^{2}$ respectively, so the subsample was
+representative and, if anything, understated the effect.
 
 The two arms converge as the corruption grows, which is the expected signature of a
-volume-weighted metric: at $19\%$ removed the ratios are $1.3\times10^{2}$ against
-$1.8\times10^{2}$ and the adversarial advantage is a factor of $1.31$; by $47\%$ removed a
-random slab is large enough to sever the object itself and the factor is $1.06$. Placement
+volume-weighted metric: at $17.7\%$ removed the ratios are $1.9\times10^{2}$ against
+$1.4\times10^{2}$ and the adversarial advantage is a factor of $1.30$; by $48.6\%$ removed a
+random slab is large enough to sever the object itself and the factor is $1.05$. Placement
 matters most precisely where the defect is smallest, which is exactly the regime in which
 accuracy is least able to see anything. All numbers in
-\texttt{data/blindness\_control.json}.
+\texttt{data/blindness\_control.json} and \texttt{data/blindness\_control\_full.json}.
 
 The reason is structural, not incidental. Per-voxel accuracy is a \emph{volume-weighted}
 functional: for a defect occupying $m$ voxels out of $N$, accuracy changes by at most
