@@ -1,0 +1,119 @@
+[
+ {
+  "manifold": "uniform_ball_d2",
+  "true_d": 2,
+  "two_nn": 1.9725189194095099,
+  "mle_k10": 2.005170397533014,
+  "pr": 1.7339356194482025,
+  "n": 2000,
+  "discrete": false
+ },
+ {
+  "manifold": "uniform_ball_d3",
+  "true_d": 3,
+  "two_nn": 3.0079324660716042,
+  "mle_k10": 2.880085174923242,
+  "pr": 2.6872959291447196,
+  "n": 2000,
+  "discrete": false
+ },
+ {
+  "manifold": "uniform_ball_d5",
+  "true_d": 5,
+  "two_nn": 4.44529753503543,
+  "mle_k10": 4.667825334367347,
+  "pr": 3.390219403948435,
+  "n": 2000,
+  "discrete": false
+ },
+ {
+  "manifold": "uniform_ball_d8",
+  "true_d": 8,
+  "two_nn": 7.5827685071525055,
+  "mle_k10": 6.935588029002652,
+  "pr": 6.146971676217952,
+  "n": 2000,
+  "discrete": false
+ },
+ {
+  "manifold": "uniform_ball_d12",
+  "true_d": 12,
+  "two_nn": 10.093958687536405,
+  "mle_k10": 9.753534719291402,
+  "pr": 9.35707977503897,
+  "n": 2000,
+  "discrete": false
+ },
+ {
+  "manifold": "uniform_ball_d20",
+  "true_d": 20,
+  "two_nn": 14.947454524915752,
+  "mle_k10": 14.337483130905191,
+  "pr": 14.38927963573745,
+  "n": 2000,
+  "discrete": false
+ },
+ {
+  "manifold": "sphere_S2",
+  "true_d": 2,
+  "two_nn": 1.9915068397297226,
+  "mle_k10": 2.03362947155914,
+  "pr": 2.9932659593255644,
+  "n": 2000,
+  "discrete": false
+ },
+ {
+  "manifold": "sphere_S5",
+  "true_d": 5,
+  "two_nn": 4.816471495774027,
+  "mle_k10": 4.918943822601272,
+  "pr": 5.978372322257876,
+  "n": 2000,
+  "discrete": false
+ },
+ {
+  "manifold": "sphere_S10",
+  "true_d": 10,
+  "two_nn": 9.699902096184962,
+  "mle_k10": 9.073662054736547,
+  "pr": 10.946974425568959,
+  "n": 2000,
+  "discrete": false
+ },
+ {
+  "manifold": "swiss_roll",
+  "true_d": 2,
+  "two_nn": 1.9621741194866353,
+  "mle_k10": 2.0141795882889078,
+  "pr": 2.9505969218135006,
+  "n": 2000,
+  "discrete": false
+ },
+ {
+  "manifold": "binary_thresh_d2",
+  "true_d": 2,
+  "two_nn": 2.481360647950524,
+  "mle_k10": 2.2156067756831628,
+  "pr": 2.9927037548765663,
+  "n": 1500,
+  "discrete": true
+ },
+ {
+  "manifold": "binary_thresh_d4",
+  "true_d": 4,
+  "two_nn": 5.778792223263659,
+  "mle_k10": 5.897385772032511,
+  "pr": 7.59229994252447,
+  "n": 1500,
+  "discrete": true
+ },
+ {
+  "manifold": "binary_thresh_d8",
+  "true_d": 8,
+  "two_nn": 13.557201732181452,
+  "mle_k10": 12.981392820754364,
+  "pr": 17.1051761322319,
+  "n": 1500,
+  "discrete": true
+ }
+]

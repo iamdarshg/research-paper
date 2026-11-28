@@ -19,7 +19,7 @@ def run(cmd, **kw):
 
 def main():
     # 1. Regenerate every table that has a generator.
-    gens = ["tab_capacity.py"]
+    gens = ["tab_capacity.py", "tab_res48.py"]
     for g in gens:
         p = ROOT / "gd" / g
         if not p.exists():
@@ -31,7 +31,7 @@ def main():
             return 1
 
     # 2. Regenerate figures/tables from JSON only.
-    for g in ["topo_figures.py", "fig_blindness2.py", "figures.py"]:
+    for g in ["topo_figures.py", "fig_blindness2.py", "fig_res48.py", "figures.py"]:
         p = ROOT / "gd" / g
         if not p.exists():
             continue
@@ -39,6 +39,17 @@ def main():
         print(f"figures {g}: rc={r.returncode}")
         if r.returncode != 0:
             print(r.stderr[-2000:])
+
+    # 2b. Regenerate prose sections whose numbers must track the artefacts.
+    for g in ["sec_res48.py"]:
+        p = ROOT / "gd" / g
+        if not p.exists():
+            continue
+        r = run([sys.executable, str(p)])
+        print(f"section {g}: rc={r.returncode} {r.stdout.strip()}")
+        if r.returncode != 0:
+            print(r.stderr[-2000:])
+            return 1
 
     # 3. Stage beside main.tex so relative paths resolve.
     ms = ROOT / "manuscript"

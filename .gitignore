@@ -29,3 +29,12 @@ deprecated/
 .claude/
 .worktrees/
 CLI/.claude/
+
+# The paper's measured artefacts are small deterministic JSON/JSONL records and ARE part of
+# the deliverable: every number in research_programme/manuscript/main.tex is regenerated from
+# one of them, and a reader must be able to check a value without a training run. Re-include
+# them explicitly. Large binary caches (*.npy) and checkpoints stay excluded.
+!research_programme/data/
+research_programme/data/*.npy
+research_programme/data/*.log
+research_programme/data/*.err

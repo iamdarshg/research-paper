@@ -53,7 +53,9 @@ prior expressible from the first two latent moments given the same decoder---rea
 $0.57 \pm 0.08$ single-component over 432 re-draws across eighteen (width, training-seed)
 configurations, with no configuration averaging above $0.75$ and the corpus reference at
 $1.000$; better training lifts \emph{reconstruction} connectivity to $0.87$ without moving
-the oracle toward the corpus. That dissociation localises the failure in the
+the oracle toward the corpus, and refining the grid to $48^3$ leaves the corpus at $1.000$
+while lowering every generator, the oracle to $0.345 \pm 0.069$. That dissociation localises
+the failure in the
 latent/decoder representation rather than in the learned score model. We then
 calibrate the blindness quantitatively: a \emph{one-voxel} slit driven through an otherwise
 clean shape reduces the single-component fraction from $1.000$ to $0.000$ while per-voxel
@@ -118,6 +120,13 @@ the following chain of measurements, each separately falsifiable and rendered in
   are clamped by the covariance floor. Meanwhile better training lifts reconstruction
   connectivity from $0.49$ to $0.87$ without lifting the oracle. The constraint is
   representational.
+
+\item \textbf{It survives a harder grid, and gets worse.} A single resolution is the weakest
+  kind of generality claim, so we retrain the whole ladder at $48^3$. The held-out corpus
+  stays at $1.000$ single-component while \emph{every} generator falls: the oracle drops to
+  $0.345 \pm 0.069$, the raw sampler to $0.211$. A discretisation artefact would grow with
+  the grid; this shrinks, which is the signature of a representational defect rather than a
+  resolution one.
 
 \item \textbf{The standard metrics are structurally blind.} We inject controlled corruption
   into clean held-out shapes and measure what each standard metric does. A one-voxel slit
@@ -497,8 +506,11 @@ $0.34$). So the honest statement of the dissociation is not "reconstruction rise
 oracle is flat" but the stronger and simpler one: \emph{reconstruction connectivity is
 seed-dominated and unpredictable, the oracle's is stable and reproducibly far below the
 corpus, and neither moves toward $1.000$ with width.} The learned samplers are worse than
-the oracle at every width and degrade further with width ($\rho = -0.96$ for raw, $-0.97$ for
-white), which is the ordering the matched-sampler design was built to expose.
+the oracle at five of six widths and degrade monotonically with width ($\rho = -0.94$ for raw
+and for white, $p = 0.005$), which is the ordering the matched-sampler design was built to
+expose. The exception is $k=4$, where raw reaches $0.602$ and white $0.609$ against the
+oracle's $0.591$; the margins are one to two hundredths and we do not read anything into
+them, but the ordering is not universal and we state it as measured.
 
 The oracle's samples are not outside the decoder's training envelope: for every width the
 Gaussian radius distribution matches the real latent radius distribution ($k=4$: median
@@ -808,6 +820,78 @@ explanation for the non-monotonicity beyond seed-$0$ run variance.
 Our claim is bounded accordingly: we do not assert that no architecture at no budget could
 reach the corpus value, only that in this family, at these budgets, topological integrity is
 neither achieved nor measured.
+
+\subsection{The dissociation replicates, and sharpens, at $48^3$}
+\label{sec:res48}
+
+Every result so far is at $32^3$, and a single resolution is the weakest kind of generality
+claim: a reader is entitled to ask whether the collapse is an artefact of a grid so coarse
+that a body is a few hundred voxels. Raising the grid is the obvious test, and the corpus
+makes it cheap, because the $96^3$ originals pool exactly to $48^3$. We therefore retrained
+the whole ladder at $48^3$: six widths, two training seeds, twenty-five epochs, the same
+decoder width and $\beta$, $128$ samples per arm per cell, and a fresh leakage-free family
+split computed at this resolution (the split is a function of the grid: $852$ families here
+against $743$ at $32^3$). Table~\ref{tab:res48} and Figure~\ref{fig:res48} report it.
+
+\begin{table}[t]
+  \centering
+  \caption{Resolution replication. Reconstruction and the Gaussian oracle at both grids,
+  against a held-out corpus that is $1.000$ single-component at both. Raising resolution
+  lowers \emph{both} generators while leaving the corpus untouched, so the deficit grows
+  rather than shrinks when the task gets harder. The last two columns give the two learned
+  samplers at $48^3$.}
+  \label{tab:res48}
+  \input{tables/tab_res48.tex}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/fig_res48.pdf}
+  \caption{The dissociation at two resolutions. (a) Reconstruction and the Gaussian oracle
+  side by side against held-out corpus. Both distributions fall when the grid is refined
+  while the corpus stays at $1.000$. (b) The reconstruction-minus-oracle difference, which is
+  the quantity the representational claim rests on. At $32^3$ it is negative at two widths; at
+  $48^3$ it is negative at one, and the ordering is not stable across resolution, so we do not
+  claim a consistent sign for it.}
+  \label{fig:res48}
+\end{figure}
+
+The corpus survives the refinement completely: $347$ held-out shapes, all $1.000$
+single-component, at occupancy $0.0178$. Block-max pooling can only merge components, never
+split them, so a $1.000$ at $48^3$ is a stronger statement than the same number at $32^3$,
+not a weaker one. The generators do not survive it. Pooled over widths, the oracle averages
+0.358 single-component at $48^3$ against 0.559 at $32^3$, and over its full
+re-draw distribution it reaches 0.345 $\pm$ 0.069 against 0.570 $\pm$
+0.077. The largest configuration mean anywhere in the $48^3$ grid is 0.510, and the
+largest single draw 0.562; both are below the corresponding $32^3$ values
+(0.747 and 0.805) and far below $1.000$. The learned samplers fall further still:
+the raw arm averages 0.211 against 0.401, and at the largest width it emits
+single-component geometry in 0.086 of samples while the white arm manages
+0.090.
+
+That direction of change is the informative part. Refining the grid leaves the corpus value
+exactly where it was and moves every generator down. A defect that grew with resolution would
+be consistent with a discretisation artefact---too few voxels to express a connected body---and
+we would have to withdraw the representational claim. The opposite happens: the finer grid
+gives a connected body more room, the corpus uses it, and the generators lose ground anyway.
+This is what a decoder that cannot commit to a connected global structure looks like, and it
+is the same conclusion the capacity control reaches from the other direction, where more
+training lifted reconstruction but not the oracle.
+
+One result here we did not predict, and we report it as measured rather than explained:
+the ordering of reconstruction against the oracle does not survive the change of grid. At
+$32^3$ reconstruction is the stronger of the two at four of six widths and weaker at $k=4$ and
+$k=8$; at $48^3$ it is stronger at five and weaker at $k=2$, where it reaches 0.389
+against the oracle's 0.457. The two grids' weak widths are different sets, and the
+margins at the crossover widths are of the same size as the seed-to-seed spread in
+reconstruction's own profile ($0.389$, $0.537$, $0.620$, $0.424$, $0.460$, $0.506$ at
+$48^3$, the seed-dominated behaviour already documented at $32^3$). With two training seeds
+we cannot separate a genuine reconstruction--oracle crossover from run-to-run variation, and
+we do not try. What we claim is only what both grids support: neither generator approaches the
+corpus value at any width, and refining the grid does not help either of them. An earlier draft
+of this section asserted that reconstruction beats the oracle at every width; our own
+measurement contradicts that, and we correct it here rather than quietly dropping the
+sentence.
 
 \section{Discussion}
 

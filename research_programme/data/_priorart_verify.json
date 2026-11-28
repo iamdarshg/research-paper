@@ -1,0 +1,70 @@
+{
+ "2412.18696": {
+  "title": "STITCH: Surface reconstrucTion using Implicit neural representations with Topology Constraints and persistent Homology",
+  "published": "2024-12-24",
+  "authors": [
+   "Anushrut Jignasu",
+   "Ethan Herron",
+   "Zhanhong Jiang",
+   "Soumik Sarkar",
+   "Chinmay Hegde",
+   "Baskar Ganapathysubramanian"
+  ]
+ },
+ "1904.13210": {
+  "title": "A Classification of Topological Discrepancies in Additive Manufacturing",
+  "published": "2019-04-27",
+  "authors": [
+   "Morad Behandish",
+   "Amir M. Mirzendehdel",
+   "Saigopal Nelaturi"
+  ]
+ },
+ "2506.11430": {
+  "title": "Auto-Connect: Connectivity-Preserving RigFormer with Direct Preference Optimization",
+  "published": "2025-06-13",
+  "authors": [
+   "Jingfeng Guo",
+   "Jian Liu",
+   "Jinnan Chen",
+   "Shiwei Mao",
+   "Changrong Hu",
+   "Puhua Jiang"
+  ]
+ },
+ "2511.20587": {
+  "title": "Anatomica: Localized Control over Geometric and Topological Properties for Anatomical Diffusion Models",
+  "published": "2025-11-25",
+  "authors": [
+   "Karim Kadry",
+   "Abdallah Abdelwahed",
+   "Shoaib Goraya",
+   "Ajay Manicka",
+   "Naravich Chutisilp",
+   "Farhad Nezami"
+  ]
+ },
+ "2401.17603": {
+  "title": "Topology-Aware Latent Diffusion for 3D Shape Generation",
+  "published": "2024-01-31",
+  "authors": [
+   "Jiangbei Hu",
+   "Ben Fei",
+   "Baixin Xu",
+   "Fei Hou",
+   "Weidong Yang",
+   "Shengfa Wang"
+  ]
+ },
+ "2505.14521": {
+  "title": "Sparc3D: Sparse Representation and Construction for High-Resolution 3D Shapes Modeling",
+  "published": "2025-05-20",
+  "authors": [
+   "Zhihao Li",
+   "Yufei Wang",
+   "Heliang Zheng",
+   "Yihao Luo",
+   "Bihan Wen"
+  ]
+ }
+}

@@ -251,6 +251,43 @@ performance label, source id or voxel hash. No measurement here depends on that 
 
 ---
 
+## C13 — The dissociation replicates, and sharpens, at 48³
+
+**Statement.** Retraining the whole ladder at 48³ (six widths, two seeds, 128 samples per arm
+per cell, fresh leakage-free split with 852 families) leaves the held-out corpus at exactly
+1.000 single-component while lowering every generator: the Gaussian oracle to 0.345 ± 0.069
+pooled (largest configuration mean 0.510, largest single draw 0.562), the raw sampler to 0.211
+and the white sampler to 0.240, against 32³ values of 0.570 ± 0.077 / 0.747 / 0.805, 0.401 and
+0.451.
+
+**Evidence.** `data/stage_a_48.jsonl`, `data/recon48_census.json`, `data/census48.json`
+(census + recon connectivity merged), `data/oracle_ci_48.json` (144 pooled draws over 12 cells).
+
+**Regenerate.** `python gd/stage_a.py --res 48 --widths 2 4 8 16 32 64 --seeds 0 1 --epochs 25
+--base 12 --nsamp 128 --diff_iters 3000 --trunc_on 0 --out stage_a_48.jsonl`, then
+`python gd/oracle_ci.py --res 48 --draws 12 --seeds 0 1 --out oracle_ci_48.json`, then
+`python gd/sec_res48.py`.
+
+**Displayed.** Table 6, Fig. 4, §6.8 (`sec:res48`).
+**Seed scope.** 12 clusters at 48³.
+**Status: verified.**
+
+**The direction of change is the argument.** Refining the grid leaves the corpus value exactly
+where it was and moves every generator *down*. A defect that grew with resolution would be
+consistent with a discretisation artefact — too few voxels to express a connected body — and we
+would have to withdraw the representational claim. The opposite happens, so the claim survives
+the strongest generality test available at this budget. Block-max pooling can only merge
+components and never split them, so 1.000 at 48³ is a *stronger* statement than the same number
+at 32³.
+
+**Withdrawn within this claim.** We first wrote that reconstruction beats the oracle "at every
+width" at 32³. That is false: the difference is −0.021 at k=4 and −0.054 at k=8, and it inverts
+again at 48³ at k=2. The ordering is not universal at either grid, and the manuscript now says
+so and records the correction rather than dropping the sentence. See `data/fig_res48` output,
+which annotates the sub-zero widths explicitly so a reader can check us.
+
+---
+
 # Claims deliberately NOT made
 
 | Not claimed | Why |

@@ -1,0 +1,49 @@
+{
+ "res": 96,
+ "n": 2313,
+ "array_shapes_seen": [
+  [
+   96,
+   96,
+   96
+  ]
+ ],
+ "frac_single": 0.9974059662775616,
+ "frac_single_nonempty": 0.9974059662775616,
+ "frac_empty": 0.0,
+ "ncomp_mean": 1.0025940337224384,
+ "ncomp_max": 2,
+ "n_multi_component": 6,
+ "ncomp_histogram": {
+  "1": 2307,
+  "2": 6
+ },
+ "occ_mean": 0.012996713349046904,
+ "voxels_mean": 11498.660181582361,
+ "frac_single_note": "Measured at 96^3 directly. The 32^3 figure used in the paper is after block-max pooling, which can only merge components, so the 32^3 value is an upper bound on this one.",
+ "manifest": {
+  "manifest_lines": 2000,
+  "voxel_files": 2313,
+  "manifest_stems_collected": 2000,
+  "voxel_files_not_in_manifest": 313,
+  "frac_voxel_files_not_in_manifest": 0.1353220925205361,
+  "example_unmanifested": [
+   "design_11709",
+   "design_13145",
+   "design_13451",
+   "design_15206",
+   "design_15268",
+   "design_15356",
+   "design_15518",
+   "design_16450",
+   "design_17030",
+   "design_17909"
+  ],
+  "corpus_report": {
+   "accepted": 2000,
+   "rejected": 6269,
+   "target": 2000,
+   "manifest": "data\\aircraftverse_2k\\aircraftverse_manifest.jsonl"
+  }
+ }
+}

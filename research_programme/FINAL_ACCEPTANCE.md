@@ -107,8 +107,13 @@ separated variance components. The limitations constrain *generality*, not the c
    above. Two caveats remain and are stated in the paper: the control measures corruption on
    clean corpus shapes rather than on natural generator failures, and how often a *natural*
    failure removes little enough volume to be invisible is still unmeasured.
-   2. **Single-seed scope** on capacity, blindness and descriptor findings. Disclosed.
-3. **96³-vs-32³ representation gap.** The oracle ladder is at 32³ only. Disclosed.
+2. **Single-seed scope** on capacity, blindness and descriptor findings. Disclosed.
+3. **96³-vs-32³ representation gap.** The oracle ladder is now at two resolutions (32³ and
+   48³), which closes the single-resolution objection: refining the grid leaves the held-out
+   corpus at 1.000 while lowering every generator (oracle 0.345 ± 0.069 at 48³ against
+   0.570 ± 0.077 at 32³). The remaining gap is that we pool to 32³/48³ from 96³ originals
+   rather than training at 96³; that is disclosed in the paper and is a compute limit, not a
+   logical one.
 
 ## Author-facing summary
 
