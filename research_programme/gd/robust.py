@@ -42,6 +42,7 @@ sys.path.insert(0, HERE)
 
 from gd.model import VAE, LatentDiffusion  # noqa: E402
 from gd import stage_a  # noqa: E402
+from gd.splits import load_split, split_path
 
 DATA = os.path.join(PROG, "data")
 CONN26 = np.ones((3, 3, 3), dtype=bool)
@@ -125,8 +126,8 @@ def main():
     if X.ndim == 5:
         X = X[:, 0]
     X = np.asarray(X, dtype=np.uint8)
-    tr = np.load(os.path.join(DATA, "split_train.npy"))
-    va = np.load(os.path.join(DATA, "split_val.npy"))
+    tr = load_split("train", args.res)
+    va = load_split("val", args.res)
     Xtr, Xva = X[tr], X[va]
 
     out = {"res": args.res, "nsamp": args.nsamp, "seed": args.seed,

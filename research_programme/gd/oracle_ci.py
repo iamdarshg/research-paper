@@ -42,6 +42,7 @@ sys.path.insert(0, PROG)
 from gd import stage_a  # noqa: E402
 from gd.model import VAE  # noqa: E402
 from gd.connectivity import structural_stats, decode_latent  # noqa: E402
+from gd.splits import load_split, split_path
 
 
 def posterior(model, X, device, seed):
@@ -108,7 +109,7 @@ def main():
     if X.ndim == 5:
         X = X[:, 0]
     X = np.asarray(X, dtype=np.uint8)
-    tr = np.load(os.path.join(DATA, "split_train.npy"))
+    tr = load_split("train", args.res)
     Xtr = X[tr]
 
     out = {"res": args.res, "nsamp": args.nsamp, "draws": args.draws,

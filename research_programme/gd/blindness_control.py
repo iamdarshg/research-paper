@@ -25,6 +25,7 @@ import sys
 
 import numpy as np
 from scipy import ndimage
+from gd.splits import load_split
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROG = os.path.dirname(HERE)
@@ -142,7 +143,7 @@ def main():
     if X.ndim == 5:
         X = X[:, 0]
     X = np.asarray(X, dtype=np.uint8)
-    va = np.load(os.path.join(DATA, "split_val.npy"))
+    va = load_split("val", args.res)
     Xv = X[va]
     clean = Xv[[ncomp(v) == 1 for v in Xv]][:args.n]
     print(f"using {len(clean)} clean single-component held-out shapes", flush=True)

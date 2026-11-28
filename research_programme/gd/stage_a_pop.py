@@ -27,6 +27,7 @@ sys.path.insert(0, HERE)
 
 from gd.model import VAE, LatentDiffusion  # noqa: E402
 from gd import stage_a  # noqa: E402
+from gd.splits import load_split
 
 DATA = os.path.join(PROG, "data")
 
@@ -67,7 +68,7 @@ def main():
     X = np.asarray(np.load(os.path.join(DATA, f"cache{args.res}.npy"), mmap_mode="r"))
     if X.ndim == 5:
         X = X[:, 0]
-    tr_idx = np.load(os.path.join(DATA, "split_train.npy"))
+    tr_idx = load_split("train", 32)  # 32^3-only analysis; the constant makes that explicit
     Xtr = X[tr_idx]
 
     runs = os.path.join(PROG, "runs")

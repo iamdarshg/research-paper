@@ -34,6 +34,7 @@ sys.path.insert(0, os.path.join(PROG, "gd"))
 DATA = os.path.join(PROG, "data")
 
 from gd.descriptors import describe, DESC_NAMES, to_vector  # noqa: E402
+from gd.splits import load_split
 
 
 def wasserstein1(a, b):
@@ -91,7 +92,7 @@ def main():
     X = np.asarray(np.load(cache, mmap_mode="r"))
     if X.ndim == 5:
         X = X[:, 0]
-    va_idx = np.load(os.path.join(DATA, "split_val.npy"))
+    va_idx = load_split("val", 32)  # 32^3-only analysis; the constant makes that explicit
     Xva = X[va_idx]
     Dva = descriptor_matrix(Xva, res)
     # standardise using corpus statistics so energy distance is scale-fair across 20

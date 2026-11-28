@@ -290,3 +290,51 @@ def test_legacy_split_still_readable_for_32():
     tr = np.load(os.path.join(DATA, "split_train.npy"))
     va = np.load(os.path.join(DATA, "split_val.npy"))
     assert len(tr) + len(va) > 0
+
+# ------------------------------------------------------------------------
+# (5) Every split reader goes through the resolution-aware helper.
+# ------------------------------------------------------------------------
+def test_split_helper_refuses_to_mispair_a_non_32_run():
+    """A non-32 resolution must fail loudly rather than reuse the legacy 32^3 split.
+
+    Regression risk: six modules independently opened `data/split_train.npy`. A 48^3 run
+    would then train its model on a 32^3 index set with no error, silently invalidating every
+    downstream number. The helper is the single place the rule lives, so it is what is pinned.
+    """
+    from gd.splits import split_path
+    import pytest as _pytest
+    with _pytest.raises(FileNotFoundError, match="belongs to a 32"):
+        split_path("train", 41)  # no such resolution on disk
+
+
+def test_split_helper_reads_the_32_split():
+    """The legacy 32^3 files must remain reachable, so old artefacts do not need rebuilding."""
+    from gd.splits import load_split, split_path
+    assert split_path("train", 32).endswith("split_train.npy")
+    tr = load_split("train", 32)
+    va = load_split("val", 32)
+    assert len(tr) == 1482 and len(va) == 831
+    assert len(set(tr.tolist()) & set(va.tolist())) == 0, "train/val overlap"
+
+
+def test_no_module_loads_a_split_directly():
+    """Structural guard: the helper must be the only way a split is read.
+
+    Regression risk: a future module copy-pastes `np.load(os.path.join(DATA, "split_val.npy"))`
+    and reintroduces the mispairing hazard for every non-32 resolution.
+    """
+    import glob
+    import os
+    offenders = []
+    for path in glob.glob(os.path.join(os.path.dirname(os.path.dirname(
+            os.path.abspath(__file__))), "gd", "*.py")):
+        if os.path.basename(path) == "splits.py":
+            continue
+        with open(path, encoding="utf-8") as fh:
+            for i, line in enumerate(fh, 1):
+                if 'os.path.join(DATA, "split_' in line and "np.load" in line:
+                    offenders.append(f"{os.path.basename(path)}:{i}")
+    assert not offenders, (
+        "these modules read a split file directly instead of via gd.splits: "
+        + ", ".join(offenders)
+    )

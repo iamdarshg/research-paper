@@ -46,6 +46,7 @@ sys.path.insert(0, HERE)
 
 from gd.model import VAE  # noqa: E402
 from gd import stage_a  # noqa: E402
+from gd.splits import load_split, split_path
 
 DATA = os.path.join(PROG, "data")
 RUNS = os.path.join(PROG, "runs")
@@ -84,8 +85,8 @@ def main():
     if X.ndim == 5:
         X = X[:, 0]
     X = np.asarray(X, dtype=np.uint8)
-    tr = np.load(os.path.join(DATA, "split_train.npy"))
-    va = np.load(os.path.join(DATA, "split_val.npy"))
+    tr = load_split("train", args.res)
+    va = load_split("val", args.res)
     Xtr, Xva = X[tr], X[va]
     Xva_s = Xva[:args.nsamp]
 
