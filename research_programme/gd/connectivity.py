@@ -142,8 +142,13 @@ def main():
     if X.ndim == 5:
         X = X[:, 0]
     X = np.asarray(X, dtype=np.uint8)
-    tr = np.load(os.path.join(DATA, "split_train.npy"))
-    va = np.load(os.path.join(DATA, "split_val.npy"))
+    # Prefer the resolution-scoped split; fall back to the legacy 32^3 names.
+    def _split(which):
+        scoped = os.path.join(DATA, f"split_{which}_{args.res}.npy")
+        legacy = os.path.join(DATA, f"split_{which}.npy")
+        return np.load(scoped if os.path.exists(scoped) else legacy)
+    tr = _split("train")
+    va = _split("val")
     Xtr, Xva = X[tr], X[va]
 
     out = {"res": args.res, "nsamp": args.nsamp, "reference": {}, "rows": []}

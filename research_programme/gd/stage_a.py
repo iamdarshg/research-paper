@@ -428,9 +428,17 @@ def main():
 
     tr, va, n_fam, assign = family_split(X, seed=0)
     print(f"family split: families={n_fam} train={len(tr)} val={len(va)}", flush=True)
+    # Splits are a function of resolution: family_split() clusters the pooled shapes, so a
+    # different res yields a different assignment. Writing them to the bare legacy names from a
+    # non-32 run would silently overwrite the split every other module reads (it did happen to
+    # be considered during the 48^3 replication). Resolution-scope the names, and keep the
+    # legacy names only for res == 32 so existing artefacts stay bit-identical.
     np.save(os.path.join(DATA, f"families_{args.res}.npy"), assign)
-    np.save(os.path.join(DATA, "split_train.npy"), tr)
-    np.save(os.path.join(DATA, "split_val.npy"), va)
+    np.save(os.path.join(DATA, f"split_train_{args.res}.npy"), tr)
+    np.save(os.path.join(DATA, f"split_val_{args.res}.npy"), va)
+    if args.res == 32:
+        np.save(os.path.join(DATA, "split_train.npy"), tr)
+        np.save(os.path.join(DATA, "split_val.npy"), va)
     Xtr, Xva = X[tr], X[va]
 
     out_path = os.path.join(DATA, args.out)

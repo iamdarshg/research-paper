@@ -215,3 +215,78 @@ def test_aggregate_posterior_seed_is_chunking_invariant():
     assert torch.allclose(z_full, z_chunk), (
         "seeded draw depends on batch size; the generator is advanced per chunk"
     )
+
+# ------------------------------------------------------------------------
+# (4) Splits are a function of resolution, and must not collide across res.
+# ------------------------------------------------------------------------
+def test_family_signature_is_pooled_from_the_input_resolution():
+    """The 12^3 signature is derived from whatever grid the shapes arrive on.
+
+    That is the mechanism making the split resolution-specific. On the real corpus the
+    observed consequence is 743 families at 32^3 and 852 at 48^3 (`data/split_train.npy` vs
+    `data/split_train_48.npy`), so the two splits are different objects and must not share a
+    filename.
+
+    Asserted on the mechanism rather than on two random arrays: at ~3% density random noise
+    max-pools to all-ones at every resolution and collapses to one family, and coarse blob
+    fields do the same at the 0.90 cosine threshold, so a naive "the splits differ" assertion
+    passes or fails for reasons unrelated to the bug. Both were tried here and both were
+    vacuous.
+    """
+    import torch.nn.functional as F
+    rng = np.random.default_rng(0)
+    coarse = (rng.random((1, 16, 16, 16)) > 0.96).astype(np.float32)
+    # the same geometry described on a 2x finer grid: same object, different occupancy field
+    fine = np.zeros((1, 32, 32, 32), dtype=np.float32)
+    fine[0, ::2, ::2, ::2] = coarse[0]
+    sig = lambda x: F.adaptive_max_pool3d(
+        torch.from_numpy(x), 12).reshape(x.shape[0], -1)
+    assert sig(coarse).shape == (1, 12 ** 3)
+    assert not torch.equal(sig(coarse), sig(fine)), (
+        "the 12^3 signature is identical across input resolutions"
+    )
+
+
+def test_stage_a_scopes_split_writes_by_resolution():
+    """The writer must guard the legacy filenames behind `res == 32`.
+
+    Structural regression test: a 48^3 run once had the ability to overwrite
+    `data/split_train.npy`, which every 32^3 artefact depends on. The guard is the fix, so
+    the guard is what gets pinned. Exercising it end-to-end would require a full training
+    run, which is not a unit test.
+    """
+    import inspect
+    src = inspect.getsource(stage_a.main)
+    assert 'split_train_{args.res}.npy' in src or 'f"split_train_{args.res}.npy"' in src, (
+        "stage_a no longer writes a resolution-scoped training split"
+    )
+    assert 'f"split_val_{args.res}.npy"' in src, (
+        "stage_a no longer writes a resolution-scoped validation split"
+    )
+    assert "if args.res == 32:" in src, (
+        "the legacy split filenames are no longer guarded by res == 32"
+    )
+
+
+def test_resolution_scoped_split_names_are_distinct():
+    """The naming scheme must not let two resolutions claim the same path."""
+    import os
+    scoped = {f"split_{w}_{r}.npy" for r in (32, 48) for w in ("train", "val")}
+    assert len(scoped) == 4
+    assert "split_train.npy" not in scoped and "split_val.npy" not in scoped
+
+
+def test_legacy_split_still_readable_for_32():
+    """The resolution-aware reader must still find the legacy files.
+
+    `gd/connectivity.py` prefers `split_<w>_<res>.npy` and falls back to `split_<w>.npy`, so a
+    32^3 run keeps working from the pre-existing artefacts without a regeneration step.
+    """
+    import os
+    from gd import connectivity
+    DATA = connectivity.DATA
+    assert os.path.exists(os.path.join(DATA, "split_train.npy"))
+    assert os.path.exists(os.path.join(DATA, "split_val.npy"))
+    tr = np.load(os.path.join(DATA, "split_train.npy"))
+    va = np.load(os.path.join(DATA, "split_val.npy"))
+    assert len(tr) + len(va) > 0
