@@ -85,6 +85,15 @@ separated variance components. The limitations constrain *generality*, not the c
   bootstrap intervals, variance decomposition, and binomial-noise reference for the oracle.
 - **Figures and tables match recorded evidence** — verified: Table 4 was found inconsistent
   with `data/repair_all.json` during final check and corrected to the artefact values.
+- **Test suite green after the last implementation change** — verified: **51 passed**
+  (`python -m pytest tests/ -q`, 37.4 s), up from 34 before the review fixes. The 17 new
+  tests in `tests/test_review_fixes.py` pin the three defects an adversarial review found
+  (`occ_mean` units, `frac_single` on empty volumes, unseeded `aggregate_posterior`), and
+  each was **mutation-verified**: the defect was reintroduced and the test was required to
+  fail before the test was accepted. That mutation pass found a real flaw in the first
+  attempt — the `ncomp <= 1` test exercised `gd/connectivity.py`, which already used
+  `== 1`, so it passed against the reintroduced bug and was vacuous; the defect was in
+  `gd/stage_a.population_metrics` and now has its own tests there.
 - **Citations accurate** — verified: 72/72 cited keys resolve; zero missing.
 - **Manuscript compiles** — yes: 24 pages, 240,301 bytes, no errors.
 - **Critical findings resolved or claims removed** — yes, table above.
