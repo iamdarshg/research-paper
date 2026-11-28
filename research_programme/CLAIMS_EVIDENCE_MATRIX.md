@@ -1,182 +1,287 @@
-# Claims → Evidence Matrix
+# Claims–Evidence Matrix
 
-Every claim in `manuscript/main.tex` is listed with the experiment that produced it, the
-committed artefact holding the raw numbers, the script that regenerates them, and the
-figure/table that displays them. A claim with a missing link is marked as such and is not
-made in the paper.
+Every claim in `manuscript/main.tex` with the raw artefact it rests on, the command that
+regenerates it, where it is displayed, and its honest status. Claims we deliberately do **not**
+make are listed separately at the end, because a paper of this shape is defined as much by
+what it declines to assert.
 
-Conventions: `data/` and `manuscript/` are relative to `research_programme/`. All scripts are
-in `gd/`. "Seed scope" states how many independent training runs back the number — this is
-the honest sample size, not the number of generated samples.
+Status vocabulary: **verified** (measured, reproducible from the committed script, and
+independently re-checked), **verified-negative** (a null or negative result, measured and
+reported as primary content), **disclosed** (a known limitation, stated in the paper),
+**withdrawn** (we asserted it, then found it wrong; recorded so the correction is auditable),
+**conjecture** (explicitly not established).
 
----
-
-## C1 — The corpus is a valid connectivity reference (100% single-component)
-
-| field | value |
-|---|---|
-| Statement | Held-out corpus shapes are single 26-connected components at both 96³ and 32³. |
-| Evidence | 96³: 60-file random sample seed 0 → frac_single 0.983 (59/60), ncomp_max 2, largest_frac 0.9967. Independent 200-file sample → frac_single 1.000, ncomp_max 1. |
-| Raw artefact | `data/robustness.json` → `B_raw96`; `data/descriptor_summary.json` (`n_comp3d` mean 1.0026); `data/connectivity.json` → `reference.corpus_val` (frac_single_component 1.0, n=831) |
-| Regenerate | `python gd/robust.py --res 32 --nsamp 64 --seed 0` |
-| Displayed | §5 Dataset; §6.1; Table `tab_topo_census` reference row |
-| Threat tested | Rasteriser could dilate and manufacture connectivity. **Tested and refuted**: `CLI/build_aircraftverse_corpus.py:335 voxelize_mesh` applies translate → scale(0.80/max-extent) → `voxelized(pitch=1/grid)` → centre-embed, with **no** dilation/closing/fill. |
-| Seed scope | corpus-deterministic (no training) |
-| Status | VERIFIED |
-
-## C2 — Reconstruction destroys topological integrity
-
-| field | value |
-|---|---|
-| Statement | Encode→decode of held-out inputs yields single-component geometry in only 33–90% of cases, while per-voxel accuracy is 0.977–0.990. |
-| Evidence | Table `tab_topo_census`: recon frac_single_component 0.895 (k2), 0.337 (k4), 0.446 (k8), 0.495 (k16), 0.812 (k32), 0.728 (k64); recon_acc 0.977–0.990. |
-| Raw artefact | `data/connectivity.json` → `rows[*].recon_val` |
-| Regenerate | `python gd/connectivity.py --res 32 --nsamp 128 --seed 0 --widths 2 4 8 16 32 64` |
-| Displayed | Figure `fig_topo_census`; Table `tab_topo_census` |
-| Seed scope | **1 seed (seed 0)** for the headline census. Seeds 1–2 partial only — see L3. |
-| Status | VERIFIED at seed 0; REPLICATION INCOMPLETE |
-
-## C3 — The Gaussian oracle is fair (not sampling outside the decoder's envelope)
-
-| field | value |
-|---|---|
-| Statement | Oracle samples match real latent Mahalanobis radii; zero eigenvalues are clamped by the covariance floor; latent is near-isotropic (σ_max/σ_min 1.17–4.49). |
-| Evidence | k4 real med/p99/max 1.824/3.710/4.271 vs gauss 1.870/3.652, frac beyond real max 0.0000. k16 0.0000. k32 0.0020. k64 0.0000. `n_clamped = 0` at every k. |
-| Raw artefact | `data/robustness.json` → `C_oracle_fairness` |
-| Regenerate | `python gd/robust.py --res 32 --nsamp 64 --seed 0` |
-| Displayed | §6.2 |
-| Threat tested | Oracle unfairness via the `1e-4·σ_max` clamp. **Tested and refuted.** |
-| Seed scope | 1 seed |
-| Status | VERIFIED |
-
-## C4 — The oracle never approaches the corpus, at any width (representational claim)
-
-| field | value |
-|---|---|
-| Statement | The oracle reaches at most 0.67 single-component in any of 11 configurations measured (6 census widths + 11 capacity cells, overlapping); the failure is in the latent/decoder representation, not the learned score model. |
-| Evidence | Census gauss frac_single 0.59/0.53/0.58/0.55/0.48/0.49 at k=2/4/8/16/32/64 — **flat in k**. Capacity grid `gauss_single` spans 0.396–0.635 (mean 0.540) across 11 (width, budget) cells. Largest oracle value anywhere (0.664 at matched occupancy, k=16) is below the worst census recon width. |
-| Raw artefact | `data/connectivity.json` → `rows[*].gen.gauss`; `data/capacity.json` → `cells[*].gauss_conn`; `data/repair.json` → `Q1_matched_occ` |
-| Regenerate | `gd/connectivity.py`, `gd/capacity.py`, `gd/repair.py` |
-| Displayed | Figure `fig_topo_census` (flat green line); Table `tab_capacity`; Table `tab_matched` |
-| Seed scope | 1 seed per cell; 11 independent trainings in the capacity grid |
-| Status | VERIFIED; interpretation bounded in §6.2/§6.7 and L4 |
-
-## C5 — The defect survives a matched-occupancy control
-
-| field | value |
-|---|---|
-| Statement | At the threshold where each arm's occupancy equals the corpus's 0.0300, corpus = 1.000, recon ≤ 0.820, oracle ≤ 0.664. The deficit is not a volume confound. |
-| Evidence | `Q1_matched_occ`: recon 0.406/0.617/0.617/0.820/0.820 at k=4/8/16/32/64; gauss 0.648/0.641/0.664/0.625/0.617. |
-| Raw artefact | `data/repair.json` → `Q1_matched_occ` (threshold grid −1.0…1.0 step 0.05) |
-| Regenerate | `python gd/repair.py --res 32 --nsamp 128 --seed 0 --widths 4 8 16 32 64` |
-| Displayed | Table `tab_matched` |
-| Threat tested | Lowering the logit threshold simply fills the box. **Tested and largely refuted**, but threshold is selected on the same samples it scores — see L2. |
-| Seed scope | 1 seed |
-| Status | VERIFIED with a disclosed selection-bias caveat |
-
-## C6 — Standard metrics are structurally blind to topological failure
-
-| field | value |
-|---|---|
-| Statement | A one-voxel slit takes frac_single 1.000 → 0.000 at accuracy 0.99958 (cost 4.2×10⁻⁴) and IoU 0.9869; the reason is that accuracy is volume-weighted, so sensitivity is O(m/N). |
-| Evidence | Slit widths 1…10 → frac_single 0.000 at every width; accuracy 0.999580 (w=1) … 0.982511 (w=10); volume_ratio 0.986 → 0.419. Debris 1…8 blobs → frac_single 0.365 … 0.042, accuracy 0.9767 … 0.8542. Population diversity *increases* under slitting (distinct_frac 0.40 at w=1). |
-| Raw artefact | `data/blindness.json` |
-| Regenerate | `python gd/blindness.py --res 32 --n 96 --seed 0` |
-| Displayed | Figure `fig_blindness`; Table `tab_blindness` |
-| Independent check | `gd/topo_stats.py --selftest` asserts the arithmetic identity: accuracy loss equals removed-voxel fraction exactly (1−acc = 0.001953 vs removed/total = 0.001953), and that the same removal inside a dense block would cost far more accuracy. 25/25 selftests pass. |
-| Threat to the claim | Slit placement at the object's narrowest cross-section is a heuristic — see L1. |
-| Seed scope | 96 held-out shapes, deterministic corruption, no training |
-| Status | VERIFIED (as a demonstration of *possible* blindness; see L1 for scope) |
-
-## C7 — The corruption is cheaply repairable (the claim-limiting result)
-
-| field | value |
-|---|---|
-| Statement | Largest-connected-component projection raises frac_single 0.51–0.59 → 0.95–1.00, retains 97.6–99.3% of voxels, identity IoU 0.914–0.975, and leaves diversity unchanged. |
-| Evidence | k4 0.5391→0.9453 vol 0.993 iou 0.975; k8 0.5938→1.0000 vol 0.987 iou 0.971; k16 0.5859→1.0000 vol 0.989 iou 0.948; k32 0.5078→0.9922 vol 0.976 iou 0.914; k64 0.5156→0.9922 vol 0.981 iou 0.956. mean_pair_iou moves <0.03; distinct_frac and frac_pairs_gt_098 unchanged. Morphological closing is worse (0.66–0.88 at +10–20% volume). |
-| Raw artefact | `data/repair.json` → `Q2_repair`, `Q3_closing` |
-| Regenerate | `python gd/repair.py --res 32 --nsamp 128 --seed 0 --widths 4 8 16 32 64` |
-| Displayed | Figure `fig_topo_repair` |
-| Status | VERIFIED. **This is the finding that caps the paper's claim; it is stated in the abstract and §6.5 and is not buried.** |
-
-## C8 — The historical collapse narrative does not reproduce at this scale
-
-| field | value |
-|---|---|
-| Statement | Distinct-array fractions are 0.875–1.000 for legitimate samplers; the constant emitter is rejected (distinct≈0.008, mean_pair_iou 1.000); the pre-registered collapse criterion saturates so F1–F4 are **not adjudicable**. |
-| Evidence | `analysis_results.json`: max C = 0.016 across all legitimate arms vs floor sampler C = 1.00; spread sd 0.0025; F1–F4 status `NOT ADJUDICABLE` / `NOT INTERPRETABLE`; RIG 78% of clusters take an extreme value; RIG variance decomposition between-k 0.6888, within-k 0.0538; leave-one-seed-out ρ = −0.602/−0.491/−0.665. Occupancy 0.0215–0.0374 vs corpus 0.0303 (up to 3.1× at small k). |
-| Raw artefact | `data/stage_a_full.jsonl` (114 records), `data/analysis_results.json` |
-| Regenerate | `python gd/stage_a.py --res 32 --widths 2 4 8 16 32 64 --seeds 0 1 2 --epochs 25 --nsamp 128 --diff_iters 3000 --trunc_on 64 --trunc_list 4 8 16 32 --out stage_a_full.jsonl`, then `python gd/analyze.py` |
-| Displayed | §6.6; `fig_collapse_vs_k` |
-| Seed scope | **3 seeds × 6 widths = 18 independent configurations** |
-| Status | VERIFIED negative result. Reported as primary content, not suppressed. |
-
-## C9 — Metric blindness on marginal distance (methodological sub-claim)
-
-| field | value |
-|---|---|
-| Statement | Ranking populations by median marginal Wasserstein distance puts a constant emitter above both diffusion samplers (0.98 < 3.86 < 4.88 in normalised units); a spread ratio of 0.00 exposes it. |
-| Raw artefact | `data/dist_fidelity.json` |
-| Regenerate | `python gd/dist_fidelity.py --pops data/populations_test.npz` |
-| Displayed | §4.3 |
-| Status | VERIFIED. This is why the paper's own battery reports spread alongside distance. |
-
-## C10 — Participation ratio is measurable at this sample size (supporting negative)
-
-| field | value |
-|---|---|
-| Statement | PR is not materially biased at n=2313 (1.4% low against a known-truth synthetic spectrum), so latent-dimension statements do not carry the small-sample caveat. |
-| Raw artefact | `data/pr_bias.json` |
-| Regenerate | `python gd/pr_bias.py` |
-| Displayed | §4.2 |
-| Status | VERIFIED |
+Seed scope: `18 clusters` means the 18 (width, training-seed) configurations, which is the
+resampling unit for every interval. `s0` means training seed 0 only.
 
 ---
 
-## Claims deliberately NOT made
+## C1 — Reconstruction already destroys topological integrity
 
-| not claimed | why |
-|---|---|
-| Any aerodynamic property of any generated shape | No CFD was run. §8 L7. |
-| That reconstruction and generation are equally bad | False in the data: generation is *worse* than reconstruction at every width. |
-| That the model suffers severe free-running collapse | Contradicted by C8. |
-| That a constrained/feasible-by-construction generator would beat this pipeline | Not tested; C7 makes the case harder, not easier, and we say so. |
-| That the identifiability gap Γ predicts collapse | The criterion saturated; F1–F4 not adjudicable. |
-| That whitening, truncation, or `gain_i = σ_i j_i` are novel | All published; `literature/NOVELTY_VERDICT.md`. |
-| That fragmentation is unrecoverable | Refuted by C7. |
-| That the defect is purely architectural | Partly an optimisation deficit (C4/§6.7). |
-| Fixed-wing, high-resolution, or multi-corpus generality | Untested. §8 L5. |
+**Statement.** A VAE trained to reconstruct its own held-out inputs emits single-component
+geometry in only 34–90% of cases, depending on latent width; per-voxel accuracy remains
+0.977–0.990 throughout.
+
+**Evidence.** `data/connectivity_all3.json` (three-seed means), `data/topology/*`.
+Mean over 18 clusters 0.655; per-width means 0.750 / 0.570 / 0.516 / 0.560 / 0.854 / 0.678
+at k = 2,4,8,16,32,64. 57.3% of the variance is *within* width (between training seeds), with
+seed spreads up to 0.562 at k = 4 (0.337 / 0.899 / 0.474).
+
+**Regenerate.** `python gd/connectivity.py --res 32 --nsamp 128 --seeds 0 1 2` then
+`gd/topo_figures.py`.
+**Displayed.** Table 1, Fig. 1 (census), §6.1.
+**Seed scope.** 18 clusters. **Status: verified.**
+
+Note on the trend: reconstruction connectivity is **not** monotone in width
+(ρ = +0.14, p = 0.79; Pearson on log₂k +0.22). We report this rather than the tidier
+"rises with width" we first wrote.
 
 ---
 
-## Limitations register
+## C2 — The failure survives a Gaussian oracle matched to the aggregate posterior
 
-**L1 — Slit is worst-case, not typical.** Placement at the narrowest cross-section is a
-heuristic. It demonstrates that the metric *can* be blind and models the observed failure
-mode, but it is not a random corruption sample. A typical corruption moves accuracy more.
+**Statement.** A sampler drawing from the exactly correct first two latent moments emits
+single-component geometry at 0.570 ± 0.077, with no configuration averaging above 0.747 and
+no configuration within 0.25 of the corpus's 1.000.
 
-**L2 — Threshold selection is optimistic.** Matched-occupancy thresholds are selected on the
-same samples they score. Direction of bias favours our claim; magnitude unquantified.
+**Evidence.** `data/oracle_ci.json` — 24 draws per configuration × 18 configurations = 432
+draws, in two separately attributable components: `A_posterior` (rebuild the aggregate
+posterior from a fresh draw each time, which is the "what another analyst gets" variance) and
+`B_sampling` (fixed posterior, independent oracle sample sets). Pooled A: mean 0.5704,
+sd 0.0772, min 0.3984, max 0.8047, p05 0.4574, p95 0.7188. Pooled B: 0.5683 ± 0.0794.
+Largest single draw anywhere: 0.805. Per-configuration sd 0.028–0.055, which is the binomial
+noise for 128 Bernoulli trials at p ≈ 0.57 (√(p(1−p)/n) = 0.044) — so the oracle's apparent
+instability is almost entirely the measurement.
 
-**L3 — Headline census is single-seed.** Seed 0 only for `connectivity.json`. Seeds 1–2 ran
-partially (`data/conn_s12.log`: k2 recon 0.450/0.904, gauss 0.61/0.66; k4 0.899/0.474,
-0.68/0.56; k8 0.477/0.626, 0.55/0.58) and the run was interrupted before writing
-`connectivity_s12.json`. Reported as partial and not presented as a completed replication.
+**Regenerate.** `python gd/oracle_ci.py --res 32 --nsamp 128 --draws 24 --widths 2 4 8 16 32 64 --seeds 0 1 2`
+**Displayed.** Abstract, §6.2, Table 1.
+**Seed scope.** 18 clusters. **Status: verified.**
 
-**L4 — Capacity grid incomplete and non-monotone.** 11 of 12 cells. Reconstruction
-connectivity is non-monotone in width (0.594 at width 20/75 epochs vs 0.865 at width
-12/75), unexplained beyond seed-0 variance.
+**Correction recorded.** Our first version reported the oracle as "never exceeds 0.68" and
+called it a strict upper bound. That number was the maximum over *one unseeded draw per
+configuration*, i.e. the floor of the oracle's own sampling distribution — at k=4/seed=1 the
+recorded 0.680 sits in the bottom decile of that cell's distribution, which averages 0.747 and
+reaches 0.805. `aggregate_posterior` now takes `seed=POSTERIOR_SEED` at all four call sites.
+All "never exceeds" / "strict upper bound" language has been removed from the title, abstract,
+contributions and results. **Status: withdrawn and corrected.**
 
-**L5 — One resolution, one corpus family.** 32³, multirotor UAVs only. Fixed-wing geometry
-would plausibly fail worse, but that is a prediction, not a measurement.
+---
 
-**L6 — Corpus licence and representation.** AircraftVerse licensing is inconsistent between
-its own artifacts (paper: CC BY-SA; Zenodo 6525446: CC BY 4.0). It ships STEP/STL/point
-clouds, not voxels; our corpus is matched in provenance, not representation.
+## C3 — The defect is not prior-induced: matched-sampler ordering
 
-**L7 — No physics.** No CFD. No aerodynamic claim. Corpus is multirotor UAV geometry, not
-fixed-wing aircraft.
+**Statement.** The learned samplers are strictly worse than the oracle at every width and
+degrade further with width (ρ = −0.96 raw, −0.97 white), so the defect is not what the score
+model fails to learn.
 
-**L8 — Novelty exposure.** Connectivity as a validity criterion is standard in mesh
-processing and scientific shape modelling. Our claim rests on the matched-sampler oracle
-localisation plus the quantified blindness calibration on engineering voxel geometry.
+**Evidence.** `data/connectivity_all3.json`; per-width means raw 0.547/0.602/0.430/0.391/0.255/0.180,
+white 0.589/0.609/0.495/0.393/0.357/0.263, oracle 0.617/0.591/0.570/0.521/0.505/0.547.
+**Regenerate.** as C1. **Displayed.** §6.2, Table 1. **Seed scope.** 18 clusters.
+**Status: verified.**
+
+---
+
+## C4 — The defect survives a matched-occupancy control
+
+**Statement.** Re-selecting each arm's threshold so its occupancy equals the corpus's does not
+close the gap.
+
+**Evidence.** `data/robustness.json`, `data/topo_stats.json` (`matched_occupancy`).
+**Regenerate.** `python gd/robust.py`. **Displayed.** Table 2, §6.3.
+**Seed scope.** s0. **Status: verified**, with the optimism disclosed — thresholds were
+selected on the same samples they are evaluated on (Limitations item on threshold selection).
+The reviewer's split-half reliability bound (0.094 max p95 absolute deviation) is smaller than
+the oracle-vs-corpus gap (0.464 [0.430, 0.497]), so selection cannot explain the gap.
+
+---
+
+## C5 — Confusion-matrix metrics cannot detect topology (proved)
+
+**Statement.** Any scalar metric that factors through (TP, FP, FN, TN) is invariant to the
+spatial arrangement of its errors, and component count is a function of arrangement, so no
+member of that family separates predictions with equal counts and different component counts.
+
+**Evidence.** `manuscript/main.tex` Proposition 1 with full proof; `MATH_NOTES.md` §7.
+**Displayed.** §4, page 6 of the PDF. **Status: derived** (a proof, not a measurement).
+
+This is the strongest thing in the paper because it is not an empirical claim: it says the
+standard battery is the wrong *shape* of functional, which is why no reweighting or threshold
+tuning escapes it. It does **not** say every possible metric is blind — only the family the
+field reports.
+
+---
+
+## C6 — A one-voxel slit is a total topological failure at 0.04% accuracy cost
+
+**Statement.** A single-voxel slit through a clean held-out shape takes the single-component
+fraction from 1.000 to 0.000 while accuracy stays at 0.99958 and IoU at 0.9869; the loss
+registered by topology exceeds that registered by accuracy by a factor of ~2.4×10³.
+
+**Evidence.** `data/blindness.json`, `data/topo_stats.json` (`blindness`).
+**Regenerate.** `python gd/blindness.py`. **Displayed.** Table 3, Fig. 3, §6.4.
+**Seed scope.** s0, n = 96 held-out shapes. **Status: verified**, with the worst-case caveat
+below.
+
+**Disclosed limitation.** The slit is placed at the object's narrowest cross-section by a
+heuristic, so it is a worst case, not a typical corruption. We attempted the matched
+random-slab control that would bound how invisible a *typical* corruption is, and it did not
+run correctly; **no number from it is reported**. What the paper claims is therefore that
+blindness of this magnitude is *possible* and is what the observed failure mode looks like —
+not how often it occurs in the wild.
+
+---
+
+## C7 — Descriptor batteries are blind by construction
+
+**Statement.** The descriptor suite used by quality-diversity methods reduces each shape to
+its largest 26-connected component *before* computing any structural descriptor, so a
+fragmented shape and its repair receive **identical** descriptor vectors and a MAP-Elites
+archive collides them with probability 1.0.
+
+**Evidence.** `data/topo_stats.json` (`descriptor_invariance_audit`,
+`qd_cell_collision_rate` = 1.0, `instrument_verdict` = `BLIND_BY_CONSTRUCTION`,
+`peek_before_measuring_verified` = true); `gd/descriptors.py` lines 124–128.
+Verified over every sample of all six white arms: the number of structural descriptors
+differing between describe(x) and describe(Π(x)) is exactly 0. Control showing the instrument
+is not inert: when a detached component is the largest part, descriptors do move
+(arm count 12→8, rotor radius 2.12→6.40).
+**Regenerate.** `python gd/topo_stats.py`. **Displayed.** §6.5. **Seed scope.** s0, 32³.
+**Status: verified.**
+
+**Correction recorded.** We first measured this invariance and concluded that projection
+*preserves* design structure. That inference was wrong — the invariance is manufactured by the
+reduction order, and it is evidence of blindness, not harmlessness. The paragraph now leads
+with the retraction. **Status: withdrawn interpretation, retained measurement.**
+
+---
+
+## C8 — Projection repairs connectivity at an arm-dependent cost
+
+**Statement.** Largest-component projection raises single-component fraction to 0.958–1.000
+in every arm, but retention ranges from a median of 99.9–100% for the oracle to 71% for the raw
+sampler at k = 64.
+
+**Evidence.** `data/repair_all.json` (`gd/repair_all.py`, computed from the recorded
+populations rather than a fresh decode). Per arm: constant 0.333→1.000, vol 0.993/0.977,
+IoU 0.993/0.977; Gaussian 0.538→0.958, vol 1.000/0.200, IoU 0.957/0.200, lose>20% 0.10;
+raw 0.376→0.979, vol 0.949/0.194, IoU 0.864/0.194, lose>20% **0.61**; white 0.423→0.975,
+vol 0.998/0.236, IoU 0.922/0.236, lose>20% 0.23. Per-width raw vol medians
+1.000/1.000/0.996/0.994/0.992/**0.710**.
+**Regenerate.** `python gd/repair_all.py && python gd/fig_repair_all.py`.
+**Displayed.** Table 4, Fig. 4, §6.5. **Seed scope.** s0.
+**Status: verified.**
+
+**Correction recorded.** We first measured this on the oracle only and described the result as
+characterising "generated" samples, quoting 97.6–99.3% retention. That understated the cost for
+the arms that matter. **Status: withdrawn scope, corrected.**
+
+Also correct here: after projection, single-component fraction equals 1 − empty_frac to four
+decimals in every arm, so the operation repairs *every non-empty sample perfectly* and cannot
+create mass. Empty fractions reach 8.6% in the worst arm and are now reported.
+
+---
+
+## C9 — The proposed axis does not on its own reject a constant emitter
+
+**Statement.** The constant arm scores 1.000 single-component at k = 2 — exactly the corpus
+value — and 0.667 at k = 4, 32, 64, beating the oracle at four of six widths while emitting one
+repeated volume with distinct-array fraction 0.008 (1/128 distinct at every width).
+
+**Evidence.** `data/connectivity_all3.json` (`gen.mean`), `data/repair_all.json`.
+**Regenerate.** as C1, C8. **Displayed.** §6.5, Table 4, Limitations.
+**Status: verified-negative** — a negative result about our own proposed remedy.
+
+This is the same trap we criticise elsewhere in the paper (a marginal statistic ranking a
+degenerate emitter above a real generator), and we walked into it. Connectivity must be
+reported jointly with a diversity or uniqueness statistic.
+
+---
+
+## C10 — The historical collapse narrative does not reproduce
+
+**Statement.** At 32³ on this corpus, distinct-array fractions are 0.875–1.000 and the
+constant emitter is rejected by the distributional battery, so "severe free-running collapse"
+is not the phenomenon here.
+
+**Evidence.** `data/analysis_results.json` (`_no_collapse`), `data/dist_fidelity.json`.
+**Regenerate.** `python analyze.py`. **Displayed.** §6.6.
+**Seed scope.** s0. **Status: verified-negative.**
+
+The historical claim belongs to an earlier project configuration and is not reproducible in
+this one; we say so rather than inherit it.
+
+---
+
+## C11 — Capacity and budget dissociate from connectivity
+
+**Statement.** At fixed k = 16, more training lifts reconstruction connectivity and IoU
+without moving the oracle toward the corpus.
+
+**Evidence.** `data/capacity.json` (complete 12-cell grid), `tables/tab_capacity.tex`.
+Recon connectivity 0.490–0.865 (mean 0.710), oracle 0.344–0.635 (mean 0.523), corpus 1.000.
+**Regenerate.** `python gd/capacity.py && python gd/tab_capacity.py`.
+**Displayed.** Table 5, §6.7. **Seed scope.** s0, single run per cell.
+**Status: verified**, disclosed as single-seed. Reconstruction connectivity is non-monotone
+across the grid (0.594 at width 20/75 epochs against 0.865 at width 12/75), which we do not
+have an explanation for beyond run-to-run variance.
+
+---
+
+## C12 — The corpus is 99.74% single-component at source resolution
+
+**Statement.** All 2,313 volumes censused at 96³: 2,307 single-component, 6 with two
+components, none worse. At 32³ all 2,313 are single-component. The rasteriser applies no
+dilation, closing or hole-filling.
+
+**Evidence.** `data/corpus96_census.json` (exhaustive census, not a sample).
+**Regenerate.** `python gd/corpus96_census.py`. **Displayed.** §5.
+**Status: verified.**
+
+**Disclosed, because it bounds what the corpus can show.** The corpus is rejection-filtered:
+`CLI/build_aircraftverse_corpus.py:495` admits a mesh only when its validity check passes, and
+`CLI/aircraft_validity.py:707` requires the largest connected component to be ≥ 70% of the
+solid. Corpus connectivity is therefore partly a property of an acceptance gate, which is
+exactly why the matched-sampler comparison — not the raw corpus fraction — carries the
+argument. Manifest coverage is also incomplete: 2,000 manifest rows against 2,313 arrays, so
+313 volumes (13.5%; 10.6% of train, 18.8% of held-out) have no recorded design specification,
+performance label, source id or voxel hash. No measurement here depends on that metadata.
+
+---
+
+# Claims deliberately NOT made
+
+| Not claimed | Why |
+|---|---|
+| Any aerodynamic property of any geometry | No CFD was run. Not one solver call is in this paper. |
+| That reconstruction is as bad as generation | Reconstruction averages 0.655, the oracle 0.570; the *ordering* is what we claim, not an equivalence. |
+| That these models suffer severe free-running collapse | C10: it does not reproduce (distinct fractions 0.875–1.000). |
+| That a constrained generator is superior | We show a one-line projection reaches connectivity; superiority would need better *conditional* structure, untested. |
+| That Γ or any latent statistic predicts collapse | Tested as a falsifier; F1–F4 were not adjudicable at this sample size. |
+| Novelty for whitening, truncation, or the gain criterion | All published (`arXiv:2505.09458`, `arXiv:2611.13955`). |
+| That the fragmentation is unrecoverable | It is cheaply repairable — that is C8, and it constrains our own thesis. |
+| That the defect is purely architectural | One architecture family, three seeds. It is representational *here*. |
+| Generality to fixed-wing geometry | Corpus is multirotor UAVs; thin fixed wings would plausibly fail worse, which is a prediction. |
+| That connectivity alone is a validity gate | C9: a constant emitter passes it. |
+| That local topology matters for engineering validity | Prior art: `behandish2019topological` (2019) says exactly this. We cite and concede it. |
+| That deleted components are rotors | Disc-like bbox fill (0.67–0.71 vs 0.785 for an inscribed disc) is suggestive only. `[conjecture]` |
+
+---
+
+# Limitations register
+
+- **L1** Slit corruption is a worst case, placed by a heuristic at the narrowest cross-section.
+  The matched random-slab control failed to run and no number is quoted from it.
+- **L2** Descriptor-blindness measured at seed 0 and 32³ only. The mechanism is in the code
+  path, not the data, so we expect generality but have not measured it.
+- **L3** Matched-occupancy thresholds selected on the same samples they are evaluated on;
+  direction of bias favours our claim; magnitude bounded at 0.094 by split-half reliability
+  against a 0.464 gap.
+- **L4** Three seeds, one architecture family. 18 clusters, not 1,800.
+- **L5** Capacity grid is one run per cell.
+- **L6** One resolution, one corpus family (multirotor UAVs).
+- **L7** Corpus licence inconsistent between upstream artefacts; ships STEP/STL not voxels, so
+  our corpus is matched in provenance, not representation. 13.5% of arrays unmanifested.
+- **L8** No physics of any kind.
+- **L9** Novelty exposure: the thesis-as-observation is 2019 prior art; the instrument findings
+  are what we defend.
+- **L10** Our own proposed remedy is gameable by a constant emitter and we do not offer a
+  jointly ungameable scalar.
