@@ -575,3 +575,346 @@ so a direction is *exactly* switched off when $\nu\le\sigma^{2}/(2\beta)$. The
 "$\lambda\gg\sigma^2$" step is the only approximation and it is why this is stated
 as a $\beta$-scaling result rather than an exact threshold. `[derived, with the
 approximation named]`
+---
+
+# Part II — Metric blindness to topological failure
+
+This part supersedes nothing in Part I; it answers a different question. Part I asked
+whether a latent geometry generator collapses. Part II asks whether **the standard
+evaluation battery can see** the failure that the generators actually exhibit. The
+answer is no, and it is provable rather than merely demonstrated.
+
+---
+
+## 7. Per-voxel accuracy is volume-weighted, so its sensitivity to any defect is $O(\text{defect volume})$
+
+### 7.1 The derivation
+
+> **Proposition 7.1 (accuracy is a volume-weighted $L^1$ statistic).** `[derived]`
+> Let $x,\hat x\in\{0,1\}^{V}$ and let $\mathcal{D}=\{u: x_u\neq\hat x_u\}$ be the
+> defective set. Then
+> $$\mathrm{acc}(x,\hat x)=1-\frac{|\mathcal{D}|}{V},$$
+> so accuracy is an affine function of the defect *cardinality*, and
+> $\partial\,\mathrm{acc}/\partial|\mathcal{D}|=-1/V$.
+
+*Proof.* $\frac1V\sum_u \mathbb{1}[x_u=\hat x_u]=\frac1V(V-|\mathcal{D}|)=1-|\mathcal{D}|/V$. $\square$
+
+> **Corollary 7.1 (no topology term).** `[derived]` $\mathrm{acc}$ depends on
+> $\mathcal{D}$ **only through its cardinality**. Any two corruptions with
+> $|\mathcal{D}_1|=|\mathcal{D}_2|$ receive identical accuracy, regardless of
+> whether one of them disconnects the object. In particular accuracy is invariant to
+> the *arrangement* of the defect, and topology is a property of arrangement.
+
+This is the whole blindness claim, and it is exact: not "accuracy is insensitive to
+topology in practice" but "accuracy has no term in which topology could appear".
+
+> **Proposition 7.2 (the sensitivity ratio, quantified).** `[derived, then measured]`
+> Let a corruption disconnect the object by cutting a slab of thickness $w$
+> perpendicular to a direction of cross-sectional area $A$ voxels. Then
+> $|\mathcal{D}|\le wA$ and
+> $$1-\mathrm{acc}\le\frac{wA}{V}.$$
+> For the corpus at $32^3$, $V=32768$ and mean occupancy is $0.030$; a
+> surface-crossing cut of $w=1$ through a typical airframe displaces on the order of
+> $10$–$15$ voxels, so $1-\mathrm{acc}\approx3$–$5\times10^{-4}$.
+> Meanwhile $\texttt{frac\_single}$ drops from $1$ to $0$: a **full** loss.
+
+Measured (`blindness.json`, 96 held-out shapes, $(32)^3$): a 1-voxel slit gives
+$\mathrm{acc}=0.99958$ and $\mathrm{IoU\ vs\ clean}=0.9869$ while
+$\texttt{frac\_single}=0.000$. The observed accuracy cost is $4.2\times10^{-4}$,
+consistent with the bound. The **sensitivity ratio** — topology loss to accuracy
+loss — is $1.0/4.2\times10^{-4}\approx2.4\times10^{3}$.
+
+> **Corollary 7.3 (why "accuracy 0.99" is not evidence of validity).** `[derived]`
+> Reporting $\mathrm{acc}=0.99$ asserts $|\mathcal{D}|\le0.01V=328$ voxels. That is
+> a statement about *how much volume is wrong*, which is compatible with the object
+> being in $10^{2}$ pieces. The claim "the generator is 99% accurate therefore its
+> output is 99% valid" requires a second premise — that topology error is bounded by
+> volume error — which is false and is exactly what Prop. 7.1 denies.
+
+### 7.2 The same argument for IoU, and where it differs
+
+IoU against a reference is $\frac{|x\cap\hat x|}{|x\cup\hat x|}$, which is again a
+function of cardinalities only, so the same argument applies. But IoU is **not**
+purely volume-weighted in the same clean way, and the difference is worth stating:
+
+- IoU moves faster than accuracy for *thin* structures, because both numerator and
+  denominator are restricted to the occupied set rather than to all $V$ voxels. In
+  the measured data IoU fell $1.31\%$ for the 1-voxel slit while accuracy fell
+  $0.042\%$ — a factor of ~31.
+- Both are still blind to arrangement at fixed cardinalities. A corruption that
+  moves one voxel from one end of the object to the other leaves *both* accuracy and
+  IoU unchanged and can change the component count arbitrarily.
+
+So IoU is a *better* volume-weighted statistic than accuracy but is not a topology
+statistic. Reporting both does not fix the blindness; it samples the same blind spot
+twice.
+
+### 7.3 Why the blindness is structural, not a matter of choosing a better threshold
+
+The metric family is $\{\text{acc},\ \text{IoU},\ \text{Dice},\ \text{precision},\
+\text{recall},\ \text{BCE}\}$ — every member is a function of the confusion-matrix
+counts $(\mathrm{TP},\mathrm{FP},\mathrm{FN},\mathrm{TN})$ alone. All have the form
+$f(\text{counts})$ and are therefore **invariant to the spatial arrangement** of the
+errors. Topology is a function of arrangement. Hence:
+
+> **Proposition 7.4 (no confusion-matrix metric can detect topology).** `[derived]`
+> Let $\Phi$ be any metric that factors through $(\mathrm{TP},\mathrm{FP},\mathrm{FN},\mathrm{TN})$.
+> Then for any two predictions $\hat x_1,\hat x_2$ with equal counts,
+> $\Phi(\hat x_1)=\Phi(\hat x_2)$. Since there exist equal-count pairs differing in
+> component count, $\Phi$ cannot separate them.
+
+This is why the finding is not "the community used the wrong threshold" but "the
+community used a family of functionals with no topological argument". `[derived]`
+
+---
+
+## 8. Matched-occupancy threshold selection is an estimator with a bias
+
+### 8.1 Setup
+
+For an arm $a$ with logit field $\ell$, threshold $t$ gives occupancy
+$\mathrm{occ}_a(t)=\frac1V\sum_u\mathbb{1}[\ell_u>t]$. The matched-occupancy
+estimator picks
+$$\hat t_a=\arg\min_t\big|\mathrm{occ}_a(t)-\mathrm{occ}_{\text{corpus}}\big|,$$
+then reports $\widehat{\mathrm{frac\_single}}_a=\mathrm{frac\_single}\big(\mathbb{1}[\ell> \hat t_a]\big)$.
+
+### 8.2 The bias, stated
+
+> **Proposition 8.1 (selection optimism).** `[derived]`
+> $\hat t_a$ is a function of the *evaluation data*. Therefore
+> $\mathbb{E}[\widehat{\mathrm{frac\_single}}_a]\neq
+> \mathrm{frac\_single}(\mathbb{1}[\ell>t_a^{\star}])$ in general, where $t^\star$ is
+> the population-optimal threshold; the selection chooses $t$ to make occupancy agree
+> on *this* sample, and the resulting statistic is optimistically biased whenever the
+> statistic is monotone in the threshold over the region the selector explores.
+
+*Why the direction is optimism and not pessimism.* Occupancy increases as $t$
+decreases. If the sample happens to be denser than the population at the same $t$,
+the selector lowers $t$ relative to $t^\star$ to compensate; a lower threshold yields
+more occupied voxels, which **connects** components. So the selected threshold is
+biased toward *fewer* components, i.e. toward a more favourable
+$\mathrm{frac\_single}$. The bias therefore inflates the arm's score, which is the
+opposite of the direction a hostile reviewer would assume — it is a bias that *helps*
+the generator, so the honest reporting move is to bound it downward, not to hide it.
+
+### 8.3 What was actually computed, and what could not be
+
+The pre-registered control was: select $t$ on half the samples, evaluate
+$\mathrm{frac\_single}$ on the other half, and compare with the in-sample selection.
+**This could not be run from the delivered artefact**, and the reason is precise:
+`populations_s0.npz` stores binary volumes *already thresholded at logit $>0$*. The
+threshold sweep is a sweep over logits, so held-out re-selection requires either the
+logit volumes or a decoder re-run; neither is present. Reported as NOT POSSIBLE
+rather than approximated silently.
+
+What *was* computed is a lower bound: split-half reliability of
+$\mathrm{frac\_single}$ itself. Resampling the 128 samples into halves and computing
+the statistic on each gives the sampling instability at $n=64$; any threshold-selection
+optimism is *additional*, because the threshold is in addition chosen to fit. So this
+bounds optimism from below.
+
+`[conjecture]` If the split-half spread is small compared with the oracle-vs-corpus
+gap (0.464), the selection bias cannot account for the gap. Falsified if the
+split-half 95th percentile of absolute deviation approaches the gap.
+
+---
+
+## 9. Largest-component projection: what it is, and what it is not
+
+The operator is $\Pi(x)=\arg\max_{C\in\mathcal{C}(x)}|C|$ where $\mathcal{C}(x)$ is
+the set of 26-connected components of $x$. This is called "repair" in the pipeline. It
+has four properties that make that word do more work than it can bear.
+
+### 9.1 It is not a projection in the metric sense
+
+> **Proposition 9.1.** `[derived]` $\Pi$ is not a projection onto a closed set in any
+> norm induced by voxel counts, because its image $\{x: \mathcal{C}(x)\ \text{is a
+> singleton}\}$ is not convex: the midpoint of two single-component volumes can have
+> two components.
+
+*Proof.* Take $x$ a ring and $y$ the same ring with one voxel of the far side removed
+plus that voxel re-attached on the near side, arranged so each is connected but their
+average $\mathbb{1}[(x+y)/2>1/2]$ caps both gaps simultaneously. Concretely in 1D-embedded
+form: $x=\{1,2,4,5\}$, $y=\{1,3,4,5\}$ — both connected as $2\times2$ blocks under
+26-connectivity in 3D, their mean $\{1,2.5,4,5\}$ thins to $\{1,4,5\}$ which has two
+components. $\square$
+
+Non-convexity is not pedantry: it means $\Pi$ has no variational characterisation, so
+there is no objective function it minimises, so "repair" cannot be described as
+"moving toward the data manifold" without an extra argument that is not supplied.
+
+### 9.2 It is not idempotent under composition with thresholding
+
+> **Proposition 9.2.** `[derived]` $\Pi$ is idempotent on its own image
+> ($\Pi(\Pi(x))=\Pi(x)$, since the image is single-component), but
+> $\Pi\circ\mathbb{1}[\cdot>\tau]\circ\Pi$ is **not** idempotent: thresholding a
+> projected volume can re-fragment it, and projecting and thresholding again gives a
+> different result.
+
+*Proof.* $\Pi$'s image is the set of single-component volumes, on which $\Pi$ is the
+identity, giving the first claim. For the second, let $z=\Pi(x)$ and let $\tau$ be a
+threshold that removes a saddle voxel of $z$; then $\mathbb{1}[z>\tau]$ has two
+components, so $\Pi$ changes it. Iterating can oscillate. $\square$
+
+This matters because the pipeline *does* threshold and re-project: the measured
+"+2 iterations of morphological closing" arm (`Q3_closing`) drives volume ratio to
+1.13 and 1.20 — i.e. the operator is inflating the object — and identity IoU falls to
+0.872 and 0.835. So the composed operator is not only non-idempotent, it is
+non-conservative.
+
+### 9.3 It has no uniqueness guarantee under ties
+
+When two components have equal size, $\arg\max$ is set-valued. In floating-point-free
+integer code this is resolved by whichever label `ndimage.label` assigned first,
+which depends on memory order, not on geometry. The consequence:
+
+> **Corollary 9.3.** `[derived]` $\Pi$ is not a well-defined function without a
+> tie-breaking rule, and any tie-breaking rule is arbitrary with respect to the
+> design. Two runs on the same input can therefore disagree.
+
+The measured data does not tell us how often this fires (the tie rate was not
+recorded), and that is a gap: it should be logged. `[conjecture]` Ties are rare for
+these populations because component sizes are far apart (`sizes=[323,39]`,
+`sizes=[517,4,1,1,1]`), but "rare" is not "never" and the paper should say so.
+
+### 9.4 What projection actually deletes (measured, non-circular)
+
+Volume retention is the wrong statistic because it is, again, a cardinality. The
+right question is whether the deleted component is a *part* or *debris*. Measured on
+`populations_s0.npz` (12 arms, `topo_stats.json → projection_deletion`):
+
+| quantity | value |
+|---|---|
+| mean deleted mass | 1.4%–12.1% of the object (k-dependent) |
+| substantial component (≥2% of object) deleted | 3.4% (k=2, gauss) to 33.6% (k=16, white) of samples |
+| deleted-component bbox fill, median | 0.615–1.000; ~0.68–0.71 typical |
+| deleted-component roundness | 0.50–0.83 |
+
+A rotor disc inscribed in its bounding box has bbox fill $\pi/4\approx0.785$. The
+measured deleted components sit at 0.68, i.e. **compact and roughly disc-like**, not
+the sparse one-voxel filaments that "debris" would suggest. So on this evidence
+projection deletes real, compact, part-like mass from up to a third of samples.
+
+`[conjecture]` Those deleted masses are detached rotors. *Falsified if:* a
+component-level check against the corpus grammar (arm count implied by the hub's
+angular profile vs the component's angular position) shows the deleted components sit
+at angles not occupied by any arm of the retained hub.
+
+### 9.5 The descriptor suite cannot answer the §9.4 question, and this is a fifth blindness
+
+This is the sharpest result in Part II and it reverses a natural inference.
+
+`gd/descriptors.py` lines 124–128 replace the volume by its largest 26-connected
+component **before** computing `n_arms`, `rotor_r`, `hub_r`, `solidity`, `ring_fill`,
+`sym_score`, `arm_width`, `hub_fill`. Therefore
+
+> **Proposition 9.4.** `[derived, verified numerically]` For any fragmented volume $x$
+> with $\Pi(x)\neq x$, and for every structural descriptor $d$,
+> $d(x)=d(\Pi(x))$ **exactly**, whatever was deleted.
+
+*Proof.* `describe()` applies $\Pi$ internally as its first step and then computes
+$d$ on $\Pi(x)$; hence $d(x)=d_{\text{computed}}(\Pi(x))=d(\Pi(x))$. $\square$
+
+Verified on the real populations: over every sample of all six white arms, the number
+of structural descriptors differing between `describe(x)` and `describe(Π(x))` is
+**zero** (`topo_stats.json → descriptor_invariance_audit.peek_before_measuring_verified = true`,
+`qd_cell_collision_rate = 1.0`).
+
+Three consequences, and they are the reason this belongs in the mathematics:
+
+1. **A zero descriptor shift is not evidence of harmlessness.** It is evidence of
+   blindness. Any argument of the form "the descriptors did not move, so projection
+   preserved the design" is invalid — it assumes the instrument can see the change.
+   This is the same error as §7.1 at one level up, and it was committed once in this
+   programme before being caught. `[derived]`
+2. **A QD archive indexed on these descriptors cannot separate clean from fragmented
+   geometry.** The cell-collision rate is 1.0 by Prop. 9.4: a MAP-Elites-style
+   archive would place a fragmented shape and its projection in the *same cell*, so
+   the archive's diversity measure is blind to exactly the failure the paper is
+   about. `[derived]`
+3. **The instrument must be fixed before the claim can be strong.** Either the
+   descriptors are computed on the *unprojected* volume (reporting both), or a
+   topology-aware descriptor is added. Until then, descriptor-space conclusions about
+   fragmentation are unfalsifiable.
+
+> **Interpretation guard.** Prop. 9.4 does not say projection is harmful. It says the
+> descriptor battery is silent. The harm question is settled by the voxel census of
+> §9.4, and there the answer is "part-like mass is deleted in up to a third of
+> samples" — a real effect, smaller than the naive reading and larger than the
+> lead's corrected reading. Both of those readings were inferences from the
+> descriptor table; neither was measured.
+
+---
+
+## 10. What would falsify Part II
+
+Part I's §5 falsifiers concern the generative claim. These concern the *evaluation*
+claim, which is what the paper now rests on.
+
+> **F10 (the metric-blindness falsifier).** `[conjecture]` The claim is that standard
+> metrics cannot see topological failure. It is refuted if a metric in the
+> confusion-matrix family, evaluated at a *fixed, pre-registered* threshold, ranks
+> the arms in the same order as `frac_single` across the $k$-sweep.
+> **Test:** Spearman between each standard metric and `frac_single` across the 6
+> $k$-levels, per arm. Falsified if any member achieves $|\rho_s|\ge0.8$ *and* the
+> ordering agrees, since that would mean accuracy is a usable proxy after all.
+> Prop. 7.4 says this cannot happen for a fixed reference; the test exists because
+> Prop. 7.4 is about *arrangement-invariance* and this is about *empirical ranking*,
+> which are not the same statement.
+
+> **F11 (the artefact falsifier).** `[conjecture]` The blindness numbers come from an
+> *idealised* slit placed at a heuristic waist. It is refuted as an artefact claim if
+> the same topology collapse can be produced by corruptions that are *not* placed
+> adversarially.
+> **Test:** random-slab corruption at matched removed-volume, and comparison against
+> the observed generator failure mode. Falsified if random placement needs an order of
+> magnitude more removed volume to achieve the same `frac_single` drop — then the
+> calibration measures the adversary, not the metric.
+> *This is the single weakest point in Part II and is stated here rather than left for
+> a reviewer.*
+
+> **F12 (the repairability falsifier).** `[conjecture]` The paper's contribution
+> shrinks if projection is cheap, harmless and lossless. Part II's §9.4 says it is
+> cheap and *not* lossless (up to a third of samples lose part-like mass, and the
+> closing variant inflates volume by 13–20%). It is refuted if a *conservative*
+> repair exists — one that closes the gaps without deleting components or inflating
+> volume — which would make the fragmentation a non-problem.
+> **Test:** measure `Q3_closing`-style operators for volume conservation. Falsified if
+> some operator achieves `frac_single` ≥ 0.95 at volume ratio in [0.98, 1.02] and
+> identity IoU ≥ 0.98.
+
+> **F13 (the oracle falsifier, strengthened).** `[conjecture]` THEORY.md's F7 said the
+> Gaussian oracle bounds what prior modelling can achieve. For Part II the stronger
+> form is: the oracle's own topological deficit bounds what *any* decoder of this
+> family can achieve, since the oracle is the best possible latent prior.
+> Measured: oracle `frac_single` is 0.477–0.594, i.e. a deficit of 0.464
+> [0.430, 0.497] against the corpus's 1.000. **Falsified if** some prior or decoder
+> in this family reaches ≥0.9 — which would show the oracle was not the bound.
+
+> **F14 (the cluster-count falsifier).** `[conjecture]` The census as delivered has
+> **seed 0 only**: 6 clusters, not 18. Every interval in Part II is a 6-cluster
+> percentile bootstrap and inherits that coarseness. Falsified as a *generalisable*
+> claim if the seed-1 and seed-2 arms differ by more than the reported interval
+> width. Until they exist, every Part II interval is conditional on one seed and the
+> paper must say so in the caption, not the appendix.
+
+---
+
+## 11. Summary of Part II claims and their status
+
+| claim | status | may be written as |
+|---|---|---|
+| accuracy is a volume-weighted $L^1$ statistic | `[derived]` Prop. 7.1 | exact identity |
+| no confusion-matrix metric can detect topology | `[derived]` Prop. 7.4 | a proved impossibility for that family |
+| topology/accuracy sensitivity ratio ~$2.4\times10^3$ | `[derived]` bound + `[measured]` | a calibration on 96 held-out shapes at $32^3$ |
+| matched-occupancy thresholding is optimistically biased | `[derived]` Prop. 8.1 | with the direction argued, not assumed |
+| that bias has been *quantified* | **not claimable** | only a lower bound; held-out re-selection needs logit volumes that do not exist |
+| $\Pi$ is not a metric projection | `[derived]` Prop. 9.1 | with the non-convexity witness |
+| $\Pi$ is not idempotent under thresholding | `[derived]` Prop. 9.2 | with the oscillation argument |
+| $\Pi$ has no tie-uniqueness | `[derived]` Cor. 9.3 | tie rate not measured — say so |
+| projection deletes part-like mass in up to a third of samples | `[measured]` | voxel census, 12 arms, one seed |
+| those deleted parts are rotors | `[conjecture]` | untested; F-test given in §9.4 |
+| the descriptor suite is blind by construction | `[derived]` + `[measured]` | Prop. 9.4, collision rate 1.0 |
+| QD archives inherit that blindness | `[derived]` | follows from Prop. 9.4 |
+| the slit calibration is not adversarially cherry-picked | **not yet claimable** | F11 outstanding |
+

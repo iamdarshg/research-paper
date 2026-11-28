@@ -63,21 +63,34 @@ def save(fig, stem):
 
 # ---------------------------------------------------------------------------
 def _census_index(d):
-    """connectivity.json layout: {res, nsamp, reference:{corpus_train,corpus_val}, rows:[...]}
-    rows carry {k, seed, recon_val, recon_train, gen:{mean,gauss,raw,white}}.
-    Returns (ks, cells) where cells[k] = {arm: stats}, arm in recon/gauss/raw/white/mean.
+    """Aggregate the connectivity census over training seeds.
+
+    Layout: {res, nsamp, reference:{corpus_train,corpus_val}, rows:[{k, seed, recon_val,
+    recon_train, gen:{mean,gauss,raw,white}}]}. Multiple rows may share a k (one per seed);
+    we average the per-arm quantities over seeds and carry the seed-to-seed standard
+    deviation so the figure can show it. Returns (ks, cells, stds) where cells[k][arm] is a
+    dict of meaned scalar fields and stds[k][arm] maps field -> sd over seeds.
     """
     rows = d.get("rows") or []
     if not rows:
-        return [], {}
-    cells = {}
+        return [], {}, {}
+    buckets = {}
     for r in rows:
         k = int(r["k"])
-        cur = cells.setdefault(k, {})
-        cur["recon"] = r.get("recon_val", {})
+        b = buckets.setdefault(k, {})
+        b.setdefault("recon", []).append(r.get("recon_val", {}))
         for a, v in (r.get("gen") or {}).items():
-            cur[a] = v
-    return sorted(cells), cells
+            b.setdefault(a, []).append(v)
+    cells, stds = {}, {}
+    for k, b in buckets.items():
+        cells[k], stds[k] = {}, {}
+        for a, lst in b.items():
+            keys = [kk for kk in lst[0] if isinstance(lst[0][kk], (int, float))]
+            cells[k][a] = {kk: float(np.mean([x.get(kk, np.nan) for x in lst])) for kk in keys}
+            stds[k][a] = {kk: float(np.std([x.get(kk, np.nan) for x in lst], ddof=1))
+                          if len(lst) > 1 else 0.0 for kk in keys}
+            cells[k][a]["_n_seeds"] = len(lst)
+    return sorted(cells), cells, stds
 
 
 def _corpus_val(d):
@@ -85,10 +98,10 @@ def _corpus_val(d):
 
 
 def fig_census():
-    d = load("connectivity.json")
+    d = load("connectivity_all3.json") or load("connectivity.json")
     if not d:
         return
-    ks, cells = _census_index(d)
+    ks, cells, stds = _census_index(d)
     if not ks:
         print("  SKIP fig_topo_census: no rows")
         return
@@ -99,9 +112,15 @@ def fig_census():
         return
 
     fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.5))
+    nseed = max((cells[ks[0]][a].get("_n_seeds", 1) for a in have), default=1)
     for a in have:
         y = [cells[k][a]["frac_single_component"] for k in ks]
-        ax[0].plot(ks, y, "o-", color=C[a], label=a, ms=3.5, lw=1.2)
+        e = [stds[k].get(a, {}).get("frac_single_component", 0.0) for k in ks]
+        if any(e):
+            ax[0].errorbar(ks, y, yerr=e, fmt="o-", color=C[a], label=a, ms=3.5, lw=1.2,
+                           capsize=2, elinewidth=0.8)
+        else:
+            ax[0].plot(ks, y, "o-", color=C[a], label=a, ms=3.5, lw=1.2)
     corp = _corpus_val(d)
     if corp and "frac_single_component" in corp:
         ax[0].axhline(corp["frac_single_component"], color=C["corpus"], ls="--", lw=1.2,
@@ -274,9 +293,9 @@ def fig_capacity():
 # ---------------------------------------------------------------------------
 def tables():
     lines = []
-    d = load("connectivity.json")
+    d = load("connectivity_all3.json") or load("connectivity.json")
     if d:
-        ks, cells = _census_index(d)
+        ks, cells, stds = _census_index(d)
         arms = [a for a in ("recon", "gauss", "raw", "white")
                 if ks and all(a in cells[k] for k in ks)]
         if arms:

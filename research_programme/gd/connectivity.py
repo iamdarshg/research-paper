@@ -27,6 +27,10 @@ import numpy as np
 import torch
 from scipy import ndimage
 
+# The aggregate posterior is a *sample*; every reported statistic must come from
+# the SAME draw or the numbers are not reproducible. See stage_a.aggregate_posterior.
+POSTERIOR_SEED = 20261128
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROG = os.path.dirname(HERE)
 sys.path.insert(0, PROG)
@@ -73,7 +77,11 @@ def structural_stats(vox: np.ndarray) -> dict:
         "largest_frac_p05": float(np.percentile(largest_frac, 5)),
         "frac_largest_lt_0p9": float((largest_frac < 0.90).mean()),
         "debris_per_sample": float(np.mean(nsmall)),
-        "occ_mean": float(np.mean(total) / (vox.shape[1] ** 3)),
+        # BUGFIX (reviewer M1/M9): decoder output arrives as (n, 1, r, r, r), so vox.shape[1]
+        # is the CHANNEL count (1), not the grid edge -- the old denominator was 1 and this
+        # column silently reported a voxel COUNT while the corpus reference beside it was a
+        # fraction. Use the trailing three axes explicitly.
+        "occ_mean": float(np.mean(total) / int(np.prod(vox.shape[-3:]))),
         "empty_frac": float((np.array(total) == 0).mean()),
     }
 
@@ -106,7 +114,7 @@ def decode_mu(model, X, device, bs=32):
 
 
 def rebuild(model, Xtr, device):
-    mu, lv, Z = stage_a.aggregate_posterior(model, Xtr, device)
+    mu, lv, Z = stage_a.aggregate_posterior(model, Xtr, device, seed=POSTERIOR_SEED)
     m = Z.mean(0)
     Zc = Z - m
     C = (Zc.T @ Zc) / max(len(Zc) - 1, 1)

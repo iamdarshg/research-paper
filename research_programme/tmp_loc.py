@@ -1,0 +1,5 @@
+src=open("manuscript/main.tex",encoding="utf-8").read()
+i=src.find("\\paragraph{Projection is structure-preserving")
+j=src.find("\\subsection{The historical collapse narrative")
+print("START",i,"END",j)
+print(repr(src[i:j][-120:]))

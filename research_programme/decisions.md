@@ -483,3 +483,201 @@ misleading in opposite directions.
 the stdout whether F4 is `NOT_ADJUDICABLE` because the grammar arm does not exist or
 because the file was momentarily empty; the `detail` string therefore names the
 path, and the run prints the record count it read.
+
+---
+
+## D16 - Topology statistics protocol `[pre-registered]`
+
+Written after the Stage A closure and before the Part II numbers were treated as
+results. Implements `gd/topo_stats.py`; thresholds below are transcribed from that
+file and are not to be edited after the census is complete.
+
+**Scope change.** Part I (identifiability gap) is closed as a genuine negative
+result: F1-F4 all `NOT ADJUDICABLE` because the collapse metric saturated
+(max legitimate-sampler severity 0.016 vs 1.00 for the degenerate floor) and RIG
+saturated at its bound under the pre-registered `g_min = 1.0`. The primitive now
+under test is **metric blindness to topological failure**: standard voxel metrics
+cannot see connectivity loss, and that loss is what the generators produce.
+
+**Independent unit.** The resampling unit is the **(k, seed) configuration**, never
+the 128 samples per arm, which are dependent draws from one checkpoint.
+`connectivity.json` as delivered carries **seed 0 only**: 6 clusters, not 18.
+Consequences, fixed now:
+
+- every interval is a 6-cluster percentile bootstrap (`B = 4000`);
+- the bootstrap is *not* reported at all below `MIN_CLUSTERS_FOR_CI = 4`;
+- with 6 clusters the interval is coarse and its nominal 95% coverage is
+  approximate; the paper must state "6 clusters, one seed" in the table caption,
+  not the appendix;
+- no claim of seed-to-seed generality is made. If seeds 1 and 2 arrive and their
+  values differ by more than the reported interval width, every Part II interval
+  is superseded.
+
+**Thirteen pre-registered decisions and their reasons.** Each names what would
+overturn it, in the log-entry form used above.
+
+### D16.1 Accuracy and IoU are declared volume-weighted, not merely noisy
+
+*Alternatives considered:* treat the blindness as an empirical observation, report
+it descriptively.
+*Rationale:* Proposition 7.4 makes it structural - every metric that factors through
+the confusion matrix is invariant to the spatial arrangement of errors, and topology
+is a property of arrangement. An empirical observation invites "your metric was
+poorly tuned"; a proved invariance does not.
+*What would change my mind:* a confusion-matrix metric that empirically ranks the
+arms the same way `frac_single` does (F10). If one exists, the invariance argument is
+still true but operationally irrelevant, and the paper must say so.
+
+### D16.2 Matched-occupancy bias is bounded below, not quantified
+
+*Alternatives considered:* (a) run held-out threshold re-selection as the lead asked;
+(b) approximate it; (c) omit it.
+*Rationale:* (a) is **impossible from the delivered artefact**:
+`populations_s0.npz` stores binary volumes already thresholded at logit > 0, while
+the sweep is over logits. Held-out re-selection needs logit volumes or a decoder
+re-run. (b) would be fabrication. (c) hides a real objection. Chosen instead: report
+the split-half reliability of `frac_single` as a **lower bound** on selection
+optimism, and state explicitly that it is a lower bound because the threshold is
+additionally fitted.
+*Measured:* max split-half sd 0.0455; max 95th-percentile absolute deviation 0.094.
+The oracle-vs-corpus gap is 0.464 [0.430, 0.497]. So selection optimism bounded at
+0.094 cannot account for a 0.464 gap - the control is adequate even though it is only
+a bound.
+*What would change my mind:* logit volumes appearing; then run the real thing.
+
+### D16.3 The oracle deficit is the headline quantity
+
+*Rationale:* the Gaussian oracle consumes the empirical aggregate posterior and has no
+learned score model. Its deficit against the corpus (`frac_single` 0.536 vs 1.000,
+deficit 0.464 [0.430, 0.497]) therefore bounds what *any* prior in this family can
+achieve, and it localises the loss to the decoder plus off-support aggregate-posterior
+behaviour rather than to diffusion training. This is the strongest single number the
+paper has.
+*What would change my mind:* F13 - any prior or decoder in this family reaching 0.9.
+
+### D16.4 `n_comp3d` is excluded from every verdict as tautological
+
+*Decision:* `TAUTOLOGICAL_DESCRIPTORS = ("n_comp3d", "n_comp_top", "min_feature")`.
+Largest-component projection is *defined* to reduce the component count to 1, so a
+verdict that fires on a `n_comp3d` shift is a tautology.
+*Alternatives considered:* keep it, "because it is a real metric".
+*Rationale:* it fires for every input by construction, so it has no discriminating
+power. A v1 of this analysis returned `SUPPORTED` with `largest_shift_sd = 50.07`
+that came entirely from `n_comp3d`. That verdict was wrong, is retained in the JSON
+as `verdict_v1_circular` for audit, and is not used.
+*What would change my mind:* nothing - but note the cost: the operator's own target
+metric is now unavailable as evidence, which is why the verdict had to move to the
+voxel census.
+
+### D16.5 The descriptor battery is DECLARED BLIND, and this reverses a natural inference
+
+*Decision:* report `descriptor_invariance_audit.instrument_verdict =
+BLIND_BY_CONSTRUCTION` and `qd_cell_collision_rate = 1.0`.
+*Rationale:* `gd/descriptors.py` lines 124-128 replace the volume by its largest
+26-connected component *before* measuring `n_arms`, `rotor_r`, `hub_r`, `solidity`,
+`ring_fill`, `sym_score`, `arm_width`, `hub_fill`. Hence those descriptors are
+**bit-identical** for a fragmented volume and its projection (verified: zero differs
+across every sample of all six white arms). A zero descriptor shift is therefore
+evidence of *blindness*, not of harmlessness. This is Proposition 7.1's error one
+level up.
+*Alternatives considered:* accept the invariance as evidence that projection is
+harmless (the reading proposed by the lead). **Rejected with evidence** - that
+inference assumes the instrument can see the change, and it provably cannot.
+*Consequence:* a QD archive indexed on these descriptors cannot separate clean from
+fragmented geometry; `qd_cell_collision_rate = 1.0` means clean and fragmented shapes
+land in the same cell by definition. This is a *fifth* blindness, and it is the one
+that most weakens quality-diversity methodology.
+*What would change my mind:* computing the descriptors on the *unprojected* volume
+and reporting both. Then descriptor-space claims become testable, and this verdict
+should be recomputed.
+
+### D16.6 Projection verdict rests on the voxel census, and is conditionally SUPPORTED
+
+*Measured:* substantial components (>= 2% of the object) are deleted from 3.4% of
+samples at k=2 (gauss) rising to 33.6% at k=16 (white). Mean deleted mass 6.2% of the
+object. Deleted components are compact: bbox fill median 0.615-1.000, typically
+0.68-0.71, against 0.785 for a disc inscribed in its box; roundness 0.50-0.83.
+*Verdict:* `SUPPORTED` - part-like mass is deleted in up to a third of samples.
+*Alternatives considered:* (a) `REFUTED` on the descriptor evidence, as the lead
+proposed; (b) `NOT_ADJUDICABLE` because the only structural instrument is blind.
+*Rationale:* (a) is invalid for the reason in D16.5. (b) is too weak: the voxel census
+is an independent, non-circular instrument and it measures a real effect. So the
+verdict is SUPPORTED on the census, with `descriptor_suite_can_test_this = false`
+recorded alongside it so no reader mistakes descriptor invariance for corroboration.
+*What would change my mind:* F12 - a conservative repair achieving `frac_single` >= 0.95
+at volume ratio in [0.98, 1.02] and identity IoU >= 0.98. That would show the
+fragmentation is a non-problem and the contribution reduces to "the metrics are blind
+to something easy to fix".
+
+### D16.7 First-touch bias, disclosed: two of my own verdicts were wrong and were corrected by measurement
+
+*Decision:* record both corrections in the JSON (`verdict_v1_circular`) rather than
+overwrite them.
+*What happened, in order:*
+1. v1 reported `semantic_destruction: SUPPORTED` from `largest_shift_sd = 50.07` -
+   circular, entirely from the tautological `n_comp3d`.
+2. The correction proposed was "descriptors did not move, therefore projection is
+   structure-preserving" - also wrong, because the descriptors are blind by
+   construction (D16.5).
+3. The corrected verdict comes from an instrument that can see the effect (voxel
+   census), and reports the descriptor table as a *limitation* rather than as support.
+*Rationale for keeping the history:* a correction that is not auditable is
+indistinguishable from a number that was always right. The paper's credibility rests
+on the blindness claim; if the authors were themselves fooled by the blindness once,
+that is evidence for the claim, not against it, provided it is disclosed.
+
+### D16.8 The slit calibration is declared vulnerable to the cherry-picking objection
+
+*Decision:* report the blindness calibration *and* flag it as the weakest point
+(F11 in MATH_NOTES).
+*Rationale:* the slit is placed at a heuristic "waist" (minimum occupied cross-section
+along the longest axis). A reviewer will ask whether that is a fair corruption or a
+worst case. Measured: a 1-voxel slit costs 4.2e-4 accuracy and 0.0131 IoU while
+dropping `frac_single` 1.000 -> 0.000, a sensitivity ratio of ~2.4e3.
+*Alternatives considered:* present it without the caveat. Rejected - the caveat is
+true and cheap.
+*Required follow-up before the claim is strong:* random-slab corruption at matched
+removed volume, and a comparison against the *observed* generator failure mode rather
+than an idealised slit. Until that exists, the calibration is a demonstration that
+blindness is *possible* at small volume cost, not a measurement of how often it
+happens.
+
+### D16.9 Cluster bootstrap, not observation bootstrap, and no CI below 4 clusters
+
+*Decision:* `cluster_bootstrap_mean` resamples whole (k,seed) configurations;
+returns `ci95 = None` with an explicit note below `MIN_CLUSTERS_FOR_CI = 4`.
+*Alternatives considered:* bootstrap the 128 samples per arm (triples the apparent n
+and would give a spuriously narrow interval); BCa interval (with 6 units the
+acceleration constant is meaningless).
+*Rationale:* the samples within an arm are dependent draws from one checkpoint; only
+the checkpoint is exchangeable.
+
+### D16.10 Everything in Part II is conditional on one seed
+
+*Decision:* every Part II number carries "6 clusters, seed 0". No seed-generality
+claim is made.
+*What would change my mind:* seeds 1 and 2 arriving and agreeing within the reported
+intervals. Then the caption changes and the claim strengthens; until then it does not.
+
+### D16.11 Is the paper still worth writing? Yes, narrower, and the narrowing is the finding
+
+*Position, with the reason:*
+- The **generative** claim is weaker than hoped: the failure is repairable at ~98%
+  volume retention, and the oracle's deficit (0.464) is a decoder property, not a
+  diffusion property.
+- The **evaluation** claim is stronger than hoped and is now triply supported:
+  (i) accuracy is provably arrangement-blind (Prop. 7.4); (ii) matched-occupancy
+  selection cannot explain the oracle gap (bias bounded at 0.094 vs a gap of 0.464);
+  (iii) the descriptor/QD battery is blind *by construction* (`n_arms`, `rotor_r`,
+  `hub_r`, `solidity` unchanged to the last bit, collision rate 1.0).
+- So the contribution is **"the standard evaluation battery - including the
+  descriptor space that QD methods archive on - is blind to a failure mode that
+  actual generators exhibit, and the blindness is provable, not incidental."**
+*Why not narrower still:* if the fragmentation were cosmetic, the blindness would be
+a curiosity. It is not cosmetic: up to a third of samples lose compact, part-like
+mass of ~6% of the object on average, and the repair that fixes it inflates volume by
+13-20% in the closing variant while dropping identity IoU to 0.83-0.87. Repair is
+neither free nor lossless.
+*What would make me abandon this form:* F11 firing (slit is a cherry-picked worst
+case) *and* F12 firing (a conservative repair exists). Either alone the paper
+survives; both together leave only "metrics are imperfect", which is not publishable.

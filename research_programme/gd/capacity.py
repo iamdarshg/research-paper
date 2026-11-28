@@ -35,6 +35,10 @@ import numpy as np
 import torch
 from scipy import ndimage
 
+# The aggregate posterior is a *sample*; every reported statistic must come from
+# the SAME draw or the numbers are not reproducible. See stage_a.aggregate_posterior.
+POSTERIOR_SEED = 20261128
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROG = os.path.dirname(HERE)
 sys.path.insert(0, PROG)
@@ -101,7 +105,7 @@ def main():
                                             device=device, log=lambda *a: None)
             nparam = sum(p.numel() for p in model.parameters())
             recon = stage_a.recon_stats(model, Xva_s, device)
-            mu, lv, Z = stage_a.aggregate_posterior(model, Xtr, device)
+            mu, lv, Z = stage_a.aggregate_posterior(model, Xtr, device, seed=POSTERIOR_SEED)
             spec = stage_a.decoder_jacobian_rms(model, Z, device)
 
             m = Z.mean(0)

@@ -326,8 +326,11 @@ dimage.label and then keeps only the largest component BEFORE computing
         sizes = np.sort(sizes)[::-1]
         big = int(sizes[0])
         deleted = tot - big
-        # components large enough to be a structural part rather than noise
-        subst = sizes[sizes >= max(2, size_frac * tot)]
+        # components large enough to be a structural part rather than noise.
+        # EXCLUDE the largest: it is the part projection KEEPS, so counting it would
+        # report "a substantial component is deleted" for an unfragmented shape.
+        smaller = sizes[1:]
+        subst = smaller[smaller >= max(2, size_frac * tot)]
         # is the largest deleted component disc-like in planform? (a rotor is)
         sub_idx = None
         if n > 1 and len(sizes) > 1:
@@ -339,8 +342,19 @@ dimage.label and then keeps only the largest component BEFORE computing
             ext = [int(m.any(axis=tuple(a for a in range(3) if a != d)).sum())
                    for d in range(3)]
             top = m.max(axis=2)
+            ys, xs = np.nonzero(top)
+            if len(ys) >= 2:
+                ey = int(ys.max() - ys.min() + 1)
+                ex = int(xs.max() - xs.min() + 1)
+                # bbox fill, NOT grid fill: a disc inscribed in its bbox fills ~0.785
+                # of it, whereas dividing by the whole 32^2 grid measures the object's
+                # size relative to the canvas and is not a shape statistic at all.
+                fill = float(top.sum() / max(1, ey * ex))
+                round_ = float(min(ey, ex) / max(1, max(ey, ex)))
+            else:
+                fill, round_ = None, None
             disc = {"ext_max": max(ext), "ext_min": min(ext),
-                    "planform_fill": float(top.sum() / max(1, top.size)),
+                    "bbox_fill": fill, "roundness": round_,
                     "size": int(m.sum())}
         rows.append({"n_comp": int(n), "total": tot, "largest": big,
                      "deleted_voxels": deleted,
@@ -394,8 +408,12 @@ def analyse_projection_deletion(npz_path, size_frac=0.02):
                 [s["size"] for s in second])) if second else None),
             "second_component_median_ext": (float(np.median(
                 [s["ext_max"] for s in second])) if second else None),
-            "second_component_median_planform_fill": (float(np.median(
-                [s["planform_fill"] for s in second])) if second else None),
+            "second_component_median_bbox_fill": (float(np.median(
+                [s["bbox_fill"] for s in second if s.get("bbox_fill") is not None]))
+                if second else None),
+            "second_component_median_roundness": (float(np.median(
+                [s["roundness"] for s in second if s.get("roundness") is not None]))
+                if second else None),
         }
     return out
 
@@ -456,6 +474,7 @@ _comp3d is excluded from any verdict: largest-component projection is DEFINED
     if not os.path.exists(npz_path):
         return {"available": False, "note": f"{npz_path} absent"}
     from scipy import ndimage
+    from gd.descriptors import describe
 
     z = np.load(npz_path, allow_pickle=True)
     out = {"available": True,
@@ -540,8 +559,8 @@ def projection_semantics(desc_audit, del_stats):
         return {"verdict": "NOT_ADJUDICABLE", "detail": "no populations analysed"}
     frac_sub = [v["frac_with_ge1_substantial"] for v in arms.values()]
     # disc-likeness of the deleted component (bbox fill): ~0.785 for a disc
-    fills = [v["second_component_median_planform_fill"] for v in arms.values()
-             if v.get("second_component_median_planform_fill") is not None]
+    fills = [v["second_component_median_bbox_fill"] for v in arms.values()
+             if v.get("second_component_median_bbox_fill") is not None]
     mean_del = float(np.mean([v["mean_deleted_frac"] for v in arms.values()]))
     max_sub = float(max(frac_sub))
     res = {
@@ -767,7 +786,7 @@ def run_selftest():
                 "per_arm": {"synthetic_arm": {
                     "n": 10, "mean_deleted_frac": 0.09,
                     "frac_with_ge1_substantial": 1.0,
-                    "second_component_median_planform_fill": 0.66}}}
+                    "second_component_median_bbox_fill": 0.66}}}
     v = projection_semantics(taut_desc, del_real)
     check("tautology guard: n_comp3d-only shift is recorded as circular",
           v["verdict_v1_circular"]["verdict"] == "SUPPORTED"
@@ -783,7 +802,7 @@ def run_selftest():
                 "per_arm": {"synthetic_arm": {
                     "n": 10, "mean_deleted_frac": 0.002,
                     "frac_with_ge1_substantial": 0.0,
-                    "second_component_median_planform_fill": 0.10}}}
+                    "second_component_median_bbox_fill": 0.10}}}
     vn = projection_semantics(taut_desc, del_null)
     check("null guard: no substantial deletion -> NOT_SUPPORTED",
           vn["verdict"] == "NOT_SUPPORTED", vn["verdict"])

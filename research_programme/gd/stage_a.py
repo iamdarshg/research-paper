@@ -169,7 +169,23 @@ def train_vae(Xtr, Xva, res, k, seed, epochs, base, beta, device, log=print):
 
 
 @torch.no_grad()
-def aggregate_posterior(model, X, device, bs=64):
+def aggregate_posterior(model, X, device, bs=64, seed=None):
+    """Aggregate posterior q(z) = E_x[q(z|x)], returned as (mu_rows, lv_rows, Z).
+
+    `Z` is a *sample* of the aggregate posterior, drawn by reparameterising every row. That
+    makes every downstream quantity built from Z (the mean m, the eigenbasis U, the per-axis
+    scale sigma, and therefore the Gaussian oracle) a random variable rather than a fixed
+    object. Callers MUST pass `seed` when the value is going to be reported: without it the
+    same checkpoint yields different oracle statistics on each invocation, and the run-to-run
+    spread (measured: sd 0.04-0.05 on frac_single, range up to 0.17) is the same order as the
+    effects the sweep is asked to explain. An unseeded call is a silent source of
+    irreproducibility, so `seed=None` is only appropriate for exploratory use.
+    """
+    if seed is not None:
+        g = torch.Generator(device="cpu")
+        g.manual_seed(int(seed))
+    else:
+        g = None
     mus, lvs = [], []
     for i in range(0, len(X), bs):
         b = torch.from_numpy(np.asarray(X[i:i + bs], dtype=np.float32)).unsqueeze(1).to(device)
@@ -178,7 +194,7 @@ def aggregate_posterior(model, X, device, bs=64):
         lvs.append(lv.cpu())
     mu = torch.cat(mus)
     lv = torch.cat(lvs)
-    Z = mu + torch.randn_like(mu) * (0.5 * lv).exp()
+    Z = mu + torch.randn(mu.shape, generator=g) * (0.5 * lv).exp()
     return mu, lv, Z
 
 
@@ -367,7 +383,12 @@ def population_metrics(vox: np.ndarray, Xtr: np.ndarray, Xva: np.ndarray):
         "occ_std": float(occ.std()),
         "occ_cv": float(occ.std() / max(occ.mean(), 1e-9)),
         "ncomp_mean": float(ncomp.mean()),
-        "frac_single_component": float((ncomp <= 1).mean()),
+        # CONVENTION (reviewer M4): an empty volume has n_comp3d == 0, and `<= 1` therefore
+        # counts it as "single component". That is wrong on a validity axis -- an empty output
+        # is the worst possible geometry, not a topologically valid one -- and it disagreed
+        # with gd/connectivity.py, which uses == 1. Both modules now use == 1.
+        "frac_single_component": float((ncomp == 1).mean()),
+        "empty_frac": float((flat.sum(1) == 0).mean()),
         "arms_hist": {str(int(a)): int((arms == a).sum()) for a in np.unique(arms)},
         "arms_entropy": float(-sum((c / n) * math.log(c / n) for c in np.bincount(arms.astype(int)) if c > 0)),
         "solidity_mean": float(solidity.mean()),
