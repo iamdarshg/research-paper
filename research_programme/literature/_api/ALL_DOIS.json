@@ -1,0 +1,164 @@
+{
+ "10.1038/s41586-024-07566-y": {
+  "doi": "10.1038/s41586-024-07566-y",
+  "title": "AI models collapse when trained on recursively generated data",
+  "container": "Nature",
+  "volume": "631",
+  "issue": "8022",
+  "page": "755-759",
+  "publisher": "Springer Science and Business Media LLC",
+  "year": 2024,
+  "authors": [
+   "Shumailov, Ilia",
+   "Shumaylov, Zakhar",
+   "Zhao, Yiren",
+   "Papernot, Nicolas",
+   "Anderson, Ross",
+   "Gal, Yarin"
+  ],
+  "type": "journal-article"
+ },
+ "10.2514/1.j066320": {
+  "doi": "10.2514/1.j066320",
+  "title": "Aerodynamic Shape Design Space Exploration with Deep Latent Diffusion Model",
+  "container": "AIAA Journal",
+  "volume": "",
+  "issue": "",
+  "page": "1-22",
+  "publisher": "American Institute of Aeronautics and Astronautics (AIAA)",
+  "year": 2026,
+  "authors": [
+   "Wei, Zhen",
+   "Dufour, Edouard",
+   "Pelletier, Colin",
+   "Bauerheim, Michaël",
+   "Fua, Pascal"
+  ],
+  "type": "journal-article"
+ },
+ "10.2514/1.j066962": {
+  "doi": "10.2514/1.j066962",
+  "title": "Diffusion Model Driven Airfoil Design: From Geometry Encoding to Practical Applications",
+  "container": "AIAA Journal",
+  "volume": "",
+  "issue": "",
+  "page": "1-14",
+  "publisher": "American Institute of Aeronautics and Astronautics (AIAA)",
+  "year": 2026,
+  "authors": [
+   "Geng, Yingfan",
+   "Wang, Jinhong",
+   "Cao, Teng"
+  ],
+  "type": "journal-article"
+ },
+ "10.1109/iccv48922.2021.00035": {
+  "doi": "10.1109/iccv48922.2021.00035",
+  "title": "Image2Reverb: Cross-Modal Reverb Impulse Response Synthesis",
+  "container": "2021 IEEE/CVF International Conference on Computer Vision (ICCV)",
+  "volume": "",
+  "issue": "",
+  "page": "286-295",
+  "publisher": "IEEE",
+  "year": 2021,
+  "authors": [
+   "Singh, Nikhil",
+   "Mentch, Jeff",
+   "Ng, Jerry",
+   "Beveridge, Matthew",
+   "Drori, Iddo"
+  ],
+  "type": "proceedings-article"
+ },
+ "10.1145/566654.566612": {
+  "doi": "10.1145/566654.566612",
+  "title": "Precomputed radiance transfer for real-time rendering in dynamic, low-frequency lighting environments",
+  "container": "ACM Transactions on Graphics",
+  "volume": "21",
+  "issue": "3",
+  "page": "527-536",
+  "publisher": "Association for Computing Machinery (ACM)",
+  "year": 2002,
+  "authors": [
+   "Sloan, Peter-Pike",
+   "Kautz, Jan",
+   "Snyder, John"
+  ],
+  "type": "journal-article"
+ },
+ "10.1038/s41598-017-11873-y": {
+  "doi": "10.1038/s41598-017-11873-y",
+  "title": "Estimating the intrinsic dimension of datasets by a minimal neighborhood information",
+  "container": "Scientific Reports",
+  "volume": "7",
+  "issue": "1",
+  "page": "",
+  "publisher": "Springer Science and Business Media LLC",
+  "year": 2017,
+  "authors": [
+   "Facco, Elena",
+   "d’Errico, Maria",
+   "Rodriguez, Alex",
+   "Laio, Alessandro"
+  ],
+  "type": "journal-article"
+ },
+ "10.52202/075280-1928": {
+  "doi": "10.52202/075280-1928",
+  "title": "AircraftVerse: A Large-Scale Multimodal Dataset of Aerial Vehicle Designs",
+  "container": "Advances in Neural Information Processing Systems 36",
+  "volume": "",
+  "issue": "",
+  "page": "44524-44543",
+  "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)",
+  "year": 2023,
+  "authors": [
+   "Cobb, Adam",
+   "Roy, Anirban",
+   "Elenius, Daniel",
+   "Heim, Frederick",
+   "Swenson, Brian",
+   "Whittington, Sydney",
+   "Walker, James",
+   "Bapty, Theodore",
+   "Hite, Joseph",
+   "Ramani, Karthik",
+   "McComb, Christopher",
+   "Jha, Susmit"
+  ],
+  "type": "proceedings-article"
+ },
+ "10.1109/iccv48922.2021.00670": {
+  "doi": "10.1109/iccv48922.2021.00670",
+  "title": "DeepCAD: A Deep Generative Network for Computer-Aided Design Models",
+  "container": "2021 IEEE/CVF International Conference on Computer Vision (ICCV)",
+  "volume": "",
+  "issue": "",
+  "page": "6752-6762",
+  "publisher": "IEEE",
+  "year": 2021,
+  "authors": [
+   "Wu, Rundi",
+   "Xiao, Chang",
+   "Zheng, Changxi"
+  ],
+  "type": "proceedings-article"
+ },
+ "10.1016/j.cad.2023.103609": {
+  "doi": "10.1016/j.cad.2023.103609",
+  "title": "Beyond Statistical Similarity: Rethinking Metrics for Deep Generative Models in Engineering Design",
+  "container": "Computer-Aided Design",
+  "volume": "165",
+  "issue": "",
+  "page": "103609",
+  "publisher": "Elsevier BV",
+  "year": 2023,
+  "authors": [
+   "Regenwetter, Lyle",
+   "Srivastava, Akash",
+   "Gutfreund, Dan",
+   "Ahmed, Faez"
+  ],
+  "type": "journal-article"
+ }
+}

@@ -1,0 +1,6 @@
+U+03B2 |   title        = {Understanding disentangling in $β$-VAE},   journal      = {arX
+U+03B2 | thor       = {Hirn, Johannes},   title        = {$β$-VAEs as Effective Theories:
+U+03BB |      = {Demisse, Girum},   title        = {$mathbfλ$-VAE: Variance Equalization 
+U+0141 | czyk, Piotr and Michaluk, Rafa{\l} and Garncarek, Łukasz and Spurek, Przemys{\l}
+U+00E9 | ad back from the API response.}, }  @article{francés2026transonic,   author     
+U+0435 | rom the API response.}, }  @article{sarkar2021qdvaе,   author       = {Sarkar, A

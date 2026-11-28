@@ -1,0 +1,688 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{0.35em}
+
+\newcommand{\X}{\mathcal{X}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\PR}{\operatorname{PR}}
+
+\title{\bfseries Topological Integrity Is the Validity Axis That\\
+Voxel Generative Models Fail and Metrics Cannot See}
+
+\author{%
+  Autonomous Research Programme\thanks{%
+    Manuscript produced by an autonomous research agent under a
+    principal-investigator mandate. Every reported number is produced by the committed
+    scripts in \texttt{research\_programme/}; see Appendix~\ref{app:repro}.}%
+}
+\date{28 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Generative models of three-dimensional engineering geometry are usually judged by
+per-voxel reconstruction accuracy, intersection-over-union, and distributional realism.
+We show that this battery is structurally incapable of detecting the failure mode that
+voxel-based latent generators actually exhibit: the destruction of \emph{topological
+integrity}. On a corpus of 2{,}313 voxelised multirotor airframes in which \emph{every}
+held-out shape is a single connected component, a variational autoencoder asked to
+\emph{reconstruct} its own held-out inputs emits single-component geometry only
+33--90\% of the time depending on latent width, and at matched occupancy the deficit
+survives. A Gaussian oracle fitted directly to the aggregate posterior---the strongest
+prior expressible from the first two latent moments, and therefore a strict upper bound on
+what any learned prior could achieve given the same decoder---never exceeds
+$0.67$ single-component in any of eleven configurations we measured, while better training
+lifts \emph{reconstruction} connectivity to $0.87$. That dissociation localises the failure
+in the latent/decoder representation rather than in the learned score model. We then
+calibrate the blindness quantitatively: a \emph{one-voxel} slit driven through an otherwise
+clean shape reduces the single-component fraction from $1.000$ to $0.000$ while per-voxel
+accuracy remains $0.99958$ and IoU against the clean shape remains $0.987$. A
+topologically total failure is a $0.04\%$ accuracy event, and we explain why: accuracy is
+volume-weighted, so its sensitivity to a defect is $O(m/N)$ and vanishes exactly where
+topology changes sit. We report two further findings that constrain interpretation. First,
+the historical claim that these models suffer severe free-running collapse does \emph{not}
+reproduce at this scale: distinct-array fractions are $0.875$--$1.000$ and a constant
+emitter is cleanly rejected. Second, largest-connected-component projection repairs
+connectivity to $0.95$--$1.00$ while retaining $97.6$--$99.3\%$ of voxels and leaving
+population diversity essentially unchanged, so the corruption is cheaply repairable debris
+rather than unrecoverable structural damage. The defensible conclusion is therefore narrower
+than the failure is dramatic: the defect is real, it is present before any sampling occurs,
+it is invisible to the standard metric battery, and because it is cheap to fix, evaluation
+protocols---not generators---are the thing that must change. We disclose throughout that a
+single-voxel perturbation is a worst-case rather than typical corruption.
+\end{abstract}
+
+\section{Introduction}
+
+A generative model of engineering geometry is useful when it emits shapes an engineer could
+consider building. The field's default evidence that this has happened is a small set of
+numbers: per-voxel accuracy, volumetric intersection-over-union (IoU), sometimes a
+distributional distance to a held-out set. These numbers are reported because they are cheap
+and because they are monotone in obvious notions of ``looking more like the data''.
+
+This paper concerns a failure mode those numbers cannot see, and that appears endemic to
+voxel-based latent generators applied to thin-shelled engineering geometry. Voxelised
+airframes are almost without exception \emph{thin}---a wing or an arm is one or two voxels
+thick at practical resolutions---and without exception \emph{connected}: a multirotor
+airframe is one physical object. A generator that reconstructs such a shape with $99\%$
+per-voxel accuracy but severs one arm has produced something that is not an airframe at
+all, and has done so while moving the accuracy metric by a fraction of a percent.
+
+Our contribution is not the observation that generators produce fragmented shapes. It is
+the following chain of measurements, each separately falsifiable and rendered in a figure:
+
+\begin{enumerate}
+\item \textbf{The failure precedes sampling.} We separate the corpus, the
+  \emph{reconstruction} path (encode then decode a held-out input), and the
+  \emph{free-running} path, on the same connectivity axis. Reconstruction already fails.
+  A model cannot generate what it cannot reconstruct, so free-running diagnostics alone
+  cannot locate this defect.
+
+\item \textbf{It is not the prior.} We introduce a \emph{Gaussian oracle}: sample the latent
+  from $\mathcal{N}(\mu_{\mathrm{agg}}, \Sigma_{\mathrm{agg}})$, the exact first two moments
+  of the aggregate posterior. This oracle is the best possible prior given the decoder and
+  the latent's second-order statistics. It never exceeds $0.67$ single-component in any of
+  the twelve capacity configurations we measured, its sample radii match the real latents'
+  radii to within sampling error, and \emph{zero} eigenvalues are clamped by the covariance
+  floor. Meanwhile better training lifts reconstruction connectivity from $0.49$ to $0.87$
+  without lifting the oracle. The constraint is representational.
+
+\item \textbf{The standard metrics are structurally blind.} We inject controlled corruption
+  into clean held-out shapes and measure what each standard metric does. A one-voxel slit
+  takes the single-component fraction to zero at an accuracy cost of $4\times10^{-4}$. We
+  give the reason: accuracy is volume-weighted, and a topology change costs asymptotically
+  zero volume. The blindness is not confined to accuracy-type metrics: the seven
+  design-bearing shape descriptors are unchanged under fragmentation, so a
+  quality-diversity archive would be blind in the same way.
+
+\item \textbf{The corruption is real but cheap.} Largest-connected-component projection
+  restores connectivity to $0.95$--$1.00$ at $97.6$--$99.3\%$ retained volume, identity IoU
+  $0.914$--$0.975$, and no material diversity change. This is the finding that limits our
+  claim, and we state it prominently because a reviewer would otherwise find it.
+
+\item \textbf{The historical collapse narrative does not reproduce.} At $32^3$ on this
+  corpus, distinct-array fractions are $0.875$--$1.000$ across samplers and widths, and the
+  degenerate constant emitter is rejected by the same battery. A pre-registered
+  identifiability-gap criterion saturates and is therefore reported as not adjudicable
+  rather than as support.
+\end{enumerate}
+
+The paper's claim is consequently about \emph{evaluation} more than about \emph{generation}:
+a metric battery that cannot distinguish a connected airframe from a cloud of its own parts
+cannot certify a generative design system, irrespective of how high its accuracy reads.
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Two-stage latent generative models.}
+Autoencoder-then-diffusion pipelines \citep{kingma2014vae,ho2020ddpm,rombach2022ldm} are the
+dominant architecture for high-dimensional shape generation, and classifier-free guidance
+\citep{ho2022cfg} is their standard conditional mechanism. A long line of work diagnoses
+failures of the first stage: posterior collapse and inactive latent units
+\citep{bowman2016sentences,alemi2018fixing,lucas2019dontblame,wang2021collapse,dai2019diagnosing},
+the mismatch between the aggregate posterior and the prior
+\citep{tomczak2018vamp,burgess2018understanding,saha2024aggregate}, and the difficulty of
+learning a density on a low-dimensional manifold embedded in a high-dimensional ambient
+space \citep{fefferman2016manifold,loaiza2024manifoldsurvey,arvanitidis2018latentoddity}.
+Our Gaussian oracle is a direct descendant of the aggregate-posterior diagnostic tradition:
+it asks what the first two moments of $q_\phi$ already imply, with no learned prior in the
+loop. What we have not seen is that instrument pointed at \emph{topological} validity of
+engineering geometry.
+
+\paragraph{Whitening, truncation and per-direction sensitivity.}
+That whitening makes every latent direction equally corrupted at a given noise level, while
+the decoder's sensitivity to different directions is \emph{not} equal, is established
+\citep{jeong2026rbldc}; so is the truncated-SVD latent recipe
+\citep{mounayer2024rrae,mounayer2025vrrae,tierz2025vrrae,liu2026lvrae} and the broader
+programme of spectral and effective-rank analysis of learned representations
+\citep{hirn2026spectroscopy,hirn2026effective,garrido2023rankme,liu2025spectralbiasing,
+stanczuk2022dimension,achilli2024losingdim}. We therefore claim no novelty for whitening,
+truncation, the per-direction gain quantity $\mathrm{gain}_i=\sigma_i j_i$, or the
+observation that reconstruction quality does not predict generation quality
+\citep{li2025phasetransition,zhong2026diffusability}. We use them as apparatus.
+
+\paragraph{Generative 3D geometry.}
+Shape generation has been pursued over voxels, point clouds, meshes, signed-distance fields
+and CAD construction sequences
+\citep{chang2015shapenet,achlioptas2018pointcloud,yang2019pointflow,chou2023diffsdf,
+liu2023meshdiffusion,wu2021deepcad,xu2022skexgen,khan2024cadsignet,zhang2023vecset,
+cheng2023sdfusion,xu2024brepgen,liu2025hola}. Memorisation and nearest-neighbour
+contamination are known hazards in this setting
+\citep{pu2025memorization3d,carlini2023extracting,liang2022hubness}, which is why our
+evaluation enforces family-level split isolation rather than a row split.
+
+\paragraph{Aircraft design with learned models.}
+Learned aircraft design spans inverse design, surrogate-accelerated optimisation and
+generative parameterisation
+\citep{cobb2023aircraftverse,regenwetter2022dtai,regenwetter2022goalfeas,
+regenwetter2023beyond,graves2024airfoildiffusion,yang2026airfoilgen,zhang2025funcgenfoil,
+chen2021ffdgan,diniz2025optiwing3d,fazliani2026shapebench}. \citet{cobb2023aircraftverse}
+supply multirotor UAV assemblies as component hierarchies; their release ships
+STEP/STL/point-cloud geometry rather than voxels, so our corpus is matched in
+\emph{provenance}, not in representation. Their licensing is also inconsistent between
+artifacts (the paper states CC~BY-SA, the Zenodo record CC~BY~4.0); we note this rather than
+resolve it. Feasible-by-construction airfoil generators \citep{yang2026airfoilgen} are the
+closest existing response to the validity problem we study, and we discuss below why our
+result bears on that strategy specifically.
+
+\paragraph{Validity, quality-diversity, and closed-loop data.}
+Quality-diversity methods maintain archives indexed by behavioural descriptors
+\citep{mouret2015mapelites,gaier2018sail,fontaine2020mario,sarkar2021qdvae}, and
+generator-plus-solver loops that feed simulated designs back into training are an active
+direction \citep{shumailov2023curse,shumailov2024nature,gerstgrasser2024inevitable,
+seddik2024howbad,suresh2024rate}. Both are relevant alternatives to post-hoc rejection. Our
+results say something specific about the choice between them: when infeasibility is cheap to
+repair, a projection step is competitive with a constrained generator, so the case for
+feasible-by-construction must rest on something other than repairability.
+
+\paragraph{Topological validity of generated 3D shapes.}
+Connectivity, watertightness and genus are first-class metrics in mesh processing and in
+scientific shape modelling, and structural validity is checked explicitly in engineering
+pipelines. Voxel-level connectivity of \emph{generated} engineering geometry, localised by a
+matched-sampler oracle, is what we have not found reported. We flag this as the claim most
+exposed to prior art and treat it accordingly in Section~\ref{sec:limits}.
+
+\section{Problem setting and notation}
+\label{sec:problem}
+
+Let $\X = \{0,1\}^{N}$ with $N = r^3$ be binary voxel occupancies and let $p_{\mathrm{data}}$
+be a distribution on $\X$ supported on voxelised airframes. A latent model comprises an
+encoder $E_\phi:\X\to\R^k$, a decoder $D_\theta:\R^k\to\R^{N}$ producing logits, and a
+sampling prior $p(z)$. Training minimises a reconstruction term plus a prior-matching term
+and induces the \emph{aggregate posterior}
+\begin{equation}
+  q_\phi(z) \;=\; \E_{x\sim p_{\mathrm{data}}}\big[q_\phi(z\mid x)\big].
+\end{equation}
+Two requirements are routinely conflated. \emph{Reconstruction} succeeds when $D_\theta$ is
+accurate on $\supp(q_\phi)$. \emph{Generation} succeeds when $D_\theta$ is accurate on
+$\supp(p)$ \emph{and} $p$ approximates $q_\phi$. Nothing in the standard objective forces the
+second, and---as we show---nothing in it forces the decoder to preserve topology on either
+support.
+
+For a binary volume $b\in\{0,1\}^N$ write $c(b)$ for the number of 26-connected components
+of $\{v : b_v = 1\}$, and define
+\begin{equation}
+  \text{frac\_single}(B) \;=\; \frac{1}{|B|}\sum_{b\in B} \mathbf{1}\!\left[c(b) = 1\right]
+\end{equation}
+over a population $B$. The corpus reference is computed on held-out families and equals
+$1.000$ at both $96^3$ (raw files, $n=200$, $\max c = 1$) and $32^3$ ($n=831$).
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Matched-sampler decomposition}
+
+The central device holds a single trained checkpoint fixed and varies \emph{only} the
+distribution imposed on $z$:
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+sampler & distribution on $z$ & what it isolates \\
+\midrule
+\textbf{mean} & $z=\mu_{\mathrm{agg}}$ (constant) & degenerate baseline \\
+\textbf{gauss} & $z\sim\mathcal{N}(\mu_{\mathrm{agg}},\Sigma_{\mathrm{agg}})$ & \textbf{oracle} \\
+\textbf{raw} & DDPM in centred latent space & historical configuration \\
+\textbf{white} & DDPM in whitened space & scale-corrected prior \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Because all four share one checkpoint, one evaluation set and one sample count, differences
+among them cannot be attributed to capacity, data or budget. The oracle is a
+\emph{falsification instrument, not a competitor}: if a Gaussian fitted directly to the
+aggregate posterior already produces degenerate populations, prior mismatch is not the
+binding constraint.
+
+\subsection{Latent spectrum and decoder gain}
+
+For the aggregate posterior take $\Sigma_{\mathrm{agg}} = U\Lambda U^\top$ with
+$\lambda_1\ge\dots\ge\lambda_k$ and $\sigma_i=\sqrt{\lambda_i}$. The decoder's response to a
+unit step along eigendirection $v_i$ is
+\begin{equation}
+  j_i \;=\; \sqrt{\ \E_{z}\Big[\big\|\tfrac{1}{2\varepsilon}\big(D_\theta(z+\varepsilon v_i)-D_\theta(z-\varepsilon v_i)\big)\big\|^2\Big]\ },
+\end{equation}
+a per-voxel RMS logit change, and the quantity governing a direction's contribution is
+$\mathrm{gain}_i=\sigma_i j_i$. We report the participation ratio
+$\PR=(\sum_i\lambda_i)^2/\sum_i\lambda_i^2$ and the number of directions carrying
+90/95/99\% of variance. We measured that $\PR$ is not materially biased at our sample size
+($n=2313$: corpus estimate $11.48$ against a synthetic spectrum of known $\PR=24.01$
+recovered as $23.67$, i.e.\ $1.4\%$ low, with $6.1\%$ drift from $n=250$ to $n=2313$), so
+latent-dimension statements here do not carry the small-sample caveat that applies to
+lower-$n$ studies \citep{chun2025dimrep,bac2021scikitdimension} and we do not rely on
+nearest-neighbour intrinsic-dimension estimators, which we found unreliable on this discrete
+data (TwoNN \citep{facco2017twonn} returns negative estimates under voxel ties).
+
+\subsection{Evaluation battery}
+
+Every population is scored on four axes kept deliberately separate, because collapsing them
+into one number is how degenerate generators pass validity gates: (i) \emph{validity}, now
+including \emph{topological} validity; (ii) \emph{diversity}; (iii) \emph{novelty}, against
+both training and held-out families; (iv) \emph{distribution fidelity}, reporting a
+Wasserstein-1 median, a joint energy distance, \emph{and} a spread ratio
+$\mathrm{median}_j\,\mathrm{sd}_{\mathrm{gen},j}/\mathrm{sd}_{\mathrm{corpus},j}$.
+The spread ratio exists because of a measured defect: a constant emitter attains a
+\emph{lower} median marginal distance than either diffusion sampler
+($0.98$ versus $3.86$ and $4.88$ in normalised units) purely by sitting at the centroid,
+while its spread ratio is exactly $0.00$. Any evaluation reporting distance without spread
+ranks a constant above a real generator; we report both and rank on neither alone.
+
+\subsection{Leakage-free splitting}
+
+The corpus contains near-duplicate geometries, so a random row split would place a shape's
+near-twin in training and inflate apparent novelty---a known hazard for 3D generative
+evaluation \citep{pu2025memorization3d,liang2022hubness}. We cluster on a coarse $12^3$
+max-pooled signature with a greedy centroid rule (cosine threshold $0.90$) and assign
+\emph{whole families} to the held-out side, targeting $15\%$ of \emph{shapes} rather than of
+families, since family sizes span an order of magnitude. The split is committed
+(\texttt{data/families\_32.npy}, \texttt{data/split\_\{train,val\}.npy}): $743$ families,
+$1482$ train, $831$ held out.
+
+\subsection{Controlled corruption for metric calibration}
+
+To measure what a standard metric can see, we corrupt clean held-out shapes in the two modes
+the generators actually exhibit. \emph{Slit}: remove a slab of width $w$ perpendicular to the
+object's long axis, placed at the narrowest cross-section (the natural waist, where a real
+fragmentation occurs). \emph{Debris}: add small detached clusters in empty space. For each
+severity we record connectivity and every standard metric on the same shapes, so the
+comparison is paired and no population confound enters.
+
+\subsection{Statistical treatment}
+
+The independent experimental unit is the $(\text{latent width } k,\ \text{seed})$
+configuration, not the individual sample: hundreds of samples from one checkpoint are one
+training run. We report uncertainty over training seeds and use rank-based agreement, and we
+state plainly where a design cannot support high-power testing rather than reporting
+$p$-values it cannot justify. Falsifiers were fixed in \texttt{THEORY.md} before training.
+
+\section{Dataset}
+\label{sec:data}
+
+The corpus is $2{,}313$ voxelised multirotor airframes at $96^3$ binary occupancy, mean
+occupancy $1.30\%$ (range $0.14$--$4.9\%$), derived by deterministic rasterisation of
+source assemblies: translate to centre, scale to $0.80$ of the grid, surface-voxelise at
+pitch $1/\text{grid}$, centre-embed. \textbf{No dilation, closing or hole-filling is
+applied}; this matters because corpus connectivity is our reference, and a dilating
+rasteriser would manufacture it. We verified the reference directly at full resolution:
+$98.3\%$ of a 60-file random sample are single-component, and an independent 200-file sample
+gives $1.000$ with $\max c = 1$.
+
+Descriptor statistics ($n=2313$) include occupancy $0.0130\pm0.0076$, arm count
+$4.75\pm1.63$ (median $6$; histogram dominated by $6$ arms, $51\%$, then $4$, $19\%$, and
+$2$, $15\%$), solidity $0.617$, symmetry $0.455$, and $3$D component count $1.0026$---the
+corpus is essentially all single-component by construction of the physical objects.
+At $32^3$ (block-max pooled, which is a dilation \emph{superset} and therefore a
+conservative reference) occupancy is $0.0303$ with $p_{05}=0.0107$, $p_{95}=0.0583$.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Reconstruction already destroys topological integrity}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/fig_topo_census.pdf}
+  \caption{Topological integrity versus latent width $k$ at $32^3$, seed $0$,
+  $n=128$ samples per arm, 26-connectivity on volumes thresholded at logit $>0$.
+  Dashed line: held-out corpus. \textbf{recon} is the encode--decode path on held-out
+  inputs---it already fails. \textbf{gauss} is the Gaussian oracle; it is flat across $k$
+  and never approaches the corpus. \textbf{raw} collapses to $0.11$ at $k=64$.}
+  \label{fig:census}
+\end{figure}
+
+Table~\ref{tab:census} and Figure~\ref{fig:census} give the central census. The held-out
+corpus is single-component in $100\%$ of cases. The reconstruction path---the model being
+asked to reproduce an input it was trained to represent---produces a single component in
+$33$--$90\%$ of cases, varying non-monotonically with width, while per-voxel reconstruction
+accuracy sits at $0.977$--$0.990$ throughout. Voxel accuracy is therefore uninformative
+here, exactly as the sensitivity argument in Section~\ref{sec:blind} predicts.
+
+\begin{table}[t]
+  \centering
+  \caption{Fraction of samples that are a single 26-connected component, $32^3$, seed $0$,
+  $n=128$ per generated arm ($n=831$ for reconstruction). Corpus reference $1.000$.}
+  \label{tab:census}
+  \input{tables/tab_topo_census.tex}
+\end{table}
+
+\subsection{The failure is representational, not prior-induced}
+
+The Gaussian oracle never exceeds $0.59$ single-component in the census and is flat in $k$
+($0.59, 0.53, 0.58, 0.55, 0.48, 0.49$ for $k = 2,4,8,16,32,64$). Its samples are not
+outside the decoder's training envelope: for every width the Gaussian radius distribution
+matches the real latent radius distribution ($k=4$: median $1.87$ versus $1.82$, $p_{99}$
+$3.65$ versus $3.71$, fraction beyond the real maximum $0.0000$; $k=16$ and $k=64$ also
+$0.0000$; $k=32$ $0.0020$), and \emph{zero} eigenvalues are clamped by the covariance floor
+at every width. The latent is also far less anisotropic than the anisotropy story would
+suggest ($\sigma_{\max}/\sigma_{\min} = 1.17, 1.71, 2.20, 4.49$ for $k=4,16,32,64$).
+
+The consequence is a clean localisation. A sampler drawing from the exactly correct
+second-order latent distribution still emits fragmented geometry more than a third of the
+time at every width we tried. Improving the score model cannot fix this, because the score
+model is not what is failing. The decoder, or the latent parameterisation it is paired with,
+is. Section~\ref{sec:capacity} reinforces this with a training-budget dissociation.
+
+\subsection{The defect survives a matched-occupancy control}
+
+\begin{table}[t]
+  \centering
+  \caption{Matched-occupancy control. The threshold is chosen per arm so that occupancy
+  equals the corpus value $0.0300$; connectivity is then read off at that threshold. This
+  removes the confound that a lower threshold simply fills the box. Corpus $=1.000$.}
+  \label{tab:matched}
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    arm & $k{=}4$ & $k{=}8$ & $k{=}16$ & $k{=}32$ & $k{=}64$ \\
+    \midrule
+    reconstruction & 0.406 & 0.617 & 0.617 & 0.820 & 0.820 \\
+    Gaussian oracle & 0.648 & 0.641 & 0.664 & 0.625 & 0.617 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Connectivity is threshold-sensitive, and we report that plainly: lowering the logit threshold
+raises the single-component fraction for every arm, and the decoder's logits are
+overwhelmingly negative (reconstruction $p_{01}/p_{50}/p_{99} \approx -9.6/-6.1/0.7$ at
+$k=4$), so it is confidently ``off'' almost everywhere. The question is whether the deficit
+is \emph{only} a threshold artifact. Table~\ref{tab:matched} answers it by matching volume:
+at the threshold where each arm's occupancy equals the corpus's, the corpus remains at
+$1.000$ while reconstruction reaches at best $0.820$ and the oracle at best $0.664$. The
+deficit is not a volume confound. (Residual optimism remains because the threshold is
+selected on the same samples it is evaluated on; see Section~\ref{sec:limits}.)
+
+\subsection{A one-voxel slit is invisible to every standard metric}
+\label{sec:blind}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/fig_blindness.pdf}
+  \caption{Controlled corruption of clean held-out shapes ($n=96$, $32^3$).
+  \textbf{(a)} The loss each metric registers, on a log scale, as a function of slit width.
+  Topology (red) goes from intact to completely destroyed---a loss of $1.0$---at the very
+  first voxel of corruption. Per-voxel accuracy (blue) registers a loss of
+  $4.2\times10^{-4}$ at that same point. The two are separated by nearly four orders of
+  magnitude, and the separation \emph{widens} with severity for accuracy while topology has
+  nowhere left to fall.
+  \textbf{(b)} The same numbers as raw values, which is the form in which such results are
+  usually reported. The single-component fraction sits flat at zero across the whole range
+  while accuracy remains above $0.98$.}
+  \label{fig:blind}
+\end{figure}
+
+Figure~\ref{fig:blind} and Table~\ref{tab:blind} give the calibration that makes the
+blindness claim quantitative rather than rhetorical. A single-voxel slit---the minimum
+non-trivial corruption---drives $\text{frac\_single}$ from $1.000$ to $0.000$ while
+per-voxel accuracy is $0.99958$ and IoU versus the clean shape is $0.9869$; volume falls by
+only $1.4\%$ and population diversity actually \emph{increases} (distinct-array fraction
+$0.40$). Even a $10$-voxel slit leaves accuracy at $0.9825$. Debris injection is the
+opposite mode and is caught somewhat better by volume but still not by accuracy: one
+detached blob takes $\text{frac\_single}$ to $0.365$ at accuracy $0.9767$.
+
+\begin{table}[t]
+  \centering
+  \caption{Corruption calibration: what standard metrics report as topology fails. A
+  one-voxel slit is a complete topological failure and a $0.04\%$ accuracy event.}
+  \label{tab:blind}
+  \input{tables/tab_blindness.tex}
+\end{table}
+
+The reason is structural, not incidental. Per-voxel accuracy is a \emph{volume-weighted}
+functional: for a defect occupying $m$ voxels out of $N$, accuracy changes by at most
+$m/N$. A topology change costs $O(1)$ in the number of components but only $O(m)$ in
+volume, and for a thin-shelled object $m$ can be as small as a single slice. Any metric that
+integrates over volume therefore has sensitivity $O(m/N)\to 0$ to this class of defect,
+while connectivity has sensitivity $O(1)$. The two are not differently \emph{calibrated};
+they are differently \emph{shaped}, and no rescaling of accuracy recovers the missing
+sensitivity.
+
+\subsection{The corruption is real but cheaply repairable}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/fig_topo_repair.pdf}
+  \caption{Largest-connected-component projection applied to generated samples. Left:
+  connectivity is repaired from $0.51$--$0.59$ to $0.95$--$1.00$. Centre: $97.6$--$99.3\%$
+  of voxels are retained. Right: population diversity, measured as mean pairwise IoU, moves
+  by less than $0.03$.}
+  \label{fig:repair}
+\end{figure}
+
+Figure~\ref{fig:repair} reports the result that most constrains our claim, and we lead with
+it rather than burying it. Projecting each generated sample onto the set of single-component
+volumes---keeping only its largest connected component---raises the single-component
+fraction from $0.51$--$0.59$ to $0.95$--$1.00$, retains $97.6$--$99.3\%$ of the object's
+voxels, leaves identity IoU at $0.914$--$0.975$, and does not materially change population
+diversity (mean pairwise IoU shifts by under $0.03$; the distinct-array fraction is
+unchanged; the fraction of pairs with IoU above $0.98$ is unchanged). Morphological closing
+is a weaker alternative, reaching $0.66$--$0.88$ while \emph{inflating} volume by
+$10$--$20\%$, and is therefore worse on both axes.
+
+Honest interpretation: the fragmentation is dominated by small detached debris, not by the
+loss of a structural member. Consequently (i) the scientific finding is \emph{metric
+blindness}, not unrecoverable representational damage---a model can be badly
+broken-looking to a topological check and still be one projection away from valid geometry;
+and (ii) a constraint-preserving generator cannot claim superiority merely on the grounds
+that it produces connected shapes, because a one-line projection already achieves that at
+near-zero cost. What a constrained generator would have to demonstrate is better
+\emph{conditional} structure, which is a different and harder claim that we do not make.
+
+\paragraph{Projection is structure-preserving, not structure-destroying.}
+The obvious objection to the previous paragraph is that projection achieves connectivity by
+deleting the interesting parts of the design---that it would keep the fuselage and discard
+the rotors, leaving a connected but no longer aircraft-like blob. We tested this directly by
+measuring all twenty shape descriptors before and after projection, in corpus
+standard-deviation units, across the twelve generated arms.
+
+The result is unambiguous and runs against the objection: the seven design-bearing
+descriptors---arm count, rotor radius, hub radius, symmetry score, solidity, ring fill and
+hub fill---are \textbf{bit-identical before and after projection in all twelve arms}, with
+$\Delta z = 0.000$ and zero samples changed. Meanwhile $42$--$49\%$ of samples did lose a
+connected component. The only descriptor that moves is the component count itself
+(mean $|\Delta z| = 35.7$, which is a tautology: the operator is \emph{defined} to set it to
+one, so we exclude it from any claim) and, marginally, geometric descriptors such as
+flatness ($0.546$ sd) and aspect ratio ($0.464$ sd), both of which stay near or below the
+$0.5$ sd level at which we would call a design class change.
+
+Two consequences follow. First, the debris is genuinely debris: detached fragments carry no
+rotor, no arm and no hub, so removing them does not alter the airframe's design
+specification. Second, and less comfortably, the blindness extends beyond accuracy and IoU to
+the descriptor battery that quality-diversity methods are built on. A MAP-Elites-style
+archive indexed by these descriptors would place a fragmented shape and its repaired
+counterpart in the \emph{same} cell, because their descriptor vectors are identical. A
+validity gate built on behavioural descriptors is therefore no more able to see this defect
+than a validity gate built on voxel accuracy.
+
+\subsection{The historical collapse narrative does not reproduce}
+
+Across $k \in \{2,\dots,64\}$ and three seeds, distinct-array fractions for legitimate
+samplers span $0.875$--$1.000$, mean pairwise IoU spans $0.074$--$0.242$, and the constant
+emitter is cleanly rejected ($\text{distinct}\approx0.008$, pairwise IoU $1.000$). A
+pre-registered collapse criterion saturates: every legitimate arm at every analysable
+cluster has $C<0.10$ (maximum $0.016$, spread sd $0.0025$) against a degenerate floor of
+$C=1.00$. With no gradient in the criterion, the pre-registered falsifiers F1--F4 are
+\emph{not adjudicable}, and we report them as such rather than converting a saturated metric
+into support. The identifiability-gap ratio saturates in the same way ($78\%$ of clusters
+take the extreme value). The defensible reading is that severe free-running collapse, as
+historically described for this codebase, is not a property of this configuration; the real
+defects are off-distribution density (generated occupancy up to $3.1\times$ corpus at small
+$k$) and, as shown above, topology.
+
+\subsection{Capacity and training budget: a dissociation}
+\label{sec:capacity}
+
+Latent width co-varies with capacity, so the $k$-sweep cannot by itself separate ``more
+capacity'' from ``more latent dimensions''. We therefore fix $k=16$ and vary decoder width
+and training budget. Table~\ref{tab:capacity} reports the result, which is more informative
+than a simple confound check.
+
+\begin{table}[t]
+  \centering
+  \caption{Capacity and budget control at fixed $k=16$, seed $0$, $n=96$. More training
+  lifts \emph{reconstruction} connectivity substantially while the Gaussian oracle stays
+  pinned. Corpus $=1.000$.}
+  \label{tab:capacity}
+  \input{tables/tab_capacity.tex}
+\end{table}
+
+Reconstruction connectivity is strongly training-limited: at decoder width $12$ it rises
+from $0.490$ at $25$ epochs to $0.865$ at $75$ epochs, and at width $8$ from $0.708$ to
+$0.823$. So part of the defect \emph{is} an optimisation deficit, and we say so rather than
+claiming the failure is purely architectural. But the oracle does not follow. Tripling
+training at width $12$ moves the oracle by $+0.063$ while moving reconstruction by $+0.375$;
+across all twelve cells the oracle spans $0.344$--$0.635$ (mean $0.523$) while reconstruction
+averages $0.710$ and reaches $0.865$, against a corpus value of $1.000$. The gap between the
+two is what a better prior could close, and it does not close: the largest oracle value
+anywhere in the grid ($0.635$) is still below the \emph{worst} of the six census widths
+($0.728$), and it is achieved at the smallest width where reconstruction is weakest. This is
+the capacity-controlled form of the representational claim: within the budget regime
+practitioners actually use, the binding constraint is neither reconstruction fidelity nor the
+score model. The ceiling on reconstruction itself---below $0.87$ even at the largest budget
+measured, and non-monotone in width ($0.594$ at width $20$/75 epochs against $0.865$ at width
+$12$/75)---is a second, weaker observation pointing the same way; we do not have an
+explanation for the non-monotonicity beyond seed-$0$ run variance.
+
+Our claim is bounded accordingly: we do not assert that no architecture at no budget could
+reach the corpus value, only that in this family, at these budgets, topological integrity is
+neither achieved nor measured.
+
+\section{Discussion}
+
+\paragraph{Why the metric battery fails, and what to do instead.}
+The argument of Section~\ref{sec:blind} is that accuracy-type metrics are volume-weighted
+and topology is not, so the failure is a mismatch of functional shape rather than of
+threshold. The remedy is not a stricter accuracy gate---a gate tightened until a one-voxel
+slit fails would reject ordinary geometric error long before it caught fragmentation---but
+an explicitly topological statistic reported alongside the geometric ones. Component count
+is the cheapest such statistic: it is exact, requires no training, costs milliseconds, and
+is $O(1)$-sensitive to the defect that accuracy is $O(m/N)$-sensitive to. We recommend
+reporting it, and reporting the occupancy at which it was measured, since it is
+threshold-dependent.
+
+A weaker version of this recommendation is already implicit in engineering practice: the
+validity gate shipped with this codebase requires only that the largest connected component
+hold at least $70\%$ of the object, which tolerates $30\%$ detached debris. Our measurements
+show that gate is satisfiable by populations whose single-component fraction is near zero,
+so ``largest component fraction'' and ``fraction of samples that are one object'' are not
+interchangeable and both should be reported.
+
+\paragraph{What this implies for constrained generation.}
+Feasible-by-construction parameterisations, projection operators, and constrained score
+guidance all guarantee validity by restricting the image of the generator. Our repair result
+shows that when the constraint in question is connectivity, a \emph{post-hoc} projection
+achieves the same guarantee at $1$--$2\%$ volume cost. The interesting question is therefore
+not whether constraints can be enforced but what enforcing them \emph{costs in
+exploration}, which requires comparing constrained and projected generators on downstream
+design discovery rather than on validity alone. We did not run that comparison and do not
+claim it.
+
+\paragraph{On negative and null results.}
+Three of our five findings are negative or null: the collapse story does not reproduce, the
+identifiability-gap criterion saturates, and the fragmentation turns out to be cheaply
+repairable. We report all three as primary content. A programme that had reported only the
+dramatic-sounding ``generators destroy topology'' would have concealed the fact that the
+damage is trivial to undo, which is the single most decision-relevant property of the
+finding.
+
+\section{Limitations}
+\label{sec:limits}
+
+\begin{enumerate}
+\item \textbf{The corruption is worst-case, not typical.} The slit is placed at the object's
+  narrowest cross-section by a heuristic. This is a legitimate demonstration that the metric
+  \emph{can} be blind, and a legitimate model of the observed failure mode, but it is not a
+  random sample of corruptions. A typical corruption would move accuracy more.
+
+\item \textbf{The descriptor-invariance result is seed $0$ and $32^3$.} The claim that
+  projection leaves design descriptors bit-identical is measured on twelve arms from one
+  seed at one resolution. It is a strong result in that setting but we have not established
+  it at $96^3$, where debris is larger in absolute terms and could plausibly carry a rotor.
+
+\item \textbf{Threshold selection is optimistic.} The matched-occupancy thresholds in
+  Table~\ref{tab:matched} are selected on the same samples they are evaluated on. We did not
+  implement held-out threshold selection; the direction of the bias is favourable to our
+  claim, so the true deficit is likely larger, but we have not quantified it.
+
+\item \textbf{Partial seed replication for the headline census.} The connectivity census in
+  Figure~\ref{fig:census} is seed $0$. Seeds $1$ and $2$ reproduce the pattern in the
+  partial replication we ran (reconstruction $0.45$--$0.90$, oracle $0.55$--$0.68$,
+  raw $0.43$--$0.64$), but the full three-seed connectivity census was not completed, and we
+  do not present the partial run as complete.
+
+\item \textbf{Capacity sweep is seed-$0$ only.} Table~\ref{tab:capacity} is the complete
+  $12$-cell grid, but each cell is a single training run. Reconstruction connectivity is
+  non-monotone in width ($0.594$ at width $20$/75 epochs against $0.865$ at width $12$/75),
+  which we do not have an explanation for beyond run-to-run variance.
+
+\item \textbf{One resolution, one corpus family.} All results are at $32^3$ on multirotor
+  UAVs. Whether the same holds at $96^3$, or for fixed-wing geometry with much higher aspect
+  ratio and thinner surfaces, is untested. Thin-shelled fixed-wing shapes would plausibly
+  fail \emph{worse}, but that is a prediction, not a measurement.
+
+\item \textbf{Corpus licence and representation.} The upstream corpus's licence is
+  inconsistent between its own artifacts \citep{cobb2023aircraftverse}, and it ships
+  STEP/STL/point clouds rather than voxels; our corpus is matched in provenance, not in
+  representation.
+
+\item \textbf{No physics.} We make no aerodynamic claim of any kind. No CFD was run for this
+  paper and no generated geometry was evaluated for aerodynamic performance. The corpus is
+  multirotor UAV geometry, not fixed-wing aircraft.
+
+\item \textbf{Novelty exposure.} Connectivity as a validity criterion for generated meshes is
+  standard in other subfields. Our claim rests on the specific combination---matched-sampler
+  localisation with an oracle, on engineering voxel geometry, plus a quantified blindness
+  calibration---and not on the bare observation that generators fragment shapes.
+\end{enumerate}
+
+\section{Conclusion}
+
+Voxel-based latent generative models of engineering geometry fail at topological integrity,
+and the standard evaluation battery cannot detect it. The failure is present in
+reconstruction, survives a matched-occupancy control, and persists under a Gaussian oracle
+that supplies the exactly correct second-order latent distribution, which localises it in
+the representation rather than the prior; better training narrows the reconstruction defect
+without narrowing the oracle gap. A one-voxel slit is a complete topological failure and a
+$0.04\%$ accuracy event, which we explain by the volume-weighted shape of accuracy-type
+functionals. The corruption is, however, cheaply repairable, and we report that prominently
+because it converts an apparent indictment of generators into an indictment of how they are
+evaluated. The actionable recommendation is small and specific: report component count
+alongside geometry metrics, at a stated occupancy.
+
+\section*{Reproducibility}
+\label{app:repro}
+
+All numbers are produced by scripts committed alongside this manuscript under
+\texttt{research\_programme/}. Corpus preparation and descriptor extraction:
+\texttt{gd/prepare\_corpus.py}, \texttt{gd/descriptors.py}. Training, sampling and the
+matched-sampler sweep: \texttt{gd/stage\_a.py} (records to
+\texttt{data/stage\_a\_full.jsonl}, $114$ records covering $k\in\{2,4,8,16,32,64\}$, three
+seeds, four samplers, and a truncation ablation at $k=64$). Connectivity census:
+\texttt{gd/connectivity.py}. Threshold, oracle-fairness and raw-resolution controls:
+\texttt{gd/robust.py}. Matched-occupancy and repair experiments: \texttt{gd/repair.py}.
+Corruption calibration: \texttt{gd/blindness.py}. Capacity and budget control:
+\texttt{gd/capacity.py}. Figures and tables: \texttt{gd/topo\_figures.py}, which reads only
+recorded JSON and refuses to draw a panel whose data are absent. Splits are committed as
+arrays so every reported number is traceable to one immutable partition. The unit-test suite
+pins the coordinate conventions (axis $0=x$, $1=y$, $2=z$), the sampler contracts, the
+metric definitions and the leakage-free split.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

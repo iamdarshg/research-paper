@@ -131,8 +131,17 @@ def extract_grammar(v: np.ndarray, max_arms: int = 12) -> dict:
     outer = v[:, :, :][~hub_mask, :]
     z_in = np.nonzero(inner.any(axis=0))[0]
     z_out = np.nonzero(outer.any(axis=0))[0]
-    h_hub = float(z_in.max() - z_in.min() + 1) if len(z_in) else 0.0
+    # Vertical thickness must come from the WHOLE object, not from the "hub region".
+    # The hub-region height is unreliable because the hub estimator saturates on the many
+    # solid corpus shapes, and it produced h_hub of 10-14 voxels where the corpus's true
+    # vertical extent is ~3 voxels at 32^3 -- a physically impossible slab 4x too thick.
+    z_all = np.nonzero(v.any(axis=(0, 1)))[0]
+    h_all = float(z_all.max() - z_all.min() + 1) if len(z_all) else 1.0
+    h_hub = h_all
     dz_arm = float(z_out.mean() - z_in.mean()) if (len(z_out) and len(z_in)) else 0.0
+    # Hub radius cannot exceed half the object; the disc-fill estimator saturates when a
+    # corpus shape is a solid blob rather than a hub+arms layout.
+    r_hub = float(min(r_hub, 0.5 * r_max))
 
     # symmetry: correlation of the planform with its own 90-degree rotation, max over
     # the rotations that are compatible with the detected arm count
@@ -161,20 +170,22 @@ def extract_grammar(v: np.ndarray, max_arms: int = 12) -> dict:
 def render_grammar(g: dict, res: int) -> np.ndarray:
     """Render a grammar instance to a voxel occupancy grid of shape (res, res, res).
 
-    The render is deliberately conservative: a hub cylinder plus `k` arms drawn as
-    capsules out to the rotor radius, plus a rotor disc of radius `r_hub/2` at each arm
-    tip. It is connected and mirror-symmetric by construction (the arm angles are
-    shared, so a symmetric theta set yields a symmetric object).
+    Axis convention matches descriptors.py: axis 0 = x, axis 1 = y, axis 2 = z (vertical).
+    The planform is the (x, y) plane, so the rotational structure lives in axes (0, 1) and
+    the vertical extent in axis 2.
+
+    The render is deliberately conservative: a hub cylinder plus `k` arms drawn as capsules
+    out to the rotor radius, plus a rotor disc at each tip. It is connected by construction.
     """
     out = np.zeros((res, res, res), dtype=np.float32)
-    if g.get("k", 0) <= 0 or g.get("occ", 0.0) <= 0.0:
+    if g.get("k", 0) <= 0 or g.get("occ_target", g.get("occ", 0.0)) <= 0.0:
         return out
+    # axes (0,1) = planform (x,y); axis 2 = vertical z
     yy, xx, zz = np.meshgrid(np.arange(res), np.arange(res), np.arange(res), indexing="ij")
     cy, cx = float(g["cy"]), float(g["cx"])
     r_hub = max(float(g["r_hub"]), 0.8)
     h_hub = max(float(g["h_hub"]), 1.0)
     z0 = float(g.get("z0", res / 2.0))
-    # hub
     hub = (((yy - cy) ** 2 + (xx - cx) ** 2) <= r_hub ** 2) & (np.abs(zz - z0) <= h_hub / 2)
     out[hub] = 1.0
     k = int(g["k"])
@@ -183,7 +194,6 @@ def render_grammar(g: dict, res: int) -> np.ndarray:
     for a in range(k):
         th = 2 * math.pi * a / k + float(g.get("phase", 0.0))
         ex, ey = cx + r_tip * math.cos(th), cy + r_tip * math.sin(th)
-        # distance from the segment hub->tip, in the plane, within the arm's z-band
         dx, dy = ex - cx, ey - cy
         L2 = max(dx * dx + dy * dy, 1e-9)
         t = np.clip(((xx - cx) * dx + (yy - cy) * dy) / L2, 0, 1)
@@ -191,10 +201,96 @@ def render_grammar(g: dict, res: int) -> np.ndarray:
         dist = np.sqrt((xx - px) ** 2 + (yy - py) ** 2)
         band = np.abs(zz - (z0 + float(g.get("dz_arm", 0.0)))) <= max(arm_w, 1.0) / 2
         out[(dist <= arm_w / 2) & band] = 1.0
-        # rotor disc at the tip
         rr = max(r_tip * 0.22, 1.0)
         disc = ((xx - ex) ** 2 + (yy - ey) ** 2) <= rr ** 2
         out[disc & (np.abs(zz - z0) <= h_hub / 2)] = 1.0
+
+    # Occupancy calibration. Without this the renderer emits ~3x the corpus material
+    # (measured: generated occ 0.088-0.100 vs corpus 0.030 at res 32), which would make every
+    # fidelity comparison a comparison of the renderer's thickness, not of the hypothesis.
+    # We thin the object by a deterministic morphological erosion ordered by distance to the
+    # object's surface, so thinning removes the least "solid" voxels first and connectivity
+    # is preserved at the occupancy levels the corpus actually occupies.
+    target = float(g.get("occ_target", g.get("occ", 0.0)))
+    cur = float(out.mean())
+    if target > 0 and cur > target:
+        from scipy import ndimage
+        want = target * out.size
+        # Thin the object boundary-inward, but keep the object connected. Removing voxels
+        # one at a time and re-checking connectivity is too fragile at high removal counts,
+        # so we erode in order of the distance transform and stop as soon as the object
+        # would break apart, then top up with a uniform-random peel that is also
+        # connectivity-checked. If connectivity prevents reaching the target we report it
+        # rather than silently returning a zero-volume grid.
+        flat = out.ravel().copy()
+        dt = ndimage.distance_transform_edt(out > 0.5).ravel()
+        order = np.argsort(dt, kind="stable")
+        have = int(flat.sum())
+        n_rm = int(max(0, min(have - want, have * 0.85)))
+        step = max(1, n_rm // 400)          # connectivity check interval
+        removed = 0
+        checked = 0
+        for idx in order:
+            if removed >= n_rm:
+                break
+            if flat[idx] <= 0.5:
+                # BUG-FIX: only an ACTUAL removal may advance the counter. Counting
+                # empty-voxel visits made the loop stop after a fraction of the intended
+                # thinning, leaving occupancy 5-8x the target.
+                continue
+            flat[idx] = 0.0
+            removed += 1
+            checked += 1
+            if step and checked % step == 0:
+                _l, nc = ndimage.label(flat.reshape(out.shape) > 0.5, structure=np.ones((3, 3, 3)))
+                if nc > 1:
+                    flat[idx] = 1.0        # undo the removal that broke connectivity
+                    removed -= 1
+        cand = flat.reshape(out.shape)
+        _l, nc = ndimage.label(cand > 0.5, structure=np.ones((3, 3, 3)))
+        if cand.sum() > 0 and nc <= 1:
+            out = cand
+        # Second pass: if connectivity blocked reaching the target, peel voxels in a
+        # random order (not surface-first) with the same connectivity guard. Surface-first
+        # peeling on a thin-armed object quickly disconnects it, so the achieved occupancy
+        # can legitimately stay above target. We RECORD that rather than silently claiming
+        # the target was met: `occ_achieved` is carried through to the results.
+        cur2 = float(out.mean())
+        if target > 0 and cur2 > target * 1.25:
+            rng2 = np.random.default_rng(12345)
+            flat = out.ravel().copy()
+            want2 = target * out.size
+            have2 = int(flat.sum())
+            n2 = int(max(0, have2 - want2))
+            idxs = rng2.permutation(flat.size)
+            removed2 = 0
+            checked2 = 0
+            step2 = max(1, n2 // 600)
+            for idx in idxs:
+                if removed2 >= n2:
+                    break
+                if flat[idx] <= 0.5:
+                    continue
+                flat[idx] = 0.0
+                removed2 += 1
+                checked2 += 1
+                if step2 and checked2 % step2 == 0:
+                    _l, nc = ndimage.label(flat.reshape(out.shape) > 0.5, structure=np.ones((3, 3, 3)))
+                    if nc > 1:
+                        flat[idx] = 1.0
+                        removed2 -= 1
+            cand2 = flat.reshape(out.shape)
+            _l, nc2 = ndimage.label(cand2 > 0.5, structure=np.ones((3, 3, 3)))
+            if cand2.sum() > 0 and nc2 <= 1:
+                out = cand2
+        out = out.astype(np.float32)
+        out_occ = float(out.mean())
+    else:
+        out_occ = cur
+    # carry the achieved occupancy so downstream code can report target vs achieved
+    if isinstance(g, dict):
+        g["_occ_raw"] = cur
+        g["_occ_achieved"] = out_occ
     return out
 
 
@@ -207,12 +303,19 @@ def grammar_sampler(stats: dict, n: int, seed: int, res: int, jitter: float = 1.
     """
     rng = np.random.default_rng(seed)
     out = []
-    ks = np.array(stats["k_values"], dtype=int)
+    ks = np.asarray(stats["k_values"], dtype=int)
+    ks = ks[(ks >= 1) & (ks <= 12)]
+    if ks.size == 0:
+        ks = np.array([4])
+    occ_lo, occ_hi = stats["occ_range"]
     for _ in range(n):
+        # sample k from its EMPIRICAL DISTRIBUTION over the corpus (not uniformly from the
+        # set of observed values): the corpus is 51% six-arm, so a uniform draw over
+        # {2,3,4,6} would badly misrepresent the design distribution.
         k = int(rng.choice(ks))
         g = {
             "k": k,
-            "occ": float(rng.uniform(*stats["occ_range"])),
+            "occ_target": float(rng.uniform(occ_lo, occ_hi)),
             "cy": float(rng.uniform(*stats["cy_range"])),
             "cx": float(rng.uniform(*stats["cx_range"])),
             "r_hub": float(rng.uniform(*stats["r_hub_range"])),

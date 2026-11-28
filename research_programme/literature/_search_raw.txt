@@ -1,0 +1,195 @@
+
+### L1-offset-noise  [query: all:%22offset+noise%22+AND+all:diffusion]
+  2412.03134v2 | 2024-12-04 | A Probabilistic Formulation of Offset Noise in Diffusion Models | Takuro Kutsuna
+  2410.19429v1 | 2024-10-25 | Generative Diffusion Models for Sequential Recommendations | Sharare Zolghadr, Ole Winther, Paul Jeha
+  2311.15744v1 | 2023-11-27 | One More Step: A Versatile Plug-and-Play Module for Rectifying Diffusion Schedule Flaws and Enhancing Low-Frequency Controls | Minghui Hu, Jianbin Zheng, Chuanxia Zheng, et al.
+  2412.15670v5 | 2024-12-20 | BS-LDM: Effective Bone Suppression in High-Resolution Chest X-Ray Images with Conditional Latent Diffusion Models | Yifei Sun, Zhanghao Chen, Hao Zheng, et al.
+
+### L1-latent-scaling  [query: all:%22latent+scaling%22+AND+all:diffusion]
+  2611.25454v1 | 2026-11-19 | Lossless Latent Diffusion Models | Tongda Xu, Yu Zhang, Jun Hu, et al.
+  2608.13669v1 | 2026-08-13 | Multiphase-Diff: Diffusion-Based Generative Modeling for High-Contrast Multiphase Physical Systems with Sharp Interfaces | Yining Huang, Zhenyu Liang
+  2608.15259v1 | 2026-08-15 | UAV Video Deblurring via Motion-Aware Diffusion: A Path to Robust Target Detection | Zhiqiang Hu, Shouren Huang, Masatoshi Ishikawa
+  2611.26178v2 | 2026-11-19 | FlexVSR: Continuous-Scale Super-Resolution for Streaming Video Generation | Ji Wang, Haonan An, Jiasheng Zhang, et al.
+  2602.02945v1 | 2026-02-03 | Bayesian Methods for the Navier-Stokes Equations | Nicholas Polson, Vadim Sokolov
+
+### L1-snr-schedule  [query: all:%22signal-to-noise+ratio%22+AND+all:%22diffusion+model%22+AND+all:schedule]
+  2502.08598v3 | 2025-02-12 | Disentangling Total-Variance and Signal-to-Noise-Ratio Improves Diffusion Models | Khaled Kahouli, Winfried Ripken, Stefan Gugler, et al.
+  2407.03297v2 | 2024-07-03 | Improved Noise Schedule for Diffusion Training | Tiankai Hang, Shuyang Gu, Xin Geng, et al.
+  2408.04221v1 | 2024-08-08 | Connective Viewpoints of Signal-to-Noise Diffusion Models | Khanh Doan, Long Tung Vuong, Tuan Nguyen, et al.
+  2305.10657v4 | 2023-05-18 | PTQD: Accurate Post-Training Quantization for Diffusion Models | Yefei He, Luping Liu, Jing Liu, et al.
+  2107.00630v6 | 2021-07-01 | Variational Diffusion Models | Diederik P. Kingma, Tim Salimans, Ben Poole, et al.
+  2610.00209v1 | 2026-09-21 | Energy Time-Series Imputation with Differentially Private Diffusion Models via Clipping-Aware Objective Conditioning | Huizhen Huang, Yu Li, Tao Huang, et al.
+  2611.13955v1 | 2026-11-10 | RB-LDC: Redundancy-Balanced Latent Coding for Noise-Robust Diffusion Latents | Hyunseok Jeong, Jaeho Jeon, Young-Sik Kim
+  2610.14516v1 | 2026-10-10 | UAV SAR Imaging via Diffusion Posterior Sampling under Non-Ideal Motion in ISAC Systems | Keying Zhu, Le Liang, Jie Yang, et al.
+
+### L1-v-prediction  [query: all:%22v-prediction%22]
+  2611.12852v1 | 2026-11-09 | What kills $v$-prediction? A Patch-wise PCA Perspective on Pixel-Space Flow Matching | Tianze Luo, Haofeng Huang, Yuan Yao
+  2605.12011v1 | 2026-05-12 | CaloArt: Large-Patch x-Prediction Diffusion Transformers for High-Granularity Calorimeter Shower Generation | Zhengkun Huang, Gongxing Sun
+  2504.05977v2 | 2025-04-08 | Diffusion Based Ambiguous Image Segmentation | Jakob Lønborg Christensen, Morten Rieger Hannemose, Anders Bjorholm Dahl, et al.
+  2503.04824v1 | 2025-03-05 | ProReflow: Progressive Reflow with Decomposed Velocity | Lei Ke, Haohang Xu, Xuefei Ning, et al.
+  2511.13232v4 | 2025-11-17 | MRIQT: Physics-Aware Diffusion Model for Image Quality Transfer in Neonatal Ultra-Low-Field MRI | Malek Al Abed, Sebiha Demir, Anne Groteklaes, et al.
+  2506.10711v2 | 2025-06-12 | PDESpectralRefiner: Achieving More Accurate Long Rollouts with Spectral Adjustment | Li Luo
+  2505.06793v2 | 2025-05-11 | HistDiST: Histopathological Diffusion-based Stain Transfer | Erik Großkopf, Valay Bundele, Mehran Hosseinzadeh, et al.
+  2511.17898v1 | 2025-11-22 | L1 Sample Flow for Efficient Visuomotor Learning | Weixi Song, Zhetao Chen, Tao Xu, et al.
+
+### L2-effrank  [query: all:%22effective+rank%22+AND+all:latent]
+  ERR: The request was canceled due to the configured HttpClient.Timeout of 45 seconds elapsing.
+
+### L2-intrinsic-dim  [query: all:%22intrinsic+dimensionality%22+AND+all:generative]
+  2602.09276v2 | 2026-02-09 | Effective Reasoning Chains Reduce Intrinsic Dimensionality | Archiki Prasad, Mandar Joshi, Kenton Lee, et al.
+  2501.19067v2 | 2025-01-31 | From Low Intrinsic Dimensionality to Non-Vacuous Generalization Bounds in Deep Multi-Task Learning | Hossein Zakerinia, Dorsa Ghobadi, Christoph H. Lampert
+  2405.17130v2 | 2024-05-27 | Explaining the role of Intrinsic Dimensionality in Adversarial Training | Enes Altinisik, Safa Messaoud, Husrev Taha Sencar, et al.
+  2506.01435v1 | 2025-06-02 | Redundancy, Isotropy, and Intrinsic Dimensionality of Prompt-based Text Embeddings | Hayato Tsukagoshi, Ryohei Sasano
+  2209.14475v1 | 2022-09-29 | Intrinsic Dimensionality Estimation within Tight Localities: A Theoretical and Experimental Analysis | Laurent Amsaleg, Oussama Chelly, Michael E. Houle, et al.
+  2307.02347v7 | 2023-07-05 | Detecting Images Generated by Deep Diffusion Models using their Local Intrinsic Dimensionality | Peter Lorenz, Ricard Durall, Janis Keuper
+  2603.10493v1 | 2026-03-11 | A Universal Nearest-Neighbor Estimator for Intrinsic Dimensionality | Eng-Jon Ong, Omer Bobrowski, Gesine Reinert, et al.
+  1907.02177v3 | 2019-07-04 | Adaptive Approximation and Generalization of Deep Neural Network with Intrinsic Dimensionality | Ryumei Nakada, Masaaki Imaizumi
+
+### L3-free-bits  [query: all:%22free+bits%22]
+  1207.6435v3 | 2012-07-27 | Capacity of optical reading, Part 1: Reading boundless error-free bits using a single photon | Saikat Guha, Jeffrey H. Shapiro
+  2606.04980v1 | 2026-06-03 | AlphaQ: Calibration-Free Bit Allocation for Mixture-of-Experts Quantization | Wanqi Yang, Yuexiao Ma, Alexander Conzelmann, et al.
+  2410.01309v1 | 2024-10-02 | Getting Free Bits Back from Rotational Symmetries in LLMs | Jiajun He, Gergely Flamich, José Miguel Hernández-Lobato
+  2009.02710v2 | 2020-09-06 | Source Coding with Free Bits and the Multi-Way Number Partitioning Problem | Niloufar Ahmadypour, Amin Gohari
+  1208.0384v1 | 2012-08-02 | Global Adaptive Routing Algorithm Without Additional Congestion Propagation Network | Shaoli Liu, Yunji Chen, Tianshi Chen, et al.
+  2611.30887v1 | 2026-11-23 | A $(17/7-o(1))n$ Circuit Lower Bound for Binary-Encoded 3-SAT | Theodoros Yianni, Sahibzada Allahyar
+  2307.02894v1 | 2023-07-06 | Free Bits: Latency Optimization of Mixed-Precision Quantized Neural Networks on the Edge | Georg Rutishauser, Francesco Conti, Luca Benini
+  2608.22904v2 | 2026-08-24 | Black Box Cryptanalysis of AES128 | Virendra Sule, Kunal Telangi
+
+### L3-delta-vae  [query: all:%22delta-VAE%22+OR+all:%22delta+VAE%22]
+  1901.03416v1 | 2019-01-10 | Preventing Posterior Collapse with delta-VAEs | Ali Razavi, Aäron van den Oord, Ben Poole, et al.
+  2610.28554v1 | 2026-10-20 | OverSeer: Multi-Agent World Models Beyond What Agents See | Runjia Li, Kam Woh Ng, Minghao Chen, et al.
+
+### L3-kl-vanishing  [query: all:%22KL+vanishing%22+OR+all:%22latent+variable+collapse%22]
+  1807.04863v2 | 2018-07-12 | Avoiding Latent Variable Collapse With Generative Skip Models | Adji B. Dieng, Yoon Kim, Alexander M. Rush, et al.
+  1903.10145v3 | 2019-03-25 | Cyclical Annealing Schedule: A Simple Approach to Mitigating KL Vanishing | Hao Fu, Chunyuan Li, Xiaodong Liu, et al.
+  1911.05343v1 | 2019-11-13 | A Stable Variational Autoencoder for Text Modelling | Ruizhe Li, Xiao Li, Chenghua Lin, et al.
+  2004.12585v2 | 2020-04-27 | A Batch Normalized Inference Network Keeps the KL Vanishing Away | Qile Zhu, Jianlin Su, Wei Bi, et al.
+  2207.06130v2 | 2022-07-13 | Fuse It More Deeply! A Variational Transformer with Layer-Wise Latent Variable Inference for Text Generation | Jinyi Hu, Xiaoyuan Yi, Wenhao Li, et al.
+  2105.08179v2 | 2021-05-17 | Learning Disentangled Representations for Time Series | Yuening Li, Zhengzhang Chen, Daochen Zha, et al.
+  2311.11375v1 | 2023-11-19 | ML-LMCL: Mutual Learning and Large-Margin Contrastive Learning for Improving ASR Robustness in Spoken Language Understanding | Xuxin Cheng, Bowen Cao, Qichen Ye, et al.
+  2004.05988v5 | 2020-04-13 | ControlVAE: Controllable Variational Autoencoder | Huajie Shao, Shuochao Yao, Dachun Sun, et al.
+
+### L4-decoder-jacobian  [query: all:jacobian+AND+all:decoder+AND+all:latent]
+  2603.16729v1 | 2026-03-17 | GeMA: Learning Latent Manifold Frontiers for Benchmarking Complex Systems | Jia Ming Li,  Anupriya, Daniel J. Graham
+  2603.03238v1 | 2026-03-03 | On Geometry Regularization in Autoencoder Reduced-Order Models with Latent Neural ODE Dynamics | Mikhail Osipov
+  2611.08788v1 | 2026-11-05 | Not All Latents Are Equal: Importance-Weighted Latent Graph Generation | Biraaj Rout, Jay Revolinsky, Han Liu, et al.
+  2610.16139v1 | 2026-10-12 | Directional Pullback Regularization for Long-Horizon Rollout of Latent World Models in Autonomous Driving | Shatadal Mishra, Ahmadreza Moradipari, Nejib Ammar
+  2608.00537v1 | 2026-08-01 | Hybrid-Domain Posterior Sampling for Inverse Problems via Latent Flow Matching | Hongjie Wu, Yiping Xie, Jiancheng Lv
+  2012.00682v1 | 2020-12-01 | Learning Disentangled Latent Factors from Paired Data in Cross-Modal Retrieval: An Implicit Identifiable VAE Approach | Minyoung Kim, Ricardo Guerrero, Vladimir Pavlovic
+  1908.06386v1 | 2019-08-18 | Geometric Disentanglement for Generative Latent Shape Models | Tristan Aumentado-Armstrong, Stavros Tsogkas, Allan Jepson, et al.
+  2611.13955v1 | 2026-11-10 | RB-LDC: Redundancy-Balanced Latent Coding for Noise-Robust Diffusion Latents | Hyunseok Jeong, Jaeho Jeon, Young-Sik Kim
+
+### L5-model-collapse  [query: all:%22model+collapse%22+AND+all:%22recursive%22]
+  2412.17646v1 | 2024-12-23 | Rate of Model Collapse in Recursive Training | Ananda Theertha Suresh, Andrew Thangaraj, Aditya Nanda Kishore Khandavally
+  2607.09705v1 | 2026-06-22 | Model Collapse: On Recursion, Noise, and Uncharted Machine Visions | Violaine Boutet de Monvel
+  2505.13947v2 | 2025-05-20 | A Probabilistic Perspective on Model Collapse | Shirong Xu, Hengzhi He, Guang Cheng
+  2404.05090v1 | 2024-04-07 | How Bad is Training on Synthetic Data? A Statistical Analysis of Language Model Collapse | Mohamed El Amine Seddik, Suei-Wen Chen, Soufiane Hayou, et al.
+  2509.16499v3 | 2025-09-20 | A Closer Look at Model Collapse: From a Generalization-to-Memorization Perspective | Lianghe Shi, Meng Wu, Huijie Zhang, et al.
+  2505.08803v1 | 2025-05-10 | Multi-modal Synthetic Data Training and Model Collapse: Insights from VLMs and Diffusion Models | Zizhao Hu, Mohammad Rostami, Jesse Thomason
+  2601.03385v3 | 2026-01-06 | SIGMA: Scalable Spectral Insights for LLM Model Collapse | Yi Gu, Lingyou Pang, Xiangkun Ye, et al.
+  2512.00757v1 | 2025-11-30 | Preventing Model Collapse via Contraction-Conditioned Neural Filters | Zongjian Han, Yiran Liang, Ruiwen Wang, et al.
+
+### L5-model-collapse2  [query: all:%22model+collapse%22+AND+all:%22synthetic+data%22]
+  2605.20279v2 | 2026-05-19 | The Economics of Model Collapse: Equilibrium, Welfare, and Optimal Provenance Subsidies in Synthetic Data Markets | Gustav Olaf Yunus Laitinen-Fredriksson Lundström-Imanov
+  2404.05090v1 | 2024-04-07 | How Bad is Training on Synthetic Data? A Statistical Analysis of Language Model Collapse | Mohamed El Amine Seddik, Suei-Wen Chen, Soufiane Hayou, et al.
+  2505.08803v1 | 2025-05-10 | Multi-modal Synthetic Data Training and Model Collapse: Insights from VLMs and Diffusion Models | Zizhao Hu, Mohammad Rostami, Jesse Thomason
+  2510.16657v3 | 2025-10-18 | Escaping Model Collapse via Synthetic Data Verification: Near-term Improvements and Long-term Convergence | Bingji Yi, Qiyuan Liu, Yuwei Cheng, et al.
+  2609.18878v1 | 2026-09-16 | Preventing Model Collapse: A Fisher-Rao Perspective on the Dynamics of Training with Synthetic Data | Matteo Marchi, João Pedro Silvestre, Bahman Gharesifard, et al.
+  2404.01413v2 | 2024-04-01 | Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data | Matthias Gerstgrasser, Rylan Schaeffer, Apratim Dey, et al.
+  2607.17043v1 | 2026-07-19 | Learning from Synthetic Data without Model Collapse in Iterative Instruction Tuning | Xiaonan Luo, Yue Huang, Kehan Guo, et al.
+  2606.05168v1 | 2026-04-14 | Epidemiology of Model Collapse: Modeling Synthetic Data Contamination via Bilayer SIR Dynamics | Xiangyu Wang
+
+### L6-lowdata-diffusion  [query: all:diffusion+AND+all:%22small+dataset%22+AND+all:overfitting]
+  2409.07025v1 | 2024-09-11 | CPSample: Classifier Protected Sampling for Guarding Training Data During Diffusion | Joshua Kazdan, Hao Sun, Jiaqi Han, et al.
+  2406.17173v2 | 2024-06-24 | Diff3Dformer: Leveraging Slice Sequence Diffusion for Enhanced 3D CT Classification with Transformer Networks | Zihao Jin, Yingying Fang, Jiahao Huang, et al.
+  2510.08363v1 | 2025-10-09 | Hyperspectral data augmentation with transformer-based diffusion models | Mattia Ferrari, Lorenzo Bruzzone
+  2507.14575v1 | 2025-07-19 | Benchmarking GANs, Diffusion Models, and Flow Matching for T1w-to-T2w MRI Translation | Andrea Moschetto, Lemuel Puglisi, Alec Sargood, et al.
+  2503.18246v1 | 2025-03-24 | ZECO: ZeroFusion Guided 3D MRI Conditional Generation | Feiran Wang, Bin Duan, Jiachen Tao, et al.
+  2401.08053v1 | 2024-01-16 | SCoFT: Self-Contrastive Fine-Tuning for Equitable Image Generation | Zhixuan Liu, Peter Schaldenbrand, Beverley-Claire Okogwu, et al.
+  2410.12034v1 | 2024-10-15 | A Survey on Deep Tabular Learning | Shriyank Somvanshi, Subasish Das, Syed Aaqib Javed, et al.
+  2207.02327v3 | 2022-07-05 | TractoFormer: A Novel Fiber-level Whole Brain Tractography Analysis Framework Using Spectral Embedding and Vision Transformers | Fan Zhang, Tengfei Xue, Weidong Cai, et al.
+
+### L6-memorization  [query: all:diffusion+AND+all:memorization+AND+all:training+data]
+  2611.26797v1 | 2026-11-19 | Memorization and Generalization in Generative Models: A Perspective From Energy-based Modeling and Associative Memory | Bao Pham
+  2502.09434v1 | 2025-02-13 | Redistribute Ensemble Training for Mitigating Memorization in Diffusion Models | Xiaoliu Guan, Yu Wu, Huayang Huang, et al.
+  2410.21669v2 | 2024-10-29 | Investigating Memorization in Video Diffusion Models | Chen Chen, Enhuai Liu, Daochang Liu, et al.
+  2412.11044v2 | 2024-12-15 | Understanding and Mitigating Memorization in Diffusion Models for Tabular Data | Zhengyu Fang, Zhimeng Jiang, Huiyuan Chen, et al.
+  2307.01148v2 | 2023-07-03 | Investigating Data Memorization in 3D Latent Diffusion Models for Medical Image Synthesis | Salman Ul Hassan Dar, Arman Ghanaat, Jannik Kahmann, et al.
+  2610.00251v1 | 2026-09-23 | The Null Is the Hard Part: Exact Tests for Memorization in Generative Models | Sushovan Majhi, Pramita Bagchi
+  2310.02664v2 | 2023-10-04 | On Memorization in Diffusion Models | Xiangming Gu, Chao Du, Tianyu Pang, et al.
+  2407.15328v3 | 2024-07-22 | Iterative Ensemble Training with Anti-Gradient Control for Mitigating Memorization in Diffusion Models | Xiao Liu, Xiaoliu Guan, Yu Wu, et al.
+
+### L7-cfg  [query: all:%22classifier-free+guidance%22+AND+all:scale]
+  2506.14399v5 | 2025-06-17 | Factored Classifier-Free Guidance | Tian Xia, Fabio De Sousa Ribeiro, Rajat R Rasal, et al.
+  2502.10574v1 | 2025-02-14 | Classifier-free Guidance with Adaptive Scaling | Dawid Malarz, Artur Kasymov, Maciej Zięba, et al.
+  2611.33719v1 | 2026-11-25 | Understanding Mode Collapse in Diffusion Models under Classifier-Free Guidance | Daniel Pfrommer, Chenyang Yuan, Frank Permenter, et al.
+  2506.21452v1 | 2025-06-26 | Rethinking Oversaturation in Classifier-Free Guidance via Low Frequency | Kaiyu Song, Hanjiang Lai
+  2610.14153v2 | 2026-10-09 | TrajCFG: Token-Wise Classifier-Free Guidance via Denoising Trajectory Feedback | Jingyu Liu, Hao Jiang, Yikang Ding, et al.
+  2608.14038v1 | 2026-08-14 | Adversarial Learning of Classifier-Free Guidance Schedules | Ashwini Pokle, Alexandre Galashov, Arnaud Doucet, et al.
+  2609.30476v1 | 2026-09-24 | Asymmetric Classifier-Free Guidance for Target-Speaker ASR | Yiwen Guan, Jacob Whitehill
+  2509.22728v2 | 2025-09-25 | Prompt-aware classifier free guidance for diffusion models | Xuanhao Zhang, Chang Li
+
+### L7-cond-collapse  [query: all:%22condition+dropout%22+AND+all:diffusion]
+  2601.01608v2 | 2026-01-04 | Guiding Token-Sparse Diffusion Models | Felix Krause, Stefan Andreas Baumann, Johannes Schusterbauer, et al.
+  2403.17422v1 | 2024-03-26 | InterHandGen: Two-Hand Interaction Generation via Cascaded Reverse Diffusion | Jihyun Lee, Shunsuke Saito, Giljoo Nam, et al.
+  2607.03103v1 | 2026-07-03 | SNR-Adaptive Unified Diffusion for Multi-Task Medical Image Segmentation | Jiahao Liu, Hang Wei, Shuai Wu
+  2509.25739v1 | 2025-09-30 | LieHMR: Autoregressive Human Mesh Recovery with $SO(3)$ Diffusion | Donghwan Kim, Tae-Kyun Kim
+  2512.09504v1 | 2025-12-10 | DMP-TTS: Disentangled multi-modal Prompting for Controllable Text-to-Speech with Chained Guidance | Kang Yin, Chunyu Qiang, Sirui Zhao, et al.
+  2611.05825v1 | 2026-11-04 | DualCast: Dual-Image Conditioned Diffusion Transformers for Digital Human E-Commerce Video Generation | Lifan Jiang, Yibo Zhao, Senlin Cheng, et al.
+  2510.02148v1 | 2025-10-02 | Policy Gradient Guidance Enables Test Time Control | Jianing Qi, Hao Tang, Zhigang Zhu
+  2510.12497v1 | 2025-10-14 | Mitigating the Noise Shift for Denoising Generative Models via Noise Awareness Guidance | Jincheng Zhong, Boyuan Jiang, Xin Tao, et al.
+
+### L8-aircraftverse  [query: all:AircraftVerse]
+  2306.05562v1 | 2023-06-08 | AircraftVerse: A Large-Scale Multimodal Dataset of Aerial Vehicle Designs | Adam D. Cobb, Anirban Roy, Daniel Elenius, et al.
+  2504.08981v1 | 2025-04-11 | AGENT: An Aerial Vehicle Generation and Design Tool Using Large Language Models | Colin Samplawski, Adam D. Cobb, Susmit Jha
+
+### L8-uav-dataset  [query: all:UAV+AND+all:dataset+AND+all:%22generative+design%22]
+  2512.19469v2 | 2025-12-22 | GLUE: Coordinating Pre-Trained Generative Models for System-Level Design | Tim Aebersold, Soheyl Massoudi, Mark D. Fuge
+  2504.08981v1 | 2025-04-11 | AGENT: An Aerial Vehicle Generation and Design Tool Using Large Language Models | Colin Samplawski, Adam D. Cobb, Susmit Jha
+
+### L8-sdf-gen  [query: all:%22signed+distance+function%22+AND+all:diffusion+AND+all:shape]
+  2311.15435v1 | 2023-11-26 | Functional Diffusion | Biao Zhang, Peter Wonka
+  2211.13757v2 | 2022-11-24 | Diffusion-SDF: Conditional Generative Modeling of Signed Distance Functions | Gene Chou, Yuval Bahat, Felix Heide
+  2011.03477v3 | 2020-11-06 | Diffusion-redistanciation schemes for 2D and 3D constrained Willmore flow: application to the equilibrium shapes of vesicles | Thibaut Metivet, Arnaud Sengers, Mourad Ismaïl, et al.
+  2209.08725v1 | 2022-09-19 | Neural Wavelet-domain Diffusion for 3D Shape Generation | Ka-Hei Hui, Ruihui Li, Jingyu Hu, et al.
+  2302.00190v1 | 2023-02-01 | Neural Wavelet-domain Diffusion for 3D Shape Generation, Inversion, and Manipulation | Jingyu Hu, Ka-Hei Hui, Zhengzhe Liu, et al.
+  2403.12470v2 | 2024-03-19 | SC-Diff: 3D Shape Completion with Latent Diffusion Models | Simon Schaefer, Juan D. Galvis, Xingxing Zuo, et al.
+  2404.06851v1 | 2024-04-10 | UDiFF: Generating Conditional Unsigned Distance Fields with Optimal Wavelet Diffusion | Junsheng Zhou, Weiqi Zhang, Baorui Ma, et al.
+  2511.17484v1 | 2025-11-21 | Radar2Shape: 3D Shape Reconstruction from High-Frequency Radar using Multiresolution Signed Distance Functions | Neel Sortur, Justin Goodwin, Purvik Patel, et al.
+
+### L8-aero-diffusion  [query: all:aerodynamic+AND+all:diffusion+AND+all:shape+AND+all:generative]
+  2507.23443v1 | 2025-07-31 | Adjoint-Based Aerodynamic Shape Optimization with a Manifold Constraint Learned by Diffusion Models | Long Chen, Emre Oezkaya, Jan Rottmayer, et al.
+  2609.00812v1 | 2026-09-01 | Aerodynamic Shape Design Space Exploration with Deep Latent Diffusion Model | Zhen Wei, Edouard Dufour, Colin Pelletier, et al.
+  2503.07056v1 | 2025-03-10 | Generative method for aerodynamic optimization based on classifier-free guided denoising diffusion probabilistic model | Shisong Deng, Qiang Zhang, Zhengyang Cai
+  2408.15898v3 | 2024-08-28 | Airfoil Diffusion: Denoising Diffusion Model For Conditional Airfoil Generation | Reid Graves, Amir Barati Farimani
+  2605.20303v2 | 2026-05-19 | AirfoilGen: A valid-by-construction and performance-aware latent diffusion model for airfoil generation | Zhijie Yang, Min Tang, Peng Du, et al.
+  2507.19910v1 | 2025-07-26 | Toward Dual-Functional LAWN: Control-Aware System Design for Aerodynamics-Aided UAV Formations | Jun Wu, Weijie Yuan, Qingqing Cheng, et al.
+  2601.16228v2 | 2026-01-20 | Diffusion Model Driven Airfoil Design: From Geometry Encoding to Practical Applications | Yingfan Geng, Jinhong Wang, Teng Cao
+  2208.07952v1 | 2022-08-16 | Generative Thermal Design Through Boundary Representation and Multi-Agent Cooperative Environment | Hadi Keramati, Feridun Hamdullahpur
+
+### L8-shapenet-diff  [query: all:ShapeNet+AND+all:diffusion+AND+all:generation]
+  1612.08510v1 | 2016-12-27 | Learning Non-Lambertian Object Intrinsics across ShapeNet Categories | Jian Shi, Yue Dong, Hao Su, et al.
+  2211.16677v1 | 2022-11-30 | 3D Neural Field Generation using Triplane Diffusion | J. Ryan Shue, Eric Ryan Chan, Ryan Po, et al.
+  2211.09869v4 | 2022-11-17 | RenderDiffusion: Image Diffusion for 3D Reconstruction, Inpainting and Generation | Titas Anciukevičius, Zexiang Xu, Matthew Fisher, et al.
+  2408.14732v2 | 2024-08-27 | OctFusion: Octree-based Diffusion Models for 3D Shape Generation | Bojun Xiong, Si-Tong Wei, Xin-Yang Zheng, et al.
+  2307.01831v1 | 2023-07-04 | DiT-3D: Exploring Plain Diffusion Transformers for 3D Shape Generation | Shentong Mo, Enze Xie, Ruihang Chu, et al.
+  2403.12019v3 | 2024-03-18 | LN3DIFF++: Scalable Latent Neural Fields Diffusion for Speedy 3D Generation | Yushi Lan, Fangzhou Hong, Shangchen Zhou, et al.
+  2408.06145v1 | 2024-08-12 | Efficient and Scalable Point Cloud Generation with Sparse Point-Voxel Diffusion Models | Ioannis Romanelis, Vlassios Fotis, Athanasios Kalogeras, et al.
+  2312.07231v1 | 2023-12-12 | Fast Training of Diffusion Transformer with Extreme Masking for 3D Point Clouds Generation | Shentong Mo, Enze Xie, Yue Wu, et al.
+
+### L9-mapelites  [query: all:%22MAP-Elites%22+AND+all:aerodynamic]
+  1806.05865v1 | 2018-06-15 | Data-Efficient Design Exploration through Surrogate-Assisted Illumination | Adam Gaier, Alexander Asteroth, Jean-Baptiste Mouret
+
+### L9-qd-aero  [query: all:%22quality-diversity%22+AND+all:airfoil]
+  1807.09488v1 | 2018-07-25 | Prototype Discovery using Quality-Diversity | Alexander Hagg, Alexander Asteroth, Thomas Bäck
+  2609.00812v1 | 2026-09-01 | Aerodynamic Shape Design Space Exploration with Deep Latent Diffusion Model | Zhen Wei, Edouard Dufour, Colin Pelletier, et al.
+
+### L9-multifidelity-aero  [query: all:%22multi-fidelity%22+AND+all:aerodynamic+AND+all:optimization]
+  2505.17279v1 | 2025-05-22 | Bayesian and non-Bayesian multi-fidelity surrogate models for multi-objective aerodynamic optimization under extreme cost imbalance | Marc Schouler, Anca Belme, Paola Cinnella
+  1911.05036v1 | 2019-11-12 | Multi-Fidelity modeling of Probabilistic Aerodynamic Databases for Use in Aerospace Engineering | Jayant Mukhopadhaya, Brian T. Whitehead, John F. Quindlen, et al.
+  2603.28987v1 | 2026-03-30 | Multi-fidelity approaches for general constrained Bayesian optimization with application to aircraft design | Oihan Cordelier, Youssef Diouane, Nathalie Bartoli, et al.
+  2512.10287v1 | 2025-12-11 | A Kernel-based Resource-efficient Neural Surrogate for Multi-fidelity Prediction of Aerodynamic Field | Apurba Sarker, Reza T. Batley, Darshan Sarojini, et al.
+  2512.20941v1 | 2025-12-24 | A Multi-fidelity Double-Delta Wing Dataset and Empirical Scaling Laws for GNN-based Aerodynamic Field Surrogate | Yiren Shen, Juan J. Alonso
+  2603.17057v2 | 2026-03-17 | Optimization-Embedded Active Multi-Fidelity Surrogate Learning for Multi-Condition Airfoil Shape Optimization | Isaac Robledo, Alberto Vilariño, Arnau Miró, et al.
+  2609.11111v1 | 2026-09-10 | A Novel Multi-fidelity Surrogate for Turbomachinery Design Optimization | Qineng Wang, Liming Song, Zhendong Guo, et al.
+  2008.02386v1 | 2020-08-05 | Bayesian learning of orthogonal embeddings for multi-fidelity Gaussian Processes | Panagiotis Tsilifis, Piyush Pandita, Sayan Ghosh, et al.

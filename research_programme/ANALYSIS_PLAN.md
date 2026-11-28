@@ -565,8 +565,23 @@ formatted to 3 significant figures, `--` for not-computed.
 
 ## 12. Deviations log
 
-*Empty. No results have been seen.*
-
 | date | deviation | reason | effect on verdicts |
 |---|---|---|---|
-| — | — | — | — |
+| 2026-11-28 | Added §10 gate `OUTCOME_MIN_SD`: if the spread of $C$ across analysable clusters has sd $<0.01$, correlations and $\Delta R^2$ are not computed. | $C$ is a proportion averaged over $n=128$ samples; its binomial SE near $p\approx0$ is $\sqrt{p(1-p)/128}\approx0.006$, so clusters closer than $\sim0.01$ are indistinguishable. Without this, a nearly-constant outcome yielded $\Delta R^2_{cv}=+9.57$ on 2 $k$-levels — a number with no meaning. | Prevents a spurious win; strict (refuses to report rather than reporting noise). |
+| 2026-11-28 | Implemented plan §10's "fewer than 4 distinct $k$ levels ⇒ every verdict NOT ADJUDICABLE" as an explicit hard gate (`MIN_K_LEVELS`), including F1–F3. | It was stated in the plan but only partially enforced; with 2–3 $k$-levels the leave-one-$k$-out machine produced confident-looking output. | Refuses adjudication on a partial sweep, as the plan requires. |
+| 2026-11-28 | Added a **validity panel** (occupancy, novelty, memorisation per sampler) to stdout, and an explicit `NO COLLAPSE OBSERVED` diagnosis distinct from `degenerate outcome`. | On the first 9 clusters (k=2,4,8) every legitimate sampler had $C\le0.016$ while the degenerate floor had $C=1.0$: the metric works, but **collapse is absent at narrow widths**. The observed failure is off-manifold mass (occupancy 0.033 vs corpus 0.013; `nn_val_iou`≈0.54), not duplicate mass. Lumping that under "degenerate outcome" would have hidden the actual scientific situation. | No verdict affected (all remain NOT ADJUDICABLE on a partial sweep); it changes what the paper can *say*, and is recorded here rather than discovered post hoc. |
+
+### 12.1 Observation made before the full sweep (disclosed, not a verdict)
+
+At $k\in\{2,4,8\}$, seeds 0–2, 9 clusters:
+
+- `mean` (degenerate emitter): $C=1.000$ in all 9 — the metric's positive control passes.
+- `gauss`, `raw`, `white`: $C\in[0.000,0.016]$, i.e. **no collapse**.
+- But occupancy is $\approx2.5\times$ the corpus value for `raw`/`white`
+  (0.033–0.035 vs 0.013) and `nn_val_iou`$\approx0.54$ — the populations are
+  *diverse but off-manifold*, not collapsed.
+
+This is disclosed now because it bears on the thesis: at these widths the failure
+mode is not the one THEORY.md is about. Whether collapse appears at larger $k$ is
+the open question the remaining sweep answers. No threshold was changed in
+response to this observation.

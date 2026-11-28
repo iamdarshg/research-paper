@@ -1,0 +1,207 @@
+[
+ {
+  "arxiv_id": "2207.10541v3",
+  "title": "Unveiling the Latent Space Geometry of Push-Forward Generative Models",
+  "published": "2022-07-21T15:29:35Z",
+  "updated": "2023-05-15T15:39:37Z",
+  "authors": [
+   "Thibaut Issenhuth",
+   "Ugo Tanielian",
+   "Jérémie Mary",
+   "David Picard"
+  ],
+  "abstract": "Many deep generative models are defined as a push-forward of a Gaussian measure by a continuous generator, such as Generative Adversarial Networks (GANs) or Variational Auto-Encoders (VAEs). This work explores the latent space of such deep generative models. A key issue with these models is their tendency to output samples outside of the support of the target distribution when learning disconnected distributions. We investigate the relationship between the performance of these models and the geometry of their latent space. Building on recent developments in geometric measure theory, we prove a sufficient condition for optimality in the case where the dimension of the latent space is larger than the number of modes. Through experiments on GANs, we demonstrate the validity of our theoretical results and gain new insights into the latent space geometry of these models. Additionally, we propose a truncation method that enforces a simplicial cluster structure in the latent space and improves the performance of GANs.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.AI",
+   "stat.ML"
+  ]
+ },
+ {
+  "arxiv_id": "2206.06014v1",
+  "title": "Exploring and Exploiting Hubness Priors for High-Quality GAN Latent Sampling",
+  "published": "2022-06-13T10:13:39Z",
+  "updated": "2022-06-13T10:13:39Z",
+  "authors": [
+   "Yuanbang Liang",
+   "Jing Wu",
+   "Yu-Kun Lai",
+   "Yipeng Qin"
+  ],
+  "abstract": "Despite the extensive studies on Generative Adversarial Networks (GANs), how to reliably sample high-quality images from their latent spaces remains an under-explored topic. In this paper, we propose a novel GAN latent sampling method by exploring and exploiting the hubness priors of GAN latent distributions. Our key insight is that the high dimensionality of the GAN latent space will inevitably lead to the emergence of hub latents that usually have much larger sampling densities than other latents in the latent space. As a result, these hub latents are better trained and thus contribute more to the synthesis of high-quality images. Unlike the a posterior \"cherry-picking\", our method is highly efficient as it is an a priori method that identifies high-quality latents before the synthesis of images. Furthermore, we show that the well-known but purely empirical truncation trick is a naive approximation to the central clustering effect of hub latents, which not only uncovers the rationale of the truncation trick, but also indicates the superiority and fundamentality of our method. Extensive experimental results demonstrate the effectiveness of the proposed method.",
+  "comment": "Accepted at ICML 2022. Our code is available at: https://github.com/Byronliang8/HubnessGANSampling",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.LG"
+  ]
+ },
+ {
+  "arxiv_id": "2109.10217v1",
+  "title": "Shape Inference and Grammar Induction for Example-based Procedural Generation",
+  "published": "2021-09-21T14:41:56Z",
+  "updated": "2021-09-21T14:41:56Z",
+  "authors": [
+   "Gillis Hermans",
+   "Thomas Winters",
+   "Luc De Raedt"
+  ],
+  "abstract": "Designers increasingly rely on procedural generation for automatic generation of content in various industries. These techniques require extensive knowledge of the desired content, and about how to actually implement such procedural methods. Algorithms for learning interpretable generative models from example content could alleviate both difficulties. We propose SIGI, a novel method for inferring shapes and inducing a shape grammar from grid-based 3D building examples. This interpretable grammar is well-suited for co-creative design. Applied to Minecraft buildings, we show how the shape grammar can be used to automatically generate new buildings in a similar style.",
+  "comment": "",
+  "journal_ref": "International Conference on Computational Creativity 12 (2021) 342-349",
+  "doi": "",
+  "primary": "cs.AI",
+  "categories": [
+   "cs.AI",
+   "cs.LG"
+  ]
+ },
+ {
+  "arxiv_id": "2606.28854v1",
+  "title": "Perspectives on Latent Factor Indeterminacy and its Implications for Data Representation",
+  "published": "2026-06-27T10:41:58Z",
+  "updated": "2026-06-27T10:41:58Z",
+  "authors": [
+   "Carel F. W. Peeters"
+  ],
+  "abstract": "The common factor analytic model is related to Helmholtz and Boltzmann machines, can be conceived as a linear autoencoder, or can be thought of as a single-hidden-layer generative neural network. We thus consider it a basal generative representation learner that can be used as a minimal model for studying the foundational characteristics of (deep) generative model architectures. We focus on the fundamental problem of indeterminacy in latent factor projections. This indeterminacy implies that, even when the intrinsic dimension of the latent vector is known, regularity conditions are met, and rotational indeterminacy is resolved, an inherent indefiniteness in the retrieval of causative latent sources remains: they will be uncertain, distributionally deviant, and non-unique. This can have major implications for data representation but remains an elusive issue, even to practitioners and theorists well-versed in the factor model. Moreover, this classic psychometric problem is intricately related to the modern issue of latent variable collapse in the variational autoencoder framework for deep generative modeling. Here, we assess this indeterminacy from various perspectives and show how these are mathematically and conceptually related and we discuss subsequent implications for the Psychometrics, Statistics, and Artificial Intelligence communities. We show that one has latent factor determinacy across all its facets when the feature-dimension grows to infinity. This feeds into an essentially distribution-free estimation approach in the sample case when the number of features grows very large. We conclude, as these are emergent properties at scale, that the factor model is suited for representation learning of very-high-dimensional data.",
+  "comment": "86 pages: 32 pages Main Text followed by 54 pages of Supplementary Material",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "stat.ML",
+  "categories": [
+   "stat.ML",
+   "cs.AI",
+   "cs.LG",
+   "math.ST",
+   "stat.CO"
+  ]
+ },
+ {
+  "arxiv_id": "2610.11257v1",
+  "title": "Residual spectral instabilities in representation learning",
+  "published": "2026-10-08T05:09:43Z",
+  "updated": "2026-10-08T05:09:43Z",
+  "authors": [
+   "Zhen Li"
+  ],
+  "abstract": "Learned representations can lose latent degrees of freedom successively, suggesting a cascade of transitions whose underlying stability principle remains unclear. Here we formulate dimension-wise posterior collapse in variational autoencoder (VAE) as a fluctuation theory around partially collapsed states. Interpreting the negative evidence lower bound as an effective free energy, its quadratic expansion defines a Gaussian theory whose Hessian acts as a mass matrix for latent fluctuations. We show that the collapsed directions form an invariant fluctuation sector and derive its exact mass spectrum in terms of a conditional residual operator. A local reactivation direction lowers the free energy when the decoder variance falls below the residual spectral upper edge, with equality marking marginality. The criterion recovers principal component thresholds in the linear Gaussian VAE limit. Viewed in reverse along continuously connected branches, the reactivation boundary provides a local criterion for successive collapse. Numerical continuation experiments show successive loss of latent dimensions near these spectral marginalities. These results support a spectral cascade interpretation governed by residual information left unexplained by the surviving representation.",
+  "comment": "19 pages, 3 figures",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cond-mat.stat-mech"
+  ]
+ },
+ {
+  "arxiv_id": "1906.00446v1",
+  "title": "Generating Diverse High-Fidelity Images with VQ-VAE-2",
+  "published": "2019-06-02T16:46:42Z",
+  "updated": "2019-06-02T16:46:42Z",
+  "authors": [
+   "Ali Razavi",
+   "Aaron van den Oord",
+   "Oriol Vinyals"
+  ],
+  "abstract": "We explore the use of Vector Quantized Variational AutoEncoder (VQ-VAE) models for large scale image generation. To this end, we scale and enhance the autoregressive priors used in VQ-VAE to generate synthetic samples of much higher coherence and fidelity than possible before. We use simple feed-forward encoder and decoder networks, making our model an attractive candidate for applications where the encoding and/or decoding speed is critical. Additionally, VQ-VAE requires sampling an autoregressive model only in the compressed latent space, which is an order of magnitude faster than sampling in the pixel space, especially for large images. We demonstrate that a multi-scale hierarchical organization of VQ-VAE, augmented with powerful priors over the latent codes, is able to generate samples with quality that rivals that of state of the art Generative Adversarial Networks on multifaceted datasets such as ImageNet, while not suffering from GAN's known shortcomings such as mode collapse and lack of diversity.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.CV",
+   "stat.ML"
+  ]
+ },
+ {
+  "arxiv_id": "1812.05676v2",
+  "title": "A Probe Towards Understanding GAN and VAE Models",
+  "published": "2018-12-13T20:33:34Z",
+  "updated": "2018-12-17T20:35:51Z",
+  "authors": [
+   "Lu Mi",
+   "Macheng Shen",
+   "Jingzhao Zhang"
+  ],
+  "abstract": "This project report compares some known GAN and VAE models proposed prior to 2017. There has been significant progress after we finished this report. We upload this report as an introduction to generative models and provide some personal interpretations supported by empirical evidence. Both generative adversarial network models and variational autoencoders have been widely used to approximate probability distributions of data sets. Although they both use parametrized distributions to approximate the underlying data distribution, whose exact inference is intractable, their behaviors are very different. We summarize our experiment results that compare these two categories of models in terms of fidelity and mode collapse. We provide a hypothesis to explain their different behaviors and propose a new model based on this hypothesis. We further tested our proposed model on MNIST dataset and CelebA dataset.",
+  "comment": "9 pages, 8 figures",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "stat.ML"
+  ]
+ },
+ {
+  "arxiv_id": "2502.05038v1",
+  "title": "FlightForge: Advancing UAV Research with Procedural Generation of High-Fidelity Simulation and Integrated Autonomy",
+  "published": "2025-02-07T16:05:17Z",
+  "updated": "2025-02-07T16:05:17Z",
+  "authors": [
+   "David Čapek",
+   "Jan Hrnčíř",
+   "Tomáš Báča",
+   "Jakub Jirkal",
+   "Vojtěch Vonásek",
+   "Robert Pěnička",
+   "Martin Saska"
+  ],
+  "abstract": "Robotic simulators play a crucial role in the development and testing of autonomous systems, particularly in the realm of Uncrewed Aerial Vehicles (UAV). However, existing simulators often lack high-level autonomy, hindering their immediate applicability to complex tasks such as autonomous navigation in unknown environments. This limitation stems from the challenge of integrating realistic physics, photorealistic rendering, and diverse sensor modalities into a single simulation environment. At the same time, the existing photorealistic UAV simulators use mostly hand-crafted environments with limited environment sizes, which prevents the testing of long-range missions. This restricts the usage of existing simulators to only low-level tasks such as control and collision avoidance. To this end, we propose the novel FlightForge UAV open-source simulator. FlightForge offers advanced rendering capabilities, diverse control modalities, and, foremost, procedural generation of environments. Moreover, the simulator is already integrated with a fully autonomous UAV system capable of long-range flights in cluttered unknown environments. The key innovation lies in novel procedural environment generation and seamless integration of high-level autonomy into the simulation environment. Experimental results demonstrate superior sensor rendering capability compared to existing simulators, and also the ability of autonomous navigation in almost infinite environments.",
+  "comment": "7 pages, 8 figures, Accepted to 2025 IEEE International Conference on Robotics & Automation (ICRA 2025)",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO",
+   "cs.CV"
+  ]
+ },
+ {
+  "arxiv_id": "2608.10599v1",
+  "title": "$β$-VAEs as Effective Theories: Tolerance-Dependent Dimension",
+  "published": "2026-08-11T07:34:18Z",
+  "updated": "2026-08-11T07:34:18Z",
+  "authors": [
+   "Johannes Hirn"
+  ],
+  "abstract": "In a $β$-VAE, increasing the regularization strength acts as a spectral cutoff by collapsing low-utility latent coordinates. In the linear Gaussian VAE, the collapse order matches the ranking of reconstruction utilities exactly, because both are set by the PCA spectrum. We ask which parts of this picture survive in fully connected nonlinear VAEs trained on WorldClim. We find that nonlinear interactions shift and broaden collapse onsets, so thresholds no longer coincide exactly with utilities. However, the common ordering is preserved over the resolved ranks, so the spectral cutoff still acts as a utility cutoff and the effective-description logic carries through. The resulting effective-dimension curves reveal a head--tail tradeoff: increasing depth concentrates utility into the first few coordinates but worsens tail fidelity.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ]
+ },
+ {
+  "arxiv_id": "2509.08515v1",
+  "title": "Variational Rank Reduction Autoencoders for Generative Thermal Design",
+  "published": "2025-09-10T11:45:40Z",
+  "updated": "2025-09-10T11:45:40Z",
+  "authors": [
+   "Alicia Tierz",
+   "Jad Mounayer",
+   "Beatriz Moya",
+   "Francisco Chinesta"
+  ],
+  "abstract": "Generative thermal design for complex geometries is fundamental in many areas of engineering, yet it faces two main challenges: the high computational cost of high-fidelity simulations and the limitations of conventional generative models. Approaches such as autoencoders (AEs) and variational autoencoders (VAEs) often produce unstructured latent spaces with discontinuities, which restricts their capacity to explore designs and generate physically consistent solutions. To address these limitations, we propose a hybrid framework that combines Variational Rank-Reduction Autoencoders (VRRAEs) with Deep Operator Networks (DeepONets). The VRRAE introduces a truncated SVD within the latent space, leading to continuous, interpretable, and well-structured representations that mitigate posterior collapse and improve geometric reconstruction. The DeepONet then exploits this compact latent encoding in its branch network, together with spatial coordinates in the trunk network, to predict temperature gradients efficiently and accurately. This hybrid approach not only enhances the quality of generated geometries and the accuracy of gradient prediction, but also provides a substantial advantage in inference efficiency compared to traditional numerical solvers. Overall, the study underscores the importance of structured latent representations for operator learning and highlights the potential of combining generative models and operator networks in thermal design and broader engineering applications.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.AI"
+  ]
+ }
+]

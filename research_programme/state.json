@@ -1,0 +1,113 @@
+{
+  "programme": "aircraft-generative-design",
+  "started_utc": "2026-11-27T20:35:23Z",
+  "deadline_utc": "2026-11-28T20:35:23Z",
+  "deadline_local": "2026-11-29T02:05:23+05:30",
+  "round": 3,
+  "branch": "research/identifiability-gap",
+  "base_commit": "6eaa290",
+  "first_research_commit": "a9d6c04",
+  "phase": "stage-a-sweep+manuscript",
+  "selected_contribution": {
+    "headline": "matched-sampler decomposition of free-running collapse in latent voxel geometry generators",
+    "ranked_framings_from_lit_review": [
+      "1 (most defensible): mechanistic collapse diagnostic, ONLY in the matched-sampler/oracle-control form",
+      "2: negative result on the identifiability gap (pre-committed falsifiers exist)",
+      "3: matched-budget learned-vs-procedural (grammar) comparison -- one section, not headline",
+      "4 (least defensible): spectral-truncation sampling recipe -- support experiment only"
+    ],
+    "explicitly_not_novel": [
+      "truncated latent basis before generation (arXiv:2505.09458 VRRAE)",
+      "biased vs uniform latent spectra determine diffusability (arXiv:2512.05394)",
+      "whitening equalises SNR despite unequal decoder sensitivity (arXiv:2611.13955 RB-LDC) -- almost our exact sentence",
+      "per-direction spectral collapse criterion (2510.01621, 2605.22691, 2608.10599, 2610.11257)",
+      "reconstruction quality does not predict generation quality (2606.03578 VIV, 2605.07915, 2603.21085)",
+      "dimensional collapse -> near point-wise replication (2410.08727)",
+      "ID recoverable from a trained generative model (2212.12611, 2606.26408)",
+      "valid-by-construction generative design (yang2026airfoilgen)"
+    ],
+    "residual_novelty": [
+      "the matched-sampler decomposition with a Gaussian ORACLE prior as a falsification instrument (no verified paper runs this control) -- strongest genuine novelty",
+      "interior optimum in r as a MEASURED curve (r in 4..32 at k=64) rather than an implied regularisation preference",
+      "gain_i = sigma_i*||J v_i|| vs decoder resolution as the predictor of where the optimum sits",
+      "3D binary voxel engineering geometry as the domain instance",
+      "pre-committed falsifiers + honest negative-result structure"
+    ]
+  },
+  "literature": {
+    "verified_refs_bib": "research_programme/literature/verified_refs.bib (134 entries, 67.8 KB)",
+    "prior_art_matrix": "research_programme/literature/PRIOR_ART_MATRIX.md (102 tabulated papers)",
+    "novelty_verdict": "research_programme/literature/NOVELTY_VERDICT.md",
+    "closest_prior_work": ["arXiv:2505.09458 (recipe)", "arXiv:2611.13955 (mechanism)"]
+  },
+  "divisions": {
+    "recon-history": "done",
+    "literature": "done (matrix+verdict+bib); LIT_SUMMARY.md pending",
+    "theory-stats": "ANALYSIS_PLAN.md done (30.4 KB); analyze.py + MATH_NOTES.md pending",
+    "stage-a-sweep": "running detached, PID 39316, log data/sweep.log",
+    "stage-a-pop": "validated on res32_k2_s0",
+    "grammar": "implemented + 11 tests green; not yet run on corpus",
+    "manuscript": "started"
+  },
+  "verified_findings": [
+    {
+      "id": "F-PRB-1",
+      "claim": "The participation ratio is NOT badly biased at our sample size; Gamma is measurable.",
+      "evidence": "research_programme/data/pr_bias.json (script gd/pr_bias.py)",
+      "numbers": {
+        "corpus_PR_n250": 10.785, "corpus_PR_n2313": 11.483, "corpus_drift_frac_n250_to_n2313": 0.061,
+        "synthetic_true_PR": 24.014, "synthetic_PR_n2313": 23.666, "synthetic_recovery_error_frac": 0.014,
+        "synthetic_drift_frac": 0.083, "signature_support_dim": 944
+      },
+      "note": "Directly contradicts the concern raised in NOVELTY_VERDICT.md 2d (chun2025dimrep) FOR THIS DATA. Measured, not assumed; the citation threat is answered empirically."
+    },
+    {
+      "id": "F-DECOMP-1",
+      "claim": "Marginal distributional distance penalises diversity and therefore RANKS A CONSTANT EMITTER ABOVE REAL GENERATORS. Reporting distance alone reproduces the historical evaluation defect.",
+      "evidence": "research_programme/data/dist_fidelity.json (script gd/dist_fidelity.py), k=2 seed 0, n=64",
+      "numbers": {
+        "mean_emitter": {"W1_norm_median": 0.981, "spread_ratio": 0.00, "energy": 6.241, "degenerate": true},
+        "gaussian_oracle": {"W1_norm_median": 2.659, "spread_ratio": 1.86, "energy": 4.864},
+        "whitened_diffusion": {"W1_norm_median": 4.883, "spread_ratio": 3.35, "energy": 11.600},
+        "raw_diffusion": {"W1_norm_median": 3.856, "spread_ratio": 3.27, "energy": 7.824}
+      },
+      "note": "W1 median ranks mean(0.98) < gauss(2.66) < raw(3.86) < white(4.88) -- i.e. the degenerate constant wins. Energy distance ranks gauss(4.86) < mean(6.24) < raw(7.82) < white(11.60). Spread ratio cleanly separates the degenerate case (0.00). Any metric battery must report spread alongside distance."
+    },
+    {
+      "id": "F-ORACLE-1",
+      "claim": "The Gaussian oracle prior outperforms both learned diffusion priors on distributional fidelity, and both diffusion samplers overshoot corpus spread by >3x.",
+      "evidence": "research_programme/data/dist_fidelity.json, k=2 seed 0",
+      "numbers": {"oracle_energy": 4.864, "raw_energy": 7.824, "white_energy": 11.600,
+                  "oracle_spread_ratio": 1.86, "raw_spread_ratio": 3.27, "white_spread_ratio": 3.35},
+      "provisional": true,
+      "note": "Single configuration; must be replicated across the full k-sweep and 3 seeds before it is a paper claim."
+    },
+    {
+      "id": "F-NOTCOLLAPSE-1",
+      "claim": "Under this corpus/sampler configuration the diffusion samplers are NOT diversity-collapsed: distinct fraction 0.88-1.00 at k=2..8, mean pairwise IoU 0.11-0.18. The historical 'severe collapse' narrative does not reproduce here.",
+      "evidence": "research_programme/data/stage_a_full.jsonl (k=2,4,8 x seeds 0-2)",
+      "numbers": {"distinct_frac_range": [0.875, 1.0], "mean_pair_iou_range": [0.111, 0.175],
+                  "constant_emitter_distinct_frac": 0.008, "constant_emitter_mean_pair_iou": 1.0},
+      "provisional": true,
+      "note": "The actual defect observed is OFF-DISTRIBUTION occupancy (generated occ 0.03 vs corpus 0.013, ratio 1.8-3.1), not collapse to a constant. This reframes the failure mode and is central to the paper."
+    }
+  ],
+  "falsifier_status": {
+    "F1_gamma_correlates_with_collapse": "not yet adjudicated (needs full sweep)",
+    "F2_recon_predicts_as_well_as_gamma": "not yet adjudicated",
+    "F3_k_gt_d_still_collapses": "not yet adjudicated",
+    "F4_grammar_no_better_than_latent": "not yet adjudicated (grammar not yet run)"
+  },
+  "compute": {
+    "gpu": "RTX 4060 Laptop, 8188 MiB VRAM, torch 2.9.1+cu130",
+    "cpu": "16 logical cores",
+    "ram_gb": 23.2,
+    "latex": "tectonic 0.15.0 at D:\\tmp\\tectonic\\tectonic.exe (pdflatex/latexmk/MiKTeX absent; WSL Ubuntu24.04 distro removed)"
+  },
+  "tests": {
+    "suite": "research_programme/tests/",
+    "count": 23,
+    "status": "green",
+    "files": ["test_stage_a.py", "test_stage_a_samplers.py", "test_stage_a_metrics.py", "test_grammar.py", "test_descriptors.py"]
+  }
+}

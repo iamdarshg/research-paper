@@ -1,0 +1,139 @@
+### A1_trunc_latent  [abs:"truncated" AND abs:"latent" AND abs:"diffusion" AND abs:"principal"]
+
+### A2_whiten_vae  [abs:"whitening" AND abs:"variational autoencoder"]
+  2601.18677v1  | 2026-01-26| Out-of-Distribution Radar Detection with Complex VAEs: Theory, Whitening, and ANMF Fusion
+  1811.04507v1  | 2018-11-11| An Interpretable Generative Model for Handwritten Digit Image Synthesis
+  2609.29603v1  | 2026-08-30| MoSign: Challenge-Response Motion-Watermark Authentication for Anonymous Virtual-Reality Users
+
+### A3_pca_latent_diff  [abs:"principal component" AND abs:"latent diffusion"]
+  2605.13404v1  | 2026-05-13| Seconds-Aligned PCA-DAC Latent Diffusion for Symbolic-to-Audio Drum Rendering
+  2611.12852v1  | 2026-11-09| What kills $v$-prediction? A Patch-wise PCA Perspective on Pixel-Space Flow Matching
+  2611.11681v1  | 2026-11-08| A Sequential Monte Carlo Method for Data Assimilation in Subsurface Flow Systems with Hierarchical Uncertainty
+  2607.28489v1  | 2026-07-30| Forecasting Land Art Under Climate Scenarios
+
+### A4_eigspectrum_latent  [abs:"eigenspectrum" AND abs:"latent" AND abs:"diffusion"]
+  2512.05394v3  | 2025-12-05| Delving into Latent Spectral Biasing of Video VAEs for Superior Diffusability
+
+### A7_latent_geometry  [abs:"geometry of latent" AND abs:"diffusion"]
+  2607.02515v1  | 2026-07-02| PointDiT: Pixel-Space Diffusion for Monocular Geometry Estimation
+  2604.15009v1  | 2026-04-16| Towards Faster Language Model Inference Using Mixture-of-Experts Flow Matching
+  2512.09435v3  | 2025-12-10| UniPart: Part-Level 3D Generation with Unified 3D Geom-Seg Latents
+  2511.11231v2  | 2025-11-14| DiTGaze: Geometry-Conditioned Diffusion Augmentation for Few-Shot Gaze Estimation
+  2602.23814v1  | 2026-02-27| Action-Geometry Prediction with 3D Geometric Prior for Bimanual Manipulation
+
+### A10_active_dims  [abs:"active dimensions" AND abs:"latent"]
+  2505.14476v1  | 2025-05-20| Enhancing Interpretability of Sparse Latent Representations with Class Information
+  2011.07346v1  | 2020-11-14| Learning a Reduced Basis of Dynamical Systems using an Autoencoder
+  2607.17654v1  | 2026-07-20| An efficient adaptive dimension selection algorithm for multidimensional probit graded response models
+  2605.15965v1  | 2026-05-15| Entropy-Based Characterisation of the Polarised Regime in Latent Variable Models
+
+### B5_aggregate_post  [abs:"aggregate posterior"]
+  2510.11953v2  | 2025-10-13| Sculpting the Latent Space: Disentanglement with WAE-MMD and Programmable Priors
+  2609.20999v1  | 2026-09-17| Aggregated Posterior Predictive Checks for Generative Modeling
+  2311.07693v2  | 2023-11-13| Matching aggregate posteriors in the variational autoencoder
+  1809.05284v2  | 2018-09-14| Variational Autoencoder with Implicit Optimal Priors
+  1905.13452v1  | 2019-05-31| On the Necessity and Effectiveness of Learning the Prior of Variational Auto-Encoder
+  1511.05644v2  | 2015-11-18| Adversarial Autoencoders
+  2009.05739v2  | 2020-09-12| Revisiting Factorizing Aggregated Posterior in Learning Disentangled Representations
+  2211.00321v1  | 2022-11-01| Improving Variational Autoencoders with Density Gap-based Regularization
+  1810.01118v3  | 2018-10-02| Sinkhorn AutoEncoders
+  2403.05300v5  | 2024-03-08| Unity by Diversity: Improved Representation Learning in Multimodal VAEs
+  1902.06160v3  | 2019-02-16| WiSE-ALE: Wide Sample Estimator for Approximate Latent Embedding
+  1812.05069v1  | 2018-12-12| Recent Advances in Autoencoder-Based Representation Learning
+  2501.15705v1  | 2025-01-26| Disentanglement Analysis in Deep Latent Variable Models Matching Aggregate Posterior Distributions
+  2610.27322v1  | 2026-10-19| VampPrior Unleashed
+  2310.16374v1  | 2023-10-25| Joint Distributional Learning via Cramer-Wold Distance
+  2507.12451v1  | 2025-07-16| S2WTM: Spherical Sliced-Wasserstein Autoencoder for Topic Modeling
+  2605.24192v1  | 2026-05-22| Filtered Posterior Mean Collections: A Unified Framework for Analytical Models of Diffusion Generalization
+  2010.02917v3  | 2020-10-06| A Contrastive Learning Approach for Training Variational Autoencoder Priors
+  1902.09323v1  | 2019-02-25| Wasserstein-Wasserstein Auto-Encoders
+  2509.26146v1  | 2025-09-30| Ordinal Label-Distribution Learning with Constrained Asymmetric Priors for Imbalanced Retinal Grading
+
+### B6_holes_prior  [abs:"holes in the prior" OR abs:"prior hole"]
+  2306.02565v1  | 2023-06-05| Coupled Variational Autoencoder
+  2510.00260v1  | 2025-09-30| Learning Energy-based Variational Latent Prior for VAEs
+  2010.02917v3  | 2020-10-06| A Contrastive Learning Approach for Training Variational Autoencoder Priors
+  0803.0101v1   | 2008-03-02| Implications for the Cosmological Landscape: Can Thermal Inputs from a Prior Universe Account for Relic Graviton Production?
+  2407.06365v4  | 2024-07-08| Comment on "Apparent horizons of the Thakurta spacetime and the description of cosmological black holes"
+  2507.11023v2  | 2025-07-15| If quasars form from primordial black holes
+  1911.02382v1  | 2019-11-06| Massive Primordial Black Holes
+  2405.13910v2  | 2024-05-22| Learning Latent Space Hierarchical EBM Diffusion Models
+  2410.19261v4  | 2024-10-25| Charged superradiant instability in a spherical regular black hole
+  1512.05650v2  | 2015-12-17| Inspiralling, Non-Precessing, Spinning Black Hole Binary Spacetime via Asymptotic Matching
+  2207.14498v1  | 2022-07-29| Reference-Guided Texture and Structure Inference for Image Inpainting
+  2605.19825v2  | 2026-05-19| Inflaton accretion onto primordial black holes during reheating
+  2004.00618v1  | 2020-04-01| Hot Gravitons and Gravitational Waves From Kerr Black Holes in the Early Universe
+  1804.02858v2  | 2018-04-09| PHP-Based Model and Analysis of Millimeter Wave Heterogeneous Cellular Network
+  astro-ph/0511760v1| 2005-11-28| Magnetic Braking of Ap/Bp Stars: Application to Compact Black-Hole X-Ray Binaries
+  2409.09264v1  | 2024-09-14| The Interplay between the Disk and Corona of the Changing-look Active Galactic Nucleus 1ES 1927+654
+  2406.06109v2  | 2024-06-10| Multi-Generational Black Hole Population Analysis with an Astrophysically Informed Mass Function
+
+### C1_twonn  [ti:"TwoNN" OR abs:"TwoNN"]
+  2606.06238v1  | 2026-06-04| Generative Criticality in Large Language Model Temperature Scaling
+  2609.03812v1  | 2026-09-03| Probing the Geometry of Viable Froggatt-Nielsen-like Flavor Textures
+  2608.27634v1  | 2026-08-27| Curvature-Aware Radius Shrinkage for Adaptive Nearest Neighbor Classification
+  2606.19268v4  | 2026-06-17| Patnaik-Pearson intrinsic dimension for internal representations of neural networks
+  2607.03210v1  | 2026-07-03| Transition Information Density: Morphological Trajectories, Synesthetic Perception, and Structured Interpolation in Neural Training (or: The Synesthetic AI)
+  2607.02386v1  | 2026-07-02| Transformer Geometry Observatory TGO-II: Representational Similarity Observatory
+  2608.29702v1  | 2026-08-30| A Hub of Short Rows Inflates Intrinsic Dimension Estimation of Token Embeddings
+  2607.14419v1  | 2026-07-15| HyperShadow: A Benchmark for Detecting 3D Projections of Higher-Dimensional Spatial Objects
+
+### C6_id_representations  [abs:"intrinsic dimension" AND abs:"neural representations"]
+  2604.20276v1  | 2026-04-22| Rethinking Intrinsic Dimension Estimation in Neural Representations
+  2511.02101v3  | 2025-11-03| Measuring the Intrinsic Dimension of Earth Representations
+
+### D1_diffsdf  [ti:"Diffusion-SDF"]
+  2212.03293v2  | 2022-12-06| Diffusion-SDF: Text-to-Shape via Voxelized Diffusion
+  2211.13757v2  | 2022-11-24| Diffusion-SDF: Conditional Generative Modeling of Signed Distance Functions
+
+### D2_meshdiff  [ti:"MeshDiffusion"]
+  2303.08133v2  | 2023-03-14| MeshDiffusion: Score-based Generative 3D Mesh Modeling
+
+### D3_polydiff  [ti:"PolyDiff"]
+  2312.11417v1  | 2023-12-18| PolyDiff: Generating 3D Polygonal Meshes with Diffusion Models
+
+### D4_deepcad  [ti:"DeepCAD"]
+  2105.09492v2  | 2021-05-20| DeepCAD: A Deep Generative Network for Computer-Aided Design Models
+  2606.16797v3  | 2026-06-15| AI+CAD Data Representation Architecture: From DeepCAD Solid Modeling to WHUCAD Industrial-Level Parametric Feature Modeling
+
+### D5_skexgen  [ti:"SkexGen"]
+  2207.04632v1  | 2022-07-11| SkexGen: Autoregressive Generation of CAD Construction Sequences with Disentangled Codebooks
+
+### D6_cadsignet  [ti:"CAD-SIGNet"]
+  2402.17678v1  | 2024-02-27| CAD-SIGNet: CAD Language Inference from Point Clouds using Layer-wise Sketch Instance Guided Attention
+
+### D7_lion  [ti:"LION" AND abs:"latent"]
+  2210.06978v1  | 2022-10-12| LION: Latent Point Diffusion Models for 3D Shape Generation
+
+### D8_vecset  [ti:"3DShape2VecSet"]
+  2301.11445v3  | 2023-01-26| 3DShape2VecSet: A 3D Shape Representation for Neural Fields and Generative Diffusion Models
+
+### E1_aircraftverse  [ti:"AircraftVerse"]
+  2306.05562v1  | 2023-06-08| AircraftVerse: A Large-Scale Multimodal Dataset of Aerial Vehicle Designs
+
+### F1_shumailov  [ti:"AI models collapse"]
+  2311.12202v2  | 2023-11-20| Nepotistically Trained Generative-AI Models Collapse
+  2509.08972v4  | 2025-09-10| ForTIFAI: Fending Off Recursive Training Induced Failure for AI Model Collapse
+  2410.12954v2  | 2024-10-16| A Note on Shumailov et al. (2024): `AI Models Collapse When Trained on Recursively Generated Data'
+
+### D12_3d_eval  [abs:"1-NNA" OR abs:"1-NN accuracy"]
+  2610.30449v1  | 2026-10-21| Are Learned Vascular Tree Generators Better Than Conditional Resampling?
+  2505.17721v2  | 2025-05-23| SeaLion: Semantic Part-Aware Latent Point Diffusion Models for 3D Generation
+  2610.27418v1  | 2026-10-20| TokenFlow: Latent Token Rectified Flow Matching for 3D Point Cloud Generation
+  2101.09978v2  | 2021-01-25| GUIGAN: Learning to Generate GUI Designs Using Generative Adversarial Networks
+  2610.22720v1  | 2026-10-15| HilbertGen-3D:Hilbert--Multifractal Conditioning for Topology-Aware 3D Generation
+  2503.13004v1  | 2025-03-17| TFDM: Time-Variant Frequency-Based Point Cloud Diffusion with Mamba
+
+### D13_3d_eval2  [abs:"coverage" AND abs:"MMD" AND abs:"3D" AND abs:"generation"]
+  2411.19037v3  | 2024-11-28| 3D-WAG: Hierarchical Wavelet-Guided Autoregressive Generation for High-Fidelity 3D Shapes
+  2610.27418v1  | 2026-10-20| TokenFlow: Latent Token Rectified Flow Matching for 3D Point Cloud Generation
+
+### B3_twostage_vae  [ti:"two-stage" AND abs:"VAE"]
+  2405.06605v3  | 2024-05-10| Calo-VQ: Vector-Quantized Two-Stage Generative Model in Calorimeter Simulation
+  2505.10407v1  | 2025-05-15| Two-Stage Generative Model for Intracranial Aneurysm Meshes with Morphological Marker Conditioning
+  2409.03731v3  | 2024-09-05| A Deep Generative Learning Approach for Two-stage Adaptive Robust Optimization
+  2011.02881v2  | 2020-11-04| A Two-Stage Cascade Model with Variational Autoencoders and Attention Gates for MRI Brain Tumor Segmentation
+  2608.22584v1  | 2026-08-23| Weakly supervised concept Bottleneck Learning for Robust Two stage Object centric visual reasoning
+  2412.13237v1  | 2024-12-17| Optimized two-stage AI-based Neural Decoding for Enhanced Visual Stimulus Reconstruction from fMRI Data
+  2211.09166v2  | 2022-11-16| A Two-Stage Deep Representation Learning-Based Speech Enhancement Method Using Variational Autoencoder and Adversarial Training
+

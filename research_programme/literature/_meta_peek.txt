@@ -1,0 +1,72 @@
+n=70
+
+2311.15744v1 | One More Step: A Versatile Plug-and-Play Module for Rectifying Diffusion Schedule Flaws and Enhancing Low-Frequency Controls | 2023-11-27 | doi= | j=
+2606.03578v1 | Diffusing in the Right Space: A Systematic Study of Latent Diffusability | 2026-06-02 | doi= | j=
+2502.08598v3 | Disentangling Total-Variance and Signal-to-Noise-Ratio Improves Diffusion Models | 2025-02-12 | doi=10.1088/2632-2153/aeb69d | j=
+2307.01952v1 | SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis | 2023-07-04 | doi= | j=
+2112.10752v2 | High-Resolution Image Synthesis with Latent Diffusion Models | 2021-12-20 | doi= | j=
+2611.12852v1 | What kills $v$-prediction? A Patch-wise PCA Perspective on Pixel-Space Flow Matching | 2026-11-09 | doi= | j=
+2412.03134v2 | A Probabilistic Formulation of Offset Noise in Diffusion Models | 2024-12-04 | doi= | j=
+2605.07915v1 | What Matters for Diffusion-Friendly Latent Manifold? Prior-Aligned Autoencoders for Latent Diffusion | 2026-05-08 | doi= | j=
+2305.08891v4 | Common Diffusion Noise Schedules and Sample Steps are Flawed | 2023-05-15 | doi= | j=
+2407.03297v2 | Improved Noise Schedule for Diffusion Training | 2024-07-03 | doi= | j=
+2403.03206v1 | Scaling Rectified Flow Transformers for High-Resolution Image Synthesis | 2024-03-05 | doi= | j=
+2603.21085v1 | Taming Sampling Perturbations with Variance Expansion Loss for Latent Diffusion Models | 2026-03-22 | doi= | j=
+1911.02469v1 | Don't Blame the ELBO! A Linear VAE Perspective on Posterior Collapse | 2019-11-06 | doi= | j=
+2503.00923v3 | HWC-Loco: A Hierarchical Whole-Body Control Approach to Robust Humanoid Locomotion | 2025-03-02 | doi= | j=
+1903.10145v3 | Cyclical Annealing Schedule: A Simple Approach to Mitigating KL Vanishing | 2019-03-25 | doi= | j=
+1807.04863v2 | Avoiding Latent Variable Collapse With Generative Skip Models | 2018-07-12 | doi= | j=
+1901.03416v1 | Preventing Posterior Collapse with delta-VAEs | 2019-01-10 | doi= | j=
+2210.02885v3 | RankMe: Assessing the downstream performance of pretrained self-supervised representations by their rank | 2022-10-05 | doi= | j=The Fortieth International Conference on Machine Learning, 2023, Honolulu, United States
+2604.27308v2 | BoostLoRA: Growing Effective Rank by Boosting Adapters | 2026-04-30 | doi= | j=
+2510.01621v2 | Posterior Collapse as a Phase Transition in Variational Autoencoders | 2025-10-02 | doi=10.1016/j.physa.2025.131228 | j=
+2508.12530v1 | Toward Architecture-Agnostic Local Control of Posterior Collapse in VAEs | 2025-08-17 | doi= | j=
+2510.10948v1 | Unify Variables in Neural Scaling Laws for General Audio Representations via Embedding Effective Rank | 2025-10-13 | doi= | j=
+2301.00537v1 | Posterior Collapse and Latent Variable Non-identifiability | 2023-01-02 | doi= | j=
+2311.07444v2 | On the Robustness of Neural Collapse and the Neural Collapse of Robustness | 2023-11-13 | doi= | j=
+2404.01413v2 | Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data | 2024-04-01 | doi= | j=
+2310.02664v2 | On Memorization in Diffusion Models | 2023-10-04 | doi= | j=
+2505.08803v1 | Multi-modal Synthetic Data Training and Model Collapse: Insights from VLMs and Diffusion Models | 2025-05-10 | doi= | j=
+2404.05090v1 | How Bad is Training on Synthetic Data? A Statistical Analysis of Language Model Collapse | 2024-04-07 | doi= | j=
+2412.17646v1 | Rate of Model Collapse in Recursive Training | 2024-12-23 | doi= | j=
+2512.23628v1 | Memorization in 3D Shape Generation: An Empirical Study | 2025-12-29 | doi= | j=
+2510.16657v3 | Escaping Model Collapse via Synthetic Data Verification: Near-term Improvements and Long-term Convergence | 2025-10-18 | doi= | j=
+2502.09434v1 | Redistribute Ensemble Training for Mitigating Memorization in Diffusion Models | 2025-02-13 | doi= | j=
+2301.13188v1 | Extracting Training Data from Diffusion Models | 2023-01-30 | doi= | j=
+2310.01693v1 | Closing the Curious Case of Neural Text Degeneration | 2023-10-02 | doi= | j=
+2505.13947v2 | A Probabilistic Perspective on Model Collapse | 2025-05-20 | doi= | j=
+2509.16499v3 | A Closer Look at Model Collapse: From a Generalization-to-Memorization Perspective | 2025-09-20 | doi= | j=
+2211.16677v1 | 3D Neural Field Generation using Triplane Diffusion | 2022-11-30 | doi= | j=
+2212.04493v2 | SDFusion: Multimodal 3D Shape Completion, Reconstruction, and Generation | 2022-12-08 | doi= | j=
+2306.05562v1 | AircraftVerse: A Large-Scale Multimodal Dataset of Aerial Vehicle Designs | 2023-06-08 | doi= | j=
+2502.10574v1 | Classifier-free Guidance with Adaptive Scaling | 2025-02-14 | doi= | j=
+2207.12598v1 | Classifier-Free Diffusion Guidance | 2022-07-26 | doi= | j=
+2211.13757v2 | Diffusion-SDF: Conditional Generative Modeling of Signed Distance Functions | 2022-11-24 | doi= | j=
+2310.17347v4 | CADS: Unleashing the Diversity of Diffusion Models through Condition-Annealed Sampling | 2023-10-26 | doi= | j=The Twelfth International Conference on Learning Representations (ICLR 2024)
+2504.08981v1 | AGENT: An Aerial Vehicle Generation and Design Tool Using Large Language Models | 2025-04-11 | doi= | j=
+2506.21452v1 | Rethinking Oversaturation in Classifier-Free Guidance via Low Frequency | 2025-06-26 | doi= | j=
+2611.33719v1 | Understanding Mode Collapse in Diffusion Models under Classifier-Free Guidance | 2026-11-25 | doi= | j=
+2307.01831v1 | DiT-3D: Exploring Plain Diffusion Transformers for 3D Shape Generation | 2023-07-04 | doi= | j=
+1901.05103v1 | DeepSDF: Learning Continuous Signed Distance Functions for Shape Representation | 2019-01-16 | doi= | j=
+2311.15435v1 | Functional Diffusion | 2023-11-26 | doi= | j=
+2106.03894v3 | Differentiable Quality Diversity | 2021-06-07 | doi= | j=
+2404.06851v1 | UDiFF: Generating Conditional Unsigned Distance Fields with Optimal Wavelet Diffusion | 2024-04-10 | doi= | j=
+2503.07056v1 | Generative method for aerodynamic optimization based on classifier-free guided denoising diffusion probabilistic model | 2025-03-10 | doi= | j=
+2408.14732v2 | OctFusion: Octree-based Diffusion Models for 3D Shape Generation | 2024-08-27 | doi= | j=
+2507.23443v1 | Adjoint-Based Aerodynamic Shape Optimization with a Manifold Constraint Learned by Diffusion Models | 2025-07-31 | doi= | j=
+2609.00812v1 | Aerodynamic Shape Design Space Exploration with Deep Latent Diffusion Model | 2026-09-01 | doi=10.2514/1.J066320 | j=AIAA Journal, 2026
+1806.05865v1 | Data-Efficient Design Exploration through Surrogate-Assisted Illumination | 2018-06-15 | doi= | j=
+2408.15898v3 | Airfoil Diffusion: Denoising Diffusion Model For Conditional Airfoil Generation | 2024-08-28 | doi= | j=
+1807.09488v1 | Prototype Discovery using Quality-Diversity | 2018-07-25 | doi= | j=
+2605.20303v2 | AirfoilGen: A valid-by-construction and performance-aware latent diffusion model for airfoil generation | 2026-05-19 | doi= | j=
+2601.16228v2 | Diffusion Model Driven Airfoil Design: From Geometry Encoding to Practical Applications | 2026-01-20 | doi=10.2514/1.J066962 | j=
+2405.14021v2 | A Study of Posterior Stability for Time-Series Latent Diffusion | 2024-05-22 | doi= | j=
+2512.20941v1 | A Multi-fidelity Double-Delta Wing Dataset and Empirical Scaling Laws for GNN-based Aerodynamic Field Surrogate | 2025-12-24 | doi=10.2514/6.2026-0686 | j=AIAA SCITECH 2026 Forum
+2611.13955v1 | RB-LDC: Redundancy-Balanced Latent Coding for Noise-Robust Diffusion Latents | 2026-11-10 | doi= | j=
+2610.16139v1 | Directional Pullback Regularization for Long-Horizon Rollout of Latent World Models in Autonomous Driving | 2026-10-12 | doi= | j=
+2602.08620v1 | Improving Reconstruction of Representation Autoencoder | 2026-02-09 | doi= | j=
+2301.11706v3 | Input Perturbation Reduces Exposure Bias in Diffusion Models | 2023-01-27 | doi= | j=
+2308.15321v6 | Elucidating the Exposure Bias in Diffusion Models | 2023-08-29 | doi= | j=
+2102.12463v2 | Generating and Blending Game Levels via Quality-Diversity in the Latent Space of a Variational Autoencoder | 2021-02-24 | doi= | j=
+2505.17279v1 | Bayesian and non-Bayesian multi-fidelity surrogate models for multi-objective aerodynamic optimization under extreme cost imbalance | 2025-05-22 | doi= | j=
+2603.28987v1 | Multi-fidelity approaches for general constrained Bayesian optimization with application to aircraft design | 2026-03-30 | doi= | j=

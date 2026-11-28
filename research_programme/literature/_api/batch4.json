@@ -1,0 +1,1142 @@
+{
+ "K1_lid-driven_cavity_lbm3d": {
+  "query": "abs:\"lid-driven cavity\" AND abs:\"lattice Boltzmann\" AND abs:\"three-dimensional\"",
+  "rows": [
+   {
+    "arxiv_id": "1503.03337v1",
+    "title": "14-velocity and 18-velocity multiple-relaxation-time lattice Boltzmann models for three-dimensional incompressible flows",
+    "published": "2015-03-11T14:02:58Z",
+    "updated": "2015-03-11T14:02:58Z",
+    "authors": [
+     "Wenhuan Zhang",
+     "Baochang Shi",
+     "Yihang Wang"
+    ],
+    "abstract": "In this paper, 14-velocity and 18-velocity multiple-relaxation-time (MRT) lattice Boltzmann (LB) models are proposed for three-dimensional incompressible flows. These two models are constructed based on the incompressible LBGK model proposed by He et al. (Chin. Phys., 2004, 13: 40-46) and the MRT LB model proposed by d'Humières et al. (Philos. Trans. R. Soc., A, 2002, 360: 437-451), which have advantages in the computational efficiency and stability, respectively. Through the Chapman-Enskog analysis, the models can recover to three-dimensional incompressible Navier-Stokes equations in the low Mach number limit. To verify the present models, the steady Poiseuille flow, unsteady pulsatile flow and lid-driven cavity flow in three dimensions are simulated. The simulation results agree well with the analytical solutions or the existing numerical results. Moreover, it is found that the present models show higher accuracy than d'Humières et al. model and better stability than He et al. model.",
+    "comment": "56pages,14 figures",
+    "journal_ref": "Computers & Mathematics with Applications, 2015, 69(9): 997-1019",
+    "doi": "10.1016/j.camwa.2015.03.001",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn"
+    ]
+   },
+   {
+    "arxiv_id": "2506.09242v2",
+    "title": "Multi-GPU Acceleration of PALABOS Fluid Solver using C++ Standard Parallelism",
+    "published": "2025-06-10T20:55:28Z",
+    "updated": "2026-01-09T16:23:57Z",
+    "authors": [
+     "Jonas Latt",
+     "Christophe Coreixas"
+    ],
+    "abstract": "This article presents the principles, software architecture, and performance analysis of the GPU port of the lattice Boltzmann software library Palabos (J. Latt et al., \"Palabos: Parallel lattice Boltzmann solver\", Comput. Math. Appl. 81, 334-350, (2021)). A hybrid CPU-GPU execution model is adopted, in which numerical components are selectively assigned to either the CPU or the GPU, depending on considerations of performance or convenience. This design enables a progressive porting strategy, allowing most features of the original CPU-based codebase to be gradually and seamlessly adapted to GPU execution. The new architecture builds upon two complementary paradigms: a classical object-oriented structure for CPU execution, and a data-oriented counterpart for GPUs, which reproduces the modularity of the original code while eliminating object-oriented overhead detrimental to GPU performance. Central to this approach is the use of modern C++, including standard parallel algorithms and template metaprogramming techniques, which permit the generation of hardware-agnostic computational kernels. This facilitates the development of user-defined, GPU-accelerated components such as collision operators or boundary conditions, while preserving compatibility with the existing codebase and avoiding the need for external libraries or non-standard language extensions. The correctness and performance of the GPU-enabled Palabos are demonstrated through a series of three-dimensional multiphysics benchmarks, including the laminar-turbulent transition in a Taylor-Green vortex, lid-driven cavity flow, and pore-scale flow in Berea sandstone. Despite the high-level abstraction of the implementation, the single-GPU performance is similar to CUDA-native solvers, and multi-GPU tests exhibit good weak and strong scaling across all test cases.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.DC",
+    "categories": [
+     "cs.DC"
+    ]
+   }
+  ]
+ },
+ "K2_lbm_re_validation": {
+  "query": "abs:\"lattice Boltzmann\" AND abs:\"Reynolds\" AND abs:\"convergence\" AND abs:\"grid\"",
+  "rows": [
+   {
+    "arxiv_id": "2006.10487v1",
+    "title": "Fluid flow around NACA 0012 airfoil at low-Reynolds numbers with hybrid lattice Boltzmann method",
+    "published": "2020-06-18T13:10:30Z",
+    "updated": "2020-06-18T13:10:30Z",
+    "authors": [
+     "Giovanni Di Ilio",
+     "Daniele Chiappini",
+     "Stefano Ubertini",
+     "Gino Bella",
+     "Sauro Succi"
+    ],
+    "abstract": "We simulate the two-dimensional fluid flow around National Advisory Committee for Aeronautics (NACA) 0012 airfoil using a hybrid lattice Boltzmann method (HLBM), which combines the standard lattice Boltzmann method with an unstructured finite-volume formulation. The aim of the study is to assess the numerical performances and the robustness of the computational method. To this purpose, after providing a convergence study to estimate the overall accuracy of the method, we analyze the numerical solution for different values of the angle of attack at a Reynolds number equal to $10^3$. Subsequently, flow fields at Reynolds numbers up to $10^4$ are computed for a zero angle of attack configuration. A grid refinement scheme is applied to the uniformly spaced component of the overlapping grid system to further enhance the numerical efficiency of the model. The results demonstrate the capability of the HLBM to achieve high accuracy near solid curved walls, thus providing a viable alternative in the realm of off-lattice Boltzmann methods based on body-fitted mesh.",
+    "comment": "17 pages, 15 figures, 1 table",
+    "journal_ref": "Computers & Fluids, 2018, 166: 200-208",
+    "doi": "10.1016/j.compfluid.2018.02.014",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn",
+     "physics.comp-ph"
+    ]
+   },
+   {
+    "arxiv_id": "1507.02509v1",
+    "title": "Entropic Multi-Relaxation Models for Simulation of Fluid Turbulence",
+    "published": "2015-07-09T13:59:00Z",
+    "updated": "2015-07-09T13:59:00Z",
+    "authors": [
+     "Fabian Bösch",
+     "Shyam S. Chikatamarla",
+     "Ilya Karlin"
+    ],
+    "abstract": "A recently introduced family of lattice Boltzmann (LB) models (Karlin, Bösch, Chikatamarla, Phys. Rev. E, 2014) is studied in detail for incompressible two-dimensional flows. A framework for developing LB models based on entropy considerations is laid out extensively. Second order rate of convergence is numerically confirmed and it is demonstrated that these entropy based models recover the Navier-Stokes solution in the hydrodynamic limit. Comparison with the standard Bhatnagar-Gross-Krook (LBGK) and the entropic lattice Boltzmann method (ELBM) demonstrates the superior stability and accuracy for several benchmark flows and a range of grid resolutions and Reynolds numbers. High Reynolds number regimes are investigated through the simulation of two-dimensional turbulence, particularly for under-resolved cases. Compared to resolved LBGK simulations, the presented class of LB models demonstrate excellent performance and capture the turbulence statistics with good accuracy.",
+    "comment": "To be published in Proceedings of Discrete Simulation of Fluid Dynamics DSFD 2014",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn"
+    ]
+   },
+   {
+    "arxiv_id": "0812.3242v2",
+    "title": "Shear stress in lattice Boltzmann simulations",
+    "published": "2008-12-17T13:27:10Z",
+    "updated": "2010-01-29T16:57:11Z",
+    "authors": [
+     "Timm Krüger",
+     "Fathollah Varnik",
+     "Dierk Raabe"
+    ],
+    "abstract": "A thorough study of shear stress within the lattice Boltzmann method is provided. Via standard multiscale Chapman-Enskog expansion we investigate the dependence of the error in shear stress on grid resolution showing that the shear stress obtained by the lattice Boltzmann method is second order accurate. This convergence, however, is usually spoiled by the boundary conditions. It is also investigated which value of the relaxation parameter minimizes the error. Furthermore, for simulations using velocity boundary conditions, an artificial mass increase is often observed. This is a consequence of the compressibility of the lattice Boltzmann fluid. We investigate this issue and derive an analytic expression for the time-dependence of the fluid density in terms of the Reynolds number, Mach number and a geometric factor for the case of a Poiseuille flow through a rectangular channel in three dimensions. Comparison of the analytic expression with results of lattice Boltzmann simulations shows excellent agreement.",
+    "comment": "15 pages, 4 figures, 2 tables",
+    "journal_ref": "Phys. Rev. E 79 (2009) 046704",
+    "doi": "10.1103/PhysRevE.79.046704",
+    "primary": "cond-mat.other",
+    "categories": [
+     "cond-mat.other",
+     "cond-mat.soft"
+    ]
+   },
+   {
+    "arxiv_id": "2509.01099v2",
+    "title": "Interpolation-supplemented lattice Boltzmann simulation of thermal convection on non-uniform meshes",
+    "published": "2025-09-01T03:38:57Z",
+    "updated": "2025-09-30T15:16:56Z",
+    "authors": [
+     "Ao Xu",
+     "Zheng Zhao",
+     "Ben-Rui Xu",
+     "Li-Sheng Jiang"
+    ],
+    "abstract": "We present a systematic evaluation of an interpolation-supplemented lattice Boltzmann method (ISLBM) for simulating buoyancy-driven thermal convection on non-uniform meshes. The ISLBM extends the standard lattice Boltzmann framework by incorporating quadratic interpolation during the streaming step, enabling flexible mesh refinement near solid boundaries while maintaining algorithmic simplicity and parallel scalability. The method is implemented for a two-dimensional side-heated cavity at high Rayleigh numbers $10^6\\leq Ra \\leq 10^8$, and for a three-dimensional side-heated cavity at $10^5\\leq Ra \\leq 10^7$, with the Prandtl number fixed at $Pr=0.71$. Benchmark results show that the ISLBM accurately captures thermal and velocity boundary layers, yielding Nusselt and Reynolds numbers in close agreement with high-fidelity reference data. Grid-convergence studies demonstrate nearly third-order accuracy for global quantities and about second-order for local fields. We further assess the computational performance of the in-house LBM solver against two open-source solvers: Nek5000 based on the spectral element method, and OpenFOAM based on the finite volume method. Performance metrics, including million lattice updates per second (MLUPS) and wall-clock time per dimensionless time unit (WCTpDT), indicate that the ISLBM offers one to three orders of magnitude higher efficiency in large-scale simulations. On GPU architectures, the ISLBM retains high computational performance: throughput on non-uniform meshes reaches 60-70% of that on uniform meshes in terms of MLUPS, while the cost in WCTpDT is about three times higher. These results highlight the potential of interpolation-based LBM approaches for high-fidelity simulations of thermal convection on non-uniform meshes, providing a robust foundation for future extensions to turbulent flows.",
+    "comment": "50 pages, 14 figures",
+    "journal_ref": "International Journal of Heat and Mass Transfer 2026, 255, 127790",
+    "doi": "10.1016/j.ijheatmasstransfer.2025.127790",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn",
+     "physics.comp-ph"
+    ]
+   },
+   {
+    "arxiv_id": "1908.05396v2",
+    "title": "Cascaded Lattice Boltzmann Modeling and Simulations of Three-Dimensional Non-Newtonian Fluid Flows",
+    "published": "2019-08-15T02:30:30Z",
+    "updated": "2021-01-26T19:15:06Z",
+    "authors": [
+     "Saad Adam",
+     "Farzaneh Hajabdollahi",
+     "Kannan Premnath"
+    ],
+    "abstract": "Non-Newtonian fluid flows, especially in three dimensions (3D), arise in numerous settings of interest to physics. Prior studies using the lattice Boltzmann method (LBM) of such flows have so far been limited to mainly to two dimensions and used less robust collision models. In this paper, we develop a new 3D cascaded LBM based on central moments and multiple relaxation times on a three-dimensional, nineteen velocity (D3Q19) lattice for simulation of generalized Newtonian (power law) fluid flows. The relaxation times of the second order moments are varied locally based on the local shear rate and parameterized by the consistency coefficient and the power law index of the nonlinear constitutive relation of the power law fluid. Numerical validation study of the 3D cascaded LBM for various benchmark problems, including the complex 3D non-Newtonian flow in a cubic cavity at different Reynolds numbers and power law index magnitudes encompassing shear thinning and shear thickening fluids, are presented. Furthermore, numerical stability comparisons of the proposed advanced LBM scheme against the LBM based on other collision models, such as the SRT model and MRT model based on raw moments, are made. Numerical results demonstrate the accuracy, second order grid convergence and significant improvements in stability of the 3D cascaded LBM for simulation of 3D non-Newtonian flows of power law fluids.",
+    "comment": "41 pages, 14 figures, To appear in Computer Physics Communications",
+    "journal_ref": "Computer Physics Communications, 2021",
+    "doi": "",
+    "primary": "physics.comp-ph",
+    "categories": [
+     "physics.comp-ph",
+     "physics.flu-dyn"
+    ]
+   },
+   {
+    "arxiv_id": "2609.39474v2",
+    "title": "Residual correction for accelerating dual-time-stepping lattice Boltzmann methods",
+    "published": "2026-09-30T10:36:39Z",
+    "updated": "2026-11-01T01:51:06Z",
+    "authors": [
+     "Yanhui Ding",
+     "Yaolong Yu",
+     "Yuan Yu",
+     "Hao Zhang"
+    ],
+    "abstract": "For lattice Boltzmann simulations of unsteady flows at low Reynolds numbers, dual-time stepping decouples the physical time step from lattice streaming, yet conserved-moment iteration errors decay slowly at large steps. We develop a residual correction method based on the conserved-moment structure of the collision operator. With fixed step histories and both relaxation rates equal to unity, post-collision populations depend on incoming populations only through reconstructed conserved moments, so one collision eliminates local perturbations with zero conserved moments. Periodic rest-state linearization shows that, at large physical steps, the contraction factor of the uniform conserved mode approaches unity, while its moment residual scales inversely with the step relative to macroscopic error. On periodic domains, combining this scaling with linearized acoustic propagation and viscous diffusion yields a macroscopic auxiliary system driven by the conserved-moment residual and solved in Fourier space for low-wavenumber errors. For solid walls, reference-state linearization of the complete sweep, including executed bounce-back updates, yields a sparse kinetic correction. Both auxiliary systems compute increments from the full nonlinear residual, and we prove fixed-point equivalence with the original discrete system, preserving unsteady and nonlinear convective effects. Refining the time step on fixed grids verifies second-order temporal self-convergence of slowly varying periodic velocity fields in two and three dimensions. Under fixed physical steps and tolerances, mean inner sweeps per step drop from hundreds in three-dimensional periodic flow and thousands in a two-dimensional cavity to a few.",
+    "comment": "19 pages, 4 figures, 4 tables (main text), plus 10-page Supplementary Materials (29 pages total); v2: restructured manuscript with expanded discrete defect analysis, fixed-point equivalence proof, and extended verification details",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn",
+     "math-ph",
+     "physics.comp-ph"
+    ]
+   }
+  ]
+ },
+ "K3_asm_vv": {
+  "query": "abs:\"verification and validation\" AND abs:\"computational fluid dynamics\"",
+  "rows": [
+   {
+    "arxiv_id": "2311.01355v2",
+    "title": "Physically constrained eigenspace perturbation for turbulence model uncertainty estimation",
+    "published": "2023-11-02T16:02:42Z",
+    "updated": "2024-02-27T06:57:02Z",
+    "authors": [
+     "Marcel Matha",
+     "Christian Morsbach"
+    ],
+    "abstract": "Aerospace design is increasingly incorporating Design Under Uncertainty based approaches to lead to more robust and reliable optimal designs. These approaches require dependable estimates of uncertainty in simulations for their success. The key contributor of predictive uncertainty in Computational Fluid Dynamics (CFD) simulations of turbulent flows are the structural limitations of Reynolds-averaged Navier-Stokes models, termed model-form uncertainty. Currently, the common procedure to estimate turbulence model-form uncertainty is the Eigenspace Perturbation Framework (EPF), involving perturbations to the modeled Reynolds stress tensor within physical limits. The EPF has been applied with success in design and analysis tasks in numerous prior works from the industry and academia. Owing to its rapid success and adoption in several commercial and open-source CFD solvers, in depth Verification and Validation of the EPF is critical. In this work, we show that under certain conditions, the perturbations in the EPF can lead to Reynolds stress dynamics that are not physically realizable. This analysis enables us to propose a set of necessary physics-based constraints, leading to a realizable EPF. We apply this constrained procedure to the illustrative test case of a converging-diverging channel, and we demonstrate that these constraints limit physically implausible dynamics of the Reynolds stress tensor, while enhancing the accuracy and stability of the uncertainty estimation procedure.",
+    "comment": "This article may be downloaded for personal use only. Any other use requires prior permission of the author and AIP Publishing. This article appeared in Physics of Fluids (Vol.36, Issue 2) and may be found at this URL https://pubs.aip.org/aip/pof/article/36/2/025153/3267202/Physically-constrained-eigenspace-perturbation-for?searchresult=1",
+    "journal_ref": "Physics of Fluids, Vol.36, Issue 2, 2024",
+    "doi": "10.1063/5.0185841",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn"
+    ]
+   },
+   {
+    "arxiv_id": "1706.08200v6",
+    "title": "Cell Size Effect on Computational Fluid Dynamics: The Limitation Principle for Flow Simulation",
+    "published": "2017-06-26T01:01:11Z",
+    "updated": "2018-05-25T13:55:47Z",
+    "authors": [
+     "Chang Liu",
+     "Kun Xu",
+     "Guangzhao Zhou"
+    ],
+    "abstract": "For theoretical gas dynamics, the flow regimes are classified according to the Knudsen number. For computational fluid dynamics (CFD), the numerical flow field is the projection of the physical flow field onto the discrete space and time, which is related to the cell Knudsen number. The real representable flow regimes are controlled by these two parameters. According to the values of Knudsen number and cell Knudsen number, we study the classification of the numerical flow regimes. In the process of mesh refinement, the numerical experiments show the change of numerical flow regime from continuum, to near-continuum, and to non-equilibrium one. The change of flow regime with different cell resolution is the limitation principle for the numerical simulation, which is the best a multiscale method can do. In other words, we should have changeable numerical governing equations in different mesh size scale, and they are coupled with the traditional physical equations in different scales, such as the Navier-Stokes and Boltzmann. Under the multiscale modeling, a mesh refinement is a process in resolving the flow physics in different scale. The verification and validation (V$\\&$V) need include the physical modeling mechanism in the mesh refinement process. The traditional idea of mesh refinement for targeting a fixed partial differential equation cannot achieve the final goal of computation, which is to recover the flow physics as truthfully as possible under the limitation of the cell resolution.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "physics.comp-ph",
+    "categories": [
+     "physics.comp-ph"
+    ]
+   },
+   {
+    "arxiv_id": "2103.14559v1",
+    "title": "On the quantification of discretization uncertainty: comparison of two paradigms",
+    "published": "2021-03-25T07:51:43Z",
+    "updated": "2021-03-25T07:51:43Z",
+    "authors": [
+     "Julien Bect",
+     "Souleymane Zio",
+     "Guillaume Perrin",
+     "Claire Cannamela",
+     "Emmanuel Vazquez"
+    ],
+    "abstract": "Numerical models based on partial differential equations (PDE), or integro-differential equations, are ubiquitous in engineering and science, making it possible to understand or design systems for which physical experiments would be expensive-sometimes impossible-to carry out. Such models usually construct an approximate solution of the underlying continuous equations, using discretization methods such as finite differences or the finite elements method. The resulting discretization error introduces a form of uncertainty on the exact but unknown value of any quantity of interest (QoI), which affects the predictions of the numerical model alongside other sources of uncertainty such as parametric uncertainty or model inadequacy. The present article deals with the quantification of this discretization uncertainty.A first approach to this problem, now standard in the V\\&V (Verification and Validation) literature, uses the grid convergence index (GCI) originally proposed by P. Roache in the field of computational fluid dynamics (CFD), which is based on the Richardson extrapolation technique. Another approach, based on Bayesian inference with Gaussian process models, was more recently introduced in the statistical literature. In this work we present and compare these two paradigms for the quantification of discretization uncertainty, which have been developped in different scientific communities, and assess the potential of the-younger-Bayesian approach to provide a replacement for the well-established GCI-based approach, with better probabilistic foundations. The methods are illustrated and evaluated on two standard test cases from the literature (lid-driven cavity and Timoshenko beam).",
+    "comment": "",
+    "journal_ref": "14th World Congress in Computational Mechanics and ECCOMAS Congress 2020 (WCCM-ECCOMAS), Jan 2021, Virtual conference, originally scheduled in Paris, France",
+    "doi": "10.23967/wccm-eccomas.2020.260",
+    "primary": "physics.comp-ph",
+    "categories": [
+     "physics.comp-ph",
+     "physics.med-ph",
+     "stat.AP",
+     "stat.ME"
+    ]
+   },
+   {
+    "arxiv_id": "1807.08507v1",
+    "title": "Verification and Validation of a Numerical Wave Tank Using Waves2FOAM",
+    "published": "2018-07-23T10:00:21Z",
+    "updated": "2018-07-23T10:00:21Z",
+    "authors": [
+     "Chris Chartrand",
+     "Nima Fathi"
+    ],
+    "abstract": "Clean energy systems have been investigated recently by the researchers of the University of New Mexico to increase the efficiency specifically in the solar tower technology. Similar to solar energy, wave power harnesses energy that comes from the sun. Solar irradiation causes wind by changing the pressure, and wind gives its momentum to the ocean surface which produces waves. Modeling and simulation (M&S) of free surface flow can be a very useful tool for the wave energy industry. However, if these tools are to be relied upon, their accuracy must be tested and shown to be sound. In this investigation, we focus on verification and validation (V&V) of wave tank flow M&S. The Volume of Fluid (VOF) model was applied to perform transient computational fluid dynamics (CFD) analysis using the numerical simulation software OpenFOAM. To assess V&V, the height of the free surface flow was considered as the system response quantity (SRQ). Stokes theory (fifth order) was utilized as the most accurate available approximation of the exact solution to measure the order of accuracy of the discretized mathematical model which is known as code verification. Data collected during model-scale testing at the Naval Surface Warfare Center, Carderock Division (NSWCCD) Maneuvering and Seakeeping (MASK) basin were utilized to validate the computational results. The CFD domain consists of a two-dimensional plane representing the region of interest of the wave basin which has several wave height measurement probes. Our simulation results were compared to the data from one of these probes in order to conduct the V&V analysis. Code verification and comparison with experimental values demonstrate the accuracy and efficiency of our model.",
+    "comment": "5 pages, 5 figures, 1 table, presented at Marine Energy Technology Symposium (METS) 2017 May 1-3, 2017, Washington, D.C",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn",
+     "physics.comp-ph"
+    ]
+   },
+   {
+    "arxiv_id": "2202.04480v1",
+    "title": "Adjoint Node-Based Shape Optimization of Free Floating Vessels",
+    "published": "2022-02-09T14:25:01Z",
+    "updated": "2022-02-09T14:25:01Z",
+    "authors": [
+     "Niklas Kühl",
+     "Thanh Tung Nguyen",
+     "Michael Palm",
+     "Dirk Jürgens",
+     "Thomas Rung"
+    ],
+    "abstract": "The paper is concerned with a node-based, gradient-driven, continuous adjoint two-phase flow procedure to optimize the shapes of free-floating vessels and discusses three topics. First, we aim to convey that elements of a Cahn-Hilliard formulation should augment the frequently employed Volume-of-Fluid two-phase flow model to maintain dual consistency. It is seen that such consistency serves as the basis for a robust primal/adjoint coupling in practical applications at huge Reynolds and Froude numbers. The second topic covers different adjoint coupling strategies. A central aspect of the application is the floating position, particularly the trim and the sinkage, that interact with a variation of hydrodynamic loads induced by the shape updates. Other topics addressed refer to the required level of density coupling and a more straightforward -- yet non-frozen -- adjoint treatment of turbulence. The third part discusses the computation of a descent direction within a node-based environment. We will illustrate means to deform both the volume mesh and the hull shape simultaneously and at the same time obey technical constraints on the vessel's displacement and its extensions. The Hilbert-space approach provides smooth shape updates using the established coding infrastructure of a computational fluid dynamics algorithm and provides access to managing additional technical constraints. Verification and validation follow from a submerged 2D cylinder case. The application includes a full-scale offshore supply vessel at Re=3E+08 and Fn=0.37. Results illustrate that the fully parallel procedure can automatically reduce the drag of an already pre-optimized shape by 9-13 within approximately O(10.000-30.000) CPUh depending on the considered couplings and floatation aspects.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn",
+     "math.OC"
+    ]
+   }
+  ]
+ },
+ "K4_reference_area": {
+  "query": "abs:\"reference area\" AND abs:\"aerodynamic coefficients\"",
+  "rows": []
+ },
+ "K5_drag_coefficient_normalisation": {
+  "query": "abs:\"drag coefficient\" AND abs:\"frontal area\"",
+  "rows": [
+   {
+    "arxiv_id": "2606.07625v2",
+    "title": "Building drag and shielding in a realistic urban environment",
+    "published": "2026-05-30T14:21:45Z",
+    "updated": "2026-06-27T20:23:27Z",
+    "authors": [
+     "Jingzi Huang",
+     "Omduth Coceal",
+     "Marco Placidi",
+     "Zheng-Tong Xie",
+     "Maarten van Reeuwijk"
+    ],
+    "abstract": "Shielding by upstream buildings is a fundamental control on urban drag, yet its influence remains poorly quantified in realistic urban environments. Here, we investigate shielding effects using building-resolved large-eddy simulations of the University of Bristol campus, comprising 110 buildings of varying height, shape and orientation. Twenty-four wind directions are considered, allowing each building to experience a wide range of upstream shielding conditions. While the total drag of the campus exhibits only moderate directional variability, the drag acting on individual buildings varies substantially. In the present case, approximately $20\\%$ of buildings account for $80\\%$ of the total drag, which is primarily attributed to a small number of large buildings that contribute disproportionately high drag forces. To quantify shielding, we introduce two dimensionless parameters: the upstream fetch ratio, $L_s/H_s$, and the relative height ratio, $H_s/H$, where $L_s$ is the distance to the nearest upstream obstacle, $H_s$ is the height of the upstream obstacle, and $H$ is the height of the target building. These parameters distinguish between near- and far-wake conditions and between sheltered and exposed buildings, providing a simple method to characterise shielding effects in realistic urban environments. The study provides valuable quantitative insight into drag and shielding in the Bristol campus morphology; more importantly, it establishes a general framework for analysing drag and shielding that can be applied in other complex urban environments. The results identify shielding as a primary control on building drag and motivate shielding-aware measures of effective frontal area and drag coefficient",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "physics.ao-ph",
+    "categories": [
+     "physics.ao-ph",
+     "physics.flu-dyn"
+    ]
+   },
+   {
+    "arxiv_id": "2112.06783v2",
+    "title": "A sea surface-based drag model for Large Eddy Simulation of wind-wave interaction",
+    "published": "2021-12-13T16:47:30Z",
+    "updated": "2022-09-07T15:28:08Z",
+    "authors": [
+     "Aditya K. Aiyer",
+     "Luc Deike",
+     "Michael E. Mueller"
+    ],
+    "abstract": "Monin-Obukhov similarity theory (MOST) is a well-tested approach for specifying the fluxes when the roughness surfaces are homogeneous. For flow over waves (inhomogeneous surfaces), phase-averaged roughness length scales are often prescribed through models based on the wave characteristics and the wind speed. However, such approaches lack generalizability over different wave ages and steepnesses due to the reliance on model coefficients tuned to specific datasets. In this paper, a sea surface-based hydrodynamic drag model applicable to moving surfaces is developed to model the pressure-based surface drag felt by the wind due to the waves. The model is based on the surface gradient approach of \\citet{Anderson2010} applicable to stationary obstacles and extended here to the wind-wave problem. The wave drag model proposed specifies the hydrodynamic force based on the incoming momentum flux, wave phase speed, and the surface frontal area. The drag coefficient associated with the wind-wave momentum exchange is determined based on the wave steepness. The wave drag model is used to simulate turbulent airflow above a monochromatic wave train with different wave ages and wave steepnesses. The mean velocity profiles and model form stresses are validated with available lab-scale experimental data and show good agreement across a wide range of wave steepnesses and wave ages. The drag force is correlated with the wave surface gradient and out-of-phase with the wave height distribution by a factor $π/2$ for the sinusoidal wave-train considered. These results demonstrate that the current approach is sufficiently general over a wide parameter space compared to wave phase-averaged models with a minimal increase in computational cost.",
+    "comment": "Accepted for publication in the Journal of Atmospheric Sciences",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn",
+     "physics.ao-ph"
+    ]
+   },
+   {
+    "arxiv_id": "2406.08737v1",
+    "title": "Field investigation of 3D snow settling dynamics under weak atmospheric turbulence",
+    "published": "2024-06-13T01:47:09Z",
+    "updated": "2024-06-13T01:47:09Z",
+    "authors": [
+     "Jiaqi Li",
+     "Michele Guala",
+     "Jiarong Hong"
+    ],
+    "abstract": "Research on settling dynamics of snow particles, considering their complex morphologies and real atmospheric conditions, remains scarce despite extensive simulations and laboratory studies. Our study bridges the gap through a comprehensive field investigation into the three-dimensional (3D) snow settling dynamics under weak atmospheric turbulence, enabled by a 3D particle tracking velocimetry (PTV) system to record > a million trajectories, coupled with a snow particle analyzer for simultaneous aerodynamic property characterization of four distinct snow types (aggregates, graupels, dendrites, needles). Our findings indicate that while the terminal velocity predicted by the aerodynamic model aligns well with PTV-measured settling velocity for graupels, significant discrepancies arise for non-spherical particles, particularly dendrites, which exhibit higher drag coefficients than predicted. Qualitative observations of 3D settling trajectories highlight pronounced meandering in aggregates and dendrites, in contrast to the subtler meandering observed in needles and graupels, attributable to their smaller frontal areas. This meandering in aggregates and dendrites occurs at lower frequencies compared to that of graupels. Further quantification of trajectory acceleration and curvature suggests that the meandering frequencies in aggregates and dendrites are smaller than that of morphology-induced vortex shedding of disks, likely due to their rotational inertia, and those of graupels align with the small-scale atmospheric turbulence. Moreover, our analysis of vertical acceleration along trajectories elucidates that the orientation changes in dendrites and aggregates enhance their settling velocity. Such insights into settling dynamics refine models of snow settling velocity under weak atmospheric turbulence, with broader implications for more accurately predicting ground snow accumulation.",
+    "comment": "32 pages, 15 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn"
+    ]
+   }
+  ]
+ },
+ "K6_abc_dataset": {
+  "query": "ti:\"ABC\" AND abs:\"CAD\" AND abs:\"dataset\"",
+  "rows": [
+   {
+    "arxiv_id": "1812.06216v2",
+    "title": "ABC: A Big CAD Model Dataset For Geometric Deep Learning",
+    "published": "2018-12-15T01:21:48Z",
+    "updated": "2019-04-30T07:18:44Z",
+    "authors": [
+     "Sebastian Koch",
+     "Albert Matveev",
+     "Zhongshi Jiang",
+     "Francis Williams",
+     "Alexey Artemov",
+     "Evgeny Burnaev",
+     "Marc Alexa",
+     "Denis Zorin",
+     "Daniele Panozzo"
+    ],
+    "abstract": "We introduce ABC-Dataset, a collection of one million Computer-Aided Design (CAD) models for research of geometric deep learning methods and applications. Each model is a collection of explicitly parametrized curves and surfaces, providing ground truth for differential quantities, patch segmentation, geometric feature detection, and shape reconstruction. Sampling the parametric descriptions of surfaces and curves allows generating data in different formats and resolutions, enabling fair comparisons for a wide range of geometric learning algorithms. As a use case for our dataset, we perform a large-scale benchmark for estimation of surface normals, comparing existing data driven methods and evaluating their performance against both the ground truth and traditional normal estimation methods.",
+    "comment": "15 pages",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.GR",
+    "categories": [
+     "cs.GR",
+     "cs.CG",
+     "cs.CV",
+     "cs.LG"
+    ]
+   }
+  ]
+ },
+ "K7_pointflow": {
+  "query": "ti:\"PointFlow\"",
+  "rows": [
+   {
+    "arxiv_id": "1906.12320v3",
+    "title": "PointFlow: 3D Point Cloud Generation with Continuous Normalizing Flows",
+    "published": "2019-06-28T17:25:54Z",
+    "updated": "2019-09-02T12:11:36Z",
+    "authors": [
+     "Guandao Yang",
+     "Xun Huang",
+     "Zekun Hao",
+     "Ming-Yu Liu",
+     "Serge Belongie",
+     "Bharath Hariharan"
+    ],
+    "abstract": "As 3D point clouds become the representation of choice for multiple vision and graphics applications, the ability to synthesize or reconstruct high-resolution, high-fidelity point clouds becomes crucial. Despite the recent success of deep learning models in discriminative tasks of point clouds, generating point clouds remains challenging. This paper proposes a principled probabilistic framework to generate 3D point clouds by modeling them as a distribution of distributions. Specifically, we learn a two-level hierarchy of distributions where the first level is the distribution of shapes and the second level is the distribution of points given a shape. This formulation allows us to both sample shapes and sample an arbitrary number of points from a shape. Our generative model, named PointFlow, learns each level of the distribution with a continuous normalizing flow. The invertibility of normalizing flows enables the computation of the likelihood during training and allows us to train our model in the variational inference framework. Empirically, we demonstrate that PointFlow achieves state-of-the-art performance in point cloud generation. We additionally show that our model can faithfully reconstruct point clouds and learn useful representations in an unsupervised manner. The code will be available at https://github.com/stevenygd/PointFlow.",
+    "comment": "Published in ICCV 2019",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2103.06564v1",
+    "title": "PointFlow: Flowing Semantics Through Points for Aerial Image Segmentation",
+    "published": "2021-03-11T09:42:32Z",
+    "updated": "2021-03-11T09:42:32Z",
+    "authors": [
+     "Xiangtai Li",
+     "Hao He",
+     "Xia Li",
+     "Duo Li",
+     "Guangliang Cheng",
+     "Jianping Shi",
+     "Lubin Weng",
+     "Yunhai Tong",
+     "Zhouchen Lin"
+    ],
+    "abstract": "Aerial Image Segmentation is a particular semantic segmentation problem and has several challenging characteristics that general semantic segmentation does not have. There are two critical issues: The one is an extremely foreground-background imbalanced distribution, and the other is multiple small objects along with the complex background. Such problems make the recent dense affinity context modeling perform poorly even compared with baselines due to over-introduced background context. To handle these problems, we propose a point-wise affinity propagation module based on the Feature Pyramid Network (FPN) framework, named PointFlow. Rather than dense affinity learning, a sparse affinity map is generated upon selected points between the adjacent features, which reduces the noise introduced by the background while keeping efficiency. In particular, we design a dual point matcher to select points from the salient area and object boundaries, respectively. Experimental results on three different aerial segmentation datasets suggest that the proposed method is more effective and efficient than state-of-the-art general semantic segmentation methods. Especially, our methods achieve the best speed and accuracy trade-off on three aerial benchmarks. Further experiments on three general semantic segmentation datasets prove the generality of our method. Code will be provided in (https: //github.com/lxtGH/PFSegNets).",
+    "comment": "accepted by CVPR2021",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2504.17784v1",
+    "title": "Gripper Keypose and Object Pointflow as Interfaces for Bimanual Robotic Manipulation",
+    "published": "2025-04-24T17:58:30Z",
+    "updated": "2025-04-24T17:58:30Z",
+    "authors": [
+     "Yuyin Yang",
+     "Zetao Cai",
+     "Yang Tian",
+     "Jia Zeng",
+     "Jiangmiao Pang"
+    ],
+    "abstract": "Bimanual manipulation is a challenging yet crucial robotic capability, demanding precise spatial localization and versatile motion trajectories, which pose significant challenges to existing approaches. Existing approaches fall into two categories: keyframe-based strategies, which predict gripper poses in keyframes and execute them via motion planners, and continuous control methods, which estimate actions sequentially at each timestep. The keyframe-based method lacks inter-frame supervision, struggling to perform consistently or execute curved motions, while the continuous method suffers from weaker spatial perception. To address these issues, this paper introduces an end-to-end framework PPI (keyPose and Pointflow Interface), which integrates the prediction of target gripper poses and object pointflow with the continuous actions estimation. These interfaces enable the model to effectively attend to the target manipulation area, while the overall framework guides diverse and collision-free trajectories. By combining interface predictions with continuous actions estimation, PPI demonstrates superior performance in diverse bimanual manipulation tasks, providing enhanced spatial localization and satisfying flexibility in handling movement restrictions. In extensive evaluations, PPI significantly outperforms prior methods in both simulated and real-world experiments, achieving state-of-the-art performance with a +16.1% improvement on the RLBench2 simulation benchmark and an average of +27.5% gain across four challenging real-world tasks. Notably, PPI exhibits strong stability, high precision, and remarkable generalization capabilities in real-world scenarios. Project page: https://yuyinyang3y.github.io/PPI/",
+    "comment": "Published at Robotics: Science and Systems (RSS) 2025",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.RO",
+    "categories": [
+     "cs.RO"
+    ]
+   }
+  ]
+ },
+ "K8_1nna": {
+  "query": "abs:\"1-nearest-neighbor\" AND abs:\"generative\" AND abs:\"3D\"",
+  "rows": [
+   {
+    "arxiv_id": "2610.22720v1",
+    "title": "HilbertGen-3D:Hilbert--Multifractal Conditioning for Topology-Aware 3D Generation",
+    "published": "2026-10-15T22:45:52Z",
+    "updated": "2026-10-15T22:45:52Z",
+    "authors": [
+     "Ziyi Zhang",
+     "Shixuan Li",
+     "Yorie Nakahira",
+     "Paul Bogdan",
+     "Guannan Qu"
+    ],
+    "abstract": "High-fidelity 3D generative modeling underpins game asset creation, medical imaging, and VR/AR environmental design, where geometric structure directly influences perception and decision-making. Diffusion models represent a powerful paradigm for point cloud generation. However, existing approaches rely heavily on local voxel or patch features and often miss global structural organization, and much less work has studied how global conditioning can be used to improve generation quality. In this paper, we introduce HilbertGen-3D, a novel topology-aware conditional diffusion framework based on Hilbert-Multifractal Conditioning (HMC). HMC computes multi-scale voxel measures, serializes them via a 3D Hilbert curve to expose structured spatial dependencies, and estimates the generalized fractal dimensions from scale-dependent partition functions. We encode these signals as global embeddings and multi-scale tokens, and inject them into a diffusion denoiser through an efficient bottleneck fusion module. Across the Chair, Airplane, and Car categories of ShapeNet, our two conditioning variants reduce the absolute deviation of 1-Nearest Neighbor Accuracy (1-NNA) from 50% by up to 8.90 percentage points and increase coverage by up to 5.88 percentage points relative to TopoDiT-3D. This shows that combining local density cues with global Hilbert-multifractal structure provides a simple and effective recipe for high-fidelity and diverse 3D generation.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2312.07231v1",
+    "title": "Fast Training of Diffusion Transformer with Extreme Masking for 3D Point Clouds Generation",
+    "published": "2023-12-12T12:50:33Z",
+    "updated": "2023-12-12T12:50:33Z",
+    "authors": [
+     "Shentong Mo",
+     "Enze Xie",
+     "Yue Wu",
+     "Junsong Chen",
+     "Matthias Nießner",
+     "Zhenguo Li"
+    ],
+    "abstract": "Diffusion Transformers have recently shown remarkable effectiveness in generating high-quality 3D point clouds. However, training voxel-based diffusion models for high-resolution 3D voxels remains prohibitively expensive due to the cubic complexity of attention operators, which arises from the additional dimension of voxels. Motivated by the inherent redundancy of 3D compared to 2D, we propose FastDiT-3D, a novel masked diffusion transformer tailored for efficient 3D point cloud generation, which greatly reduces training costs. Specifically, we draw inspiration from masked autoencoders to dynamically operate the denoising process on masked voxelized point clouds. We also propose a novel voxel-aware masking strategy to adaptively aggregate background/foreground information from voxelized point clouds. Our method achieves state-of-the-art performance with an extreme masking ratio of nearly 99%. Moreover, to improve multi-category 3D generation, we introduce Mixture-of-Expert (MoE) in 3D diffusion model. Each category can learn a distinct diffusion path with different experts, relieving gradient conflict. Experimental results on the ShapeNet dataset demonstrate that our method achieves state-of-the-art high-fidelity and diverse 3D point cloud generation performance. Our FastDiT-3D improves 1-Nearest Neighbor Accuracy and Coverage metrics when generating 128-resolution voxel point clouds, using only 6.5% of the original training cost.",
+    "comment": "Project Page: https://dit-3d.github.io/FastDiT-3D/",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.AI",
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2307.01831v1",
+    "title": "DiT-3D: Exploring Plain Diffusion Transformers for 3D Shape Generation",
+    "published": "2023-07-04T17:15:46Z",
+    "updated": "2023-07-04T17:15:46Z",
+    "authors": [
+     "Shentong Mo",
+     "Enze Xie",
+     "Ruihang Chu",
+     "Lewei Yao",
+     "Lanqing Hong",
+     "Matthias Nießner",
+     "Zhenguo Li"
+    ],
+    "abstract": "Recent Diffusion Transformers (e.g., DiT) have demonstrated their powerful effectiveness in generating high-quality 2D images. However, it is still being determined whether the Transformer architecture performs equally well in 3D shape generation, as previous 3D diffusion methods mostly adopted the U-Net architecture. To bridge this gap, we propose a novel Diffusion Transformer for 3D shape generation, namely DiT-3D, which can directly operate the denoising process on voxelized point clouds using plain Transformers. Compared to existing U-Net approaches, our DiT-3D is more scalable in model size and produces much higher quality generations. Specifically, the DiT-3D adopts the design philosophy of DiT but modifies it by incorporating 3D positional and patch embeddings to adaptively aggregate input from voxelized point clouds. To reduce the computational cost of self-attention in 3D shape generation, we incorporate 3D window attention into Transformer blocks, as the increased 3D token length resulting from the additional dimension of voxels can lead to high computation. Finally, linear and devoxelization layers are used to predict the denoised point clouds. In addition, our transformer architecture supports efficient fine-tuning from 2D to 3D, where the pre-trained DiT-2D checkpoint on ImageNet can significantly improve DiT-3D on ShapeNet. Experimental results on the ShapeNet dataset demonstrate that the proposed DiT-3D achieves state-of-the-art performance in high-fidelity and diverse 3D point cloud generation. In particular, our DiT-3D decreases the 1-Nearest Neighbor Accuracy of the state-of-the-art method by 4.59 and increases the Coverage metric by 3.51 when evaluated on Chamfer Distance.",
+    "comment": "Project Page: https://dit-3d.github.io/",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.AI",
+     "cs.LG"
+    ]
+   }
+  ]
+ },
+ "K9_voxel_iou": {
+  "query": "abs:\"intersection over union\" AND abs:\"voxel\" AND abs:\"generation\"",
+  "rows": [
+   {
+    "arxiv_id": "2412.00731v1",
+    "title": "Refine3DNet: Scaling Precision in 3D Object Reconstruction from Multi-View RGB Images using Attention",
+    "published": "2024-12-01T08:53:39Z",
+    "updated": "2024-12-01T08:53:39Z",
+    "authors": [
+     "Ajith Balakrishnan",
+     "Sreeja S",
+     "Linu Shine"
+    ],
+    "abstract": "Generating 3D models from multi-view 2D RGB images has gained significant attention, extending the capabilities of technologies like Virtual Reality, Robotic Vision, and human-machine interaction. In this paper, we introduce a hybrid strategy combining CNNs and transformers, featuring a visual auto-encoder with self-attention mechanisms and a 3D refiner network, trained using a novel Joint Train Separate Optimization (JTSO) algorithm. Encoded features from unordered inputs are transformed into an enhanced feature map by the self-attention layer, decoded into an initial 3D volume, and further refined. Our network generates 3D voxels from single or multiple 2D images from arbitrary viewpoints. Performance evaluations using the ShapeNet datasets show that our approach, combined with JTSO, outperforms state-of-the-art techniques in single and multi-view 3D reconstruction, achieving the highest mean intersection over union (IOU) scores, surpassing other models by 4.2% in single-view reconstruction.",
+    "comment": "ICVGIP-2024, 8 pages",
+    "journal_ref": "",
+    "doi": "10.1145/3702250.3702292",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2508.08117v1",
+    "title": "GRASPTrack: Geometry-Reasoned Association via Segmentation and Projection for Multi-Object Tracking",
+    "published": "2025-08-11T15:56:21Z",
+    "updated": "2025-08-11T15:56:21Z",
+    "authors": [
+     "Xudong Han",
+     "Pengcheng Fang",
+     "Yueying Tian",
+     "Jianhui Yu",
+     "Xiaohao Cai",
+     "Daniel Roggen",
+     "Philip Birch"
+    ],
+    "abstract": "Multi-object tracking (MOT) in monocular videos is fundamentally challenged by occlusions and depth ambiguity, issues that conventional tracking-by-detection (TBD) methods struggle to resolve owing to a lack of geometric awareness. To address these limitations, we introduce GRASPTrack, a novel depth-aware MOT framework that integrates monocular depth estimation and instance segmentation into a standard TBD pipeline to generate high-fidelity 3D point clouds from 2D detections, thereby enabling explicit 3D geometric reasoning. These 3D point clouds are then voxelized to enable a precise and robust Voxel-Based 3D Intersection-over-Union (IoU) for spatial association. To further enhance tracking robustness, our approach incorporates Depth-aware Adaptive Noise Compensation, which dynamically adjusts the Kalman filter process noise based on occlusion severity for more reliable state estimation. Additionally, we propose a Depth-enhanced Observation-Centric Momentum, which extends the motion direction consistency from the image plane into 3D space to improve motion-based association cues, particularly for objects with complex trajectories. Extensive experiments on the MOT17, MOT20, and DanceTrack benchmarks demonstrate that our method achieves competitive performance, significantly improving tracking robustness in complex scenes with frequent occlusions and intricate motion patterns.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.AI"
+    ]
+   },
+   {
+    "arxiv_id": "2504.15888v2",
+    "title": "MS-Occ: Multi-Stage LiDAR-Camera Fusion for 3D Semantic Occupancy Prediction",
+    "published": "2025-04-22T13:33:26Z",
+    "updated": "2025-11-14T04:07:48Z",
+    "authors": [
+     "Zhiqiang Wei",
+     "Lianqing Zheng",
+     "Jianan Liu",
+     "Tao Huang",
+     "Qing-Long Han",
+     "Wenwen Zhang",
+     "Fengdeng Zhang"
+    ],
+    "abstract": "Accurate 3D semantic occupancy perception is essential for autonomous driving in complex environments with diverse and irregular objects. While vision-centric methods suffer from geometric inaccuracies, LiDAR-based approaches often lack rich semantic information. To address these limitations, MS-Occ, a novel multi-stage LiDAR-camera fusion framework which includes middle-stage fusion and late-stage fusion, is proposed, integrating LiDAR's geometric fidelity with camera-based semantic richness via hierarchical cross-modal fusion. The framework introduces innovations at two critical stages: (1) In the middle-stage feature fusion, the Gaussian-Geo module leverages Gaussian kernel rendering on sparse LiDAR depth maps to enhance 2D image features with dense geometric priors, and the Semantic-Aware module enriches LiDAR voxels with semantic context via deformable cross-attention; (2) In the late-stage voxel fusion, the Adaptive Fusion (AF) module dynamically balances voxel features across modalities, while the High Classification Confidence Voxel Fusion (HCCVF) module resolves semantic inconsistencies using self-attention-based refinement. Experiments on two large-scale benchmarks demonstrate state-of-the-art performance. On nuScenes-OpenOccupancy, MS-Occ achieves an Intersection over Union (IoU) of 32.1% and a mean IoU (mIoU) of 25.3%, surpassing the state-of-the-art by +0.7% IoU and +2.4% mIoU. Furthermore, on the SemanticKITTI benchmark, our method achieves a new state-of-the-art mIoU of 24.08%, robustly validating its generalization capabilities.Ablation studies further confirm the effectiveness of each individual module, highlighting substantial improvements in the perception of small objects and reinforcing the practical value of MS-Occ for safety-critical autonomous driving scenarios.",
+    "comment": "8 pages, 5 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2608.09778v1",
+    "title": "RoboSeg: Online Part-Level Semantic Reconstruction for Robotic Manipulation via a Single Eye-in-Hand Camera",
+    "published": "2026-08-10T16:05:38Z",
+    "updated": "2026-08-10T16:05:38Z",
+    "authors": [
+     "Zhaochen Lan",
+     "Mengxiang Lin"
+    ],
+    "abstract": "Robotic manipulation requires perception systemsthat identify actionable parts such as handles, rims, triggers,and tool tips, not merely object categories or point clouds. This paper presents RoboSeg, a part-level semantic reconstructionsystem that links vision-language model (VLM) functional-partdiscovery, asynchronous online RGB-D semantic reconstruc-tion, and task-oriented grasp generation without requiring CAD models or pre-scanned meshes. RoboSeg queries a VLM onthe initial RGB observation to obtain compact functional part prompts, then scans with two asynchronous streams: a high-frequency geometry thread for RGB-D odometry and truncated signed distance function (TSDF) fusion, and a keyframe-triggered semantic thread for SAM3 part masks. Projectedmasks are fused by voxel-level temporal voting into a persistentpart-labeled point cloud; RoboSeg uses this map to assign AnyGrasp 6-DoF candidates to semantic parts and select grasps consistent with the task-relevant part label. RoboSeg reaches 83.4% mean part intersection-over-union (mIoU) over manually labeled objects; in a 24-trial physical pilot across fourobjects and eight tasks, the selected grasp contacts the requestedpart in all trials and achieves 21/24 combined task successes.These results characterize RoboSeg as a semantic indexing layerfor task-conditioned manipulation, with AnyGrasp retained asthe proposal generator.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.RO",
+    "categories": [
+     "cs.RO"
+    ]
+   },
+   {
+    "arxiv_id": "2511.17777v2",
+    "title": "See, Plan, Cut: MPC-Based Autonomous Volumetric Robotic Laser Surgery with OCT Guidance",
+    "published": "2025-11-21T20:48:05Z",
+    "updated": "2026-03-18T05:14:32Z",
+    "authors": [
+     "Ravi Prakash",
+     "Vincent Y. Wang",
+     "Arpit Mishra",
+     "Devi Yuliarti",
+     "Pei Zhong",
+     "Ryan P. McNabb",
+     "Patrick J. Codd",
+     "Leila J. Bridgeman"
+    ],
+    "abstract": "Robotic laser systems offer the potential for sub-millimeter, non-contact, high-precision tissue resection, yet existing platforms lack volumetric planning and intraoperative feedback. We present RATS (Robot-Assisted Tissue Surgery), an intelligent opto-mechanical, optical coherence tomography (OCT)-guided robotic platform designed for autonomous volumetric soft tissue resection in surgical applications. RATS integrates macro-scale RGB-D imaging, micro-scale OCT, and a fiber-coupled surgical laser, calibrated through a novel multistage alignment pipeline that achieves OCT-to-laser calibration accuracy of 0.161+-0.031mm on tissue phantoms and ex vivo porcine tissue. A super-Gaussian laser-tissue interaction (LTI) model characterizes ablation crater morphology with an average RMSE of 0.231+-0.121mm, outperforming Gaussian baselines. A sampling-based model predictive control (MPC) framework operates directly on OCT voxel data to generate constraint-aware resection trajectories with closed-loop feedback, achieving 0.842mm RMSE and improving intersection-over-union agreement by 64.8% compared to feedforward execution. With OCT, RATS detects subsurface structures and modifies the planner's objective to preserve them, demonstrating clinical feasibility.",
+    "comment": "9 pages, 8 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.RO",
+    "categories": [
+     "cs.RO"
+    ]
+   },
+   {
+    "arxiv_id": "1811.09800v1",
+    "title": "Bayesian QuickNAT: Model Uncertainty in Deep Whole-Brain Segmentation for Structure-wise Quality Control",
+    "published": "2018-11-24T09:41:28Z",
+    "updated": "2018-11-24T09:41:28Z",
+    "authors": [
+     "Abhijit Guha Roy",
+     "Sailesh Conjeti",
+     "Nassir Navab",
+     "Christian Wachinger"
+    ],
+    "abstract": "We introduce Bayesian QuickNAT for the automated quality control of whole-brain segmentation on MRI T1 scans. Next to the Bayesian fully convolutional neural network, we also present inherent measures of segmentation uncertainty that allow for quality control per brain structure. For estimating model uncertainty, we follow a Bayesian approach, wherein, Monte Carlo (MC) samples from the posterior distribution are generated by keeping the dropout layers active at test time. Entropy over the MC samples provides a voxel-wise model uncertainty map, whereas expectation over the MC predictions provides the final segmentation. Next to voxel-wise uncertainty, we introduce four metrics to quantify structure-wise uncertainty in segmentation for quality control. We report experiments on four out-of-sample datasets comprising of diverse age range, pathology and imaging artifacts. The proposed structure-wise uncertainty metrics are highly correlated with the Dice score estimated with manual annotation and therefore present an inherent measure of segmentation quality. In particular, the intersection over union over all the MC samples is a suitable proxy for the Dice score. In addition to quality control at scan-level, we propose to incorporate the structure-wise uncertainty as a measure of confidence to do reliable group analysis on large data repositories. We envisage that the introduced uncertainty metrics would help assess the fidelity of automated deep learning based segmentation methods for large-scale population studies, as they enable automated quality control and group analyses in processing large data repositories.",
+    "comment": "Under Review in NeuroImage",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2611.10318v1",
+    "title": "AI-Driven Repair of Missing Automotive Components",
+    "published": "2026-11-06T23:34:03Z",
+    "updated": "2026-11-06T23:34:03Z",
+    "authors": [
+     "Kazim Abbas",
+     "Zheng Liu"
+    ],
+    "abstract": "Due to supply constraints, replacing damaged automotive components can be expensive and time-consuming, while replacing the entire component can be wasteful when much of it remains usable. This paper presents a pipeline to investigate whether missing geometry can be reconstructed as a repair patch using paired observations of the intact models and synthetically damaged components. Noise-free color, depth, and silhouette images were produced using the camera viewpoints. Depth differences were then used to identify the potential missing regions, while multi-view voxel reconstruction was used to estimate the missing portion. A pretrained DINOv2 model was also added to validate missing candidates and determine whether pretrained visual features could improve reconstruction. We tested the pipeline on 20 automotive CAD models, each with a synthetically removed portion. Each model was tested under four different conditions using two reconstruction methods for a total of 160 trials. The predictions were compared with the missing geometry of the unchanged ground-truth using predefined thresholds of the voxel intersection-over-union over 0.85 and the absolute relative volume error less than 15%. Of the 160 experimental trials, 109 of them satisfied both thresholds. Geometry-only reconstruction passed 16 of 20 components with eight views but only 10 of 20 with four adjacent views. Further analysis showed that 24 out of the 37 failed reconstructions could be categorized as unsuccessful because extra material was incorrectly added to areas that should have been empty. The implementation of DINOv2 into the pipeline did not improve the overall reconstruction accuracy and made prediction generation slower. For 13 verified tests, printing only the repaired sections instead of the entire parts reduced filament use by 93.08% and printing time by 89.39% based on the median results.",
+    "comment": "6 pages, 4 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2508.12917v1",
+    "title": "CMF-IoU: Multi-Stage Cross-Modal Fusion 3D Object Detection with IoU Joint Prediction",
+    "published": "2025-08-18T13:32:07Z",
+    "updated": "2025-08-18T13:32:07Z",
+    "authors": [
+     "Zhiwei Ning",
+     "Zhaojiang Liu",
+     "Xuanang Gao",
+     "Yifan Zuo",
+     "Jie Yang",
+     "Yuming Fang",
+     "Wei Liu"
+    ],
+    "abstract": "Multi-modal methods based on camera and LiDAR sensors have garnered significant attention in the field of 3D detection. However, many prevalent works focus on single or partial stage fusion, leading to insufficient feature extraction and suboptimal performance. In this paper, we introduce a multi-stage cross-modal fusion 3D detection framework, termed CMF-IOU, to effectively address the challenge of aligning 3D spatial and 2D semantic information. Specifically, we first project the pixel information into 3D space via a depth completion network to get the pseudo points, which unifies the representation of the LiDAR and camera information. Then, a bilateral cross-view enhancement 3D backbone is designed to encode LiDAR points and pseudo points. The first sparse-to-distant (S2D) branch utilizes an encoder-decoder structure to reinforce the representation of sparse LiDAR points. The second residual view consistency (ResVC) branch is proposed to mitigate the influence of inaccurate pseudo points via both the 3D and 2D convolution processes. Subsequently, we introduce an iterative voxel-point aware fine grained pooling module, which captures the spatial information from LiDAR points and textural information from pseudo points in the proposal refinement stage. To achieve more precise refinement during iteration, an intersection over union (IoU) joint prediction branch integrated with a novel proposals generation technique is designed to preserve the bounding boxes with both high IoU and classification scores. Extensive experiments show the superior performance of our method on the KITTI, nuScenes and Waymo datasets.",
+    "comment": "The Paper is Accepted by TCSVT",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2011.09141v3",
+    "title": "Semantic Scene Completion using Local Deep Implicit Functions on LiDAR Data",
+    "published": "2020-11-18T07:39:13Z",
+    "updated": "2021-04-12T20:40:12Z",
+    "authors": [
+     "Christoph B. Rist",
+     "David Emmerichs",
+     "Markus Enzweiler",
+     "Dariu M. Gavrila"
+    ],
+    "abstract": "Semantic scene completion is the task of jointly estimating 3D geometry and semantics of objects and surfaces within a given extent. This is a particularly challenging task on real-world data that is sparse and occluded. We propose a scene segmentation network based on local Deep Implicit Functions as a novel learning-based method for scene completion. Unlike previous work on scene completion, our method produces a continuous scene representation that is not based on voxelization. We encode raw point clouds into a latent space locally and at multiple spatial resolutions. A global scene completion function is subsequently assembled from the localized function patches. We show that this continuous representation is suitable to encode geometric and semantic properties of extensive outdoor scenes without the need for spatial discretization (thus avoiding the trade-off between level of scene detail and the scene extent that can be covered). We train and evaluate our method on semantically annotated LiDAR scans from the Semantic KITTI dataset. Our experiments verify that our method generates a powerful representation that can be decoded into a dense 3D description of a given scene. The performance of our method surpasses the state of the art on the Semantic KITTI Scene Completion Benchmark in terms of geometric completion intersection-over-union (IoU).",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "1802.10271v1",
+    "title": "Multimodal Sensor-Based Semantic 3D Mapping for a Large-Scale Environment",
+    "published": "2018-02-28T06:02:55Z",
+    "updated": "2018-02-28T06:02:55Z",
+    "authors": [
+     "Jongmin Jeong",
+     "Tae Sung Yoon",
+     "Jin Bae Park"
+    ],
+    "abstract": "Semantic 3D mapping is one of the most important fields in robotics, and has been used in many applications, such as robot navigation, surveillance, and virtual reality. In general, semantic 3D mapping is mainly composed of 3D reconstruction and semantic segmentation. As these technologies evolve, there has been great progress in semantic 3D mapping in recent years. Furthermore, the number of robotic applications requiring semantic information in 3D mapping to perform high-level tasks has increased, and many studies on semantic 3D mapping have been published. Existing methods use a camera for both 3D reconstruction and semantic segmentation. However, this is not suitable for large-scale environments and has the disadvantage of high computational complexity. To address this problem, we propose a multimodal sensor-based semantic 3D mapping system using a 3D Lidar combined with a camera. In this study, we build a 3D map by estimating odometry based on a global positioning system (GPS) and an inertial measurement unit (IMU), and use the latest 2D convolutional neural network (CNN) for semantic segmentation. To build a semantic 3D map, we integrate the 3D map with semantic information by using coordinate transformation and Bayes' update scheme. In order to improve the semantic 3D map, we propose a 3D refinement process to correct wrongly segmented voxels and remove traces of moving vehicles in the 3D map. Through experiments on challenging sequences, we demonstrate that our method outperforms state-of-the-art methods in terms of accuracy and intersection over union (IoU). Thus, our method can be used for various applications that require semantic information in 3D map.",
+    "comment": "10 pages, 9 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.RO",
+    "categories": [
+     "cs.RO"
+    ]
+   }
+  ]
+ },
+ "K10_d3q27_lbm": {
+  "query": "all:\"D3Q27\" AND all:\"lattice Boltzmann\"",
+  "rows": [
+   {
+    "arxiv_id": "1401.0399v1",
+    "title": "On rotational invariance of lattice Boltzmann schemes",
+    "published": "2014-01-02T09:38:02Z",
+    "updated": "2014-01-02T09:38:02Z",
+    "authors": [
+     "Adeline Augier",
+     "François Dubois",
+     "Benjamin Graille",
+     "Pierre Lallemand"
+    ],
+    "abstract": "We propose the derivation of acoustic-type isotropic partial differential equations that are equivalent to linear lattice Boltzmann schemes with a density scalar field and a momentum vector field as conserved moments. The corresponding linear equivalent partial differential equations are generated with a new \"Berliner version\" of the Taylor expansion method. The details of the implementation are presented. These ideas are applied for the D2Q9, D2Q13, D3Q19 and D3Q27 lattice Boltzmann schemes. Some limitations associated with necessary stability conditions are also presented.",
+    "comment": "24 pages",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "math.NA",
+    "categories": [
+     "math.NA",
+     "nlin.CG"
+    ]
+   },
+   {
+    "arxiv_id": "2610.36971v1",
+    "title": "Local Metrics for Exact Streaming on Curvilinear Lattices: A Curvilinear D3Q27 Cumulant Lattice-Boltzmann Method",
+    "published": "2026-10-27T10:26:45Z",
+    "updated": "2026-10-27T10:26:45Z",
+    "authors": [
+     "Maher Sawaf",
+     "Jonas Latt",
+     "Nikolaus A. Adams",
+     "Mostafa S. Shadloo"
+    ],
+    "abstract": "A three-dimensional curvilinear lattice-Boltzmann method is introduced for simulations on smoothly deformed grids while retaining exact one-to-one streaming on a uniform computational lattice. The coordinate transformation is represented locally through a metric-Gaussian equilibrium and a Christoffel-connection source in moment space. A dynamically reconstructed homogeneous-state perturbation streaming procedure preserves homogeneous physical states on warped meshes without interpolation in the advection step. The method is implemented on a D3Q27 lattice with a cumulant collision operator, while the geometric construction remains compatible with other local collision models. The formulation is assessed using two sets of tests. First, static non-orthogonal warped-cube cases validate the bulk curvilinear solver through a convected helical shear wave, the Taylor--Green vortex, and Arnold--Beltrami--Childress flow. These tests verify viscous decay, clean freestream preservation, vortex-breakdown dynamics, and the nonlinear inertial--pressure balance induced by geometric acceleration. Second, wall-bounded and moving-boundary demonstrations assess the boundary-compatible extension through warped plane Poiseuille flow, arbitrary Lagrangian--Eulerian (ALE) peristaltic pumping, and a two-way fluid--structure interaction (FSI) case with added-mass frequency shift. The results show that the proposed curvilinear LBM avoids interpolation-based transport, reduces geometry-locked numerical modes, preserves global mass and momentum to round-off accuracy in the tested warped periodic cases, and extends to wall-bounded ALE/FSI configurations with conservative treatment of mass and physically consistent momentum exchange.",
+    "comment": "65 pages, 18 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn",
+     "physics.comp-ph"
+    ]
+   },
+   {
+    "arxiv_id": "1705.03141v2",
+    "title": "Lattice Boltzmann modeling and simulation of liquid jet breakup",
+    "published": "2017-05-09T01:40:35Z",
+    "updated": "2017-06-28T15:46:48Z",
+    "authors": [
+     "Shimpei Saito",
+     "Yutaka Abe",
+     "Kazuya Koyama"
+    ],
+    "abstract": "A three-dimensional color-fluid lattice Boltzmann model for immiscible two-phase flows is developed in the framework of a three-dimensional 27-velocity (D3Q27) lattice. The collision operator comprises the D3Q27 versions of three sub-operators: a multiple-relaxation-time (MRT) collision operator, a generalized Liu--Valocchi--Kang perturbation operator, and a Latva-Kokko--Rothman recoloring operator. A D3Q27 version of an enhanced equilibrium distribution function is also incorporated into this model to improve the Galilean invariance. Three types of numerical tests, namely, a static droplet, an oscillating droplet, and the Rayleigh--Taylor instability, show a good agreement with analytical solutions and numerical simulations. Following these numerical tests, this model is applied to liquid-jet-breakup simulations. The simulation conditions are matched to the conditions of the previous experiments. In this case, numerical stability is maintained throughout the simulation, although the kinematic viscosity for the continuous phase is set as low as $1.8\\times10^{-4}$, in which case the corresponding Reynolds number is $3.4\\times10^{3}$; the developed lattice Boltzmann model based on the D3Q27 lattice enables us to perform the simulation with parameters directly matched to the experiments. The jet's liquid column transitions from an asymmetrical to an axisymmetrical shape, and entrainment occurs from the side of the jet. The measured time history of the jet's leading-edge position shows a good agreement with the experiments. Finally, the reproducibility of the regime map for liquid-liquid systems is assessed. The present lattice Boltzmann simulations well reproduce the characteristics of predicted regimes, including varicose breakup, sinuous breakup, and atomization.",
+    "comment": "20 pages, 17 figures",
+    "journal_ref": "Phys. Rev. E 96, 013317 (2017)",
+    "doi": "10.1103/PhysRevE.96.013317",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn"
+    ]
+   },
+   {
+    "arxiv_id": "1001.5331v3",
+    "title": "Quartic Parameters for Acoustic Applications of Lattice Boltzmann Scheme",
+    "published": "2010-01-29T06:30:29Z",
+    "updated": "2011-06-12T07:37:08Z",
+    "authors": [
+     "François Dubois",
+     "Pierre Lallemand"
+    ],
+    "abstract": "Using the Taylor expansion method, we show that it is possible to improve the lattice Boltzmann method for acoustic applications. We derive a formal expansion of the eigenvalues of the discrete approximation and fit the parameters of the scheme to enforce fourth order accuracy. The corresponding discrete equations are solved with the help of symbolic manipulation. The solutions are explicited in the case of D3Q27 lattice Boltzmann scheme. Various numerical tests support the coherence of this approach.",
+    "comment": "23 pages",
+    "journal_ref": "Computers and Mathematics with Applications 61 (2011) 3404-3416",
+    "doi": "10.1016/j.camwa.2011.01.011",
+    "primary": "math.NA",
+    "categories": [
+     "math.NA"
+    ]
+   },
+   {
+    "arxiv_id": "2601.03806v1",
+    "title": "Ghost-Mode Filtered Fluctuating Lattice Boltzmann Method",
+    "published": "2026-01-07T11:08:00Z",
+    "updated": "2026-01-07T11:08:00Z",
+    "authors": [
+     "Marco Lauricella",
+     "Andrea Montessori",
+     "Adriano Tiribocchi",
+     "Sauro Succi"
+    ],
+    "abstract": "Fluctuating lattice Boltzmann solvers are widely employed to model mesoscopic fluid behavior in soft-matter systems, including colloidal suspensions and dilute polymer solutions. Despite their utility, these methods can lose accuracy and stability when non-hydrodynamic modes interfere with the dynamics, especially in single--relaxation-time schemes. Here, we introduce a ghost-mode filtered fluctuating lattice Boltzmann method (GMF-FLBM) for the D3Q27 lattice, obtained by selectively eliminating the propagation of the ghost deterministic content while preserving the necessary stochastic forcing. We show, over a broad range of relaxation times, that GMF-FLBM recovers the amplitudes of equilibrium fluctuations with a comparable accuracy as a fully regularized high-order formulation, while requiring only minor adjustments to the conventional BGK collision framework.",
+    "comment": "9 pages,3 figures, 2 tables",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cond-mat.soft",
+    "categories": [
+     "cond-mat.soft",
+     "physics.flu-dyn"
+    ]
+   },
+   {
+    "arxiv_id": "1803.04937v2",
+    "title": "An improved lattice Boltzmann D3Q19 method based on an alternative equilibrium discretization",
+    "published": "2018-03-13T17:10:31Z",
+    "updated": "2018-08-28T08:37:36Z",
+    "authors": [
+     "Martin Bauer",
+     "Ulrich Rüde"
+    ],
+    "abstract": "Lattice Boltzmann simulations of three-dimensional, isothermal hydrodynamics often use either the D3Q19 or the D3Q27 velocity sets. While both models correctly approximate Navier-Stokes in the continuum limit, the D3Q19 model is computationally less expensive but has some known deficiencies regarding Galilean invariance, especially for high Reynolds number flows. In this work we present a novel methodology to construct lattice Boltzmann equilibria for hydrodynamics directly from the continuous Maxwellian equilibrium. While our new approach reproduces the well known LBM equilibrium for D2Q9 and D3Q27 lattice models, it yields a different equilibrium formulation for the D3Q19 stencil. This newly proposed formulation is shown to be more accurate than the widely used second order equilibrium, while having the same computation costs. We present a steady state Chapman-Enskog analysis of the standard and the improved D3Q19 model and conduct numerical experiments that demonstrate the superior accuracy of our newly developed D3Q19 equilibrium.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "physics.comp-ph",
+    "categories": [
+     "physics.comp-ph",
+     "physics.app-ph"
+    ]
+   },
+   {
+    "arxiv_id": "2507.08820v2",
+    "title": "Regularized Fluctuating Lattice Boltzmann Model",
+    "published": "2025-06-29T21:50:03Z",
+    "updated": "2025-11-13T17:21:11Z",
+    "authors": [
+     "Marco Lauricella",
+     "Andrea Montessori",
+     "Adriano Tiribocchi",
+     "Sauro Succi"
+    ],
+    "abstract": "We introduce a regularized fluctuating lattice Boltzmann model (Reg-FLBM) for the D3Q27 lattice, which incorporates thermal fluctuations through Hermite-based projections to ensure compliance with the fluctuation-dissipation theorem. By leveraging the recursive regularization framework, the model achieves thermodynamic consistency for both hydrodynamic and ghost modes. Compared to the conventional single-relaxation-time BGK-FLBM, the Reg-FLBM provides improved stability and a more accurate description of thermal fluctuations. The implementation is optimized for large-scale parallel simulations on GPU-accelerated architectures, enabling systematic investigation of fluctuation-driven phenomena in mesoscale and nanoscale fluid systems.",
+    "comment": "12 pages, 3 figures",
+    "journal_ref": "J. Chem. Phys. 163, 164102 (2025)",
+    "doi": "10.1063/5.0288232",
+    "primary": "physics.comp-ph",
+    "categories": [
+     "physics.comp-ph",
+     "cond-mat.stat-mech"
+    ]
+   },
+   {
+    "arxiv_id": "1206.0389v1",
+    "title": "Turbulent jet computations based on MRT and Cascaded Lattice Boltzmann models",
+    "published": "2012-06-02T16:16:07Z",
+    "updated": "2012-06-02T16:16:07Z",
+    "authors": [
+     "S. Geller",
+     "S. Uphoff",
+     "M. Krafczyk"
+    ],
+    "abstract": "In this contribution a numerical study of a turbulent jet flow is presented. The simulation results of two different variants of the Lattice Boltzmann method (LBM) are compared. The first is the well-established D3Q19 MRT model extended by a Smagorinsky Large Eddy Simulation (LES) model. The second is the D3Q27 Factorized Cascaded Lattice Boltzmann (FCLB) model without any additional explicit turbulence model. For this model no studies of turbulent flow with high resolution on nonuniform grids existed so far. The underlying computational procedure uses a time nested refinement technique and a grid with more than a billion DOF. The simulations were conducted with the parallel multi physics solver VIRTUALFLUIDS. It is shown that both models are feasible for the present flow case, but the FCLB outperforms the traditional approach in some aspects.",
+    "comment": "18 pages, 13 figures, 2 tables",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn"
+    ]
+   },
+   {
+    "arxiv_id": "2010.01628v2",
+    "title": "Multiphysics flow simulations using D3Q19 lattice Boltzmann methods based on central moments",
+    "published": "2020-10-04T16:58:55Z",
+    "updated": "2020-10-12T22:30:44Z",
+    "authors": [
+     "Alessandro De Rosis",
+     "Christophe Coreixas"
+    ],
+    "abstract": "In a recent work [A. De Rosis, R. Huang, and C. Coreixas, \"Universal formulation of central-moments-based lattice Boltzmann method with external forcing for the simulation of multiphysics phenomena\", Phys. Fluids 31, 117102 (2019)], a multiple-relaxation-time lattice Boltzmann method (LBM) has been proposed by means of the D3Q27 discretization, where the collision stage is performed in the space of central moments (CMs). These quantities relax towards an elegant Galilean invariant equilibrium, and can also include the effect of external accelerations. Here, we investigate the possibility to adopt a coarser lattice composed of 19 discrete velocities only. The consequences of such a choice are evaluated in terms of accuracy and stability through multiphysics benchmark problems based on single-, multi-phase and magnetohydrodynamics flow simulations. In the end, it is shown that the reduction from 27 to 19 discrete velocities have only little impact on the accuracy and stability of the CM-LBM for moderate Reynolds number flows in the weakly compressible regime.",
+    "comment": "Submitted to Physics of Fluid",
+    "journal_ref": "Phys. Fluids, 2020, 32, 117101",
+    "doi": "10.1063/5.0026316",
+    "primary": "physics.comp-ph",
+    "categories": [
+     "physics.comp-ph"
+    ]
+   },
+   {
+    "arxiv_id": "2101.03982v2",
+    "title": "Cubature rules for weakly and fully compressible off-lattice Boltzmann methods",
+    "published": "2021-01-11T15:42:18Z",
+    "updated": "2021-06-29T10:13:19Z",
+    "authors": [
+     "Dominik Wilde",
+     "Andreas Krämer",
+     "Mario Bedrunka",
+     "Dirk Reith",
+     "Holger Foysi"
+    ],
+    "abstract": "Off-lattice Boltzmann methods increase the flexibility and applicability of lattice Boltzmann methods by decoupling the discretizations of time, space, and particle velocities. However, the velocity sets that are mostly used in off-lattice Boltzmann simulations were originally tailored to on-lattice Boltzmann methods. In this contribution, we show how the accuracy and efficiency of weakly and fully compressible semi-Lagrangian off-lattice Boltzmann simulations is increased by velocity sets derived from cubature rules, i.e. multivariate quadratures, which have not been produced by the Gauss-product rule. In particular, simulations of 2D shock-vortex interactions indicate that the cubature-derived degree-nine D2Q19 velocity set is capable to replace the Gauss-product rule-derived D2Q25. Likewise, the degree-five velocity sets D3Q13 and D3Q21, as well as a degree-seven D3V27 velocity set were successfully tested for 3D Taylor-Green vortex flows to challenge and surpass the quality of the customary D3Q27 velocity set. In compressible 3D Taylor-Green vortex flows with Mach numbers Ma={0.5;1.0;1.5;2.0} on-lattice simulations with velocity sets D3Q103 and D3V107 showed only limited stability, while the off-lattice degree-nine D3Q45 velocity set accurately reproduced the kinetic energy provided by literature.",
+    "comment": "",
+    "journal_ref": "Journal of Computational Science, Volume 51, April 2021, 101355",
+    "doi": "10.1016/j.jocs.2021.101355",
+    "primary": "physics.comp-ph",
+    "categories": [
+     "physics.comp-ph",
+     "physics.flu-dyn"
+    ]
+   },
+   {
+    "arxiv_id": "2602.16486v1",
+    "title": "A fluctuating lattice Boltzmann formulation based on orthogonal central moments",
+    "published": "2026-02-18T14:21:48Z",
+    "updated": "2026-02-18T14:21:48Z",
+    "authors": [
+     "Alessandro De Rosis",
+     "Yang Zhou"
+    ],
+    "abstract": "Thermal fluctuations play a central role in fluid dynamics at mesoscopic scales and must be incorporated into numerical schemes in a manner consistent with statistical mechanics. In this work, we develop a fluctuating lattice Boltzmann formulation based on an orthogonal central-moments-based representation. Stochastic forcing is introduced directly in the space of central moments (CMs) and consistently paired with mode-dependent relaxation, yielding a discrete kinetic model that satisfies the fluctuation-dissipation theorem exactly at the lattice level. Owing to the orthogonality of the basis, the equilibrium covariance matrix of the central moments is diagonal, and each non-conserved mode can be interpreted as an independent discrete Ornstein-Uhlenbeck process with variance fixed by equilibrium thermodynamics. The resulting formulation guarantees exact equipartition of kinetic energy at equilibrium, preserves Galilean invariance, and retains the enhanced numerical stability characteristic of CMs-based collision operators. Explicit fluctuating schemes are constructed for the D2Q9 and D3Q27 lattices. The extension to reduced-velocity discretisation is discussed too. A comprehensive set of numerical tests verifies correct thermalisation, isotropy of equilibrium statistics, and the expected scaling of velocity fluctuations with thermal energy, density, and relaxation time. In contrast to fluctuating BGK formulations, the present method remains stable and well posed in the over-relaxation regime, including in the immediate vicinity of the stability limit. These results demonstrate that CMs-based lattice Boltzmann methods provide a natural and robust framework for fluctuating hydrodynamics, in which dissipation, noise, and kinetic mode structure are consistently aligned at the discrete level.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn",
+     "physics.comp-ph"
+    ]
+   },
+   {
+    "arxiv_id": "2609.33328v1",
+    "title": "When does the moment basis matter in lattice Boltzmann methods?",
+    "published": "2026-09-27T07:59:28Z",
+    "updated": "2026-09-27T07:59:28Z",
+    "authors": [
+     "Alessandro De Rosis"
+    ],
+    "abstract": "Whether orthogonalising the moment basis changes a central-moment lattice Boltzmann scheme is decided by the geometry of the velocity set. The basis enters the collision only through the conjugate $\\mathit{T}^{-1} Λ\\mathit{T}$, so two bases related by a constant matrix $\\mathit{A}$ define exactly the same scheme if and only if $[Λ,\\mathit{A}]_{ij}=\\mathit{A}_{ij}(λ_i-λ_j)$ vanishes, and on physical states only its columns for the non-conserved moments matter. We prove that on lattices with velocities in $\\{0,\\pm1\\}^d$ and symmetric weights orthogonalisation reaches the shear moments only through the face and body diagonals: whatever the orthogonalisation, the shear rate is free on D2Q9 and D3Q15, whereas on D3Q19 and D3Q27 the scheme changes whenever the fourth-order moments do not relax at the shear rate. On rectangular lattices, where the symmetry is broken, an independent bulk rate yields an orthogonal counterpart that does not share the transport coefficients of the published scheme, which is itself orthogonal in the inner product of the rest equilibrium up to the one relaxation entry that consistency requires. Where the formulations differ but share their hydrodynamics, a basis orthogonal in the inner product of the rest equilibrium, which guarantees linear stability at rest, was never less robust in the least stable flow direction by more than a few per cent, often much more robust, and the more accurate against a Taylor-Green DNS. Computed through the non-orthogonal transforms with a conjugated relaxation matrix, it costs at most $2\\%$ more on D3Q27.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "physics.comp-ph",
+    "categories": [
+     "physics.comp-ph",
+     "physics.flu-dyn"
+    ]
+   },
+   {
+    "arxiv_id": "2107.14774v2",
+    "title": "Three-Dimensional Central Moment Lattice Boltzmann Method on a Cuboid Lattice for Anisotropic and Inhomogeneous Flows",
+    "published": "2021-07-27T20:46:10Z",
+    "updated": "2021-08-29T19:20:34Z",
+    "authors": [
+     "Eman Yahia",
+     "William Schupbach",
+     "Kannan Premnath"
+    ],
+    "abstract": "We present a new 3D lattice Boltzmann (LB) algorithm based on central moments for the D3Q27 lattice using a cuboid grid, which is parameterized by two grid aspect ratios that are related to the ratios of the particle speeds with respect to that along a reference coordinate direction. The use of the cuboid lattice grid enables the method to compute flows having different characteristic length scales in different directions more efficiently. It is constructed to simulate the Navier-Stokes equations consistently via introducing counteracting corrections to the second order moment equilibria obtained via a Chapman-Enskog analysis that eliminate the errors associated with the grid anisotropy and the non-Galilean invariant terms. The implementation is shown to be compact and modular, with an interpretation based on special matrices, admitting ready extension of the standard algorithm for the cubic lattice to the cuboid lattice via appropriate scaling of moments based on grid aspect ratios before and after collision step and equilibria corrections. The resulting formulation is general in that the same grid corrections developed for the D3Q27 lattice for recovering the correct viscous stress tensor is applicable for other lattice subsets, and a variety of collision models, including those based on the relaxation of raw moments, central moments and cumulants, as well as their special case involving the distribution functions. The cuboid central moment LBM is validated against a variety of benchmark flows, and when used in lieu of the corresponding raw moment formulation for simulating shear flows, we show that it results in significant improvements in numerical stability. Finally, we demonstrate that our cuboid LB approach is efficient in simulating anisotropic shear flow problems with significant savings in computational cost and memory storage when compared to that based on the cubic lattice.",
+    "comment": "60 pages, 14 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CE",
+    "categories": [
+     "cs.CE",
+     "nlin.CG",
+     "physics.comp-ph",
+     "physics.flu-dyn"
+    ]
+   },
+   {
+    "arxiv_id": "2504.03819v1",
+    "title": "A thermodynamically consistent free-energy lattice Boltzmann model: Incorporating generalized equilibria derived from the color-gradient approach",
+    "published": "2025-04-04T16:16:43Z",
+    "updated": "2025-04-04T16:16:43Z",
+    "authors": [
+     "Shimpei Saito",
+     "Soumei Baba",
+     "Naoki Takada"
+    ],
+    "abstract": "We extend the chemical-potential-based free-energy lattice Boltzmann (LB) model of Li et al. [Phys. Rev. E 103, 013304 (2021)] by integrating generalized equilibria, originally formulated for the color-gradient LB model using sixth-order Hermite polynomials [Saito et al., Phys Rev E 108, 065305 (2023)], into a thermodynamically consistent framework. Our model is formulated on a three-dimensional D3Q27 lattice with a central-moment collision scheme, simplifying implementation and improving Galilean invariance. Numerical tests, including flat-interface equilibrium, stationary and moving droplets in free space, and wetting on solid surfaces, confirm the model's capability to accurately simulate multiphase phenomena while maintaining strict thermodynamic consistency.",
+    "comment": "10 pages, 7 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cond-mat.stat-mech",
+    "categories": [
+     "cond-mat.stat-mech",
+     "physics.flu-dyn"
+    ]
+   },
+   {
+    "arxiv_id": "1202.6081v1",
+    "title": "On the Three-dimensional Central Moment Lattice Boltzmann Method",
+    "published": "2012-02-27T22:01:32Z",
+    "updated": "2012-02-27T22:01:32Z",
+    "authors": [
+     "Kannan N. Premnath",
+     "Sanjoy Banerjee"
+    ],
+    "abstract": "A three-dimensional (3D) lattice Boltzmann method based on central moments is derived. Two main elements are the local attractors in the collision term and the source terms representing the effect of external and/or self-consistent internal forces. For suitable choices of the orthogonal moment basis for the three-dimensional, twenty seven velocity (D3Q27), and, its subset, fifteen velocity (D3Q15) lattice models, attractors are expressed in terms of factorization of lower order moments as suggested in an earlier work; the corresponding source terms are specified to correctly influence lower order hydrodynamic fields, while avoiding aliasing effects for higher order moments. These are achieved by successively matching the corresponding continuous and discrete central moments at various orders, with the final expressions written in terms of raw moments via a transformation based on the binomial theorem. Furthermore, to alleviate the discrete effects with the source terms, they are treated to be temporally semi-implicit and second-order, with the implicitness subsequently removed by means of a transformation. As a result, the approach is frame-invariant by construction and its emergent dynamics describing fully 3D fluid motion in the presence of force fields is Galilean invariant. Numerical experiments for a set of benchmark problems demonstrate its accuracy.",
+    "comment": "55 pages, 8 figures",
+    "journal_ref": "Journal of Statistical Physics, Vol. 143, No. 4, Pages 747-794 (2011)",
+    "doi": "10.1007/s10955-011-0208-9",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn",
+     "nlin.CG"
+    ]
+   },
+   {
+    "arxiv_id": "2602.14667v3",
+    "title": "Recursive regularisation in lattice Boltzmann magnetohydrodynamics",
+    "published": "2026-02-16T11:46:20Z",
+    "updated": "2026-11-15T19:49:18Z",
+    "authors": [
+     "Alessandro De Rosis"
+    ],
+    "abstract": "Recursive regularisation (RR) improves the stability of lattice Boltzmann schemes, but its structure and limitations in magnetohydrodynamics (MHD) remain insufficiently understood. This work connects RR to central-Hermite-moment (CHM) collisions on D2Q9 and D3Q27 through a closed-form reconstruction valid for arbitrary second-order relaxation rates. The central moments of the Maxwell stress coincide, up to sign, with the recursion coefficients, providing a systematic basis for MHD collision operators. Common two-dimensional raw- and central-moment schemes thus correspond to regularisation with a unit bulk relaxation rate. In three dimensions, a CHM implementation reproduces RR to round-off, while a monomial central-moment collision differs at fourth order and produces a four- to twelve-fold larger kinetic-energy error in the tested flow. Chapman--Enskog analysis shows that, with a magnetic field, the hydrodynamic recursion reconstructs the third-order non-equilibrium with a relative error of $78$--$96\\%$ ($4\\%$ without a field). A local correction largely removes it, yet changes the solutions by less than their discretisation error, consistent with its Burnett-order character. Three-dimensional vortex simulations show approximately second-order convergence at $\\mathrm{Re}=100$ and agree with pseudo-spectral solutions through the peak current at $\\mathrm{Re}=1000$ and, with a unit bulk rate, at $\\mathrm{Re}=3000$. There, single-rate RR develops a compressive instability whose onset depends on the grid, lattice Mach number and initial magnetic configuration. For the standard initial field, a unit bulk rate suppresses it at $\\mathrm{Ma}=0.034$ for $N\\ge128$. This improvement does not extend to BGK collisions or prevent failure at $\\mathrm{Re}=10,000$. These results show that robust three-dimensional MHD simulations require regularisation and bulk dissipation to be considered together.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn",
+     "physics.comp-ph"
+    ]
+   },
+   {
+    "arxiv_id": "1905.10182v4",
+    "title": "Three-dimensional central-moments-based lattice Boltzmann method with external forcing: A consistent, concise and universal formulation",
+    "published": "2019-05-24T12:26:42Z",
+    "updated": "2020-05-05T14:50:55Z",
+    "authors": [
+     "Alessandro De Rosis",
+     "Rongzong Huang",
+     "Christophe Coreixas"
+    ],
+    "abstract": "The cascaded or central-moments-based lattice Boltzmann method (CM-LBM) is a robust alternative to the more conventional BGK-LBM for the simulation of high-Reynolds number flows. Unfortunately, its original formulation makes its extension to a broader range of physics quite difficult. To tackle this issue, a recent work [A. De Rosis, Phys. Rev. E 95, 013310 (2017)] proposed a more generic way to derive concise and efficient three-dimensional CM-LBMs. Knowing the original model also relies on central moments that are derived in an adhoc manner, i.e., by mimicking those of the Maxwell-Boltzmann distribution to ensure their Galilean invariance a posteriori, a very recent effort [A. De Rosis and K. H. Luo, Phys. Rev. E 99, 013301 (2019)] was proposed to further generalize their derivation. The latter has shown that one could derive Galilean invariant CMs in a systematic and a priori manner by taking into account high-order Hermite polynomials in the derivation of the discrete equilibrium state. Combining these two approaches, a compact and mathematically sound formulation of the CM-LBM with external forcing is proposed. More specifically, the proposed formalism fully takes advantage of the D3Q27 discretization by relying on the corresponding set of 27 Hermite polynomials (up to the sixth order) for the derivation of both the discrete equilibrium state and the forcing term. The present methodology is more consistent than previous approaches, as it properly explains how to derive Galilean invariant CMs of the forcing term in an a priori manner. Furthermore, while keeping the numerical properties of the original CM-LBM, the present work leads to a compact and simple algorithm, representing a universal methodology based on CMs and external forcing within the lattice Boltzmann framework.",
+    "comment": "Published in Phys. Fluids as Editor's Pick",
+    "journal_ref": "Phys. Fluids, 2019, 31, 117102",
+    "doi": "10.1063/1.5124719",
+    "primary": "physics.comp-ph",
+    "categories": [
+     "physics.comp-ph",
+     "physics.flu-dyn"
+    ]
+   },
+   {
+    "arxiv_id": "1904.12948v4",
+    "title": "Comprehensive comparison of collision models in the lattice Boltzmann framework: Theoretical investigations",
+    "published": "2019-04-29T21:12:38Z",
+    "updated": "2019-05-30T12:22:37Z",
+    "authors": [
+     "C. Coreixas",
+     "B. Chopard",
+     "J. Latt"
+    ],
+    "abstract": "Over the last decades, several types of collision models have been proposed to extend the validity domain of the lattice Boltzmann method (LBM), each of them being introduced in its own formalism. The present article proposes a formalism that describes all these methods within a common mathematical framework, and in this way allows us to draw direct links between them. Here, the focus is put on single and multirelaxation time collision models in either their raw moment, central moment, cumulant or regularized form. In parallel with that, several bases (non orthogonal, orthogonal, Hermite) are considered for the polynomial expansion of populations. General relationships between moments are first derived to understand how moment spaces are related to each other. In addition, a review of collision models further sheds light on collision models that can be rewritten in a linear matrix form. More quantitative mathematical studies are then carried out by comparing explicit expressions for the post collision populations. Thanks to this, it is possible to deduce the impact of both the polynomial basis (raw, Hermite, central, central Hermite, cumulant) and the inclusion of regularization steps on isothermal LBMs. Extensive results are provided for the D1Q3, D2Q9, and D3Q27 lattices, the latter being further extended to the D3Q19 velocity discretization. Links with the most common two and multirelaxation time collision models are also provided for the sake of completeness. The present work ends by emphasizing the importance of an accurate representation of the equilibrium state, independently of the choice of moment space. As an addition to the theoretical purpose of the present article, general instructions are provided to help the reader with the implementation of the most complicated collision models.",
+    "comment": "Last submitted version to PRE",
+    "journal_ref": "Phys. Rev. E 100, 033305 (2019)",
+    "doi": "10.1103/PhysRevE.100.033305",
+    "primary": "physics.comp-ph",
+    "categories": [
+     "physics.comp-ph"
+    ]
+   },
+   {
+    "arxiv_id": "2410.09739v1",
+    "title": "Fokker-Planck Central Moment Lattice Boltzmann Method for Effective Simulations of Fluid Dynamics",
+    "published": "2024-10-13T06:18:06Z",
+    "updated": "2024-10-13T06:18:06Z",
+    "authors": [
+     "William Schupbach",
+     "Kannan Premnath"
+    ],
+    "abstract": "We present a new formulation of the central moment lattice Boltzmann (LB) method based on a continuous Fokker-Planck (FP) kinetic model, originally proposed for stochastic diffusive-drift processes (e.g., Brownian dynamics), by adapting it as a collision model for the continuous Boltzmann equation (CBE) for fluid dynamics. The FP collision model has several desirable properties, including its ability to preserve the quadratic nonlinearity of the CBE, unlike that based on the common Bhatnagar-Gross-Krook model. Rather than using an equivalent Langevin equation as a proxy, we construct our approach by directly matching the changes in different discrete central moments independently supported by the lattice under collision to those given by the CBE under the FP-guided collision model. This can be interpreted as a new path for the collision process in terms of the relaxation of the various central moments to 'equilibria', which we term as the Markovian central moment attractors that depend on a diffusion coefficient tensor. The construction of the method using central moments rather than via distribution functions facilitates its numerical implementation and analysis. We show its consistency to the Navier-Stokes equations via a Chapman-Enskog analysis and elucidate the choice of the diffusion coefficient based on the second order moments in accurately representing flows at relatively low viscosities. We will demonstrate the accuracy and robustness of our new central moment FP-LB formulation, termed as the FPC-LBM, using the D3Q27 lattice for simulations of a variety of flows, including wall-bounded turbulent flows. We show that the FPC-LBM is more stable than other existing LB schemes based on central moments, while avoiding numerical hyperviscosity effects in flow simulations at relatively very low physical fluid viscosities through a refinement to a model founded on kinetic theory.",
+    "comment": "73 pages, 17 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn",
+     "cs.CE",
+     "physics.comp-ph"
+    ]
+   },
+   {
+    "arxiv_id": "2605.14505v1",
+    "title": "Systematic Evaluation of Stencil Configuration, Forcing Scheme, and Resolution Effects in the Stratified Taylor--Green Vortex: A Lattice Boltzmann Study",
+    "published": "2026-05-14T07:48:42Z",
+    "updated": "2026-05-14T07:48:42Z",
+    "authors": [
+     "Hongxuan Zhang"
+    ],
+    "abstract": "The rigorous simulation of stratified turbulence remains challenging due to pronounced flow anisotropy, suppressed vertical transport, and high sensitivity to numerical dissipation. This study systematically evaluates the predictive capability of the lattice Boltzmann method (LBM) for a three-dimensional stratified Taylor--Green vortex. Within a double-distribution-function framework under the Boussinesq approximation, we examine the influence of stencil configurations, forcing formulations, and spatial resolutions up to $256^3$, with validation against spectral DNS benchmarks. The results demonstrate that the D3Q27$\\times$19 configuration achieves an optimal balance between numerical accuracy and computational efficiency, accurately reproducing the temporal evolution of kinetic and potential energies as well as the characteristic double-peak dissipation structure. Grid-sensitivity analysis further reveals that potential energy and fine-scale turbulent structures are significantly more resolution-dependent than kinetic energy, requiring a minimum resolution of $256^3$ for quantitative convergence. Moreover, under strongly stratified conditions, the velocity-shift forcing schemes outperform discrete source-term approaches, reducing the overall error by approximately 45.54\\%. Overall, this work provides practical guidelines for high-fidelity LBM simulations of stratified turbulence and highlights that the coordinated selection of stencil isotropy, spatial resolution, and force discretization is essential for accurately capturing energy cascade and mixing dynamics.",
+    "comment": "25 pages, 20 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn"
+    ]
+   }
+  ]
+ }
+}

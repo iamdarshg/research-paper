@@ -1,0 +1,283 @@
+### E2_uav_gen
+  2405.03863v1  | 2024-05-06| Resource Optimization in UAV-assisted IoT Networks: The Role of Generative AI
+  2412.00386v1  | 2024-11-30| Strategic Application of AIGC for UAV Trajectory Design: A Channel Knowledge Map Approach
+  2010.07068v1  | 2020-10-14| UAV Trajectory and Communication Co-design: Flexible Path Discretization and Path Compression
+  2003.07028v1  | 2020-03-16| Joint Trajectory and Resource Allocation Design for Energy-Efficient Secure UAV Communication Systems
+  2609.27486v1  | 2026-09-23| Active Learning for Low-Altitude Radio Map Construction via Plug-and-Play Flow Matching
+  2110.02472v1  | 2021-10-06| What is A Wireless UAV? A Design Blueprint for 6G Flying Wireless Nodes
+  2103.00207v1  | 2021-02-27| UAV-Enabled Wireless Power Transfer: A Tutorial Overview
+  2102.02988v3  | 2021-02-05| AutoPilot: Automating SoC Design Space Exploration for SWaP Constrained Autonomous UAVs
+  2506.23488v2  | 2025-06-30| Generative AI-enhanced Low-Altitude UAV-Mounted Stacked Intelligent Metasurfaces
+  2509.06312v1  | 2025-09-08| Enhancing Low-Altitude Airspace Security: MLLM-Enabled UAV Intent Recognition
+  2208.13268v1  | 2022-08-28| Performance Evaluation of IEEE 802.11 for UAV-based Wireless Sensor Networks in NS-3
+  1608.01828v1  | 2016-08-05| Energy-Efficient UAV Communication with Trajectory Optimization
+  1805.01534v1  | 2018-05-03| Distributed and Multi-layer UAV Network for the Next-generation Wireless Communication
+  2509.06011v2  | 2025-09-07| Light-Weight Cross-Modal Enhancement Method with Benchmark Construction for UAV-based Open-Vocabulary Object Detection
+
+### E3_aircraft_gen
+  2512.19469v2  | 2025-12-22| GLUE: Coordinating Pre-Trained Generative Models for System-Level Design
+  2504.08981v1  | 2025-04-11| AGENT: An Aerial Vehicle Generation and Design Tool Using Large Language Models
+  1910.03842v1  | 2019-10-09| Planetary Exploration Using CubeSat Deployed Sailplanes
+  2610.35963v1  | 2026-10-25| Condition-Enhanced Generative Adversarial Network for Aerodynamic Configuration Design of Commercial Aircraft
+  2310.04622v1  | 2023-10-06| FluxGAN: A Physics-Aware Generative Adversarial Network Model for Generating Microstructures That Maintain Target Heat Flux
+  2602.02735v1  | 2026-02-02| TabPFN for Zero-shot Parametric Engineering Design Generation
+
+### E4_aero_ml
+  2507.23443v1  | 2025-07-31| Adjoint-Based Aerodynamic Shape Optimization with a Manifold Constraint Learned by Diffusion Models
+  2408.07318v1  | 2024-08-14| A systematic dataset generation technique applied to data-driven automotive aerodynamics
+  2502.10712v4  | 2025-02-15| FuncGenFoil: Airfoil Generation and Editing Model in Function Space
+  2101.02744v1  | 2021-01-07| Deep Generative Model for Efficient 3D Airfoil Parameterization and Generation
+  2604.14567v1  | 2026-04-16| A Discrete Adjoint Gas-Kinetic Scheme for Aerodynamic Shape Optimization in Turbulent Continuum Flows
+  2605.20763v2  | 2026-05-20| ShapeBench: A Scalable Benchmark and Diagnostic Suite for Standardized Evaluation in Aerodynamic Shape Optimization
+  2402.17939v1  | 2024-02-27| Fast buffet onset prediction and optimization method based on a pre-trained flowfield prediction model
+  2512.12867v1  | 2025-12-14| OptiWing3D: A Diverse Dataset of Optimized Wing Designs
+  2004.08826v3  | 2020-04-19| DeepCFD: Efficient Steady-State Laminar Flow Approximation with Deep Convolutional Neural Networks
+  2108.08500v3  | 2021-08-19| Inverse design optimization framework via a two-step deep learning approach: application to a wind turbine airfoil
+  1910.07268v1  | 2019-10-16| Exploring the fitness landscape of a realistic turbofan rotor blade optimization
+  2008.06731v1  | 2020-08-15| Enhanced data efficiency using deep neural networks and Gaussian processes for aerodynamic design optimization
+  2505.17279v1  | 2025-05-22| Bayesian and non-Bayesian multi-fidelity surrogate models for multi-objective aerodynamic optimization under extreme cost imbalance
+
+### E5_nasa_crm
+  2210.00439v1  | 2022-10-02| Investigation of Aerodynamic Characteristics of a Generic Transport Aircraft in Ground Effect Using URANS Simulations
+  2211.08183v1  | 2022-11-15| Generation of Curved Meshes for the High-Lift Common Research Model
+  2002.07602v1  | 2020-02-14| Model Reduction Framework with a New Take on Active Subspaces for Optimization Problems with Linearized Fluid-Structure Interaction Constraints
+  2212.05120v2  | 2022-12-09| Wall-modeled large-eddy simulation based on building-block flows
+  2210.00304v1  | 2022-10-01| Evaluation of Aerodynamic Characteristics in Oscillatory Coning Using CFD Methods
+  2503.14859v1  | 2025-03-19| Numerical Simulation of Three-dimensional High-Lift Configurations Using Data-Driven Turbulence Model
+  2604.11263v1  | 2026-04-13| Signal-Aware Conditional Diffusion Surrogates for Transonic Wing Pressure Prediction
+  2505.14704v1  | 2025-05-14| Towards scalable surrogate models based on Neural Fields for large scale aerodynamic simulations
+  2605.19565v2  | 2026-05-19| HiLiftAeroML: A High-Fidelity Computational Fluid Dynamics Dataset for High-Lift Aircraft Aerodynamics
+  2402.17332v1  | 2024-02-27| Aerodynamic Prediction of a CRM High-lift Configuration using a modified three equation turbulence mode
+  2601.21832v1  | 2026-01-29| Goal-Driven Adaptive Sampling Strategies for Machine Learning Models Predicting Fields
+  2607.26674v1  | 2026-07-29| HORSES3D-GPU: A high-order discontinuous Galerkin solver for multi-GPU systems
+  2610.22103v1  | 2026-10-15| The Snapping Phenomenon and Boundary Enforcement in Model Reduction: Mechanisms and Mitigation
+  2406.09840v1  | 2024-06-14| Sensitivities of Free-Air RANS and DDES Methods on the High-Lift NASA CRM
+
+### F2_qd
+  2106.03894v3  | 2021-06-07| Differentiable Quality Diversity
+  2512.00810v2  | 2025-11-30| Soft Quality-Diversity Optimization
+  2404.05769v1  | 2024-04-07| Dynamic Quality-Diversity Search
+  1807.02397v4  | 2018-07-06| Quality Diversity Through Surprise
+  2202.01961v1  | 2022-02-04| Quality-diversity for aesthetic evolution
+  2310.13032v4  | 2023-10-19| Quality-Diversity through AI Feedback
+  2406.03731v1  | 2024-06-06| Quality-Diversity with Limited Resources
+  2109.06826v3  | 2021-09-14| Few-shot Quality-Diversity Optimization
+  2202.03057v2  | 2022-02-07| Multi-Objective Quality Diversity Optimization
+  2211.12337v4  | 2022-11-14| Quality-diversity in dissimilarity spaces
+  1807.09488v1  | 2018-07-25| Prototype Discovery using Quality-Diversity
+  2601.19562v2  | 2026-01-27| Tournament Informed Adversarial Quality Diversity
+  2302.00463v2  | 2023-02-01| Uncertain Quality-Diversity: Evaluation methodology and new methods for Quality-Diversity in Uncertain Domains
+  2405.13433v1  | 2024-05-22| Towards Exploratory Quality Diversity Landscape Analysis
+
+### F3_mapelites
+  2402.01275v2  | 2024-02-02| Parametric-Task MAP-Elites
+  2305.01264v2  | 2023-05-02| Multi-Task Multi-Behavior MAP-Elites
+  2003.01825v3  | 2020-03-03| Scaling MAP-Elites to Deep Neuroevolution
+  1902.00703v4  | 2019-02-02| Evaluating MAP-Elites on Constrained Optimization Problems
+  1803.05174v2  | 2018-03-14| Multi-objective Analysis of MAP-Elites Performance
+  2202.09615v2  | 2022-02-19| Illuminating the Space of Enemies Through MAP-Elites
+  2107.04964v1  | 2021-07-11| Self-Referential Quality Diversity Through Differential Map-Elites
+  1806.04718v2  | 2018-06-12| Talakat: Bullet Hell Generation through Constrained Map-Elites
+  2505.06617v5  | 2025-05-10| Adversarial Coevolutionary Illumination with Generational Adversarial MAP-Elites
+  2303.06137v2  | 2023-03-10| Enhancing MAP-Elites with Multiple Parallel Evolution Strategies
+  2303.12803v2  | 2023-03-09| Evolving Populations of Diverse RL Agents with MAP-Elites
+  1904.10656v1  | 2019-04-24| Mapping Hearthstone Deck Spaces through MAP-Elites with Sliding Boundaries
+  2112.03534v4  | 2021-12-07| Deep Surrogate Assisted MAP-Elites for Automated Hearthstone Deckbuilding
+  2605.30570v1  | 2026-05-28| Procedural Generation of First Person Shooter Maps using Map-Elites
+
+### F4_multifid
+  2610.35975v1  | 2026-10-26| A Graph-informed Kriging model for sample-efficient Bayesian optimization of wind farm layouts
+  2512.12867v1  | 2025-12-14| OptiWing3D: A Diverse Dataset of Optimized Wing Designs
+  2603.28987v1  | 2026-03-30| Multi-fidelity approaches for general constrained Bayesian optimization with application to aircraft design
+  2512.10287v1  | 2025-12-11| A Kernel-based Resource-efficient Neural Surrogate for Multi-fidelity Prediction of Aerodynamic Field
+  1911.05036v1  | 2019-11-12| Multi-Fidelity modeling of Probabilistic Aerodynamic Databases for Use in Aerospace Engineering
+  2505.17279v1  | 2025-05-22| Bayesian and non-Bayesian multi-fidelity surrogate models for multi-objective aerodynamic optimization under extreme cost imbalance
+  2512.20941v1  | 2025-12-24| A Multi-fidelity Double-Delta Wing Dataset and Empirical Scaling Laws for GNN-based Aerodynamic Field Surrogate
+  2008.02386v1  | 2020-08-05| Bayesian learning of orthogonal embeddings for multi-fidelity Gaussian Processes
+  2609.11111v1  | 2026-09-10| A Novel Multi-fidelity Surrogate for Turbomachinery Design Optimization
+  2603.17057v2  | 2026-03-17| Optimization-Embedded Active Multi-Fidelity Surrogate Learning for Multi-Condition Airfoil Shape Optimization
+  2411.03247v1  | 2024-11-05| Exploring Multi-Fidelity Aeroelastic Tailoring: Prospect and Model Assessment
+
+### D9_text2cad
+  2605.07807v2  | 2026-05-08| Text-to-CAD Evaluation with CADTests
+  2605.18430v1  | 2026-05-18| Text2CAD-Bench: A Benchmark for LLM-based Text-to-Parametric CAD Generation
+  2502.03997v2  | 2025-02-06| CAD-Editor: A Locate-then-Infill Framework with Automated Training Data Synthesis for Text-Based CAD Editing
+  2604.07960v2  | 2026-04-09| TOOLCAD: Exploring Tool-Using Large Language Models in Text-to-CAD Generation with Reinforcement Learning
+  2509.21150v2  | 2025-09-25| CAD-Tokenizer: Towards Text-based CAD Prototyping via Modality-Specific Tokenization
+  2607.11339v1  | 2026-07-13| HierCAD: Hierarchical Text-to-CAD Design via Structure Alignment and Parameter Grounding
+  2505.19713v3  | 2025-05-26| CAD-Coder: Text-to-CAD Generation with Chain-of-Thought and Geometric Reward
+  2611.02659v1  | 2026-11-02| Parametric CAD Bench v3: Evaluating Agentic Parametric CAD Authoring from Text and Engineering Drawings
+  2611.11470v1  | 2026-11-08| GOPR-CAD: Graph-of-Operations Progressive Reasoning for CAD Generation
+  2605.28579v3  | 2026-05-27| MUSE: Benchmarking Assembly Structure and Interface Geometry in Multi-Component Text-to-CAD Generation
+  2610.24789v1  | 2026-10-17| IndustrialCAD-1400: Benchmarking Detailed Industrial Assemblies from Text
+  2508.04002v1  | 2025-08-06| CAD-Judge: Toward Efficient Morphological Grading and Verification for Text-to-CAD Generation
+  2604.19773v1  | 2026-03-27| PR-CAD: Progressive Refinement for Unified Controllable and Faithful Text-to-CAD Generation with Large Language Models
+  2611.03449v1  | 2026-11-02| Intent2CAD: How Semantic-Parametric Supervision Shapes Text-to-CAD Generation
+
+### D10_brep_gen
+  2607.21928v1  | 2026-07-24| TG-Diff: Coupling Discrete Topology Diffusion and Topology-conditioned Geometry Diffusions for B-Rep Generation
+  2511.14870v1  | 2025-11-18| B-Rep Distance Functions (BR-DF): How to Represent a B-Rep Model by Volumetric Distance Functions?
+  2401.15563v3  | 2024-01-28| BrepGen: A B-rep Generative Diffusion Model with Structured Latent Geometry
+  2611.22903v1  | 2026-11-17| BRepA: Graph-Based B-Rep Pretraining for Unified CAD Understanding and Generation
+  2507.04765v1  | 2025-07-07| GraphBrep: Learning B-Rep in Graph Structure for Efficient CAD Generation
+  2502.20732v2  | 2025-02-28| CADDreamer: CAD Object Generation from Single-view Images
+  2503.13110v1  | 2025-03-17| DTGBrepGen: A Novel B-rep Generative Model through Decoupling Topology and Geometry
+  2608.04955v2  | 2026-08-05| Towards Valid B-Rep Generation: Training-Free Wireframe Anomaly Detection and Repair
+  2504.14257v3  | 2025-04-19| HoLa: B-Rep Generation using a Holistic Latent Representation
+  2604.02847v1  | 2026-04-03| HiDiGen: Hierarchical Diffusion for B-Rep Generation with Explicit Topological Constraints
+  2505.23287v1  | 2025-05-29| GenCAD-Self-Repairing: Feasibility Enhancement for 3D CAD Generation
+  2610.30974v1  | 2026-10-22| GraphCAD: Geometry-Aware Diffusion on Edge-Adjacency Graphs for CAD Generation
+
+### D11_voxel_diff
+  2305.04461v2  | 2023-05-08| Locally Attentional SDF Diffusion for Controllable 3D Shape Generation
+  2104.03670v3  | 2021-04-08| 3D Shape Generation and Completion through Point-Voxel Diffusion
+  2307.01831v1  | 2023-07-04| DiT-3D: Exploring Plain Diffusion Transformers for 3D Shape Generation
+  2405.00998v5  | 2024-05-02| Part-aware Shape Generation with Latent 3D Diffusion of Neural Voxel Fields
+  2406.05038v1  | 2024-06-07| Efficient 3D Shape Generation via Diffusion Mamba with Bidirectional SSMs
+  2606.08957v1  | 2026-06-08| Rethinking 3D Shape Generation: Diffusion over Superquadrics
+  2212.03293v2  | 2022-12-06| Diffusion-SDF: Text-to-Shape via Voxelized Diffusion
+  2212.01206v2  | 2022-12-02| DiffRF: Rendering-Guided 3D Radiance Field Diffusion
+  2603.03342v1  | 2026-02-18| Cryo-SWAN: the Multi-Scale Wavelet-decomposition-inspired Autoencoder Network for molecular density representation of molecular volumes
+  2408.06145v1  | 2024-08-12| Efficient and Scalable Point Cloud Generation with Sparse Point-Voxel Diffusion Models
+  2411.19037v3  | 2024-11-28| 3D-WAG: Hierarchical Wavelet-Guided Autoregressive Generation for High-Fidelity 3D Shapes
+  2210.06978v1  | 2022-10-12| LION: Latent Point Diffusion Models for 3D Shape Generation
+  2409.16294v2  | 2024-09-08| GenCAD: Image-Conditioned Computer-Aided Design Generation with Transformer-Based Contrastive Representation and Diffusion Priors
+  2506.07020v2  | 2025-06-08| CrossGen: Learning and Generating Cross Fields for Quad Meshing
+
+### C3_partratio
+  2607.26059v1  | 2026-05-15| Emergent Sparsity in Frozen Random CNN Feature Extractors for Deep Reinforcement Learning
+  2509.26560v2  | 2025-09-30| Estimating Dimensionality of Neural Representations from Finite Samples
+  1501.05256v2  | 2015-01-21| Comparative study of nonclassicality, entanglement, and dimensionality of multimode noisy twin beams
+  2606.19249v1  | 2026-06-17| Transformer Geometry Observatory TGO-I: Spectral Geometry Observatory
+  1011.0659v2   | 2010-11-02| Generalized Inverse Participation Ratio as a Possible Measure of Localization for Interacting Systems
+  1506.02048v2  | 2015-06-05| Moments of the inverse participation ratio for the Laplacian on finite regular graphs
+  0909.3701v1   | 2009-09-21| Anharmonicity and quasi-localization of the excess low-frequency vibrations in jammed solids
+  cond-mat/9410086v1| 1994-10-24| Participation-Ratio Entropy and Critical Fluctuations in the Thermodynamics of Pancake Vortices
+  2411.02058v3  | 2024-11-04| Intrinsic Dimensionality of Fermi-Pasta-Ulam-Tsingou High-Dimensional Trajectories Through Manifold Learning: A Linear Approach
+  cond-mat/0111081v1| 2001-11-06| Dimensionality dependence of the wave function statistics at the Anderson transition
+  2306.11793v2  | 2023-06-20| Quantum Fractality on the Surface of Topological Insulators
+  hep-lat/0509164v1| 2005-09-28| Localization properties of the topological charge density and the low lying eigenmodes of overlap fermions
+  cond-mat/0204197v2| 2002-04-09| Critical generalized inverse participation ratio distributions
+  cond-mat/0304245v2| 2003-04-10| Statistical Properties of The First Excited State of an Interacting Many Particle Disordered System
+
+### C4_id_realdata
+  1901.03719v3  | 2019-01-11| Non-Parametric Inference Adaptive to Intrinsic Dimension
+  2206.14882v2  | 2022-06-29| LIDL: Local Intrinsic Dimension Estimation Using Approximate Likelihood
+  2503.02142v1  | 2025-03-04| Measuring Intrinsic Dimension of Token Embeddings
+  2002.03228v1  | 2020-02-08| Intrinsic Dimension Estimation via Nearest Constrained Subspace Classifier
+  2106.04018v2  | 2021-06-08| Intrinsic Dimension Estimation Using Wasserstein Distances
+  2510.16513v1  | 2025-10-18| eDCF: Estimating Intrinsic Dimension using Local Connectivity
+  1906.07670v2  | 2019-06-18| Intrinsic dimension estimation for locally undersampled data
+  1203.3483v1   | 2012-03-15| Regularized Maximum Likelihood for Intrinsic Dimension Estimation
+  2503.09485v1  | 2025-03-12| A Novel Approach for Intrinsic Dimension Estimation
+  2512.04861v2  | 2025-12-04| Concentration bounds for intrinsic dimension estimation using Gaussian kernels
+  1002.2050v1   | 2010-02-10| Intrinsic dimension estimation of data by principal component analysis
+  2406.17125v2  | 2024-06-24| A Wiener Process Perspective on Local Intrinsic Dimension Estimation Methods
+  2604.20276v1  | 2026-04-22| Rethinking Intrinsic Dimension Estimation in Neural Representations
+  2109.02596v1  | 2021-09-06| Scikit-dimension: a Python package for intrinsic dimension estimation
+
+### C5_id_diffusion
+  2606.26408v4  | 2026-06-24| Exploring the Intrinsic Geometry of Diffusion Models with Constrained Inverse Kinematics
+  2605.30153v1  | 2026-05-28| Diffusion Models Are Statistically Optimal for Learning Low-Dimensional Multi-Modal Distributions
+  2609.27546v1  | 2026-09-23| Robustness of Diffusion Models under Distribution Shift
+  2603.20645v2  | 2026-03-21| Diffusion Model for Manifold Data: Score Decomposition, Curvature, and Statistical Complexity
+  2605.01221v2  | 2026-05-02| Local Hessian Spectral Filtering for Robust Intrinsic Dimension Estimation
+  2212.12611v5  | 2022-12-23| Your diffusion model secretly knows the dimension of the data manifold
+  2502.09151v4  | 2025-02-13| Regularization can make diffusion models more efficient
+  2603.22962v3  | 2026-03-24| Asymptotic Learning Curves for Diffusion Models with Random Features Score and Manifold Data
+  2602.01338v2  | 2026-02-01| High-accuracy sampling for diffusion models and log-concave distributions
+  2605.21692v1  | 2026-05-20| Representation Gap: Explaining the Unreasonable Effectiveness of Neural Networks from a Geometric Perspective
+  2504.13336v3  | 2025-04-17| On the minimax optimality of Flow Matching through the connection to kernel density estimation
+  2501.19373v2  | 2025-01-31| Beyond Fixed Horizons: A Theoretical Framework for Adaptive Denoising Diffusions
+  2410.09046v2  | 2024-10-11| Linear Convergence of Diffusion Models Under the Manifold Hypothesis
+  2512.24378v1  | 2025-12-30| Implicit score matching meets denoising score matching: improved rates of convergence and log-density Hessian estimation
+
+### A5_lowdim_manifold_diff
+  2603.22962v3  | 2026-03-24| Asymptotic Learning Curves for Diffusion Models with Random Features Score and Manifold Data
+  2409.20124v1  | 2024-09-30| Conditional Diffusion Models are Minimax-Optimal and Manifold-Adaptive for Conditional Distribution Estimation
+  2511.12931v3  | 2025-11-17| cryoSENSE: Compressive Sensing Enables High-throughput Microscopy with Sparse and Generative Priors on the Protein Cryo-EM Image Manifold
+  2410.08727v2  | 2024-10-11| Losing dimensions: Geometric memorization in generative diffusion
+  2401.11261v2  | 2024-01-20| Diffusion Model Conditioning on Gaussian Mixture Model and Negative Gaussian Mixture Gradient
+  2606.01048v1  | 2026-05-31| Decoupled Residual Denoising Diffusion Models for Unified and Data Efficient Image-to-Image Translation
+  2402.17157v1  | 2024-02-27| Generative Learning for Forecasting the Dynamics of Complex Systems
+  2405.14861v2  | 2024-05-23| Adapting to Unknown Low-Dimensional Structures in Score-Based Diffusion Models
+  2602.07786v2  | 2026-02-08| Accelerating Black Hole Image Generation via Latent Space Diffusion Models
+  2404.18869v2  | 2024-04-29| Learning Mixtures of Gaussians Using Diffusion Models
+  2509.23357v2  | 2025-09-27| Landing with the Score: Riemannian Optimization through Denoising
+  2509.24710v3  | 2025-09-29| MAD: Manifold Attracted Diffusion
+  2404.02954v2  | 2024-04-03| Deep Generative Models through the Lens of the Manifold Hypothesis: A Survey and New Connections
+  2305.05107v2  | 2023-05-09| Modeling Viral Information Spreading via Directed Acyclic Graph Diffusion
+
+### A6_offmanifold
+  2406.08070v2  | 2024-06-12| CFG++: Manifold-constrained Classifier Free Guidance for Diffusion Models
+  2605.20758v1  | 2026-05-20| Conflict-Aware Additive Guidance for Flow Models under Compositional Rewards
+  2410.05651v3  | 2024-10-08| ViBiDSampler: Enhancing Video Interpolation Using Bidirectional Diffusion Sampler
+  2604.23536v1  | 2026-04-26| $Z^2$-Sampling: Zero-Cost Zigzag Trajectories for Semantic Alignment in Diffusion Models
+  2603.12949v1  | 2026-03-13| Editing Away the Evidence: Diffusion-Based Image Manipulation and the Failure Modes of Robust Watermarking
+  2609.09916v1  | 2026-09-09| Spectral Geometry and Dispersion-Constrained Projection of Diffusive Fields
+  2604.24238v1  | 2026-04-27| GeoEdit: Local Frames for Fast, Training-Free On-Manifold Editing in Diffusion Models
+  2510.11057v1  | 2025-10-13| Temporal Alignment Guidance: On-Manifold Sampling in Diffusion Models
+  2510.07631v1  | 2025-10-09| Rectified-CFG++ for Flow Based Models
+  2505.22973v3  | 2025-05-29| EquiReg: Equivariance Regularized Diffusion for Inverse Problems
+  2604.18393v1  | 2026-04-20| One-Step Diffusion with Inverse Residual Fields for Unsupervised Industrial Anomaly Detection
+  2311.09952v1  | 2023-11-16| Score-based generative models learn manifold-like structures with constrained mixing
+  2603.11509v1  | 2026-03-12| Manifold-Optimal Guidance: A Unified Riemannian Control View of Diffusion Guidance
+  2607.23969v2  | 2026-07-27| LeapBot-WA: World-Anchor Action Models via Predictive Latent Alignments
+
+### A8_riemannian_diff
+  2502.13106v1  | 2025-02-18| Score Matching Riemannian Diffusion Means
+  2601.17166v1  | 2026-01-23| Recovering Riemannian Geometry from Diffusion
+  0801.4708v1   | 2008-01-30| Gradient Estimate and Harnack Inequality on Non-Compact Riemannian Manifolds
+  2310.10448v1  | 2023-10-16| A Geometric Insight into Equivariant Message Passing Neural Networks on Riemannian Manifolds
+  2208.07949v1  | 2022-08-16| Riemannian Diffusion Models
+  2404.15258v1  | 2024-04-23| Score matching for sub-Riemannian bridge sampling
+  2410.21981v1  | 2024-10-29| Wasserstein asymptotics for empirical measures of diffusions on four dimensional closed manifolds
+  2510.04522v2  | 2025-10-06| Toward a Unified Geometry Understanding: Riemannian Diffusion Framework for Graph Generation and Prediction
+  1510.06869v1  | 2015-10-23| A diffusion process associated with Fréchet means
+  2112.03778v2  | 2021-12-07| Emergent time, cosmological constant and boundary dimension at infinity in combinatorial quantum gravity
+  1310.3996v1   | 2013-10-15| Volume growth, Comparison theorem and Escape Rate of Diffusion Process
+  2310.07216v2  | 2023-10-11| Generative Modeling on Manifolds Through Mixture of Riemannian Diffusion Processes
+  2202.02763v3  | 2022-02-06| Riemannian Score-Based Generative Modelling
+  2608.04827v1  | 2026-08-05| Intrinsic-Hybrid Latent Diffusion Models for Generative Modeling on Unknown Manifolds
+
+### B2_vamp
+  1705.07120v5  | 2017-05-19| VAE with a VampPrior
+  2610.27322v1  | 2026-10-19| VampPrior Unleashed
+  2402.04412v3  | 2024-02-06| The VampPrior Mixture Model
+  2412.01373v1  | 2024-12-02| Hierarchical VAE with a Diffusion-based VampPrior
+  1806.09918v2  | 2018-06-26| Hierarchical VampPrior Variational Fair Auto-Encoder
+  2605.22851v1  | 2026-05-17| VAMP-Diff: VampPrior Latent Diffusion for Photoplethysmography Modeling
+  2501.18665v2  | 2025-01-30| BARNN: A Bayesian Autoregressive and Recurrent Neural Network
+
+### B4_betavae
+  1804.03599v1  | 2018-04-10| Understanding disentangling in $β$-VAE
+  2002.00041v4  | 2020-01-31| On Implicit Regularization in $β$-VAEs
+  2112.14278v2  | 2021-12-28| Beta-VAE Reproducibility: Challenges and Extensions
+  1912.05127v1  | 2019-12-11| A Closer Look at Disentangling in $β$-VAE
+  2104.11927v2  | 2021-04-24| Anomaly Detection for Solder Joints Using $β$-VAE
+  2205.01592v1  | 2022-05-01| Conditional $β$-VAE for De Novo Molecular Generation
+  2208.04549v1  | 2022-08-09| Disentangled Representation Learning Using ($β$-)VAE and GAN
+  2102.06822v1  | 2021-02-12| Demystifying Inductive Biases for $β$-VAE Based Architectures
+  2208.03914v1  | 2022-08-08| Interpretable Disentangled Parametrization of Measured BRDF with $β$-VAE
+  2005.10686v1  | 2020-05-19| Unsupervised anomaly localization using VAE and beta-VAE
+  2303.14430v1  | 2023-03-25| Beta-VAE has 2 Behaviors: PCA or ICA?
+  2608.10599v1  | 2026-08-11| $β$-VAEs as Effective Theories: Tolerance-Dependent Dimension
+  2205.05581v1  | 2022-05-11| A deep representation learning speech enhancement method using $β$-VAE
+  2008.11433v2  | 2020-08-26| Surrogate Model For Field Optimization Using Beta-VAE Based Regression
+
+### B1_postcoll
+  1901.03416v1  | 2019-01-10| Preventing Posterior Collapse with delta-VAEs
+  2605.22691v2  | 2026-05-21| Latent Spectroscopy: Posterior Collapse as a Feature
+  2301.00537v1  | 2023-01-02| Posterior Collapse and Latent Variable Non-identifiability
+  2004.14758v1  | 2020-04-30| Preventing Posterior Collapse with Levenshtein Variational Autoencoder
+  2607.05531v1  | 2026-07-06| $\mathbfλ$-VAE: Variance Equalization for Posterior Collapse
+  2205.04009v2  | 2022-05-09| Posterior Collapse of a Linear Latent Variable Model
+  2510.01621v2  | 2025-10-02| Posterior Collapse as a Phase Transition in Variational Autoencoders
+  2207.09535v1  | 2022-07-19| Forget-me-not! Contrastive Critics for Mitigating Posterior Collapse
+  2609.29546v1  | 2026-08-25| Generalized Graph Variational Autoencoders: Bounded Divergences Control Posterior Collapse
+  2302.09976v2  | 2023-02-20| Discouraging posterior collapse in hierarchical Variational Autoencoders using context
+  1901.05534v2  | 2019-01-16| Lagging Inference Networks and Posterior Collapse in Variational Autoencoders
+  1912.10702v1  | 2019-12-23| The Usual Suspects? Reassessing Blame for VAE Posterior Collapse
+  1911.03976v2  | 2019-11-10| On Posterior Collapse and Encoder Feature Dispersion in Sequence VAEs
+  2202.04206v3  | 2022-02-09| Covariate-informed Representation Learning to Prevent Posterior Collapse of iVAE
+

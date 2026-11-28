@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/UybMluLm6MYlGyK22KXP9t1iuzc</id>
+  <title>arXiv Query: search_query=&amp;id_list=2512.05394&amp;start=0&amp;max_results=5</title>
+  <updated>2026-11-28T04:35:35Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=5&amp;id_list=2512.05394" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>5</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2512.05394v3</id>
+    <title>Delving into Latent Spectral Biasing of Video VAEs for Superior Diffusability</title>
+    <updated>2026-07-24T07:04:43Z</updated>
+    <link href="https://arxiv.org/abs/2512.05394v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.05394v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Latent diffusion models pair VAEs with diffusion backbones, and the structure of VAE latents strongly influences the difficulty of diffusion training. However, existing video VAEs typically focus on reconstruction fidelity, overlooking latent structure. We present a statistical analysis of video VAE latent spaces and identify two spectral properties essential for diffusion training: a spatio-temporal frequency spectrum biased toward low frequencies, and a channel-wise eigenspectrum dominated by a few modes. To induce these properties, we propose two lightweight, backbone-agnostic regularizers: Local Correlation Regularization and Latent Masked Reconstruction. Experiments show that our Spectral-Structured VAE (SSVAE) achieves a $3\times$ speedup in text-to-video generation convergence and a 10\% gain in video reward, outperforming strong open-source VAEs. The code is available at https://github.com/zai-org/SSVAE.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-05T03:20:02Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Shizhan Liu</name>
+    </author>
+    <author>
+      <name>Xinran Deng</name>
+    </author>
+    <author>
+      <name>Zhuoyi Yang</name>
+    </author>
+    <author>
+      <name>Jiayan Teng</name>
+    </author>
+    <author>
+      <name>Xiaotao Gu</name>
+    </author>
+    <author>
+      <name>Jie Tang</name>
+    </author>
+  </entry>
+</feed>

@@ -1,0 +1,162 @@
+[
+ {
+  "arxiv_id": "2306.14194v1",
+  "title": "Autoencoders for a manifold learning problem with a Jacobian rank constraint",
+  "published": "2023-06-25T10:19:00Z",
+  "updated": "2023-06-25T10:19:00Z",
+  "authors": [
+   "Rustem Takhanov",
+   "Y. Sultan Abylkairov",
+   "Maxat Tezekbayev"
+  ],
+  "abstract": "We formulate the manifold learning problem as the problem of finding an operator that maps any point to a close neighbor that lies on a ``hidden'' $k$-dimensional manifold. We call this operator the correcting function. Under this formulation, autoencoders can be viewed as a tool to approximate the correcting function. Given an autoencoder whose Jacobian has rank $k$, we deduce from the classical Constant Rank Theorem that its range has a structure of a $k$-dimensional manifold. A $k$-dimensionality of the range can be forced by the architecture of an autoencoder (by fixing the dimension of the code space), or alternatively, by an additional constraint that the rank of the autoencoder mapping is not greater than $k$. This constraint is included in the objective function as a new term, namely a squared Ky-Fan $k$-antinorm of the Jacobian function. We claim that this constraint is a factor that effectively reduces the dimension of the range of an autoencoder, additionally to the reduction defined by the architecture. We also add a new curvature term into the objective. To conclude, we experimentally compare our approach with the CAE+H method on synthetic and real-world datasets.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ]
+ },
+ {
+  "arxiv_id": "2302.04951v1",
+  "title": "Experimental and LBM analysis of medium-Reynolds number fluid flow around NACA0012 airfoil",
+  "published": "2023-02-09T21:40:44Z",
+  "updated": "2023-02-09T21:40:44Z",
+  "authors": [
+   "Andro Rak",
+   "Luka Grbčić",
+   "Ante Sikirica",
+   "Lado Kranjčević"
+  ],
+  "abstract": "Cornerstone of this research is the examination of fluid flow around NACA0012 airfoil, with the aim of the numerical validation between the experimental results in the wind tunnel and the Lattice Boltzmann Method (LBM) analysis, for the medium Reynolds number (Re = 191000). The LBM-Large Eddy Simulation (LES) method described in this paper opens up opportunities for faster computational fluid dynamics (CFD) analysis, because of the LBM scalability on high performance computing architectures, more specifically general purpose graphics processing units (GPGPUs), pertaining at the same time the high resolution LES approach. Process starts with data collection in open-circuit wind tunnel experiment. Furthermore, the pressure coefficient, as a comparative variable, has been used with varying angle of attack (2, 4, 6 and 8 degrees) for both experiment and LBM analysis. To numerically reproduce the experimental results, the LBM coupled with the LES turbulence model, the generalized wall function (GWF) and the cumulant collision operator with D3Q27 velocity set has been employed. Also, a mesh independence study has been provided to ensure result congruence. The proposed LBM methodology is capable of highly accurate predictions when compared to experimental data. Besides, the special significance of this work is the possibility of experimental and CFD comparison for the same domain dimensions. Considering the quality of results, Root-Mean-Square Error (RMSE) shows good correlations both for airfoil's upper and lower surface. More precisely, maximal RMSE for the upper surface is 0.105, while 0.089 for the lower surface, regarding all angles of attack.",
+  "comment": "41 pages",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "physics.flu-dyn",
+  "categories": [
+   "physics.flu-dyn"
+  ]
+ },
+ {
+  "arxiv_id": "2205.03005v1",
+  "title": "Design Target Achievement Index: A Differentiable Metric to Enhance Deep Generative Models in Multi-Objective Inverse Design",
+  "published": "2022-05-06T04:14:34Z",
+  "updated": "2022-05-06T04:14:34Z",
+  "authors": [
+   "Lyle Regenwetter",
+   "Faez Ahmed"
+  ],
+  "abstract": "Deep Generative Machine Learning Models have been growing in popularity across the design community thanks to their ability to learn and mimic complex data distributions. While early works are promising, further advancement will depend on addressing several critical considerations such as design quality, feasibility, novelty, and targeted inverse design. We propose the Design Target Achievement Index (DTAI), a differentiable, tunable metric that scores a design's ability to achieve designer-specified minimum performance targets. We demonstrate that DTAI can drastically improve the performance of generated designs when directly used as a training loss in Deep Generative Models. We apply the DTAI loss to a Performance-Augmented Diverse GAN (PaDGAN) and demonstrate superior generative performance compared to a set of baseline Deep Generative Models including a Multi-Objective PaDGAN and specialized tabular generation algorithms like the Conditional Tabular GAN (CTGAN). We further enhance PaDGAN with an auxiliary feasibility classifier to encourage feasible designs. To evaluate methods, we propose a comprehensive set of evaluation metrics for generative methods that focus on feasibility, diversity, and satisfaction of design performance targets. Methods are tested on a challenging benchmarking problem: the FRAMED bicycle frame design dataset featuring mixed-datatype parametric data, heavily skewed and multimodal distributions, and ten competing performance objectives.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ]
+ },
+ {
+  "arxiv_id": "2206.07170v1",
+  "title": "Towards Goal, Feasibility, and Diversity-Oriented Deep Generative Models in Design",
+  "published": "2022-06-14T20:57:23Z",
+  "updated": "2022-06-14T20:57:23Z",
+  "authors": [
+   "Lyle Regenwetter",
+   "Faez Ahmed"
+  ],
+  "abstract": "Deep Generative Machine Learning Models (DGMs) have been growing in popularity across the design community thanks to their ability to learn and mimic complex data distributions. DGMs are conventionally trained to minimize statistical divergence between the distribution over generated data and distribution over the dataset on which they are trained. While sufficient for the task of generating \"realistic\" fake data, this objective is typically insufficient for design synthesis tasks. Instead, design problems typically call for adherence to design requirements, such as performance targets and constraints. Advancing DGMs in engineering design requires new training objectives which promote engineering design objectives. In this paper, we present the first Deep Generative Model that simultaneously optimizes for performance, feasibility, diversity, and target achievement. We benchmark performance of the proposed method against several Deep Generative Models over eight evaluation metrics that focus on feasibility, diversity, and satisfaction of design performance targets. Methods are tested on a challenging multi-objective bicycle frame design problem with skewed, multimodal data of different datatypes. The proposed framework was found to outperform all Deep Generative Models in six of eight metrics.",
+  "comment": "arXiv admin note: substantial text overlap with arXiv:2205.03005",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ]
+ },
+ {
+  "arxiv_id": "2610.36971v1",
+  "title": "Local Metrics for Exact Streaming on Curvilinear Lattices: A Curvilinear D3Q27 Cumulant Lattice-Boltzmann Method",
+  "published": "2026-10-27T10:26:45Z",
+  "updated": "2026-10-27T10:26:45Z",
+  "authors": [
+   "Maher Sawaf",
+   "Jonas Latt",
+   "Nikolaus A. Adams",
+   "Mostafa S. Shadloo"
+  ],
+  "abstract": "A three-dimensional curvilinear lattice-Boltzmann method is introduced for simulations on smoothly deformed grids while retaining exact one-to-one streaming on a uniform computational lattice. The coordinate transformation is represented locally through a metric-Gaussian equilibrium and a Christoffel-connection source in moment space. A dynamically reconstructed homogeneous-state perturbation streaming procedure preserves homogeneous physical states on warped meshes without interpolation in the advection step. The method is implemented on a D3Q27 lattice with a cumulant collision operator, while the geometric construction remains compatible with other local collision models. The formulation is assessed using two sets of tests. First, static non-orthogonal warped-cube cases validate the bulk curvilinear solver through a convected helical shear wave, the Taylor--Green vortex, and Arnold--Beltrami--Childress flow. These tests verify viscous decay, clean freestream preservation, vortex-breakdown dynamics, and the nonlinear inertial--pressure balance induced by geometric acceleration. Second, wall-bounded and moving-boundary demonstrations assess the boundary-compatible extension through warped plane Poiseuille flow, arbitrary Lagrangian--Eulerian (ALE) peristaltic pumping, and a two-way fluid--structure interaction (FSI) case with added-mass frequency shift. The results show that the proposed curvilinear LBM avoids interpolation-based transport, reduces geometry-locked numerical modes, preserves global mass and momentum to round-off accuracy in the tested warped periodic cases, and extends to wall-bounded ALE/FSI configurations with conservative treatment of mass and physically consistent momentum exchange.",
+  "comment": "65 pages, 18 figures",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "physics.flu-dyn",
+  "categories": [
+   "physics.flu-dyn",
+   "physics.comp-ph"
+  ]
+ },
+ {
+  "arxiv_id": "2505.09458v2",
+  "title": "Variational Rank Reduction Autoencoders",
+  "published": "2025-05-14T15:08:28Z",
+  "updated": "2025-10-14T14:42:53Z",
+  "authors": [
+   "Jad Mounayer",
+   "Alicia Tierz",
+   "Jerome Tomezyk",
+   "Chady Ghnatios",
+   "Francisco Chinesta"
+  ],
+  "abstract": "Deterministic Rank Reduction Autoencoders (RRAEs) enforce by construction a regularization on the latent space by applying a truncated SVD. While this regularization makes Autoencoders more powerful, using them for generative purposes is counter-intuitive due to their deterministic nature. On the other hand, Variational Autoencoders (VAEs) are well known for their generative abilities by learning a probabilistic latent space. In this paper, we present Variational Rank Reduction Autoencoders (VRRAEs), a model that leverages the advantages of both RRAEs and VAEs. Our claims and results show that when carefully sampling the latent space of RRAEs and further regularizing with the Kullback-Leibler (KL) divergence (similarly to VAEs), VRRAEs outperform RRAEs and VAEs. Additionally, we show that the regularization induced by the SVD not only makes VRRAEs better generators than VAEs, but also reduces the possibility of posterior collapse. Our results include a synthetic dataset of a small size that showcases the robustness of VRRAEs against collapse, and three real-world datasets; the MNIST, CelebA, and CIFAR-10, over which VRRAEs are shown to outperform both VAEs and RRAEs on many random generation and interpolation tasks based on the FID score. We developed an open-source implementation of VRRAEs in JAX (Equinox), available at https://github.com/JadM133/RRAEs.git.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ]
+ },
+ {
+  "arxiv_id": "2107.14774v2",
+  "title": "Three-Dimensional Central Moment Lattice Boltzmann Method on a Cuboid Lattice for Anisotropic and Inhomogeneous Flows",
+  "published": "2021-07-27T20:46:10Z",
+  "updated": "2021-08-29T19:20:34Z",
+  "authors": [
+   "Eman Yahia",
+   "William Schupbach",
+   "Kannan Premnath"
+  ],
+  "abstract": "We present a new 3D lattice Boltzmann (LB) algorithm based on central moments for the D3Q27 lattice using a cuboid grid, which is parameterized by two grid aspect ratios that are related to the ratios of the particle speeds with respect to that along a reference coordinate direction. The use of the cuboid lattice grid enables the method to compute flows having different characteristic length scales in different directions more efficiently. It is constructed to simulate the Navier-Stokes equations consistently via introducing counteracting corrections to the second order moment equilibria obtained via a Chapman-Enskog analysis that eliminate the errors associated with the grid anisotropy and the non-Galilean invariant terms. The implementation is shown to be compact and modular, with an interpretation based on special matrices, admitting ready extension of the standard algorithm for the cubic lattice to the cuboid lattice via appropriate scaling of moments based on grid aspect ratios before and after collision step and equilibria corrections. The resulting formulation is general in that the same grid corrections developed for the D3Q27 lattice for recovering the correct viscous stress tensor is applicable for other lattice subsets, and a variety of collision models, including those based on the relaxation of raw moments, central moments and cumulants, as well as their special case involving the distribution functions. The cuboid central moment LBM is validated against a variety of benchmark flows, and when used in lieu of the corresponding raw moment formulation for simulating shear flows, we show that it results in significant improvements in numerical stability. Finally, we demonstrate that our cuboid LB approach is efficient in simulating anisotropic shear flow problems with significant savings in computational cost and memory storage when compared to that based on the cubic lattice.",
+  "comment": "60 pages, 14 figures",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.CE",
+  "categories": [
+   "cs.CE",
+   "nlin.CG",
+   "physics.comp-ph",
+   "physics.flu-dyn"
+  ]
+ },
+ {
+  "arxiv_id": "2405.13980v3",
+  "title": "Rank Reduction Autoencoders",
+  "published": "2024-05-22T20:33:09Z",
+  "updated": "2025-03-25T09:41:34Z",
+  "authors": [
+   "Jad Mounayer",
+   "Sebastian Rodriguez",
+   "Chady Ghnatios",
+   "Charbel Farhat",
+   "Francisco Chinesta"
+  ],
+  "abstract": "The choice of an appropriate bottleneck dimension and the application of effective regularization are both essential for Autoencoders to learn meaningful representations from unlabeled data. In this paper, we introduce a new class of deterministic autoencoders, Rank Reduction Autoencoders (RRAEs), which regularize their latent spaces by employing a truncated singular value decomposition (SVD) during training. In RRAEs, the bottleneck is defined by the rank of the latent matrix, thereby alleviating the dependence of the encoder/decoder architecture on the bottleneck size. This approach enabled us to propose an adaptive algorithm (aRRAEs) that efficiently determines the optimal bottleneck size during training. We empirically demonstrate that both RRAEs and aRRAEs are stable, scalable, and reliable, as they do not introduce any additional training hyperparameters. We evaluate our proposed architecture on a synthetic data set, as well as on MNIST, Fashion MNIST, and CelebA. Our results show that RRAEs offer several advantages over Vanilla AEs with both large and small latent spaces, and outperform other regularizing AE architectures.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ]
+ }
+]

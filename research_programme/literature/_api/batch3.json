@@ -1,0 +1,1933 @@
+{
+ "H1_twonn": {
+  "query": "ti:\"minimal neighborhood information\"",
+  "rows": [
+   {
+    "arxiv_id": "1803.06992v1",
+    "title": "Estimating the intrinsic dimension of datasets by a minimal neighborhood information",
+    "published": "2018-03-19T15:31:41Z",
+    "updated": "2018-03-19T15:31:41Z",
+    "authors": [
+     "Elena Facco",
+     "Maria d'Errico",
+     "Alex Rodriguez",
+     "Alessandro Laio"
+    ],
+    "abstract": "Analyzing large volumes of high-dimensional data is an issue of fundamental importance in data science, molecular simulations and beyond. Several approaches work on the assumption that the important content of a dataset belongs to a manifold whose Intrinsic Dimension (ID) is much lower than the crude large number of coordinates. Such manifold is generally twisted and curved, in addition points on it will be non-uniformly distributed: two factors that make the identification of the ID and its exploitation really hard. Here we propose a new ID estimator using only the distance of the first and the second nearest neighbor of each point in the sample. This extreme minimality enables us to reduce the effects of curvature, of density variation, and the resulting computational cost. The ID estimator is theoretically exact in uniformly distributed datasets, and provides consistent measures in general. When used in combination with block analysis, it allows discriminating the relevant dimensions as a function of the block size. This allows estimating the ID even when the data lie on a manifold perturbed by a high-dimensional noise, a situation often encountered in real world data sets. We demonstrate the usefulness of the approach on molecular simulations and image analysis.",
+    "comment": "Scientific Reports 2017",
+    "journal_ref": "",
+    "doi": "10.1038/s41598-017-11873-y",
+    "primary": "stat.ML",
+    "categories": [
+     "stat.ML",
+     "cs.LG"
+    ]
+   }
+  ]
+ },
+ "H2_levina_bickel": {
+  "query": "ti:\"Maximum Likelihood Estimation of Intrinsic Dimension\"",
+  "rows": [
+   {
+    "arxiv_id": "1904.06151v1",
+    "title": "Geometry-Aware Maximum Likelihood Estimation of Intrinsic Dimension",
+    "published": "2019-04-12T10:44:22Z",
+    "updated": "2019-04-12T10:44:22Z",
+    "authors": [
+     "Marina Gomtsyan",
+     "Nikita Mokrov",
+     "Maxim Panov",
+     "Yury Yanovich"
+    ],
+    "abstract": "The existing approaches to intrinsic dimension estimation usually are not reliable when the data are nonlinearly embedded in the high dimensional space. In this work, we show that the explicit accounting to geometric properties of unknown support leads to the polynomial correction to the standard maximum likelihood estimate of intrinsic dimension for flat manifolds. The proposed algorithm (GeoMLE) realizes the correction by regression of standard MLEs based on distances to nearest neighbors for different sizes of neighborhoods. Moreover, the proposed approach also efficiently handles the case of nonuniform sampling of the manifold. We perform numerous experiments on different synthetic and real-world datasets. The results show that our algorithm achieves state-of-the-art performance, while also being computationally efficient and robust to noise in the data.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "stat.ML",
+    "categories": [
+     "stat.ML",
+     "cs.LG",
+     "stat.ME"
+    ]
+   }
+  ]
+ },
+ "H3_participation_ratio_dim": {
+  "query": "abs:\"participation ratio\" AND abs:\"intrinsic dimension\"",
+  "rows": [
+   {
+    "arxiv_id": "2411.02058v3",
+    "title": "Intrinsic Dimensionality of Fermi-Pasta-Ulam-Tsingou High-Dimensional Trajectories Through Manifold Learning: A Linear Approach",
+    "published": "2024-11-04T13:01:13Z",
+    "updated": "2025-10-20T17:45:23Z",
+    "authors": [
+     "Gionni Marchetti"
+    ],
+    "abstract": "A data-driven approach based on unsupervised machine learning is proposed to infer the intrinsic dimension $m^{\\ast}$ of the high-dimensional trajectories of the Fermi-Pasta-Ulam-Tsingou (FPUT) model. Principal component analysis (PCA) is applied to trajectory data consisting of $n_s = 4,000,000$ datapoints, of the FPUT $β$ model with $N = 32$ coupled oscillators, revealing a critical relationship between $m^{\\ast}$ and the model's nonlinear strength. By estimating the intrinsic dimension $m^{\\ast}$ using multiple methods (participation ratio, Kaiser rule, and the Kneedle algorithm), it is found that $m^{\\ast}$ increases with the model nonlinearity. Interestingly, in the weakly nonlinear regime, for trajectories initialized by exciting the first mode, the participation ratio estimates $m^{\\ast} = 2, 3$, strongly suggesting that quasi-periodic motion on a low-dimensional Riemannian manifold underlies the characteristic energy recurrences observed in the FPUT model.",
+    "comment": "14 pages, 15 figures. This version matches the article published in Chaos 35, 103118 (2025)",
+    "journal_ref": "Chaos 35, 103118 (2025)",
+    "doi": "10.1063/5.0293702",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG",
+     "cond-mat.stat-mech",
+     "physics.soc-ph"
+    ]
+   }
+  ]
+ },
+ "H4_latent_truncation_3d": {
+  "query": "abs:\"latent\" AND abs:\"truncat\" AND abs:\"3D\" AND abs:\"generation\"",
+  "rows": [
+   {
+    "arxiv_id": "2408.14016v1",
+    "title": "Pixel-Aligned Multi-View Generation with Depth Guided Decoder",
+    "published": "2024-08-26T04:56:41Z",
+    "updated": "2024-08-26T04:56:41Z",
+    "authors": [
+     "Zhenggang Tang",
+     "Peiye Zhuang",
+     "Chaoyang Wang",
+     "Aliaksandr Siarohin",
+     "Yash Kant",
+     "Alexander Schwing",
+     "Sergey Tulyakov",
+     "Hsin-Ying Lee"
+    ],
+    "abstract": "The task of image-to-multi-view generation refers to generating novel views of an instance from a single image. Recent methods achieve this by extending text-to-image latent diffusion models to multi-view version, which contains an VAE image encoder and a U-Net diffusion model. Specifically, these generation methods usually fix VAE and finetune the U-Net only. However, the significant downscaling of the latent vectors computed from the input images and independent decoding leads to notable pixel-level misalignment across multiple views. To address this, we propose a novel method for pixel-level image-to-multi-view generation. Unlike prior work, we incorporate attention layers across multi-view images in the VAE decoder of a latent video diffusion model. Specifically, we introduce a depth-truncated epipolar attention, enabling the model to focus on spatially adjacent regions while remaining memory efficient. Applying depth-truncated attn is challenging during inference as the ground-truth depth is usually difficult to obtain and pre-trained depth estimation models is hard to provide accurate depth. Thus, to enhance the generalization to inaccurate depth when ground truth depth is missing, we perturb depth inputs during training. During inference, we employ a rapid multi-view to 3D reconstruction approach, NeuS, to obtain coarse depth for the depth-truncated epipolar attention. Our model enables better pixel alignment across multi-view images. Moreover, we demonstrate the efficacy of our approach in improving downstream multi-view to 3D reconstruction tasks.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.AI"
+    ]
+   },
+   {
+    "arxiv_id": "2403.12470v2",
+    "title": "SC-Diff: 3D Shape Completion with Latent Diffusion Models",
+    "published": "2024-03-19T06:01:11Z",
+    "updated": "2025-09-01T10:37:07Z",
+    "authors": [
+     "Simon Schaefer",
+     "Juan D. Galvis",
+     "Xingxing Zuo",
+     "Stefan Leutengger"
+    ],
+    "abstract": "We present a novel 3D shape completion framework that unifies multimodal conditioning, leveraging both 2D images and 3D partial scans through a latent diffusion model. Shapes are represented as Truncated Signed Distance Functions (TSDFs) and encoded into a discrete latent space jointly supervised by 2D and 3D cues, enabling efficient high-resolution processing while reducing GPU memory usage by 30\\% compared to state-of-the-art methods. Our approach guides the generation process with flexible multimodal conditioning, ensuring consistent integration of 2D and 3D information from encoding to reconstruction. Our training strategy simulates realistic partial observations, avoiding assumptions about input structure and improving robustness in real-world scenarios. Leveraging our efficient latent space and multimodal conditioning, our model generalizes across object categories, outperforming class-specific models by 12\\% and class-agnostic models by 47\\% in $l_1$ reconstruction error, while producing more diverse, realistic, and high-fidelity completions than prior approaches.",
+    "comment": "13 pages",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2605.31466v2",
+    "title": "VolFill: Single-View Amodal 3D Scene Reconstruction with Volumetric Flow Matching",
+    "published": "2026-05-29T15:59:20Z",
+    "updated": "2026-10-27T01:33:33Z",
+    "authors": [
+     "Tuan Duc Ngo",
+     "Chuang Gan",
+     "Evangelos Kalogerakis"
+    ],
+    "abstract": "Reconstructing the complete geometry of a scene from a single RGB image remains challenging, especially when inferring hidden structures where visual evidence is incomplete. We introduce VolFill, a generative framework that predicts the 3D structure of the complete scene rather than relying on traditional pixel-aligned regression. Our method utilizes a hybrid 3D VAE to compress sparse truncated unsigned distance function grids into a compact latent space, paired with a latent Diffusion Transformer that denoises this representation to recover the complete scene. We condition the generation on a geometry foundation model, leveraging rich spatial priors for robust reasoning. Unlike existing methods limited by per-ray constraints or unstructured point-cloud queries, VolFill provides a structured representation that supports direct surface extraction and occupancy queries at scale. Extensive experiments on the SCRREAM and NRGB-D datasets demonstrate that our approach significantly outperforms current amodal baselines, providing a robust foundation for holistic spatial understanding.",
+    "comment": "Accepted to NeurIPS 2026. Project page: https://ngoductuanlhp.github.io/VolFill/",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2606.03827v2",
+    "title": "Conditional Latent Diffusion Model with Fourier-based Motion Modelling for Virtual Population Synthesis",
+    "published": "2026-06-02T16:10:00Z",
+    "updated": "2026-06-16T19:41:30Z",
+    "authors": [
+     "Shaokun Lan",
+     "Haoran Dou",
+     "Jinghan Huang",
+     "Arezoo Zakeri",
+     "Fengming Lin",
+     "Zherui Zhou",
+     "Jinming Duan",
+     "Alejandro F. Frangi"
+    ],
+    "abstract": "In-silico trials of medical devices require the generation of virtual populations of anatomies. In cardiovascular applications, virtual anatomy is typically represented as a 3D+t mesh sampled from a generative model. However, most existing mesh generators focus on static anatomy, while sequence models often lack explicit periodicity. To this end, we propose 4D F-MeshLDM, a conditional generative framework comprising a convolutional mesh VAE to encode meshes, a structural latent space that parameterises motion using a truncated Fourier series, and a diffusion prior that learns the latent distribution over Fourier coefficient tokens. By conditioning the diffusion process on clinical covariates via affine modulation, we enable controllable synthesis. Sampling tokens and performing inverse Fourier synthesis yield cycle-consistent latent trajectories, which can be decoded into 3D+t cardiac mesh sequences. Experiments on 5,000 UK Biobank subjects demonstrate that 4D F-MeshLDM outperforms state-of-the-art baselines in anatomical fidelity and achieves near-zero cycle closure error. Furthermore, the generated cohorts accurately preserve clinical functional indices, highlighting the potential of our framework for reliable in-silico cardiac trials.",
+    "comment": "This work has been early accepted by International Conference on Medical Image Computing and Computer Assisted Intervention (MICCAI) 2026",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.AI"
+    ]
+   },
+   {
+    "arxiv_id": "2609.01740v1",
+    "title": "ZipTok3D: High-Fidelity 3D Tokenization with Compact Token Prefixes",
+    "published": "2026-09-01T18:07:49Z",
+    "updated": "2026-09-01T18:07:49Z",
+    "authors": [
+     "Mingda Lin",
+     "Weijie Wang",
+     "Zeyu Zhang",
+     "Bowen Cui",
+     "Yefei He",
+     "Haoyu Zhao",
+     "Yuanyu He",
+     "Donny Y. Chen",
+     "Feng Chen",
+     "Bohan Zhuang"
+    ],
+    "abstract": "Compact token sequences are essential for efficient 3D generation. However, existing 3D tokenizers typically organize latent representations either over spatial regions or as fixed-size sets of global tokens, both suffering sharp reconstruction degradation when compressed to extremely low token budgets. In this paper, we present ZipTok3D, a 3D tokenizer designed for high-fidelity reconstruction from extremely short token sequences. Its key idea is to organize object geometry into progressively informative global-token prefixes and unfold these compact representations through iterative decoding. Specifically, nested dropout randomly truncates the latent sequence after encoding during training and requires each retained prefix to reconstruct the complete object, thereby prioritizing essential geometric information in the leading tokens. The decoder then repeatedly applies a parameter-shared Transformer block to recover fine-grained geometry from each prefix without a separate generative sampling stage. With the same token dimension, ZipTok3D achieves reconstruction quality comparable to the 32-token COD-VAE baseline using only one token on ShapeNet and four on TRELLIS, yielding $32\\times$ and $8\\times$ shorter token sequences, respectively.",
+    "comment": "25 pages, 9 figures, 6 tables, including appendix",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2607.13365v1",
+    "title": "DiffGI: Differentiable Geometry Images for High-Fidelity Thin-Shell 3D Generation",
+    "published": "2026-07-15T01:00:01Z",
+    "updated": "2026-07-15T01:00:01Z",
+    "authors": [
+     "Eungjune Shim",
+     "Hansol Lee",
+     "Eunjung Ju"
+    ],
+    "abstract": "Existing 3D generative models predominantly rely on implicit volumetric representations, which enforce watertight topology and struggle to represent thin-shell and non-manifold geometries such as garments. Geometry image-based approaches offer a surface-centric alternative, but existing methods rely on discrete binary occupancy maps whose resolution-dependent boundary encoding causes staircase artifacts and information loss upon downsampling, while surface reconstruction remains a non-differentiable post-processing step disconnected from the learning pipeline. To address this, we propose Differentiable Geometry Image (DiffGI), an end-to-end 3D-to-2D mapping framework that seamlessly integrates surface representation and geometric optimization. DiffGI replaces binary maps with a continuous 2D Truncated Signed Distance Function (TSDF), which encodes boundary position at subpixel precision within a fixed grid resolution, eliminating resolution-dependent staircase artifacts even under aggressive downsampling. Building on this continuous field, we introduce a differentiable Marching Squares algorithm based on analytical linear interpolation, allowing gradients from 3D surface losses to propagate back to the 2D latent space. Leveraging this differentiable pipeline, we train a DiffGI-VAE augmented with a geometry-aware normal rendering loss to compress complex 3D surfaces into an ultra-compact 32X32 latent space, and instantiate a transformer-based latent diffusion model with a flow-matching objective on top of this space for conditional 3D generation. Extensive experiments on garment and object datasets demonstrate that our method achieves superior reconstruction fidelity and boundary precision compared to prior geometry-image and voxel-based approaches, while requiring significantly fewer computational resources.",
+    "comment": "Accepted to ECCV 2026",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2302.00190v1",
+    "title": "Neural Wavelet-domain Diffusion for 3D Shape Generation, Inversion, and Manipulation",
+    "published": "2023-02-01T02:47:53Z",
+    "updated": "2023-02-01T02:47:53Z",
+    "authors": [
+     "Jingyu Hu",
+     "Ka-Hei Hui",
+     "Zhengzhe Liu",
+     "Ruihui Li",
+     "Chi-Wing Fu"
+    ],
+    "abstract": "This paper presents a new approach for 3D shape generation, inversion, and manipulation, through a direct generative modeling on a continuous implicit representation in wavelet domain. Specifically, we propose a compact wavelet representation with a pair of coarse and detail coefficient volumes to implicitly represent 3D shapes via truncated signed distance functions and multi-scale biorthogonal wavelets. Then, we design a pair of neural networks: a diffusion-based generator to produce diverse shapes in the form of the coarse coefficient volumes and a detail predictor to produce compatible detail coefficient volumes for introducing fine structures and details. Further, we may jointly train an encoder network to learn a latent space for inverting shapes, allowing us to enable a rich variety of whole-shape and region-aware shape manipulations. Both quantitative and qualitative experimental results manifest the compelling shape generation, inversion, and manipulation capabilities of our approach over the state-of-the-art methods.",
+    "comment": "arXiv admin note: substantial text overlap with arXiv:2209.08725",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.GR"
+    ]
+   },
+   {
+    "arxiv_id": "2303.09248v2",
+    "title": "Cross-Dimensional Refined Learning for Real-Time 3D Visual Perception from Monocular Video",
+    "published": "2023-03-16T11:53:29Z",
+    "updated": "2023-09-10T13:57:49Z",
+    "authors": [
+     "Ziyang Hong",
+     "C. Patrick Yue"
+    ],
+    "abstract": "We present a novel real-time capable learning method that jointly perceives a 3D scene's geometry structure and semantic labels. Recent approaches to real-time 3D scene reconstruction mostly adopt a volumetric scheme, where a Truncated Signed Distance Function (TSDF) is directly regressed. However, these volumetric approaches tend to focus on the global coherence of their reconstructions, which leads to a lack of local geometric detail. To overcome this issue, we propose to leverage the latent geometric prior knowledge in 2D image features by explicit depth prediction and anchored feature generation, to refine the occupancy learning in TSDF volume. Besides, we find that this cross-dimensional feature refinement methodology can also be adopted for the semantic segmentation task by utilizing semantic priors. Hence, we proposed an end-to-end cross-dimensional refinement neural network (CDRNet) to extract both 3D mesh and 3D semantic labeling in real time. The experiment results show that this method achieves a state-of-the-art 3D perception efficiency on multiple datasets, which indicates the great potential of our method for industrial applications.",
+    "comment": "Accpeted to ICCV 2023 Workshops. Project page: https://hafred.github.io/cdrnet/",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "eess.IV"
+    ]
+   },
+   {
+    "arxiv_id": "2506.07091v1",
+    "title": "SceneLCM: End-to-End Layout-Guided Interactive Indoor Scene Generation with Latent Consistency Model",
+    "published": "2025-06-08T11:30:31Z",
+    "updated": "2025-06-08T11:30:31Z",
+    "authors": [
+     "Yangkai Lin",
+     "Jiabao Lei",
+     "Kui Jia"
+    ],
+    "abstract": "Our project page: https://scutyklin.github.io/SceneLCM/. Automated generation of complex, interactive indoor scenes tailored to user prompt remains a formidable challenge. While existing methods achieve indoor scene synthesis, they struggle with rigid editing constraints, physical incoherence, excessive human effort, single-room limitations, and suboptimal material quality. To address these limitations, we propose SceneLCM, an end-to-end framework that synergizes Large Language Model (LLM) for layout design with Latent Consistency Model(LCM) for scene optimization. Our approach decomposes scene generation into four modular pipelines: (1) Layout Generation. We employ LLM-guided 3D spatial reasoning to convert textual descriptions into parametric blueprints(3D layout). And an iterative programmatic validation mechanism iteratively refines layout parameters through LLM-mediated dialogue loops; (2) Furniture Generation. SceneLCM employs Consistency Trajectory Sampling(CTS), a consistency distillation sampling loss guided by LCM, to form fast, semantically rich, and high-quality representations. We also offer two theoretical justification to demonstrate that our CTS loss is equivalent to consistency loss and its distillation error is bounded by the truncation error of the Euler solver; (3) Environment Optimization. We use a multiresolution texture field to encode the appearance of the scene, and optimize via CTS loss. To maintain cross-geometric texture coherence, we introduce a normal-aware cross-attention decoder to predict RGB by cross-attending to the anchors locations in geometrically heterogeneous instance. (4)Physically Editing. SceneLCM supports physically editing by integrating physical simulation, achieved persistent physical realism. Extensive experiments validate SceneLCM's superiority over state-of-the-art techniques, showing its wide-ranging potential for diverse applications.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2605.28392v1",
+    "title": "Bound-Constrained Sparse Representation for Electrical Impedance Tomography",
+    "published": "2026-05-27T12:30:24Z",
+    "updated": "2026-05-27T12:30:24Z",
+    "authors": [
+     "Chun Zhang",
+     "Dong Liu"
+    ],
+    "abstract": "This study proposes a bound-constrained sparse representation (BC-SR) framework for electrical impedance tomography (EIT), aimed at improving conductivity estimation without explicit regularization. BC-SR adopts a representation-driven strategy, generating conductivity from low-dimensional latent variables via an implicit composite parameterization. Structural priors are embedded using a truncated graph-Laplacian basis, while a bound-preserving nonlinear mapping enforces admissible conductivity ranges and improves conditioning through implicit gradient modulation. The approach ensures robust convergence, even under noisy or incomplete data. Extensive validation on 2D/3D simulations, tank experiments, and in-vivo lung data shows that BC-SR improves physical consistency and structural fidelity, offering enhanced robustness compared to traditional methods. Additionally, BC-SR enables 3D time-difference EIT reconstruction, offering improved spatial resolution and a more coherent representation of 3D conductivity distributions, particularly for in-vivo lung data. This suggests potential for improved performance in EIT, particularly in clinical applications for respiratory monitoring.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2404.07474v1",
+    "title": "G-NeRF: Geometry-enhanced Novel View Synthesis from Single-View Images",
+    "published": "2024-04-11T04:58:18Z",
+    "updated": "2024-04-11T04:58:18Z",
+    "authors": [
+     "Zixiong Huang",
+     "Qi Chen",
+     "Libo Sun",
+     "Yifan Yang",
+     "Naizhou Wang",
+     "Mingkui Tan",
+     "Qi Wu"
+    ],
+    "abstract": "Novel view synthesis aims to generate new view images of a given view image collection. Recent attempts address this problem relying on 3D geometry priors (e.g., shapes, sizes, and positions) learned from multi-view images. However, such methods encounter the following limitations: 1) they require a set of multi-view images as training data for a specific scene (e.g., face, car or chair), which is often unavailable in many real-world scenarios; 2) they fail to extract the geometry priors from single-view images due to the lack of multi-view supervision. In this paper, we propose a Geometry-enhanced NeRF (G-NeRF), which seeks to enhance the geometry priors by a geometry-guided multi-view synthesis approach, followed by a depth-aware training. In the synthesis process, inspired that existing 3D GAN models can unconditionally synthesize high-fidelity multi-view images, we seek to adopt off-the-shelf 3D GAN models, such as EG3D, as a free source to provide geometry priors through synthesizing multi-view data. Simultaneously, to further improve the geometry quality of the synthetic data, we introduce a truncation method to effectively sample latent codes within 3D GAN models. To tackle the absence of multi-view supervision for single-view images, we design the depth-aware training approach, incorporating a depth-aware discriminator to guide geometry priors through depth maps. Experiments demonstrate the effectiveness of our method in terms of both qualitative and quantitative results.",
+    "comment": "CVPR 2024 Accepted Paper",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   }
+  ]
+ },
+ "H5_shape_collapse": {
+  "query": "abs:\"mode collapse\" AND abs:\"3D shape\"",
+  "rows": [
+   {
+    "arxiv_id": "2306.08183v2",
+    "title": "ZeroForge: Feedforward Text-to-Shape Without 3D Supervision",
+    "published": "2023-06-14T00:38:14Z",
+    "updated": "2023-06-16T00:48:13Z",
+    "authors": [
+     "Kelly O. Marshall",
+     "Minh Pham",
+     "Ameya Joshi",
+     "Anushrut Jignasu",
+     "Aditya Balu",
+     "Adarsh Krishnamurthy",
+     "Chinmay Hegde"
+    ],
+    "abstract": "Current state-of-the-art methods for text-to-shape generation either require supervised training using a labeled dataset of pre-defined 3D shapes, or perform expensive inference-time optimization of implicit neural representations. In this work, we present ZeroForge, an approach for zero-shot text-to-shape generation that avoids both pitfalls. To achieve open-vocabulary shape generation, we require careful architectural adaptation of existing feed-forward approaches, as well as a combination of data-free CLIP-loss and contrastive losses to avoid mode collapse. Using these techniques, we are able to considerably expand the generative ability of existing feed-forward text-to-shape models such as CLIP-Forge. We support our method via extensive qualitative and quantitative evaluations",
+    "comment": "19 pages, High resolution figures needed to demonstrate 3D results",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2106.04024v2",
+    "title": "Manifold Topology Divergence: a Framework for Comparing Data Manifolds",
+    "published": "2021-06-08T00:30:43Z",
+    "updated": "2021-10-28T23:05:35Z",
+    "authors": [
+     "Serguei Barannikov",
+     "Ilya Trofimov",
+     "Grigorii Sotnikov",
+     "Ekaterina Trimbach",
+     "Alexander Korotin",
+     "Alexander Filippov",
+     "Evgeny Burnaev"
+    ],
+    "abstract": "We develop a framework for comparing data manifolds, aimed, in particular, towards the evaluation of deep generative models. We describe a novel tool, Cross-Barcode(P,Q), that, given a pair of distributions in a high-dimensional space, tracks multiscale topology spacial discrepancies between manifolds on which the distributions are concentrated. Based on the Cross-Barcode, we introduce the Manifold Topology Divergence score (MTop-Divergence) and apply it to assess the performance of deep generative models in various domains: images, 3D-shapes, time-series, and on different datasets: MNIST, Fashion MNIST, SVHN, CIFAR10, FFHQ, chest X-ray images, market stock data, ShapeNet. We demonstrate that the MTop-Divergence accurately detects various degrees of mode-dropping, intra-mode collapse, mode invention, and image disturbance. Our algorithm scales well (essentially linearly) with the increase of the dimension of the ambient high-dimensional space. It is one of the first TDA-based practical methodologies that can be applied universally to datasets of different sizes and dimensions, including the ones on which the most recent GANs in the visual domain are trained. The proposed method is domain agnostic and does not rely on pre-trained networks.",
+    "comment": "",
+    "journal_ref": "35th Conference on Neural Information Processing Systems (NeurIPS 2021)",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG",
+     "cs.AI",
+     "cs.CV",
+     "math.AT",
+     "math.MG"
+    ]
+   },
+   {
+    "arxiv_id": "2601.11194v2",
+    "title": "ATATA: One Algorithm to Align Them All",
+    "published": "2026-01-16T11:11:33Z",
+    "updated": "2026-04-23T15:58:20Z",
+    "authors": [
+     "Boyi Pang",
+     "Savva Ignatyev",
+     "Vladimir Ippolitov",
+     "Ramil Khafizov",
+     "Yurii Melnik",
+     "Oleg Voynov",
+     "Maksim Nakhodnov",
+     "Aibek Alanov",
+     "Xiaopeng Fan",
+     "Peter Wonka",
+     "Evgeny Burnaev"
+    ],
+    "abstract": "We suggest a new multi-modal algorithm for joint inference of paired structurally aligned samples with Rectified Flow models. While some existing methods propose a codependent generation process, they do not view the problem of joint generation from a structural alignment perspective. Recent work uses Score Distillation Sampling to generate aligned 3D models, but SDS is known to be time-consuming, prone to mode collapse, and often provides cartoonish results. By contrast, our suggested approach relies on the joint transport of a segment in the sample space, yielding faster computation at inference time. Our approach can be built on top of an arbitrary Rectified Flow model operating on the structured latent space. We show the applicability of our method to the domains of image, video, and 3D shape generation using state-of-the-art baselines and evaluate it against both editing-based and joint inference-based competing approaches. We demonstrate a high degree of structural alignment for the sample pairs obtained with our method and a high visual quality of the samples. Our method improves the state-of-the-art for image and video generation pipelines. For 3D generation, it is able to show comparable quality while working orders of magnitude faster.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2603.00116v1",
+    "title": "VoxelDiffusionCut: Non-destructive Internal-part Extraction via Iterative Cutting and Structure Estimation",
+    "published": "2026-02-21T07:42:44Z",
+    "updated": "2026-02-21T07:42:44Z",
+    "authors": [
+     "Takumi Hachimine",
+     "Yuhwan Kwon",
+     "Cheng-Yu Kuo",
+     "Tomoya Yamanokuchi",
+     "Takamitsu Matsubara"
+    ],
+    "abstract": "Non-destructive extraction of the target internal part, such as batteries and motors, by cutting surrounding structures is crucial at recycling and disposal sites. However, the diversity of products and the lack of information on disassembly procedures make it challenging to decide where to cut. This study explores a method for non-destructive extraction of a target internal part that iteratively estimates the internal structure from observed cutting surfaces and formulates cutting plans based on the estimation results. A key requirement is to estimate the probability of the target part's presence from partial observations. However, learning conditional generative models for this task is challenging: The high dimensionality of 3D shape representations makes learning difficult, and conventional models (e.g., conditional variational autoencoders) often fail to capture multi-modal predictive uncertainty due to mode collapse, resulting in overconfident predictions. To address these issues, we propose VoxelDiffusionCut, which iteratively estimates the internal structure represented as voxels using a diffusion model and plans cuts for non-destructive extraction of the target internal part based on the estimation results. Voxel representation allows the model to predict only attributes at fixed grid positions, i.e., types of constituent parts, making learning more tractable. The diffusion model completes the voxel representation conditioned on observed cutting surfaces, capturing uncertainty in unobserved regions to avoid erroneous cuts. Experimental results in simulation suggest that the proposed method can estimate internal structures from observed cutting surfaces and enable non-destructive extraction of the target internal part by leveraging the estimated uncertainty.",
+    "comment": "11 pages",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   }
+  ]
+ },
+ "H6_voxel_modes": {
+  "query": "abs:\"voxel\" AND abs:\"generative\" AND abs:\"diversity\"",
+  "rows": [
+   {
+    "arxiv_id": "2609.34231v1",
+    "title": "ReGDiff: Guided Diffusion in Regulated Latent Space for Exploring Metamaterial Voxel Geometry",
+    "published": "2026-09-28T03:37:52Z",
+    "updated": "2026-09-28T03:37:52Z",
+    "authors": [
+     "Wangzhi Zhan",
+     "Jianpeng Chen",
+     "Dongqi Fu",
+     "Dawei Zhou"
+    ],
+    "abstract": "Metamaterials are artificially engineered structures whose mechanical and physical behaviors are strongly shaped by geometry rather than composition. Voxel representation provides a unified format for metamaterial geometry generation, as it can express diverse classes such as truss, shell, and porous structures within a single cubic discretization. However, voxel-based generation faces a plausibility-novelty trade-off: staying close to known geometries helps preserve geometric regularities, while moving away from them is necessary for novelty but may produce degenerate geometries. To address this challenge, we propose REGDIFF, a generative framework that couples voxel representation with latent space regulation and guided diffusion. REGDIFF introduces a repel-and-sink (RAS) mechanism to smooth the latent distribution of plausible geometries, and short-range repulsion (SRR) guidance to discourage generation overly close to known samples while maintaining geometric plausibility. We further contribute a voxel-based benchmark covering truss- and shell-type metamaterial geometries, together with an evaluation module for geometric plausibility, novelty, and diversity. Experiments show that REGDIFF outperforms voxel-based generative baselines, achieving +8.9% in geometric plausibility, +46.4% in novelty, and +128.6% in diversity on average across two datasets. These results suggest that REGDIFF is a strong geometry candidate generator for downstream evaluation. Our code is provided at https://github.com/wzhan24/ReGDiff.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.AI"
+    ]
+   },
+   {
+    "arxiv_id": "2512.14692v1",
+    "title": "Native and Compact Structured Latents for 3D Generation",
+    "published": "2025-12-16T18:58:28Z",
+    "updated": "2025-12-16T18:58:28Z",
+    "authors": [
+     "Jianfeng Xiang",
+     "Xiaoxue Chen",
+     "Sicheng Xu",
+     "Ruicheng Wang",
+     "Zelong Lv",
+     "Yu Deng",
+     "Hongyuan Zhu",
+     "Yue Dong",
+     "Hao Zhao",
+     "Nicholas Jing Yuan",
+     "Jiaolong Yang"
+    ],
+    "abstract": "Recent advancements in 3D generative modeling have significantly improved the generation realism, yet the field is still hampered by existing representations, which struggle to capture assets with complex topologies and detailed appearance. This paper present an approach for learning a structured latent representation from native 3D data to address this challenge. At its core is a new sparse voxel structure called O-Voxel, an omni-voxel representation that encodes both geometry and appearance. O-Voxel can robustly model arbitrary topology, including open, non-manifold, and fully-enclosed surfaces, while capturing comprehensive surface attributes beyond texture color, such as physically-based rendering parameters. Based on O-Voxel, we design a Sparse Compression VAE which provides a high spatial compression rate and a compact latent space. We train large-scale flow-matching models comprising 4B parameters for 3D generation using diverse public 3D asset datasets. Despite their scale, inference remains highly efficient. Meanwhile, the geometry and material quality of our generated assets far exceed those of existing models. We believe our approach offers a significant advancement in 3D generative modeling.",
+    "comment": "Project Page: https://microsoft.github.io/TRELLIS.2/",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.AI"
+    ]
+   },
+   {
+    "arxiv_id": "2012.09159v2",
+    "title": "DECOR-GAN: 3D Shape Detailization by Conditional Refinement",
+    "published": "2020-12-16T18:52:10Z",
+    "updated": "2021-03-29T03:04:08Z",
+    "authors": [
+     "Zhiqin Chen",
+     "Vladimir G. Kim",
+     "Matthew Fisher",
+     "Noam Aigerman",
+     "Hao Zhang",
+     "Siddhartha Chaudhuri"
+    ],
+    "abstract": "We introduce a deep generative network for 3D shape detailization, akin to stylization with the style being geometric details. We address the challenge of creating large varieties of high-resolution and detailed 3D geometry from a small set of exemplars by treating the problem as that of geometric detail transfer. Given a low-resolution coarse voxel shape, our network refines it, via voxel upsampling, into a higher-resolution shape enriched with geometric details. The output shape preserves the overall structure (or content) of the input, while its detail generation is conditioned on an input \"style code\" corresponding to a detailed exemplar. Our 3D detailization via conditional refinement is realized by a generative adversarial network, coined DECOR-GAN. The network utilizes a 3D CNN generator for upsampling coarse voxels and a 3D PatchGAN discriminator to enforce local patches of the generated model to be similar to those in the training detailed shapes. During testing, a style code is fed into the generator to condition the refinement. We demonstrate that our method can refine a coarse shape into a variety of detailed shapes with different styles. The generated results are evaluated in terms of content preservation, plausibility, and diversity. Comprehensive ablation studies are conducted to validate our network designs. Code is available at https://github.com/czq142857/DECOR-GAN.",
+    "comment": "CVPR 2021 (oral). Code: https://github.com/czq142857/DECOR-GAN",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.GR",
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2412.17957v2",
+    "title": "ArchComplete: Autoregressive 3D Architectural Design Generation with Hierarchical Diffusion-Based Upsampling",
+    "published": "2024-12-23T20:13:27Z",
+    "updated": "2025-02-13T21:57:44Z",
+    "authors": [
+     "S. Rasoulzadeh",
+     "M. Bank",
+     "I. Kovacic",
+     "K. Schinegger",
+     "S. Rutzinger",
+     "M. Wimmer"
+    ],
+    "abstract": "Recent advances in 3D generative models have shown promising results but often fall short in capturing the complexity of architectural geometries and topologies and fine geometric details at high resolutions. To tackle this, we present ArchComplete, a two-stage voxel-based 3D generative pipeline consisting of a vector-quantised model, whose composition is modelled with an autoregressive transformer for generating coarse shapes, followed by a hierarchical upsampling strategy for further enrichment with fine structures and details. Key to our pipeline is (i) learning a contextually rich codebook of local patch embeddings, optimised alongside a 2.5D perceptual loss that captures global spatial correspondence of projections onto three axis-aligned orthogonal planes, and (ii) redefining upsampling as a set of conditional diffusion models learning from a hierarchy of randomly cropped coarse-to-fine local volumetric patches. Trained on our introduced dataset of 3D house models with fully modelled exterior and interior, ArchComplete autoregressively generates models at the resolution of $64^{3}$ and progressively refines them up to $512^{3}$, with voxel sizes as small as $ \\approx 9\\text{cm}$. ArchComplete solves a variety of tasks, including genetic interpolation and variation, unconditional synthesis, shape and plan-drawing completion, as well as geometric detailisation, while achieving state-of-the-art performance in quality, diversity, and computational efficiency.",
+    "comment": "14 pages, 12 figures",
+    "journal_ref": "",
+    "doi": "10.1016/j.cag.2025.104477",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.AI",
+     "cs.GR",
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2401.13570v2",
+    "title": "Guided Diffusion for Fast Inverse Design of Density-based Mechanical Metamaterials",
+    "published": "2024-01-24T16:31:50Z",
+    "updated": "2024-06-10T11:26:14Z",
+    "authors": [
+     "Yanyan Yang",
+     "Lili Wang",
+     "Xiaoya Zhai",
+     "Kai Chen",
+     "Wenming Wu",
+     "Yunkai Zhao",
+     "Ligang Liu",
+     "Xiao-Ming Fu"
+    ],
+    "abstract": "Mechanical metamaterial is a synthetic material that can possess extraordinary physical characteristics, such as abnormal elasticity, stiffness, and stability, by carefully designing its internal structure. To make metamaterials contain delicate local structures with unique mechanical properties, it is a potential method to represent them through high-resolution voxels. However, it brings a substantial computational burden. To this end, this paper proposes a fast inverse design method, whose core is an advanced deep generative AI algorithm, to generate voxel-based mechanical metamaterials. Specifically, we use the self-conditioned diffusion model, capable of generating a microstructure with a resolution of $128^3$ to approach the specified homogenized tensor matrix in just 3 seconds. Accordingly, this rapid reverse design tool facilitates the exploration of extreme metamaterials, the sequence interpolation in metamaterials, and the generation of diverse microstructures for multi-scale design. This flexible and adaptive generative tool is of great value in structural engineering or other mechanical systems and can stimulate more subsequent research.",
+    "comment": "13 pages, 6 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CE",
+    "categories": [
+     "cs.CE",
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2512.02031v1",
+    "title": "Pharmacophore-based design by learning on voxel grids",
+    "published": "2025-11-19T17:10:04Z",
+    "updated": "2025-11-19T17:10:04Z",
+    "authors": [
+     "Omar Mahmood",
+     "Pedro O. Pinheiro",
+     "Richard Bonneau",
+     "Saeed Saremi",
+     "Vishnu Sresht"
+    ],
+    "abstract": "Ligand-based drug discovery (LBDD) relies on making use of known binders to a protein target to find structurally diverse molecules similarly likely to bind. This process typically involves a brute force search of the known binder (query) against a molecular library using some metric of molecular similarity. One popular approach overlays the pharmacophore-shape profile of the known binder to 3D conformations enumerated for each of the library molecules, computes overlaps, and picks a set of diverse library molecules with high overlaps. While this virtual screening workflow has had considerable success in hit diversification, scaffold hopping, and patent busting, it scales poorly with library sizes and restricts candidate generation to existing library compounds. Leveraging recent advances in voxel-based generative modelling, we propose a pharmacophore-based generative model and workflows that address the scaling and fecundity issues of conventional pharmacophore-based virtual screening. We introduce \\emph{VoxCap}, a voxel captioning method for generating SMILES strings from voxelised molecular representations. We propose two workflows as practical use cases as well as benchmarks for pharmacophore-based generation: \\emph{de-novo} design, in which we aim to generate new molecules with high pharmacophore-shape similarities to query molecules, and fast search, which aims to combine generative design with a cheap 2D substructure similarity search for efficient hit identification. Our results show that VoxCap significantly outperforms previous methods in generating diverse \\textit{de-novo} hits. When combined with our fast search workflow, VoxCap reduces computational time by orders of magnitude while returning hits for all query molecules, enabling the search of large libraries that are intractable to search by brute force.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG",
+     "q-bio.BM"
+    ]
+   },
+   {
+    "arxiv_id": "2408.14846v2",
+    "title": "Diffusion-Occ: 3D Point Cloud Completion via Occupancy Diffusion",
+    "published": "2024-08-27T07:57:58Z",
+    "updated": "2024-09-09T06:50:18Z",
+    "authors": [
+     "Guoqing Zhang",
+     "Jian Liu"
+    ],
+    "abstract": "Point clouds are crucial for capturing three-dimensional data but often suffer from incompleteness due to limitations such as resolution and occlusion. Traditional methods typically rely on point-based approaches within discriminative frameworks for point cloud completion. In this paper, we introduce \\textbf{Diffusion-Occ}, a novel framework for Diffusion Point Cloud Completion. Diffusion-Occ utilizes a two-stage coarse-to-fine approach. In the first stage, the Coarse Density Voxel Prediction Network (CDNet) processes partial points to predict coarse density voxels, streamlining global feature extraction through voxel classification, as opposed to previous regression-based methods. In the second stage, we introduce the Occupancy Generation Network (OccGen), a conditional occupancy diffusion model based on a transformer architecture and enhanced by our Point-Voxel Fuse (PVF) block. This block integrates coarse density voxels with partial points to leverage both global and local features for comprehensive completion. By thresholding the occupancy field, we convert it into a complete point cloud. Additionally, our method employs diverse training mixtures and efficient diffusion parameterization to enable effective one-step sampling during both training and inference. Experimental results demonstrate that Diffusion-Occ outperforms existing discriminative and generative methods.",
+    "comment": "After a closer examination of our work, we've determined that our experiments are not thorough and robust enough, possibly impacting the accuracy of our conclusions. Hence, we've decided to withdraw our article and, after refining our experiments, intend to resubmit the paper once significant improvements have been made",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2609.29491v1",
+    "title": "Generative Evolutionary Design of Voxel-Based Soft Robots with Provable Optimality",
+    "published": "2026-08-24T11:38:34Z",
+    "updated": "2026-08-24T11:38:34Z",
+    "authors": [
+     "Junru Song",
+     "Huan Xiao",
+     "Yang Yang",
+     "Guozhen Li",
+     "Wei Peng",
+     "Xiaoya Zhang",
+     "Tingsong Jiang",
+     "Weien Zhou",
+     "Ying Wen",
+     "Feifei Wang",
+     "Wen Yao"
+    ],
+    "abstract": "Voxel-based soft robots (VSRs) present a promising avenue for developing artificial organisms with lifelike intelligence. However, the vast design spaces and expensive evaluations substantially challenge their design optimization. Here we develop MISCO, a novel evolutionary framework empowered by deep generative models to optimize VSR designs with theoretical guarantees. MISCO integrates an estimation-of-distribution algorithm with a meticulously designed variational autoencoder featuring multi-task learning, position awareness, and inter-voxel signaling. These key components enhance the representational capacity of VSR morphologies and facilitate highly efficient sampling and optimization of morphological distributions. We provide theoretical guarantees for MISCO's asymptotic convergence to globally optimal designs, alongside a favorable convergence rate. Extensive simulated experiments further demonstrate MISCO's exceptional effectiveness in navigating vast design spaces, evolving high-performing VSRs for diverse tasks while flexibly balancing optimization efficiency and morphological diversity. Being validated both empirically and theoretically, MISCO represents a step change towards more scalable and reliable soft robot development.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.RO",
+    "categories": [
+     "cs.RO",
+     "cs.AI"
+    ]
+   },
+   {
+    "arxiv_id": "2107.00400v1",
+    "title": "Lossless Coding of Point Cloud Geometry using a Deep Generative Model",
+    "published": "2021-07-01T12:20:22Z",
+    "updated": "2021-07-01T12:20:22Z",
+    "authors": [
+     "Dat Thanh Nguyen",
+     "Maurice Quach",
+     "Giuseppe Valenzise",
+     "Pierre Duhamel"
+    ],
+    "abstract": "This paper proposes a lossless point cloud (PC) geometry compression method that uses neural networks to estimate the probability distribution of voxel occupancy. First, to take into account the PC sparsity, our method adaptively partitions a point cloud into multiple voxel block sizes. This partitioning is signalled via an octree. Second, we employ a deep auto-regressive generative model to estimate the occupancy probability of each voxel given the previously encoded ones. We then employ the estimated probabilities to code efficiently a block using a context-based arithmetic coder. Our context has variable size and can expand beyond the current block to learn more accurate probabilities. We also consider using data augmentation techniques to increase the generalization capability of the learned probability models, in particular in the presence of noise and lower-density point clouds. Experimental evaluation, performed on a variety of point clouds from four different datasets and with diverse characteristics, demonstrates that our method reduces significantly (by up to 30%) the rate for lossless coding compared to the state-of-the-art MPEG codec.",
+    "comment": "This paper has been submitted to the IEEE Transactions on Circuits and Systems for Video Technology (TCSVT). arXiv admin note: text overlap with arXiv:2011.14700",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "eess.IV",
+    "categories": [
+     "eess.IV",
+     "cs.CV",
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2506.06035v2",
+    "title": "HAVIR: HierArchical Vision to Image Reconstruction using CLIP-Guided Versatile Diffusion",
+    "published": "2025-06-06T12:33:49Z",
+    "updated": "2025-07-05T04:11:40Z",
+    "authors": [
+     "Shiyi Zhang",
+     "Dong Liang",
+     "Hairong Zheng",
+     "Yihang Zhou"
+    ],
+    "abstract": "Reconstructing visual information from brain activity bridges the gap between neuroscience and computer vision. Even though progress has been made in decoding images from fMRI using generative models, a challenge remains in accurately recovering highly complex visual stimuli. This difficulty stems from their elemental density and diversity, sophisticated spatial structures, and multifaceted semantic information. To address these challenges, we propose HAVIR that contains two adapters: (1) The AutoKL Adapter transforms fMRI voxels into a latent diffusion prior, capturing topological structures; (2) The CLIP Adapter converts the voxels to CLIP text and image embeddings, containing semantic information. These complementary representations are fused by Versatile Diffusion to generate the final reconstructed image. To extract the most essential semantic information from complex scenarios, the CLIP Adapter is trained with text captions describing the visual stimuli and their corresponding semantic images synthesized from these captions. The experimental results demonstrate that HAVIR effectively reconstructs both structural features and semantic information of visual stimuli even in complex scenarios, outperforming existing models.",
+    "comment": "We have decided to withdraw this paper because the baseline methods used for comparison are outdated and do not reflect the current state-of-the-art. This significantly affects the validity of our performance claims and conclusions. We plan to conduct a more comprehensive evaluation and submit a revised version in the future",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.AI"
+    ]
+   },
+   {
+    "arxiv_id": "2604.06113v1",
+    "title": "SEM-ROVER: Semantic Voxel-Guided Diffusion for Large-Scale Driving Scene Generation",
+    "published": "2026-04-07T17:24:29Z",
+    "updated": "2026-04-07T17:24:29Z",
+    "authors": [
+     "Hiba Dahmani",
+     "Nathan Piasco",
+     "Moussab Bennehar",
+     "Luis Roldão",
+     "Dzmitry Tsishkou",
+     "Laurent Caraffa",
+     "Jean-Philippe Tarel",
+     "Roland Brémond"
+    ],
+    "abstract": "Scalable generation of outdoor driving scenes requires 3D representations that remain consistent across multiple viewpoints and scale to large areas. Existing solutions either rely on image or video generative models distilled to 3D space, harming the geometric coherence and restricting the rendering to training views, or are limited to small-scale 3D scene or object-centric generation. In this work, we propose a 3D generative framework based on $Σ$-Voxfield grid, a discrete representation where each occupied voxel stores a fixed number of colorized surface samples. To generate this representation, we train a semantic-conditioned diffusion model that operates on local voxel neighborhoods and uses 3D positional encodings to capture spatial structure. We scale to large scenes via progressive spatial outpainting over overlapping regions. Finally, we render the generated $Σ$-Voxfield grid with a deferred rendering module to obtain photorealistic images, enabling large-scale multiview-consistent 3D scene generation without per-scene optimization. Extensive experiments show that our approach can generate diverse large-scale urban outdoor scenes, renderable into photorealistic images with various sensor configurations and camera trajectories while maintaining moderate computation cost compared to existing approaches.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2104.13316v1",
+    "title": "Building-GAN: Graph-Conditioned Architectural Volumetric Design Generation",
+    "published": "2021-04-27T16:49:34Z",
+    "updated": "2021-04-27T16:49:34Z",
+    "authors": [
+     "Kai-Hung Chang",
+     "Chin-Yi Cheng",
+     "Jieliang Luo",
+     "Shingo Murata",
+     "Mehdi Nourbakhsh",
+     "Yoshito Tsuji"
+    ],
+    "abstract": "Volumetric design is the first and critical step for professional building design, where architects not only depict the rough 3D geometry of the building but also specify the programs to form a 2D layout on each floor. Though 2D layout generation for a single story has been widely studied, there is no developed method for multi-story buildings. This paper focuses on volumetric design generation conditioned on an input program graph. Instead of outputting dense 3D voxels, we propose a new 3D representation named voxel graph that is both compact and expressive for building geometries. Our generator is a cross-modal graph neural network that uses a pointer mechanism to connect the input program graph and the output voxel graph, and the whole pipeline is trained using the adversarial framework. The generated designs are evaluated qualitatively by a user study and quantitatively using three metrics: quality, diversity, and connectivity accuracy. We show that our model generates realistic 3D volumetric designs and outperforms previous methods and baselines.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2605.17102v1",
+    "title": "VoxScene: Anchor-Conditioned Voxel Diffusion for Indoor Scene Arrangement",
+    "published": "2026-05-16T18:10:48Z",
+    "updated": "2026-05-16T18:10:48Z",
+    "authors": [
+     "Haotian Mao",
+     "Yuhan Huang",
+     "Jiatao Lin",
+     "Yang Zhao",
+     "Hui Wang",
+     "Yiheng Zhang",
+     "Yuwang Wang",
+     "Chenliang Zhou",
+     "Yan Zhang",
+     "Fangcheng Zhong",
+     "Xubo Yang"
+    ],
+    "abstract": "We present VoxScene, a novel anchor-conditioned voxel diffusion framework tailored for 3D scene synthesis. Current data-driven layout generation techniques typically rely on bounding proxies or implicit representations, which overlook volumetric structures. This geometric blindness inevitably leads to severe physical collisions and structural entanglement, particularly in densely populated environments. To overcome these limitations, we shift the paradigm to an explicit, object-centric voxel representation. Our pipeline sequentially synthesizes discrete volumetric occupancies conditioned on prior anchors and local context. By exploiting the mutually exclusive nature of discrete voxels, our approach eliminates spatial ambiguities and guarantees collision-free arrangements, even in highly complex environments. Furthermore, the synthesized high-fidelity voxel grids serve as discriminative geometric queries for downstream asset retrieval. Extensive experiments demonstrate the universality of our method, achieving state-of-the-art physical plausibility and unlocking shape diversity compared to existing layout planners.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.GR",
+    "categories": [
+     "cs.GR",
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2204.01264v1",
+    "title": "Probabilistic Implicit Scene Completion",
+    "published": "2022-04-04T06:16:54Z",
+    "updated": "2022-04-04T06:16:54Z",
+    "authors": [
+     "Dongsu Zhang",
+     "Changwoon Choi",
+     "Inbum Park",
+     "Young Min Kim"
+    ],
+    "abstract": "We propose a probabilistic shape completion method extended to the continuous geometry of large-scale 3D scenes. Real-world scans of 3D scenes suffer from a considerable amount of missing data cluttered with unsegmented objects. The problem of shape completion is inherently ill-posed, and high-quality result requires scalable solutions that consider multiple possible outcomes. We employ the Generative Cellular Automata that learns the multi-modal distribution and transform the formulation to process large-scale continuous geometry. The local continuous shape is incrementally generated as a sparse voxel embedding, which contains the latent code for each occupied cell. We formally derive that our training objective for the sparse voxel embedding maximizes the variational lower bound of the complete shape distribution and therefore our progressive generation constitutes a valid generative model. Experiments show that our model successfully generates diverse plausible scenes faithful to the input, especially when the input suffers from a significant amount of missing data. We also demonstrate that our approach outperforms deterministic models even in less ambiguous cases with a small amount of missing data, which infers that probabilistic formulation is crucial for high-quality geometry completion on input scans exhibiting any levels of completeness.",
+    "comment": "Accepted to ICLR 2022 as spotlight, code available at https://github.com/96lives/gca",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2608.04557v1",
+    "title": "VoxStruct3D: Structure-Leading Flow Matching for Voxel-Space 3D MRI Synthesis",
+    "published": "2026-08-05T07:51:35Z",
+    "updated": "2026-08-05T07:51:35Z",
+    "authors": [
+     "Fang Li",
+     "Yang Gao",
+     "Shihao Zou",
+     "Weixin Si",
+     "Hongyu Wu",
+     "Qing Xia",
+     "Shuai Li",
+     "Aimin Hao"
+    ],
+    "abstract": "High-fidelity 3D MRI synthesis requires both globally coherent anatomy and fine-grained voxel-level detail. Although latent diffusion makes volumetric generation tractable, its image autoencoder introduces a reconstruction bottleneck that can limit the fine detail recoverable in the final volume. We present VoxStruct3D, a voxel-space flow-matching framework that directly models full-resolution MRI volumes using a clean-data prediction objective. Its Volumetric Voxel Generator (VVG) combines factorized 3D patch embedding with overlapping upsampling, time-modulated residual refinement, and skip fusion, enabling neighboring tokens to jointly reconstruct shared voxel regions and suppress patch-boundary artifacts. To complement direct voxel-space modeling with an explicit anatomical prior, we further introduce a Structure-First, Image-Follows (SFIF) strategy. A frozen pretrained 3D medical encoder and a StructVAE extract compact structure tokens that preserve dominant anatomy, while a structure-leading schedule keeps their trajectory ahead of the image trajectory. Patch-Aligned RoPE spatially aligns the unequal token grids, and asymmetric attention enforces one-way guidance from structure to image. Experiments on pathological and healthy T1-weighted brain MRI datasets show that VoxStruct3D achieves the strongest overall performance across feature-distribution alignment, sample diversity, and perceptual quality, producing anatomically coherent and visually realistic volumes.",
+    "comment": "Project page: https://neesky.github.io/VoxStruct3D/",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2609.00900v1",
+    "title": "Fourier Neural Operators for Composition-Driven Crystal Structure Discovery",
+    "published": "2026-09-01T08:24:32Z",
+    "updated": "2026-09-01T08:24:32Z",
+    "authors": [
+     "Zhijie Yu",
+     "Jingyu Li",
+     "Yang Huang",
+     "Jingrun Chen"
+    ],
+    "abstract": "Crystalline materials discovery is essential for energy, electronics, and catalysis, but the vast chemical and structural space makes exhaustive screening infeasible. Existing voxel-based methods are limited by the local receptive fields of three-dimensional convolutional neural networks and the posterior collapse of high-dimensional variational autoencoders. Here, we develop a Fourier Neural Operator (FNO)-based crystal-field solver that maps a prescribed chemical formula and lattice parameters to periodic number-density and electron-density fields. By operating on global Fourier modes, the solver captures long-range correlations in periodic crystal fields beyond conventional local convolutions. Building on this solver, we construct a coupled generation-solving framework in which a conditional variational autoencoder generates diverse candidate lattice parameters in a low-dimensional basis-coefficient space, followed by density-field prediction and atomic reconstruction through peak detection, position optimization, and weight optimization. The reconstructed structures are further screened using voxel-level filtering, machine-learning interatomic-potential relaxation, and first-principle calculations. The framework generates novel structures across 104 chemical formulas with competitive reconstruction accuracy, demonstrating high generative diversity and structural validity. By extending Fourier neural operators to periodic crystal fields and coupling them with composition-conditioned lattice generation, our approach provides a scalable route to crystal structure discovery from prescribed chemical compositions.",
+    "comment": "21 pages, 18 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cond-mat.mtrl-sci",
+    "categories": [
+     "cond-mat.mtrl-sci",
+     "physics.comp-ph"
+    ]
+   },
+   {
+    "arxiv_id": "2103.04130v1",
+    "title": "Learning to Generate 3D Shapes with Generative Cellular Automata",
+    "published": "2021-03-06T14:59:35Z",
+    "updated": "2021-03-06T14:59:35Z",
+    "authors": [
+     "Dongsu Zhang",
+     "Changwoon Choi",
+     "Jeonghwan Kim",
+     "Young Min Kim"
+    ],
+    "abstract": "We present a probabilistic 3D generative model, named Generative Cellular Automata, which is able to produce diverse and high quality shapes. We formulate the shape generation process as sampling from the transition kernel of a Markov chain, where the sampling chain eventually evolves to the full shape of the learned distribution. The transition kernel employs the local update rules of cellular automata, effectively reducing the search space in a high-resolution 3D grid space by exploiting the connectivity and sparsity of 3D shapes. Our progressive generation only focuses on the sparse set of occupied voxels and their neighborhood, thus enabling the utilization of an expressive sparse convolutional network. We propose an effective training scheme to obtain the local homogeneous rule of generative cellular automata with sequences that are slightly different from the sampling chain but converge to the full shapes in the training data. Extensive experiments on probabilistic shape completion and shape generation demonstrate that our method achieves competitive performance against recent methods.",
+    "comment": "ICLR 2021",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2312.07231v1",
+    "title": "Fast Training of Diffusion Transformer with Extreme Masking for 3D Point Clouds Generation",
+    "published": "2023-12-12T12:50:33Z",
+    "updated": "2023-12-12T12:50:33Z",
+    "authors": [
+     "Shentong Mo",
+     "Enze Xie",
+     "Yue Wu",
+     "Junsong Chen",
+     "Matthias Nießner",
+     "Zhenguo Li"
+    ],
+    "abstract": "Diffusion Transformers have recently shown remarkable effectiveness in generating high-quality 3D point clouds. However, training voxel-based diffusion models for high-resolution 3D voxels remains prohibitively expensive due to the cubic complexity of attention operators, which arises from the additional dimension of voxels. Motivated by the inherent redundancy of 3D compared to 2D, we propose FastDiT-3D, a novel masked diffusion transformer tailored for efficient 3D point cloud generation, which greatly reduces training costs. Specifically, we draw inspiration from masked autoencoders to dynamically operate the denoising process on masked voxelized point clouds. We also propose a novel voxel-aware masking strategy to adaptively aggregate background/foreground information from voxelized point clouds. Our method achieves state-of-the-art performance with an extreme masking ratio of nearly 99%. Moreover, to improve multi-category 3D generation, we introduce Mixture-of-Expert (MoE) in 3D diffusion model. Each category can learn a distinct diffusion path with different experts, relieving gradient conflict. Experimental results on the ShapeNet dataset demonstrate that our method achieves state-of-the-art high-fidelity and diverse 3D point cloud generation performance. Our FastDiT-3D improves 1-Nearest Neighbor Accuracy and Coverage metrics when generating 128-resolution voxel point clouds, using only 6.5% of the original training cost.",
+    "comment": "Project Page: https://dit-3d.github.io/FastDiT-3D/",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.AI",
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2603.27294v1",
+    "title": "Class-Distribution Guided Active Learning for 3D Occupancy Prediction in Autonomous Driving",
+    "published": "2026-03-28T14:56:15Z",
+    "updated": "2026-03-28T14:56:15Z",
+    "authors": [
+     "Wonjune Kim",
+     "In-Jae Lee",
+     "Sihwan Hwang",
+     "Sanmin Kim",
+     "Dongsuk Kum"
+    ],
+    "abstract": "3D occupancy prediction provides dense spatial understanding critical for safe autonomous driving. However, this task suffers from a severe class imbalance due to its volumetric representation, where safety-critical objects (bicycles, traffic cones, pedestrians) occupy minimal voxels compared to dominant backgrounds. Additionally, voxel-level annotation is costly, yet dedicating effort to dominant classes is inefficient. To address these challenges, we propose a class-distribution guided active learning framework for selecting training samples to annotate in autonomous driving datasets. Our approach combines three complementary criteria to select the training samples. Inter-sample diversity prioritizes samples whose predicted class distributions differ from those of the labeled set, intra-set diversity prevents redundant sampling within each acquisition cycle, and frequency-weighted uncertainty emphasizes rare classes by reweighting voxel-level entropy with inverse per-sample class proportions. We ensure evaluation validity by using a geographically disjoint train/validation split of Occ3D-nuScenes, which reduces train-validation overlap and mitigates potential map memorization. With only 42.4% labeled data, our framework reaches 26.62 mIoU, comparable to full supervision and outperforming active learning baselines at the same budget. We further validate generality on SemanticKITTI using a different architecture, demonstrating consistent effectiveness across datasets.",
+    "comment": "IEEE RA-L 2026",
+    "journal_ref": "IEEE Robotics and Automation Letters (2026)",
+    "doi": "10.1109/LRA.2026.3678110",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2307.16605v2",
+    "title": "VPP: Efficient Conditional 3D Generation via Voxel-Point Progressive Representation",
+    "published": "2023-07-28T17:59:10Z",
+    "updated": "2023-10-20T16:14:12Z",
+    "authors": [
+     "Zekun Qi",
+     "Muzhou Yu",
+     "Runpei Dong",
+     "Kaisheng Ma"
+    ],
+    "abstract": "Conditional 3D generation is undergoing a significant advancement, enabling the free creation of 3D content from inputs such as text or 2D images. However, previous approaches have suffered from low inference efficiency, limited generation categories, and restricted downstream applications. In this work, we revisit the impact of different 3D representations on generation quality and efficiency. We propose a progressive generation method through Voxel-Point Progressive Representation (VPP). VPP leverages structured voxel representation in the proposed Voxel Semantic Generator and the sparsity of unstructured point representation in the Point Upsampler, enabling efficient generation of multi-category objects. VPP can generate high-quality 8K point clouds within 0.2 seconds. Additionally, the masked generation Transformer allows for various 3D downstream tasks, such as generation, editing, completion, and pre-training. Extensive experiments demonstrate that VPP efficiently generates high-fidelity and diverse 3D shapes across different categories, while also exhibiting excellent representation transfer performance. Codes will be released at \\url{https://github.com/qizekun/VPP}.",
+    "comment": "Accepted at NeurIPS 2023",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   }
+  ]
+ },
+ "H7_ldm_3d_engineering": {
+  "query": "abs:\"latent diffusion\" AND abs:\"3D\" AND abs:\"engineering\"",
+  "rows": [
+   {
+    "arxiv_id": "2509.15246v1",
+    "title": "GenCAD-3D: CAD Program Generation using Multimodal Latent Space Alignment and Synthetic Dataset Balancing",
+    "published": "2025-09-17T19:10:44Z",
+    "updated": "2025-09-17T19:10:44Z",
+    "authors": [
+     "Nomi Yu",
+     "Md Ferdous Alam",
+     "A. John Hart",
+     "Faez Ahmed"
+    ],
+    "abstract": "CAD programs, structured as parametric sequences of commands that compile into precise 3D geometries, are fundamental to accurate and efficient engineering design processes. Generating these programs from nonparametric data such as point clouds and meshes remains a crucial yet challenging task, typically requiring extensive manual intervention. Current deep generative models aimed at automating CAD generation are significantly limited by imbalanced and insufficiently large datasets, particularly those lacking representation for complex CAD programs. To address this, we introduce GenCAD-3D, a multimodal generative framework utilizing contrastive learning for aligning latent embeddings between CAD and geometric encoders, combined with latent diffusion models for CAD sequence generation and retrieval. Additionally, we present SynthBal, a synthetic data augmentation strategy specifically designed to balance and expand datasets, notably enhancing representation of complex CAD geometries. Our experiments show that SynthBal significantly boosts reconstruction accuracy, reduces the generation of invalid CAD models, and markedly improves performance on high-complexity geometries, surpassing existing benchmarks. These advancements hold substantial implications for streamlining reverse engineering and enhancing automation in engineering design. We will publicly release our datasets and code, including a set of 51 3D-printed and laser-scanned parts on our project site.",
+    "comment": "9 figures, 15 pages. Accepted and soon published in the ASME Journal of Mechanical Design",
+    "journal_ref": "",
+    "doi": "10.1115/1.4069276",
+    "primary": "cs.GR",
+    "categories": [
+     "cs.GR",
+     "cs.AI"
+    ]
+   },
+   {
+    "arxiv_id": "2604.13549v3",
+    "title": "Reconstruction of a 3D wireframe from a single line drawing via generative depth estimation",
+    "published": "2026-04-15T06:52:04Z",
+    "updated": "2026-09-09T21:24:14Z",
+    "authors": [
+     "Elton Cao",
+     "Hod Lipson"
+    ],
+    "abstract": "Reconstructing 3D geometry from 2D engineering line drawings is an inherently ambiguous problem: while visible strokes determine the object's projected structure, they do not specify the depth of each stroke. Rather than treating this problem as sketch-based asset generation, where models often infer unobserved structure, we study projection-faithful wireframe reconstruction: lifting a user-provided drawing into 3D according to its visible strokes. We formulate this task as conditional depth estimation over line drawings, predicting a depth value for each drawn pixel to produce a 3D wireframe. To model the ambiguities of orthographic projection, we implement a Latent Diffusion Model with spatial conditioning on the input sketch and optional partial-depth conditioning for iterative reconstruction. We train and evaluate our models on over three million synthetic image-depth pairs derived from CAD wireframes, including a newly curated corpus of roughly 90,000 shapes. Across varying shape complexities, our framework achieves robust reconstruction performance; scaling from 256 to 512 resolution with a retrained latent space roughly halves reconstruction error, reaching a 3.9% best-of-five (7.0% average) normalized depth error. These results demonstrate the potential of projection-faithful depth estimation as a user-controlled approach for iterative 3D wireframe creation in engineering design.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2606.12994v2",
+    "title": "DeepJEB++: Foundation Model-Driven Large-Scale 3D Engineering Dataset via 2D Latent Space Augmentation",
+    "published": "2026-06-11T07:30:56Z",
+    "updated": "2026-06-12T03:35:46Z",
+    "authors": [
+     "Soyoung Yoo",
+     "Leekyo Jeong",
+     "Jinsu Ra",
+     "Dongeon Lee",
+     "Sunwoong Yang",
+     "Hyogu Jeong",
+     "Namwoo Kang"
+    ],
+    "abstract": "Data-driven engineering design is constrained by the lack of large-scale 3D datasets that pair geometry with physics-based performance labels. In particular, existing 3D data augmentation techniques have limitations in preserving subtle and diverse geometric variations, and it remains difficult to automate the subsequent simulation-labeling process, where boundary conditions vary depending on the generated geometry. We present DeepJEB++, a foundation-model-driven data-augmentation framework that expands a small seed set of jet engine brackets into a large, simulation-labeled 3D dataset under constrained resources. Our key idea is to augment in the data-rich 2D latent space, then transfer to 3D. In Stage 1, we fine-tune a pretrained 2D latent diffusion model on multi-view renders and synthesize novel views by latent interpolation, retaining manufacturable designs through a vision-language-model (VLM) quality filter. In Stage 2, the validated images are lifted to 3D meshes by a domain-adapted generative foundation model. In Stage 3, an automated pipeline recognizes the load and bolt interfaces on each mesh and assigns finite-element labels -- mass, stress, and displacement -- without manual intervention. We assess augmentation quality along three intrinsic axes: manufacturability, label fidelity against the SimJEB ground truth, and distributional consistency. Starting from fewer than 400 seed designs, DeepJEB++ yields 15,360 simulation-labeled 3D brackets -- a 40x expansion -- using a single GPU per stage. The dataset will be made publicly available to support reproducible engineering-AI research.",
+    "comment": "16 pages, 14 figures. Submitted to ASME Journal of Mechanical Design",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG",
+     "cs.CE"
+    ]
+   },
+   {
+    "arxiv_id": "2508.20138v4",
+    "title": "MicroLad: 2D-to-3D Microstructure Reconstruction and Generation via Latent Diffusion and Score Distillation",
+    "published": "2025-08-27T00:21:50Z",
+    "updated": "2025-11-13T05:18:56Z",
+    "authors": [
+     "Kang-Hyun Lee",
+     "Faez Ahmed"
+    ],
+    "abstract": "A major obstacle to establishing reliable structure-property (SP) linkages in materials engineering is the scarcity of diverse 3D microstructure datasets. Limited dataset availability and insufficient control over the analysis and design space restrict the variety of achievable microstructure morphologies, hindering progress in solving the inverse (property-to-structure) design problem. To address these challenges, we introduce MicroLad, a latent diffusion framework specifically designed for reconstructing 3D microstructures from 2D data. Trained on 2D images and employing multi-plane denoising diffusion sampling in the latent space, the framework reliably generates stable and coherent 3D volumes that remain statistically consistent with the original data. While this reconstruction capability enables dimensionality expansion (2D-to-3D) for generating statistically equivalent 3D samples from 2D data, effective exploration of microstructure design requires methods to guide the generation process toward specific objectives. To achieve this, MicroLad integrates score distillation sampling (SDS), which combines a differentiable score loss with microstructural descriptor-matching and property-alignment terms. This approach updates encoded 2D slices of the 3D volume in the latent space, enabling robust inverse-controlled 2D-to-3D microstructure generation. Consequently, the method facilitates exploration of an expanded 3D microstructure analysis and design space in terms of both microstructural descriptors and material properties.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cond-mat.mtrl-sci",
+    "categories": [
+     "cond-mat.mtrl-sci",
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2409.16294v2",
+    "title": "GenCAD: Image-Conditioned Computer-Aided Design Generation with Transformer-Based Contrastive Representation and Diffusion Priors",
+    "published": "2024-09-08T23:49:11Z",
+    "updated": "2025-04-08T18:30:54Z",
+    "authors": [
+     "Md Ferdous Alam",
+     "Faez Ahmed"
+    ],
+    "abstract": "The creation of manufacturable and editable 3D shapes through Computer-Aided Design (CAD) remains a highly manual and time-consuming task, hampered by the complex topology of boundary representations of 3D solids and unintuitive design tools. While most work in the 3D shape generation literature focuses on representations like meshes, voxels, or point clouds, practical engineering applications demand the modifiability and manufacturability of CAD models and the ability for multi-modal conditional CAD model generation. This paper introduces GenCAD, a generative model that employs autoregressive transformers with a contrastive learning framework and latent diffusion models to transform image inputs into parametric CAD command sequences, resulting in editable 3D shape representations. Extensive evaluations demonstrate that GenCAD significantly outperforms existing state-of-the-art methods in terms of the unconditional and conditional generations of CAD models. Additionally, the contrastive learning framework of GenCAD facilitates the retrieval of CAD models using image queries from large CAD databases, which is a critical challenge within the CAD community. Our results provide a significant step forward in highlighting the potential of generative models to expedite the entire design-to-production pipeline and seamlessly integrate different design modalities.",
+    "comment": "24 pages, 13 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.GR",
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2312.11666v1",
+    "title": "HAAR: Text-Conditioned Generative Model of 3D Strand-based Human Hairstyles",
+    "published": "2023-12-18T19:19:32Z",
+    "updated": "2023-12-18T19:19:32Z",
+    "authors": [
+     "Vanessa Sklyarova",
+     "Egor Zakharov",
+     "Otmar Hilliges",
+     "Michael J. Black",
+     "Justus Thies"
+    ],
+    "abstract": "We present HAAR, a new strand-based generative model for 3D human hairstyles. Specifically, based on textual inputs, HAAR produces 3D hairstyles that could be used as production-level assets in modern computer graphics engines. Current AI-based generative models take advantage of powerful 2D priors to reconstruct 3D content in the form of point clouds, meshes, or volumetric functions. However, by using the 2D priors, they are intrinsically limited to only recovering the visual parts. Highly occluded hair structures can not be reconstructed with those methods, and they only model the ''outer shell'', which is not ready to be used in physics-based rendering or simulation pipelines. In contrast, we propose a first text-guided generative method that uses 3D hair strands as an underlying representation. Leveraging 2D visual question-answering (VQA) systems, we automatically annotate synthetic hair models that are generated from a small set of artist-created hairstyles. This allows us to train a latent diffusion model that operates in a common hairstyle UV space. In qualitative and quantitative studies, we demonstrate the capabilities of the proposed model and compare it to existing hairstyle generation approaches.",
+    "comment": "For more results please refer to the project page https://haar.is.tue.mpg.de/",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.GR"
+    ]
+   },
+   {
+    "arxiv_id": "2609.00812v1",
+    "title": "Aerodynamic Shape Design Space Exploration with Deep Latent Diffusion Model",
+    "published": "2026-09-01T07:11:42Z",
+    "updated": "2026-09-01T07:11:42Z",
+    "authors": [
+     "Zhen Wei",
+     "Edouard Dufour",
+     "Colin Pelletier",
+     "Michaël Bauerheim",
+     "Pascal Fua"
+    ],
+    "abstract": "We propose DiffGeo, a latent space diffusion-based generative framework for aerodynamic design space exploration under extreme data scarcity. DiffGeo combines a learned latent space model for automatic shape parameterization, with a diffusion sampler to directly generate novel, geometry-valid and controllable designs. We validate the approach on a series of case studies: (i) a 2D airfoil generation benchmark, where DiffGeo's latent diffusion model is compared against GAN- and VAE-based baselines in terms of sample quality, diversity and constraint adherence under limited data; (ii) integration into a surrogate-based optimization pipeline, where DiffGeo's conditional sampling produces task-informed airfoil data that improve both surrogate modeling and optimization performance; and (iii) extension to 3D turbomachinery blade prototyping, where DiffGeo generates realistic and high-performance blade geometries from a small set of reference designs. Throughout these investigations, DiffGeo achieves high-quality and diverse shape generation with at least an order of magnitude less data than alternatives, decouples geometry representation from design targets for flexible reuse, and seamlessly incorporates complex design constraints via energy-based conditioning. These capabilities demonstrate DiffGeo's potential to enhance early-stage design by automating design space exploration--improving efficiency, expanding design diversity and embedding engineering knowledge through controllable guidance.",
+    "comment": "This is the authors' postprint of the AIAA Journal article https://doi.org/10.2514/1.J066320. Data, code and agentic skill demo: https://github.com/kfxw/DiffGeo",
+    "journal_ref": "AIAA Journal, 2026",
+    "doi": "10.2514/1.J066320",
+    "primary": "cs.CE",
+    "categories": [
+     "cs.CE"
+    ]
+   }
+  ]
+ },
+ "H8_whitening_diffusion": {
+  "query": "abs:\"whiten\" AND abs:\"diffusion model\"",
+  "rows": [
+   {
+    "arxiv_id": "2509.20928v3",
+    "title": "Conditionally Whitened Generative Models for Probabilistic Time Series Forecasting",
+    "published": "2025-09-25T09:13:37Z",
+    "updated": "2026-02-17T19:48:13Z",
+    "authors": [
+     "Yanfeng Yang",
+     "Siwei Chen",
+     "Pingping Hu",
+     "Zhaotong Shen",
+     "Yingjie Zhang",
+     "Zhuoran Sun",
+     "Shuai Li",
+     "Ziqi Chen",
+     "Kenji Fukumizu"
+    ],
+    "abstract": "Probabilistic forecasting of multivariate time series is challenging due to non-stationarity, inter-variable dependencies, and distribution shifts. While recent diffusion and flow matching models have shown promise, they often ignore informative priors such as conditional means and covariances. In this work, we propose Conditionally Whitened Generative Models (CW-Gen), a framework that incorporates prior information through conditional whitening. Theoretically, we establish sufficient conditions under which replacing the traditional terminal distribution of diffusion models, namely the standard multivariate normal, with a multivariate normal distribution parameterized by estimators of the conditional mean and covariance improves sample quality. Guided by this analysis, we design a novel Joint Mean-Covariance Estimator (JMCE) that simultaneously learns the conditional mean and sliding-window covariance. Building on JMCE, we introduce Conditionally Whitened Diffusion Models (CW-Diff) and extend them to Conditionally Whitened Flow Matching (CW-Flow). Experiments on five real-world datasets with six state-of-the-art generative models demonstrate that CW-Gen consistently enhances predictive performance, capturing non-stationary dynamics and inter-variable correlations more effectively than prior-free approaches. Empirical results further demonstrate that CW-Gen can effectively mitigate the effects of distribution shift.",
+    "comment": "Accepted by the fourteenth International Conference on Learning Representations (ICLR 2026). https://openreview.net/forum?id=GG01lCopSK",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "stat.ML",
+    "categories": [
+     "stat.ML",
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2610.07206v1",
+    "title": "Energy-Conditioned Noise Schedule and Whitening for Spectral Diffusion",
+    "published": "2026-10-05T18:19:45Z",
+    "updated": "2026-10-05T18:19:45Z",
+    "authors": [
+     "Bata Vasic",
+     "Bane Vasic"
+    ],
+    "abstract": "This paper introduces an energy-adaptive noise scheduling and whitening strategy for transform-domain diffusion models. Existing spectral diffusion methods account for the non-uniform statistics of transform coefficients through coefficient scaling, normalization, or frequency prioritization, while the forward diffusion noise schedule remains largely independent of the underlying spectral-energy distribution. We investigate whether the temporal evolution of the forward diffusion process should also follow the spectral organization of natural images. The proposed formulation combines global spectral whitening with energy-conditioned noise allocation that jointly modulates the injected noise according to the energy of individual transform coefficients and an image-dependent energy path over diffusion time. The resulting forward process preserves Gaussian transitions with closed-form marginals and remains compatible with standard DDPM and DDIM procedures without modifying the diffusion architecture. Experiments on CIFAR-10 demonstrate the contribution of the proposed energy-conditioned noise schedule and spectral whitening, reducing Fréchet Inception Distance from 142.48 for a compact DCTdiff U-Net variant to 100.45.",
+    "comment": "7 pages, 5 figures, 2 tables, Manuscript submitted for publication in Elsevier Pattern Recognition Letters",
+    "journal_ref": "",
+    "doi": "10.2139/ssrn.7557215",
+    "primary": "cs.AI",
+    "categories": [
+     "cs.AI",
+     "cs.CV",
+     "cs.ET"
+    ]
+   },
+   {
+    "arxiv_id": "2505.10311v4",
+    "title": "Whitened Score Diffusion: A Structured Prior for Imaging Inverse Problems",
+    "published": "2025-05-15T13:55:55Z",
+    "updated": "2025-11-15T18:02:09Z",
+    "authors": [
+     "Jeffrey Alido",
+     "Tongyu Li",
+     "Yu Sun",
+     "Lei Tian"
+    ],
+    "abstract": "Conventional score-based diffusion models (DMs) may struggle with anisotropic Gaussian diffusion processes due to the required inversion of covariance matrices in the denoising score matching training objective \\cite{vincent_connection_2011}. We propose Whitened Score (WS) diffusion models, a novel framework based on stochastic differential equations that learns the Whitened Score function instead of the standard score. This approach circumvents covariance inversion, extending score-based DMs by enabling stable training of DMs on arbitrary Gaussian forward noising processes. WS DMs establish equivalence with flow matching for arbitrary Gaussian noise, allow for tailored spectral inductive biases, and provide strong Bayesian priors for imaging inverse problems with structured noise. We experiment with a variety of computational imaging tasks using the CIFAR, CelebA ($64\\times64$), and CelebA-HQ ($256\\times256$) datasets and demonstrate that WS diffusion priors trained on anisotropic Gaussian noising processes consistently outperform conventional diffusion priors based on isotropic Gaussian noise. Our code is open-sourced at \\href{https://github.com/jeffreyalido/wsdiffusion}{\\texttt{github.com/jeffreyalido/wsdiffusion}}.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "eess.IV",
+    "categories": [
+     "eess.IV",
+     "eess.SP",
+     "stat.AP",
+     "stat.ML"
+    ]
+   },
+   {
+    "arxiv_id": "2512.05268v1",
+    "title": "CARD: Correlation Aware Restoration with Diffusion",
+    "published": "2025-12-04T21:46:43Z",
+    "updated": "2025-12-04T21:46:43Z",
+    "authors": [
+     "Niki Nezakati",
+     "Arnab Ghosh",
+     "Amit Roy-Chowdhury",
+     "Vishwanath Saragadam"
+    ],
+    "abstract": "Denoising diffusion models have achieved state-of-the-art performance in image restoration by modeling the process as sequential denoising steps. However, most approaches assume independent and identically distributed (i.i.d.) Gaussian noise, while real-world sensors often exhibit spatially correlated noise due to readout mechanisms, limiting their practical effectiveness. We introduce Correlation Aware Restoration with Diffusion (CARD), a training-free extension of DDRM that explicitly handles correlated Gaussian noise. CARD first whitens the noisy observation, which converts the noise into an i.i.d. form. Then, the diffusion restoration steps are replaced with noise-whitened updates, which inherits DDRM's closed-form sampling efficiency while now being able to handle correlated noise. To emphasize the importance of addressing correlated noise, we contribute CIN-D, a novel correlated noise dataset captured across diverse illumination conditions to evaluate restoration methods on real rolling-shutter sensor noise. This dataset fills a critical gap in the literature for experimental evaluation with real-world correlated noise. Experiments on standard benchmarks with synthetic correlated noise and on CIN-D demonstrate that CARD consistently outperforms existing methods across denoising, deblurring, and super-resolution tasks.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2611.13955v1",
+    "title": "RB-LDC: Redundancy-Balanced Latent Coding for Noise-Robust Diffusion Latents",
+    "published": "2026-11-10T11:41:05Z",
+    "updated": "2026-11-10T11:41:05Z",
+    "authors": [
+     "Hyunseok Jeong",
+     "Jaeho Jeon",
+     "Young-Sik Kim"
+    ],
+    "abstract": "Latent diffusion models decode approximately correct latents, making decoder sensitivity to perturbations relevant to image quality. After whitening, forward diffusion corrupts every direction at the same signal-to-noise ratio (SNR), despite unequal decoder sensitivities. We study an invertible linear layer between the encoder and diffusion process that shifts each direction's log-SNR. Its linear minimum mean-square-error (LMMSE) recovery risk has an exact spectral expression for any whitened latent distribution. Under an energy budget and a floor ensuring invertibility, minimizing decoder-sensitivity-weighted LMMSE risk integrated over the diffusion schedule yields a unique optimal allocation. The layer aligns with the decoder's expected pullback metric and equalizes marginal risk reduction across directions, computed by a deterministic spectral solver. At large budgets, the allocation follows a power law in sensitivity whose exponent is determined by the low-SNR tail of the loss weighting: one half for noise prediction and two thirds for data prediction under the cosine schedule, with a crossover on truncated schedules. We instantiate this principle as RB-LDC using Jacobian-based sensitivity estimates. On ImageNet at 256 x 256 resolution with SD-VAE and VA-VAE, trained RB-LDC improves reconstruction from noisy latents over budget-matched isotropic coding in all four metrics and five coding configurations, averaged over 15 SNRs and three pipeline seeds. It reduces average perturbed FID by 17.1 for VA-VAE block-local coding while preserving clean reconstruction. We also report intermediate SNRs where perturbed FID worsens. With a frozen diffusion model, RB-LDC yields lower FID point estimates in all 12 tested combinations of sampling progress and channel SNR under corruption during sampling.",
+    "comment": "35 pages, 4 figures, including appendices",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG",
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2503.14275v4",
+    "title": "Free-Lunch Color-Texture Disentanglement for Stylized Image Generation",
+    "published": "2025-03-18T14:10:43Z",
+    "updated": "2025-12-12T14:33:55Z",
+    "authors": [
+     "Jiang Qin",
+     "Senmao Li",
+     "Alexandra Gomez-Villa",
+     "Shiqi Yang",
+     "Yaxing Wang",
+     "Kai Wang",
+     "Joost van de Weijer"
+    ],
+    "abstract": "Recent advances in Text-to-Image (T2I) diffusion models have transformed image generation, enabling significant progress in stylized generation using only a few style reference images. However, current diffusion-based methods struggle with fine-grained style customization due to challenges in controlling multiple style attributes, such as color and texture. This paper introduces the first tuning-free approach to achieve free-lunch color-texture disentanglement in stylized T2I generation, addressing the need for independently controlled style elements for the Disentangled Stylized Image Generation (DisIG) problem. Our approach leverages the Image-Prompt Additivity property in the CLIP image embedding space to develop techniques for separating and extracting Color-Texture Embeddings (CTE) from individual color and texture reference images. To ensure that the color palette of the generated image aligns closely with the color reference, we apply a whitening and coloring transformation to enhance color consistency. Additionally, to prevent texture loss due to the signal-leak bias inherent in diffusion training, we introduce a noise term that preserves textural fidelity during the Regularized Whitening and Coloring Transformation (RegWCT). Through these methods, our Style Attributes Disentanglement approach (SADis) delivers a more precise and customizable solution for stylized image generation. Experiments on images from the WikiArt and StyleDrop datasets demonstrate that, both qualitatively and quantitatively, SADis surpasses state-of-the-art stylization methods in the DisIG task.Code is released at https://deepffff.github.io/sadis.github.io/.",
+    "comment": "Accepted by NeurIPS2025. Code is available at https://deepffff.github.io/sadis.github.io/",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2510.22183v3",
+    "title": "A framework for diffuseness evaluation using a tight-frame microphone array configuration",
+    "published": "2025-10-25T06:32:10Z",
+    "updated": "2026-02-04T07:17:25Z",
+    "authors": [
+     "Akira Omoto"
+    ],
+    "abstract": "This work presents a unified framework for estimating both sound-field direction and diffuseness using practical microphone arrays with different spatial configurations. Building on covariance-based diffuseness models, we formulate a velocity-only covariance approach that enables consistent diffuseness evaluation across heterogeneous array geometries without requiring mode whitening or spherical-harmonic decomposition. Three array types -- an A-format array, a rigid-sphere array, and a newly proposed tight-frame array -- are modeled and compared through both simulations and measurement-based experiments. The results show that the tight-frame configuration achieves near-isotropic directional sampling and reproduces diffuseness characteristics comparable to those of higher-order spherical arrays, while maintaining a compact physical structure. We further examine the accuracy of direction-of-arrival estimation based on acoustic intensity within the same framework. These findings connect theoretical diffuseness analysis with implementable array designs and support the development of robust, broadband methods for spatial-sound-field characterization.",
+    "comment": "16 pages including 16 files: This version has been substantially revised in response to reviewers' comments, with clarified theoretical assumptions and extended comparative evaluations",
+    "journal_ref": "J. Acoust. Soc. Am. 159 (3), 1837-1851 (2026)",
+    "doi": "10.1121/10.0042812",
+    "primary": "eess.AS",
+    "categories": [
+     "eess.AS"
+    ]
+   },
+   {
+    "arxiv_id": "2605.21041v2",
+    "title": "Conditioning Gaussian Processes on Almost Anything",
+    "published": "2026-05-20T11:23:42Z",
+    "updated": "2026-11-02T05:26:08Z",
+    "authors": [
+     "Henry Moss",
+     "Lachlan Astfalck",
+     "Thomas Cowperthwaite",
+     "Colin Doumont",
+     "Sam Willis",
+     "Philipp Hennig",
+     "Christopher Nemeth",
+     "Andrew Zammit-Mangion"
+    ],
+    "abstract": "Gaussian processes (GPs) offer a principled probabilistic model over functions, but exact inference is restricted to the linear-Gaussian regime. We establish an explicit equivalence between GPs and a class of linear diffusion models, recasting predictive sampling as an ODE with closed-form Gaussian dynamics and a likelihood-dependent guidance term that admits a simple Monte Carlo approximation. In the linear-Gaussian setting, we recover standard GP conditioning exactly; beyond conjugacy, the same machinery handles any conditioning statement admitting point-wise likelihood evaluation - including non-linear physics, and, for the first time, natural language via large language models. Whitening isolates the irreducible non-Gaussian dynamics, minimising Wasserstein-2 transport cost and eliminating numerical stiffness. The result is a general-purpose GP inference scheme requiring no bespoke derivations. Together, these results provide a general mechanism for incorporating the full richness of real-world knowledge as conditioning information, opening a new frontier for the probabilistic modelling of real-world problems.",
+    "comment": "40th Conference on Neural Information Processing Systems (NeurIPS 2026)",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "stat.ML",
+    "categories": [
+     "stat.ML",
+     "cs.LG",
+     "stat.ME"
+    ]
+   },
+   {
+    "arxiv_id": "2503.18324v1",
+    "title": "Plug-and-Play Interpretable Responsible Text-to-Image Generation via Dual-Space Multi-facet Concept Control",
+    "published": "2025-03-24T04:06:39Z",
+    "updated": "2025-03-24T04:06:39Z",
+    "authors": [
+     "Basim Azam",
+     "Naveed Akhtar"
+    ],
+    "abstract": "Ethical issues around text-to-image (T2I) models demand a comprehensive control over the generative content. Existing techniques addressing these issues for responsible T2I models aim for the generated content to be fair and safe (non-violent/explicit). However, these methods remain bounded to handling the facets of responsibility concepts individually, while also lacking in interpretability. Moreover, they often require alteration to the original model, which compromises the model performance. In this work, we propose a unique technique to enable responsible T2I generation by simultaneously accounting for an extensive range of concepts for fair and safe content generation in a scalable manner. The key idea is to distill the target T2I pipeline with an external plug-and-play mechanism that learns an interpretable composite responsible space for the desired concepts, conditioned on the target T2I pipeline. We use knowledge distillation and concept whitening to enable this. At inference, the learned space is utilized to modulate the generative content. A typical T2I pipeline presents two plug-in points for our approach, namely; the text embedding space and the diffusion model latent space. We develop modules for both points and show the effectiveness of our approach with a range of strong results.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.AI"
+    ]
+   },
+   {
+    "arxiv_id": "2511.09175v1",
+    "title": "Proof-Carrying No-Arbitrage Surfaces: Constructive PCA-Smolyak Meets Chain-Consistent Diffusion with c-EMOT Certificates",
+    "published": "2025-11-12T10:15:23Z",
+    "updated": "2025-11-12T10:15:23Z",
+    "authors": [
+     "Jian'an Zhang"
+    ],
+    "abstract": "We study the construction of SPX--VIX (multi\\textendash product) option surfaces that are simultaneously free of static arbitrage and dynamically chain\\textendash consistent across maturities. Our method unifies \\emph{constructive} PCA--Smolyak approximation and a \\emph{chain\\textendash consistent} diffusion model with a tri\\textendash marginal, martingale\\textendash constrained entropic OT (c\\textendash EMOT) bridge on a single yardstick $\\LtwoW$. We provide \\emph{computable certificates} with explicit constant dependence: a strong\\textendash convexity lower bound $\\muhat$ controlled by the whitened kernel Gram's $λ_{\\min}$, the entropic strength $\\varepsilon$, and a martingale\\textendash moment radius; solver correctness via $\\KKT$ and geometric decay $\\rgeo$; and a $1$-Lipschitz metric projection guaranteeing Dupire/Greeks stability. Finally, we report an end\\textendash to\\textendash end \\emph{log\\textendash additive} risk bound $\\RiskTotal$ and a \\emph{Gate\\textendash V2} decision protocol that uses tolerance bands (from $α$\\textendash mixing concentration) and tail\\textendash robust summaries, under which all tests \\emph{pass}: for example $\\KKT=\\CTwoKKT\\ (\\le 4!\\!\\times\\!10^{-2})$, $\\rgeo=\\CTworgeo\\ (\\le 1.05)$, empirical Lipschitz $\\CThreelipemp\\!\\le\\!1.01$, and Dupire nonincrease certificate $=\\texttt{True}$.",
+    "comment": "51 pages; includes figures, algorithms, and appendices",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "q-fin.CP",
+    "categories": [
+     "q-fin.CP"
+    ]
+   },
+   {
+    "arxiv_id": "2610.31765v1",
+    "title": "SyncVid: World-Equivariant Diffusion for Synchronized Video Generation",
+    "published": "2026-10-22T18:04:12Z",
+    "updated": "2026-10-22T18:04:12Z",
+    "authors": [
+     "Farhad G. Zanjani",
+     "Animesh Karnewar",
+     "Fatih Porikli",
+     "Amirhossein Habibian"
+    ],
+    "abstract": "Generating multiple videos of a dynamic scene from a single reference video requires synthesizing both observed and unobserved content consistently across viewpoints. Existing camera-control methods for video diffusion typically rely on architectural mechanisms, including camera embeddings, cross-view attention, and geometric conditioning. Although effective for static scene content, these approaches often struggle with the fine-grained, dynamic geometry that must remain coherent across views and over time. We synchronize the diffusion process itself by sampling the Gaussian noise prior in a canonical 3D space derived from the source video and rasterizing it into target cameras, rather than sampling independently in each 2D image plane. Our method, SyncVid, lifts a monocular video into a canonical 4D representation, associates noise with scene geometry and unseen space, and rasterizes the resulting structured noise into arbitrary views. Because rendering can introduce local correlations, we further propose a cross-view-consistent whitening procedure that decorrelates neighboring pixels while preserving correspondence across views. The structured noise serves as the diffusion prior for a LoRA-adapted pretrained video diffusion model, requiring no architectural modifications. By enforcing spatiotemporal and cross-view coherence at the source of stochasticity, SyncVid generates synchronized videos and improves both perceptual quality and cross-view consistency in our experiments. Project page: https://qualcomm-ai-research.github.io/SyncVid-Webpage.",
+    "comment": "28 pages, 8 figures, 9 tables. Project page: https://qualcomm-ai-research.github.io/SyncVid-Webpage",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2606.18066v2",
+    "title": "NoiseTilt: Noise-Tilted Reverse Kernels for Diffusion Reward Alignment",
+    "published": "2026-06-16T15:38:44Z",
+    "updated": "2026-06-27T17:15:25Z",
+    "authors": [
+     "Jisung Hwang",
+     "Yunhong Min",
+     "Jaihoon Kim",
+     "I-Chao Shen",
+     "Minhyuk Sung"
+    ],
+    "abstract": "We introduce the Noise-Tilted Reverse Kernel (NTRK), a reward-guided diffusion sampler that injects reward gradients through the noise term, leaving the pretrained reverse kernel unchanged and requiring only a single sample per step. Reward-guided sampling at inference time has greatly expanded the versatility of pretrained diffusion models. Yet existing methods face a trade-off. Gradient-based guidance shifts the reverse mean, steering generation but pushing intermediate states outside the region that the model was trained on and degrading quality. Search-based methods preserve quality but gain no gradient signal. No prior method achieves both. NTRK resolves this by keeping the reverse mean fixed and biasing the noise term toward high reward. This is enabled by a whitening operator, the central mechanism behind NTRK, which converts reward gradients into noise-compatible perturbations without losing their guiding signal. Across various reward alignment tasks, NTRK outperforms recent state-of-the-art baselines without losing sample quality. Remarkably, on aesthetic generation, NTRK surpasses the reward of the best baseline at 500 NFEs using only 25 NFEs, a 20 times reduction in compute.",
+    "comment": "ECCV 2026",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2610.02780v1",
+    "title": "Controlling Polar Exposure to Delay Memorization in Diffusion Models",
+    "published": "2026-10-02T04:11:59Z",
+    "updated": "2026-10-02T04:11:59Z",
+    "authors": [
+     "Xuanchen Wang",
+     "Heng Wang",
+     "Weidong Cai"
+    ],
+    "abstract": "Diffusion models can reach useful sample quality before copying training examples, but fast optimization can compress this generalization window by accelerating sample-specific fitting. We investigate this effect through update geometry and propose Quality-Gated De-whitening (QGD), a controller that retains a fast polar-update prefix and progressively restores fixed-gain momentum. Our random-feature analysis separates covariance-controlled, curvature-equalized and amplitude-controlled memorization clocks. Under aligned spectral assumptions, it establishes a finite-exposure condition under which a fixed-gain tail recovers a delay proportional to dataset size. QGD implements this principle with a confirmed quality gate, a bounded decay envelope and causal copy feedback. Immediate switching is the conservative limit; gradual control balances delayed copying against continued quality improvement. We pair QGD with Copy-Budgeted Selection (CBS), which applies simultaneous binomial calibration to a frozen checkpoint family, followed by a fresh evaluation of the released checkpoint. On 2,000-image CIFAR-10 subsets, QGD preserves the polar baseline's quality-arrival time while expanding its useful interval by 8.32x and reducing common-checkpoint copying by 75.9%. With identical calibration and independent quality evaluation, QGD achieves FID 75.56 versus 79.37 for SGD with the same selector. Exposure-matched controls, independent detector audits and transfer to flow matching and dance generation support adaptive exposure control as a practical way to improve the quality-copying tradeoff.",
+    "comment": "31 pages, 4 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2609.39658v1",
+    "title": "Graph Residual Conjugate Diffusion: SNR-Equalized Heat Flow for Graph Signals",
+    "published": "2026-09-30T12:58:45Z",
+    "updated": "2026-09-30T12:58:45Z",
+    "authors": [
+     "Jinwei Li",
+     "Daniel Tenbrinck"
+    ],
+    "abstract": "Diffusion models generate data by reversing a forward corruption process that typically approaches a simple Gaussian prior. Recent work has extended this framework to signals supported on fixed graphs, e.g., road-network traffic and sensor-network measurements. Many graph signals have nonuniform spectral energy, whereas isotropic corruption adds the same conditional noise variance to every graph-frequency mode. Driving all modes to near-zero terminal signal-to-noise ratio (SNR) requires strong corruption, which increases the noise range that must be covered under a fixed sampling budget. We introduce Graph Residual Conjugate Diffusion (GRCD), which replaces the shared clock of graph heat diffusion with a mode-dependent clock that gives every graph-Fourier mode the same conditional SNR. GRCD fits a zero-mean graph-spectral Gaussian reference on the training split and stops at a finite terminal SNR at which the propagated reference still carries the fitted spectral variances. The Gaussian component has an exact modewise propagator in the probability-flow ODE, so sampling advances it analytically and integrates only the learned residual score numerically. We evaluate GRCD on five settings (METR-LA traffic, Molene weather, and three stochastic block models) against seven comparators under a matched protocol: Graph-Aware Diffusion (GAD), EDM (graph backbone), two adaptations of Whitened Score Diffusion (WSD), and three preconditioning controls. At four function evaluations (NFEs), GRCD lowers averaged maximum mean discrepancy (aMMD) by 22 to 36 times over the best comparator on all five settings, reaching 0.054 on METR-LA, where it clears an aMMD 0.1 target with 87% less sampling wall-clock time than the cheapest comparator that reaches it. Fitting the terminal reference reduces aMMD by 2.7 to 7.3 times at finite terminal SNR, while the factors shrink to 1.00 to 1.01 near zero.",
+    "comment": "23 pages, 2 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG"
+    ]
+   }
+  ]
+ },
+ "H9_latent_normalization": {
+  "query": "abs:\"latent\" AND abs:\"normalization\" AND abs:\"diffusion\" AND abs:\"variance\"",
+  "rows": [
+   {
+    "arxiv_id": "2512.16900v1",
+    "title": "FlashPortrait: 6x Faster Infinite Portrait Animation with Adaptive Latent Prediction",
+    "published": "2025-12-18T18:56:05Z",
+    "updated": "2025-12-18T18:56:05Z",
+    "authors": [
+     "Shuyuan Tu",
+     "Yueming Pan",
+     "Yinming Huang",
+     "Xintong Han",
+     "Zhen Xing",
+     "Qi Dai",
+     "Kai Qiu",
+     "Chong Luo",
+     "Zuxuan Wu"
+    ],
+    "abstract": "Current diffusion-based acceleration methods for long-portrait animation struggle to ensure identity (ID) consistency. This paper presents FlashPortrait, an end-to-end video diffusion transformer capable of synthesizing ID-preserving, infinite-length videos while achieving up to 6x acceleration in inference speed. In particular, FlashPortrait begins by computing the identity-agnostic facial expression features with an off-the-shelf extractor. It then introduces a Normalized Facial Expression Block to align facial features with diffusion latents by normalizing them with their respective means and variances, thereby improving identity stability in facial modeling. During inference, FlashPortrait adopts a dynamic sliding-window scheme with weighted blending in overlapping areas, ensuring smooth transitions and ID consistency in long animations. In each context window, based on the latent variation rate at particular timesteps and the derivative magnitude ratio among diffusion layers, FlashPortrait utilizes higher-order latent derivatives at the current timestep to directly predict latents at future timesteps, thereby skipping several denoising steps and achieving 6x speed acceleration. Experiments on benchmarks show the effectiveness of FlashPortrait both qualitatively and quantitatively.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2610.39117v1",
+    "title": "Uncertainty-Guided Cross-Modal Alignment for Diffusion-Based IoT Intrusion Detection",
+    "published": "2026-10-29T01:01:47Z",
+    "updated": "2026-10-29T01:01:47Z",
+    "authors": [
+     "Mahdi Arab Loodaricheh",
+     "Anita Raja",
+     "Mohammad Hossein Manshaei"
+    ],
+    "abstract": "Diffusion models evolve noisy states toward a learned data distribution, so their sampling behavior depends on the geometry of the representation in which denoising occurs. This dependence is especially important for multimodal data: independently trained encoders can map synchronized views to incompatible latent regions, while uniform alignment can let an uncertain view distort the shared geometry. To address this gap, we introduce a novel reliability-guided alignment rule that uses normalized VAE posterior variance to control directional cross-modal influence before diffusion training. We study this issue in minority-attack generation for imbalanced Internet-of-Things intrusion detection. Tabular flow attributes, a DeepInsight image, and a packet sequence are encoded by modality-specific variational autoencoders. Per-modality normalized VAE posterior variances provide bounded, sample-specific weighting signals in an asymmetric stop-gradient alignment objective. We use these quantities as heuristic encoder-derived reliability proxies rather than calibrated probabilistic uncertainties. The full modality-specific latent means obtained after alignment fine-tuning are standardized and modeled jointly by a class-conditional EDM; a second-order sampler then generates paired attack-conditioned latent blocks for the three decoders. In controlled experiments on TON-IoT, uncertainty-aware alignment obtains the highest mean precision, recall, density, and coverage among three diffusion variants. Augmenting only the training split yields ROC-AUC 0.9515, PR-AUC 0.8954, balanced accuracy 0.8395, and attack-class F1 0.7940 on an untouched real test set. Among the two variants with matched alignment fine-tuning, posterior-variance-based weighting improves both tabular generative fidelity and downstream detection relative to uniform weighting.",
+    "comment": "7 pages, 1 figure, 2 tables. Accepted at NeurIPS DynaFront 2026",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2611.02631v1",
+    "title": "UniCross3D: Unified Cross-View and Cross-Domain Diffusion for Consistent Single-Image 3D Generation",
+    "published": "2026-11-02T06:57:14Z",
+    "updated": "2026-11-02T06:57:14Z",
+    "authors": [
+     "U-Chae Jun",
+     "Jaeeun Ko",
+     "Jiwoo Kang"
+    ],
+    "abstract": "Reconstructing detailed geometry and realistic appearance from a single RGB image is essential yet fundamentally challenging due to inherent ambiguities such as occlusion, lighting variations, and texture-geometry entanglement. While recent diffusion-based generative models have significantly improved novel view synthesis, existing approaches suffer from two critical limitations: lack of cross-view geometric consistency and insufficient cross-domain semantic alignment. To address these issues, we introduce UniCross3D, a unified cross-view and cross-domain diffusion framework designed explicitly for consistent and physically coherent 3D generation. UniCross3D features two novel contributions: (1) a cross-view latent regularization that enforces cross-view geometric consistency across synthesized viewpoints by penalizing latent variance, and (2) a cross-domain mutual information objective grounded in the physics of image formation, explicitly aligning synthesized color and normal maps. Extensive experiments demonstrate that UniCross3D achieves significantly improved view consistency and semantic alignment over state-of-the-art methods and yields higher-fidelity reconstructions, particularly under challenging textures and ambiguous viewpoints.",
+    "comment": "",
+    "journal_ref": "Eurographics 2026 (Computer Graphics Forum, vol. 26, no. 2, 2026)",
+    "doi": "10.1111/cgf.70378",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.GR"
+    ]
+   },
+   {
+    "arxiv_id": "2510.07219v2",
+    "title": "Approximate Gaussian Mapping for Generative Image Steganography",
+    "published": "2025-10-08T16:53:52Z",
+    "updated": "2025-12-13T13:44:58Z",
+    "authors": [
+     "Yuhua Xu",
+     "Wei Sun",
+     "Chengpei Tang",
+     "Jiaxing Lu",
+     "Jingying Zhou",
+     "Chen Gu"
+    ],
+    "abstract": "Ordinary differential equation (ODE)-based diffusion models enable deterministic image synthesis, establishing a reversible mapping suitable for generative steganography. While prevailing methods strictly adhere to a standard normal prior, empirical evidence indicates that controlled deviations from this distribution reduce numerical inversion errors without compromising perceptual quality. Leveraging this observation, the Approximate Gaussian Mapping (AGM) is proposed as a linear transformation strategy that embeds secrets by modulating noise scale and variance. To balance retrieval numerical consistence and security, a two-stage decoupled optimization strategy is introduced to minimize the Kullback-Leibler divergence subject to target bit accuracy constraints. Beyond the proposed method, we conduct a mechanistic analysis of the divergent behaviors between pixel-space and latent-space architectures. The experimental results reveal that the VAE encoder enhances robustness by filtering external perturbations, whereas the structural regularization of the VAE decoder and the semantic variance introduced by text prompts jointly mask embedding artifacts to improve security. Experimental results confirm that pixel-space mplementations maximize embedding capacity for lossless channels, while latent-space approaches offer superior robustness and security suitable for adversarial environments",
+    "comment": "13 pages",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CR",
+    "categories": [
+     "cs.CR"
+    ]
+   },
+   {
+    "arxiv_id": "2607.22386v1",
+    "title": "Correlation-Aware and Gaussianity-Preserving Robust Latent Angular Watermarking for Diffusion Models",
+    "published": "2026-07-24T15:10:44Z",
+    "updated": "2026-07-24T15:10:44Z",
+    "authors": [
+     "Yebin Zheng",
+     "Haonan An",
+     "Guang Hua",
+     "Zhiping Lin",
+     "Yuguang Fang"
+    ],
+    "abstract": "Latent domain watermarking for diffusion models embeds watermarks directly into the latent prior, enjoying non-intrusiveness to model parameters and seamless integration with the generation process. However, due to the violation of latent Gaussianity or sensitivity to normal and malicious perturbations during latent inversion, existing methods are prone to watermark detection or removal attacks. A further overlooked problem is the violation of the i.i.d. latent condition after watermarking, which leads to latent correlation degradation and generation fidelity loss. Although this has been externally measured by FID, the internal correlation structure has yet to be rigorously characterized. To address the above issues, and motivated by the rotation-invariant property of isotropic Gaussian, we propose \\textit{Latent Angular Watermarking (LAW)}, which encodes watermark bits as antipodal angles ($\\pmπ/2$ relative to a reference pair) between disjoint pairs of latent elements while preserving the Gaussianity. The antipodal ($π$-separation) encoding maximizes geometric separation between bit values, and we prove that the decoding angular-error variance is proportional to the norm of the latent pair, i.e., $\\operatorname{var}(Δφ) \\propto 1/ρ^2$. We further propose a magnitude-driven variant, LAW-M, which anchors watermark bits in the most geometrically stable latent dimensions, yielding additional robustness gains. Theoretically, we provide a rigorous characterization of the induced correlation degradation, deriving in closed form the autocorrelation structure of the watermarked latent and proving that correlations are confined to a sparse, structured set of off-diagonal elements with fixed $\\pmπ/4$ values.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.CR"
+    ]
+   },
+   {
+    "arxiv_id": "2611.29226v1",
+    "title": "Tenlai-TTS 2.0: Continuous-Representation LLM-Based TTS System with End-to-End Training",
+    "published": "2026-11-22T04:58:09Z",
+    "updated": "2026-11-22T04:58:09Z",
+    "authors": [
+     "Changfeng Gao",
+     "Yong Ren",
+     "Jun Yuan",
+     "Zhengkun Tian",
+     "Ye Bai",
+     "Zhao You",
+     "Shidong Shang"
+    ],
+    "abstract": "Autoregressive text-to-speech (TTS) with continuous speech latents avoids quantization-induced information loss, but typically relies on a latent space that is learned separately and then frozen before language-model training. Such a space must satisfy two competing requirements: it must retain enough acoustic detail for high-fidelity reconstruction, yet be sufficiently structured and regularized to support autoregressive prediction by a language model. We present Tenlai-TTS 2.0, which learns continuous speech representations through end-to-end training to balance acoustic detail with autoregressive predictability. The model comprises a speech encoder with a capacity-controlled Gaussian bottleneck, a large language model (LLM) with an autoregressive diffusion transformer (AR-DiT) head, a flow-matching (FM) mel-spectrogram decoder, and a multi-task recognition model (RM). With energy normalization and fixed-variance Gaussian noise, the bottleneck has a closed-form upper bound on its information rate. Through joint optimization with reconstruction, recognition, and next-patch prediction objectives, we learn continuous speech representations that suit all three tasks and train the LLM and AR-DiT for autoregressive generation. The LLM and AR-DiT are further optimized using differentiable reconstruction and recognition feedback on their predicted latents through the FM decoder and RM. On Seed-TTS-eval, this feedback-based optimization reduces character error rate (CER) from 0.82% to 0.74% on test-zh and from 8.32% to 7.08% on test-hard-zh, and word error rate (WER) from 1.32% to 1.27% on test-en, compared with joint training alone. Subsequent reinforcement learning further reduces CER to 6.29% on test-hard-zh and WER to 1.08% on test-en, with speaker similarity scores of 0.811, 0.766, and 0.784 on test-zh, test-en, and test-hard-zh, respectively.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.SD",
+    "categories": [
+     "cs.SD",
+     "cs.AI"
+    ]
+   },
+   {
+    "arxiv_id": "2602.02945v1",
+    "title": "Bayesian Methods for the Navier-Stokes Equations",
+    "published": "2026-02-03T00:40:39Z",
+    "updated": "2026-02-03T00:40:39Z",
+    "authors": [
+     "Nicholas Polson",
+     "Vadim Sokolov"
+    ],
+    "abstract": "We develop a Bayesian methodology for numerical solution of the incompressible Navier--Stokes equations with quantified uncertainty. The central idea is to treat discretized Navier--Stokes dynamics as a state-space model and to view numerical solution as posterior computation: priors encode physical structure and modeling error, and the solver outputs a distribution over states and quantities of interest rather than a single trajectory. In two dimensions, stochastic representations (Feynman--Kac and stochastic characteristics for linear advection--diffusion with prescribed drift) motivate Monte Carlo solvers and provide intuition for uncertainty propagation. In three dimensions, we formulate stochastic Navier--Stokes models and describe particle-based and ensemble-based Bayesian workflows for uncertainty propagation in spectral discretizations. A key computational advantage is that parameter learning can be performed stably via particle learning: marginalization and resample--propagate (one-step smoothing) constructions avoid the weight-collapse that plagues naive sequential importance sampling on static parameters. When partial observations are available, the same machinery supports sequential observational updating as an additional capability. We also discuss non-Gaussian (heavy-tailed) error models based on normal variance-mean mixtures, which yield conditionally Gaussian updates via latent scale augmentation.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "stat.CO",
+    "categories": [
+     "stat.CO",
+     "math.NA"
+    ]
+   }
+  ]
+ },
+ "H10_lidar_cad_dataset": {
+  "query": "abs:\"CAD\" AND abs:\"dataset\" AND abs:\"generative\" AND abs:\"parametric\"",
+  "rows": [
+   {
+    "arxiv_id": "2603.00439v1",
+    "title": "Mamba-CAD: State Space Model For 3D Computer-Aided Design Generative Modeling",
+    "published": "2026-02-28T03:38:26Z",
+    "updated": "2026-02-28T03:38:26Z",
+    "authors": [
+     "Xueyang Li",
+     "Yunzhong Lou",
+     "Yu Song",
+     "Xiangdong Zhou"
+    ],
+    "abstract": "Computer-Aided Design (CAD) generative modeling has a strong and long-term application in the industry. Recently, the parametric CAD sequence as the design logic of an object has been widely mined by sequence models. However, the industrial CAD models, especially in component objects, are fine-grained and complex, requiring a longer parametric CAD sequence to define. To address the problem, we introduce Mamba-CAD, a self-supervised generative modeling for complex CAD models in the industry, which can model on a longer parametric CAD sequence. Specifically, we first design an encoder-decoder framework based on a Mamba architecture and pair it with a CAD reconstruction task for pre-training to model the latent representation of CAD models; and then we utilize the learned representation to guide a generative adversarial network to produce the fake representation of CAD models, which would be finally recovered into parametric CAD sequences via the decoder of MambaCAD. To train Mamba-CAD, we further create a new dataset consisting of 77,078 CAD models with longer parametric CAD sequences. Comprehensive experiments are conducted to demonstrate the effectiveness of our model under various evaluation metrics, especially in the generation length of valid parametric CAD sequences. The code and dataset can be achieved from https://github.com/Sunny-Hack/Code-for-Mamba-CAD-AAAI-2025-.",
+    "comment": "Accepted to AAAI 2025",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.AI"
+    ]
+   },
+   {
+    "arxiv_id": "2508.18733v5",
+    "title": "Drawing2CAD: Sequence-to-Sequence Learning for CAD Generation from Vector Drawings",
+    "published": "2025-08-26T07:01:58Z",
+    "updated": "2025-09-11T03:43:59Z",
+    "authors": [
+     "Feiwei Qin",
+     "Shichao Lu",
+     "Junhao Hou",
+     "Changmiao Wang",
+     "Meie Fang",
+     "Ligang Liu"
+    ],
+    "abstract": "Computer-Aided Design (CAD) generative modeling is driving significant innovations across industrial applications. Recent works have shown remarkable progress in creating solid models from various inputs such as point clouds, meshes, and text descriptions. However, these methods fundamentally diverge from traditional industrial workflows that begin with 2D engineering drawings. The automatic generation of parametric CAD models from these 2D vector drawings remains underexplored despite being a critical step in engineering design. To address this gap, our key insight is to reframe CAD generation as a sequence-to-sequence learning problem where vector drawing primitives directly inform the generation of parametric CAD operations, preserving geometric precision and design intent throughout the transformation process. We propose Drawing2CAD, a framework with three key technical components: a network-friendly vector primitive representation that preserves precise geometric information, a dual-decoder transformer architecture that decouples command type and parameter generation while maintaining precise correspondence, and a soft target distribution loss function accommodating inherent flexibility in CAD parameters. To train and evaluate Drawing2CAD, we create CAD-VGDrawing, a dataset of paired engineering drawings and parametric CAD models, and conduct thorough experiments to demonstrate the effectiveness of our method. Code and dataset are available at https://github.com/lllssc/Drawing2CAD.",
+    "comment": "Accepted to ACM MM 2025",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2603.05607v2",
+    "title": "DreamCAD: Scaling Multi-modal CAD Generation using Differentiable Parametric Surfaces",
+    "published": "2026-03-05T19:04:07Z",
+    "updated": "2026-07-26T06:04:48Z",
+    "authors": [
+     "Mohammad Sadil Khan",
+     "Muhammad Usama",
+     "Rolandos Alexandros Potamias",
+     "Didier Stricker",
+     "Muhammad Zeshan Afzal",
+     "Jiankang Deng",
+     "Ismail Elezi"
+    ],
+    "abstract": "Computer-Aided Design (CAD) relies on structured and editable geometric representations, yet existing generative methods are constrained by small annotated datasets with explicit design histories or boundary representation (BRep) labels. Meanwhile, millions of unannotated 3D meshes remain untapped, limiting progress in scalable CAD generation. To address this, we propose DreamCAD, a multi-modal generative framework that directly produces editable BReps from point-level supervision, without CAD-specific annotations. DreamCAD represents each BRep as a set of parametric patches (e.g., Bézier surfaces) and uses a differentiable tessellation method to generate meshes. This enables large-scale training on 3D datasets while reconstructing connected and editable surfaces. Furthermore, we introduce CADCap-1M, the largest CAD captioning dataset to date, with 1M+ descriptions generated using GPT-5 for advancing text-to-CAD research. DreamCAD achieves state-of-the-art performance on ABC and Objaverse benchmarks across text, image, and point modalities, improving geometric fidelity and surpassing 75% user preference. Code and dataset will be publicly available.",
+    "comment": "For Caption Dataset: https://huggingface.co/datasets/SadilKhan/CADCap-1M",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.AI"
+    ]
+   },
+   {
+    "arxiv_id": "2007.08506v1",
+    "title": "SketchGraphs: A Large-Scale Dataset for Modeling Relational Geometry in Computer-Aided Design",
+    "published": "2020-07-16T17:56:25Z",
+    "updated": "2020-07-16T17:56:25Z",
+    "authors": [
+     "Ari Seff",
+     "Yaniv Ovadia",
+     "Wenda Zhou",
+     "Ryan P. Adams"
+    ],
+    "abstract": "Parametric computer-aided design (CAD) is the dominant paradigm in mechanical engineering for physical design. Distinguished by relational geometry, parametric CAD models begin as two-dimensional sketches consisting of geometric primitives (e.g., line segments, arcs) and explicit constraints between them (e.g., coincidence, perpendicularity) that form the basis for three-dimensional construction operations. Training machine learning models to reason about and synthesize parametric CAD designs has the potential to reduce design time and enable new design workflows. Additionally, parametric CAD designs can be viewed as instances of constraint programming and they offer a well-scoped test bed for exploring ideas in program synthesis and induction. To facilitate this research, we introduce SketchGraphs, a collection of 15 million sketches extracted from real-world CAD models coupled with an open-source data processing pipeline. Each sketch is represented as a geometric constraint graph where edges denote designer-imposed geometric relationships between primitives, the nodes of the graph. We demonstrate and establish benchmarks for two use cases of the dataset: generative modeling of sketches and conditional generation of likely constraints given unconstrained geometry.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG",
+     "stat.ML"
+    ]
+   },
+   {
+    "arxiv_id": "2603.11831v2",
+    "title": "Towards High-Fidelity CAD Generation via LLM-Driven Program Generation and Text-Based B-Rep Primitive Grounding",
+    "published": "2026-03-12T11:54:29Z",
+    "updated": "2026-04-26T10:04:00Z",
+    "authors": [
+     "Jiahao Li",
+     "Qingwang Zhang",
+     "Qiuyu Chen",
+     "Guozhan Qiu",
+     "Yunzhong Lou",
+     "Xiangdong Zhou"
+    ],
+    "abstract": "The field of Computer-Aided Design (CAD) generation has made significant progress in recent years. Existing methods typically fall into two separate categories: parametric CAD modeling and direct boundary representation (B-Rep) synthesis. In modern feature-based CAD systems, parametric modeling and B-Rep are inherently intertwined, as advanced parametric operations (e.g., fillet and chamfer) require explicit selection of B-Rep geometric primitives, and the B-Rep itself is derived from parametric operations. Consequently, this paradigm gap remains a critical factor limiting AI-driven CAD modeling for complex industrial product design. This paper presents FutureCAD, a novel text-to-CAD framework that leverages large language models (LLMs) and a B-Rep grounding transformer (BRepGround) for high-fidelity CAD generation. Our method generates executable CadQuery scripts, and introduces a text-based query mechanism that enables the LLM to specify geometric selections via natural language, which BRepGround then grounds to the target primitives. To train our framework, we construct a new dataset comprising real-world CAD models. For the LLM, we apply supervised fine-tuning (SFT) to establish fundamental CAD generation capabilities, followed by reinforcement learning (RL) to improve generalization. Experiments show that FutureCAD achieves state-of-the-art CAD generation performance. Code and dataset are available at: https://github.com/JohanStackk/FutureCAD",
+    "comment": "preprint",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2505.17702v3",
+    "title": "Seek-CAD: A Self-refined Generative Modeling for 3D Parametric CAD Using Local Inference via DeepSeek",
+    "published": "2025-05-23T10:11:19Z",
+    "updated": "2026-02-28T15:25:47Z",
+    "authors": [
+     "Xueyang Li",
+     "Jiahao Li",
+     "Yu Song",
+     "Yunzhong Lou",
+     "Xiangdong Zhou"
+    ],
+    "abstract": "The advent of Computer-Aided Design (CAD) generative modeling will significantly transform the design of industrial products. The recent research endeavor has extended into the realm of Large Language Models (LLMs). In contrast to fine-tuning methods, training-free approaches typically utilize the advanced closed-source LLMs, thereby offering enhanced flexibility and efficiency in the development of AI agents for generating CAD parametric models. However, the substantial cost and limitations of local deployment of the top-tier closed-source LLMs pose challenges in practical applications. The Seek-CAD is the pioneer exploration of locally deployed open-source inference LLM DeepSeek-R1 for CAD parametric model generation with a training-free methodology. This study is the first investigation to incorporate both visual and Chain-of-Thought (CoT) feedback within the self-refinement mechanism for generating CAD models. Specifically, the initial generated parametric CAD model is rendered into a sequence of step-wise perspective images, which are subsequently processed by a Vision Language Model (VLM) alongside the corresponding CoTs derived from DeepSeek-R1 to assess the CAD model generation. Then, the feedback is utilized by DeepSeek-R1 to refine the initial generated model for the next round of generation. Moreover, we present an innovative 3D CAD model dataset structured around the SSR (Sketch, Sketch-based feature, and Refinements) triple design paradigm. This dataset encompasses a wide range of CAD commands, thereby aligning effectively with industrial application requirements and proving suitable for the generation of LLMs. Extensive experiments validate the effectiveness of Seek-CAD under various metrics.",
+    "comment": "Accepted to ICLR 2026. The datatset has been released publicly and can be acessed in https://github.com/Sunny-Hack/Seek-CAD",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.AI"
+    ]
+   },
+   {
+    "arxiv_id": "2511.17647v1",
+    "title": "MamTiff-CAD: Multi-Scale Latent Diffusion with Mamba+ for Complex Parametric Sequence",
+    "published": "2025-11-20T07:39:10Z",
+    "updated": "2025-11-20T07:39:10Z",
+    "authors": [
+     "Liyuan Deng",
+     "Yunpeng Bai",
+     "Yongkang Dai",
+     "Xiaoshui Huang",
+     "Hongping Gan",
+     "Dongshuo Huang",
+     "Hao jiacheng",
+     "Yilei Shi"
+    ],
+    "abstract": "Parametric Computer-Aided Design (CAD) is crucial in industrial applications, yet existing approaches often struggle to generate long sequence parametric commands due to complex CAD models' geometric and topological constraints. To address this challenge, we propose MamTiff-CAD, a novel CAD parametric command sequences generation framework that leverages a Transformer-based diffusion model for multi-scale latent representations. Specifically, we design a novel autoencoder that integrates Mamba+ and Transformer, to transfer parameterized CAD sequences into latent representations. The Mamba+ block incorporates a forget gate mechanism to effectively capture long-range dependencies. The non-autoregressive Transformer decoder reconstructs the latent representations. A diffusion model based on multi-scale Transformer is then trained on these latent embeddings to learn the distribution of long sequence commands. In addition, we also construct a dataset that consists of long parametric sequences, which is up to 256 commands for a single CAD model. Experiments demonstrate that MamTiff-CAD achieves state-of-the-art performance on both reconstruction and generation tasks, confirming its effectiveness for long sequence (60-256) CAD model generation.",
+    "comment": "ICCV 2025 Conference",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG",
+     "cs.AI"
+    ]
+   },
+   {
+    "arxiv_id": "2406.11934v1",
+    "title": "Bridging Design Gaps: A Parametric Data Completion Approach With Graph Guided Diffusion Models",
+    "published": "2024-06-17T16:03:17Z",
+    "updated": "2024-06-17T16:03:17Z",
+    "authors": [
+     "Rui Zhou",
+     "Chenyang Yuan",
+     "Frank Permenter",
+     "Yanxia Zhang",
+     "Nikos Arechiga",
+     "Matt Klenk",
+     "Faez Ahmed"
+    ],
+    "abstract": "This study introduces a generative imputation model leveraging graph attention networks and tabular diffusion models for completing missing parametric data in engineering designs. This model functions as an AI design co-pilot, providing multiple design options for incomplete designs, which we demonstrate using the bicycle design CAD dataset. Through comparative evaluations, we demonstrate that our model significantly outperforms existing classical methods, such as MissForest, hotDeck, PPCA, and tabular generative method TabCSDI in both the accuracy and diversity of imputation options. Generative modeling also enables a broader exploration of design possibilities, thereby enhancing design decision-making by allowing engineers to explore a variety of design completions. The graph model combines GNNs with the structural information contained in assembly graphs, enabling the model to understand and predict the complex interdependencies between different design parameters. The graph model helps accurately capture and impute complex parametric interdependencies from an assembly graph, which is key for design problems. By learning from an existing dataset of designs, the imputation capability allows the model to act as an intelligent assistant that autocompletes CAD designs based on user-defined partial parametric design, effectively bridging the gap between ideation and realization. The proposed work provides a pathway to not only facilitate informed design decisions but also promote creative exploration in design.",
+    "comment": "IDETC 2024 Accepted",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG",
+     "cs.AI",
+     "cs.CE",
+     "cs.HC"
+    ]
+   },
+   {
+    "arxiv_id": "2509.15246v1",
+    "title": "GenCAD-3D: CAD Program Generation using Multimodal Latent Space Alignment and Synthetic Dataset Balancing",
+    "published": "2025-09-17T19:10:44Z",
+    "updated": "2025-09-17T19:10:44Z",
+    "authors": [
+     "Nomi Yu",
+     "Md Ferdous Alam",
+     "A. John Hart",
+     "Faez Ahmed"
+    ],
+    "abstract": "CAD programs, structured as parametric sequences of commands that compile into precise 3D geometries, are fundamental to accurate and efficient engineering design processes. Generating these programs from nonparametric data such as point clouds and meshes remains a crucial yet challenging task, typically requiring extensive manual intervention. Current deep generative models aimed at automating CAD generation are significantly limited by imbalanced and insufficiently large datasets, particularly those lacking representation for complex CAD programs. To address this, we introduce GenCAD-3D, a multimodal generative framework utilizing contrastive learning for aligning latent embeddings between CAD and geometric encoders, combined with latent diffusion models for CAD sequence generation and retrieval. Additionally, we present SynthBal, a synthetic data augmentation strategy specifically designed to balance and expand datasets, notably enhancing representation of complex CAD geometries. Our experiments show that SynthBal significantly boosts reconstruction accuracy, reduces the generation of invalid CAD models, and markedly improves performance on high-complexity geometries, surpassing existing benchmarks. These advancements hold substantial implications for streamlining reverse engineering and enhancing automation in engineering design. We will publicly release our datasets and code, including a set of 51 3D-printed and laser-scanned parts on our project site.",
+    "comment": "9 figures, 15 pages. Accepted and soon published in the ASME Journal of Mechanical Design",
+    "journal_ref": "",
+    "doi": "10.1115/1.4069276",
+    "primary": "cs.GR",
+    "categories": [
+     "cs.GR",
+     "cs.AI"
+    ]
+   },
+   {
+    "arxiv_id": "2109.14124v2",
+    "title": "Vitruvion: A Generative Model of Parametric CAD Sketches",
+    "published": "2021-09-29T01:02:30Z",
+    "updated": "2022-04-28T12:34:26Z",
+    "authors": [
+     "Ari Seff",
+     "Wenda Zhou",
+     "Nick Richardson",
+     "Ryan P. Adams"
+    ],
+    "abstract": "Parametric computer-aided design (CAD) tools are the predominant way that engineers specify physical structures, from bicycle pedals to airplanes to printed circuit boards. The key characteristic of parametric CAD is that design intent is encoded not only via geometric primitives, but also by parameterized constraints between the elements. This relational specification can be viewed as the construction of a constraint program, allowing edits to coherently propagate to other parts of the design. Machine learning offers the intriguing possibility of accelerating the design process via generative modeling of these structures, enabling new tools such as autocompletion, constraint inference, and conditional synthesis. In this work, we present such an approach to generative modeling of parametric CAD sketches, which constitute the basic computational building blocks of modern mechanical design. Our model, trained on real-world designs from the SketchGraphs dataset, autoregressively synthesizes sketches as sequences of primitives, with initial coordinates, and constraints that reference back to the sampled primitives. As samples from the model match the constraint graph representation used in standard CAD software, they may be directly imported, solved, and edited according to downstream design tasks. In addition, we condition the model on various contexts, including partial sketches (primers) and images of hand-drawn sketches. Evaluation of the proposed approach demonstrates its ability to synthesize realistic CAD sketches and its potential to aid the mechanical design workflow.",
+    "comment": "ICLR camera ready",
+    "journal_ref": "ICLR 2022",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2411.04954v3",
+    "title": "CAD-MLLM: Unifying Multimodality-Conditioned CAD Generation With MLLM",
+    "published": "2024-11-07T18:31:08Z",
+    "updated": "2025-08-04T23:25:46Z",
+    "authors": [
+     "Jingwei Xu",
+     "Chenyu Wang",
+     "Zibo Zhao",
+     "Wen Liu",
+     "Yi Ma",
+     "Shenghua Gao"
+    ],
+    "abstract": "This paper aims to design a unified Computer-Aided Design (CAD) generation system that can easily generate CAD models based on the user's inputs in the form of textual description, images, point clouds, or even a combination of them. Towards this goal, we introduce the CAD-MLLM, the first system capable of generating parametric CAD models conditioned on the multimodal input. Specifically, within the CAD-MLLM framework, we leverage the command sequences of CAD models and then employ advanced large language models (LLMs) to align the feature space across these diverse multi-modalities data and CAD models' vectorized representations. To facilitate the model training, we design a comprehensive data construction and annotation pipeline that equips each CAD model with corresponding multimodal data. Our resulting dataset, named Omni-CAD, is the first multimodal CAD dataset that contains textual description, multi-view images, points, and command sequence for each CAD model. It contains approximately 450K instances and their CAD construction sequences. To thoroughly evaluate the quality of our generated CAD models, we go beyond current evaluation metrics that focus on reconstruction quality by introducing additional metrics that assess topology quality and surface enclosure extent. Extensive experimental results demonstrate that CAD-MLLM significantly outperforms existing conditional generative methods and remains highly robust to noises and missing points. The project page and more visualizations can be found at: https://cad-mllm.github.io/",
+    "comment": "Project page: https://cad-mllm.github.io/",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2611.03449v1",
+    "title": "Intent2CAD: How Semantic-Parametric Supervision Shapes Text-to-CAD Generation",
+    "published": "2026-11-02T16:58:42Z",
+    "updated": "2026-11-02T16:58:42Z",
+    "authors": [
+     "Jinbo Yang",
+     "Mingyue Yuan",
+     "Shikai Jing"
+    ],
+    "abstract": "Text-to-CAD generation aims to make CAD modeling more accessible by generating executable CAD programs from natural-language descriptions. However, practical CAD workflows require more than executable geometry: generated programs should also expose reusable structure that supports later modification. We introduce intent-oriented text-to-CAD generation, where design intent is expressed as recoverable code-level signals: semantic features, reusable parameters, and lightweight parametric relations. Rather than changing the model architecture or decoding procedure, we investigate how supervision representation granularity affects both CAD generation and zero-shot intent-preserving editing. To enable this study, we construct IntentCAD-100K, a 100K paired text--code dataset built by converting low-level CAD construction traces into executable CadQuery programs. We further construct IntentCAD-Edit-1K to evaluate zero-shot intent-preserving editing from the same representation perspective. Intent2CAD uses a two-stage conservative lifting pipeline: semantic lifting rewrites reliable primitive groups into feature-level operations, while parametric lifting exposes lightweight parametric relations. Under controlled fine-tuning, semantic lifting mainly improves generation reliability and feature recovery, reducing IR from 2.39% to 0.22% and achieving 99.96% API Recovery, while parametric lifting makes reusable relation structure explicit and further improves relation-aware zero-shot editing. Datasets and code are available at https://github.com/JinboYang94/Intent2CAD.",
+    "comment": "NeurIPS 2026 Camera-ready version",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2510.25163v1",
+    "title": "Target-Guided Bayesian Flow Networks for Quantitatively Constrained CAD Generation",
+    "published": "2025-10-29T04:49:15Z",
+    "updated": "2025-10-29T04:49:15Z",
+    "authors": [
+     "Wenhao Zheng",
+     "Chenwei Sun",
+     "Wenbo Zhang",
+     "Jiancheng Lv",
+     "Xianggen Liu"
+    ],
+    "abstract": "Deep generative models, such as diffusion models, have shown promising progress in image generation and audio generation via simplified continuity assumptions. However, the development of generative modeling techniques for generating multi-modal data, such as parametric CAD sequences, still lags behind due to the challenges in addressing long-range constraints and parameter sensitivity. In this work, we propose a novel framework for quantitatively constrained CAD generation, termed Target-Guided Bayesian Flow Network (TGBFN). For the first time, TGBFN handles the multi-modality of CAD sequences (i.e., discrete commands and continuous parameters) in a unified continuous and differentiable parameter space rather than in the discrete data space. In addition, TGBFN penetrates the parameter update kernel and introduces a guided Bayesian flow to control the CAD properties. To evaluate TGBFN, we construct a new dataset for quantitatively constrained CAD generation. Extensive comparisons across single-condition and multi-condition constrained generation tasks demonstrate that TGBFN achieves state-of-the-art performance in generating high-fidelity, condition-aware CAD sequences. The code is available at https://github.com/scu-zwh/TGBFN.",
+    "comment": "",
+    "journal_ref": "Proceedings of the 33rd ACM International Conference on Multimedia (2025) 3330-3339",
+    "doi": "10.1145/3746027.3755052",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2609.22325v1",
+    "title": "ReliCAD: From Uncertain LLM Generation to Reliable Parametric CAD Modeling",
+    "published": "2026-09-16T07:11:30Z",
+    "updated": "2026-09-16T07:11:30Z",
+    "authors": [
+     "Peng Zheng",
+     "Xintong Dong",
+     "Chuanyang Li",
+     "Jiaxin Jing",
+     "Chuqi Han",
+     "Hailong Shen",
+     "Yanzhi Song",
+     "Zhouwang Yang"
+    ],
+    "abstract": "Large language models have shown considerable potential for natural-language-driven parametric CAD modeling. However, a fundamental contradiction exists between their probabilistic generation and the deterministic requirements of CAD modeling, resulting in limitations in reliability, design-intent preservation, and geometric validity. Existing methods typically rely on large-scale annotated datasets, lack explicit modeling of design intent, and underutilize the deterministic capabilities of CAD kernels. To address these limitations, we propose ReliCAD, a unified framework that transforms uncertain LLM generation into reliable parametric CAD modeling. Through explicit design-intent modeling, ReliCAD converts user requirements into structured design specifications and explicitly models geometric relations, topological dependencies, and feature construction order. It then generates constraint-aware parametric instructions and invokes the CAD kernel through an Agent-ready API to perform geometric construction and constraint solving. ReliCAD further records runtime evidence and employs a verification-feedback mechanism to assess consistency between the generated model and the design specifications, enabling error localization and iterative repair. Experiments on the public HistCAD generation dataset and our multi-granularity CAD editing dataset demonstrate that ReliCAD significantly outperforms baseline methods, achieving 99.8\\% validity rate and 0.8753 IoU. ReliCAD provides a verifiable, repairable, and generalizable approach to natural-language-interactive CAD modeling.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.RO",
+    "categories": [
+     "cs.RO"
+    ]
+   },
+   {
+    "arxiv_id": "2411.07747v6",
+    "title": "Constraint-Aware Feature Learning for Parametric Point Cloud",
+    "published": "2024-11-12T12:18:18Z",
+    "updated": "2025-07-22T08:42:29Z",
+    "authors": [
+     "Xi Cheng",
+     "Ruiqi Lei",
+     "Di Huang",
+     "Zhichao Liao",
+     "Fengyuan Piao",
+     "Yan Chen",
+     "Pingfa Feng",
+     "Long Zeng"
+    ],
+    "abstract": "Parametric point clouds are sampled from CAD shapes and are becoming increasingly common in industrial manufacturing. Most CAD-specific deep learning methods focus on geometric features, while overlooking constraints inherent in CAD shapes. This limits their ability to discern CAD shapes with similar appearances but different constraints. To tackle this challenge, we first analyze the constraint importance via simple validation experiments. Then, we introduce a deep learning-friendly constraints representation with three components, and design a constraint-aware feature learning network (CstNet), which includes two stages. Stage 1 extracts constraint representation from BRep data or point cloud based on local features. It enables better generalization ability to unseen dataset after pre-training. Stage 2 employs attention layers to adaptively adjust the weights of three constraints' components. It facilitates the effective utilization of constraints. In addition, we built the first multi-modal parametric-purpose dataset, i.e. Param20K, comprising about 20K CAD instances of 75 classes. On this dataset, CstNet achieved 3.49% (classification) and 26.17% (rotation robustness) accuracy improvements over the state-of-the-art. To the best of our knowledge, CstNet is the first constraint-aware deep learning method tailored for parametric point cloud analysis.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2609.22688v4",
+    "title": "A Design-Intent-Preserving Agent Harness for Parametric CAD Modeling",
+    "published": "2026-09-19T01:45:11Z",
+    "updated": "2026-10-31T06:42:03Z",
+    "authors": [
+     "Xi Cheng",
+     "Chenxi Zhai",
+     "Jie Xu",
+     "Hang Cheng",
+     "Mingyu Fan",
+     "Pingfa Feng",
+     "Long Zeng"
+    ],
+    "abstract": "Parametric CAD modeling requires not only matching the target shape, but also preserving design intent under parameter edits. However, most existing methods focus on improving static shape generation accuracy, while the dependencies that govern later edits are often overlooked. To tackle this issue, we present DIP-CAD, a design-intent-preserving agent harness for generating parametric CAD models from images. DIP-CAD combines vision-language model reasoning with CAD kernel operations to establish dependencies that encode the design intent. In parametric CAD, these dependencies are mainly established through geometry references in modeling commands and constraints in parametric sketches. At the command level, ID-based explicit geometry reference binds modeling commands to selected faces, edges, or vertices. At the sketch level, a local-coordinate bridge ensures accurate sketch placement, providing the basis for correctly establishing sketch constraints. Constraints among sketch primitives and constraints to external projected geometry further preserve both internal sketch relationships and dependencies on existing geometry. To provide a more comprehensive data foundation for parametric CAD modeling tasks, we introduce the Geometry Explicit Reference Dataset (GERD), whose structured data format links stepwise modeling commands to intermediate CAD models through explicit geometry references. On GERD-EVL and a DeepCAD test subset, DIP-CAD improves mIoU for static model generation by 11.1% and 5.6%, respectively. In parameter-editing evaluations, the corresponding mIoU improvements are 7.0% and 4.2%. Case studies further demonstrate how parameter edits drive shape updates while preserving design intent.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.AI"
+    ]
+   },
+   {
+    "arxiv_id": "2409.17106v1",
+    "title": "Text2CAD: Generating Sequential CAD Models from Beginner-to-Expert Level Text Prompts",
+    "published": "2024-09-25T17:19:33Z",
+    "updated": "2024-09-25T17:19:33Z",
+    "authors": [
+     "Mohammad Sadil Khan",
+     "Sankalp Sinha",
+     "Talha Uddin Sheikh",
+     "Didier Stricker",
+     "Sk Aziz Ali",
+     "Muhammad Zeshan Afzal"
+    ],
+    "abstract": "Prototyping complex computer-aided design (CAD) models in modern softwares can be very time-consuming. This is due to the lack of intelligent systems that can quickly generate simpler intermediate parts. We propose Text2CAD, the first AI framework for generating text-to-parametric CAD models using designer-friendly instructions for all skill levels. Furthermore, we introduce a data annotation pipeline for generating text prompts based on natural language instructions for the DeepCAD dataset using Mistral and LLaVA-NeXT. The dataset contains $\\sim170$K models and $\\sim660$K text annotations, from abstract CAD descriptions (e.g., generate two concentric cylinders) to detailed specifications (e.g., draw two circles with center $(x,y)$ and radius $r_{1}$, $r_{2}$, and extrude along the normal by $d$...). Within the Text2CAD framework, we propose an end-to-end transformer-based auto-regressive network to generate parametric CAD models from input texts. We evaluate the performance of our model through a mixture of metrics, including visual quality, parametric precision, and geometrical accuracy. Our proposed framework shows great potential in AI-aided design applications. Our source code and annotations will be publicly available.",
+    "comment": "Accepted in NeurIPS 2024 (Spotlight)",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.GR"
+    ]
+   },
+   {
+    "arxiv_id": "2605.01171v3",
+    "title": "CADFit: Precise Mesh-to-CAD Program Generation with Hybrid Optimization",
+    "published": "2026-05-02T00:19:52Z",
+    "updated": "2026-06-07T21:23:57Z",
+    "authors": [
+     "Ghadi Nehme",
+     "Eamon Whalen",
+     "Faez Ahmed"
+    ],
+    "abstract": "Despite recent progress, recovering parametric CAD construction sequences from geometric input, such as meshes or point clouds, is a key challenge for design and manufacturing, as existing CAD reconstruction and generation methods are largely restricted to difficult-to-edit formats like meshes or Breps or editable simple sketch-and-extrude pipelines and low-complexity datasets. We introduce CADFit, a hybrid optimization-based CAD reconstruction framework that recovers complex, editable CAD construction sequences from meshes by incrementally fitting and validating parametric operations using geometric feedback. Our approach is distinguished by formulating reconstruction as an IoU-driven optimization over structured CAD programs and supporting a rich set of operations, including extrusions, revolutions, fillets, and chamfers. Experiments on multiple CAD benchmarks show that CADFit outperforms state-of-the-art mesh-to-CAD methods in volumetric Intersection-over-Union and Chamfer Distance, while substantially reducing the Invalid Ratio of reconstructed CAD programs, particularly for complex designs. We further present a multimodal pipeline that enables end-to-end reconstruction of CAD construction sequences from images by combining image-based geometry reconstruction with CADFit. By enabling accurate reconstruction of higher-complexity CAD models, CADFit provides a practical foundation for generating richer datasets and advancing future learning-based approaches to CAD reverse engineering. The code is available at: https://github.com/ghadinehme/CADFit.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2604.24479v1",
+    "title": "Zero-to-CAD: Agentic Synthesis of Interpretable CAD Programs at Million-Scale Without Real Data",
+    "published": "2026-04-27T13:46:41Z",
+    "updated": "2026-04-27T13:46:41Z",
+    "authors": [
+     "Mohammadmehdi Ataei",
+     "Farzaneh Askari",
+     "Kamal Rahimi Malekshan",
+     "Pradeep Kumar Jayaraman"
+    ],
+    "abstract": "Computer-Aided Design (CAD) models are defined by their construction history: a parametric recipe that encodes design intent. However, existing large-scale 3D datasets predominantly consist of boundary representations (B-Reps) or meshes, stripping away this critical procedural information. To address this scarcity, we introduce Zero-to-CAD, a scalable framework for synthesizing executable CAD construction sequences. We frame synthesis as an agentic search problem: by embedding a large language model (LLM) within a feedback-driven CAD environment, our system iteratively generates, executes, and validates code using tools and documentation lookup to promote geometric validity and operation diversity. This agentic approach enables the synthesis of approximately one million executable, readable, editable CAD sequences, covering a rich vocabulary of operations beyond sketch-and-extrude workflows. We also release a curated subset of 100,000 high-quality models selected for geometric diversity. To demonstrate the dataset's utility, we fine-tune a vision-language model on our synthetic data to reconstruct editable CAD programs from multi-view images, outperforming strong baselines, including GPT-5.2, and effectively bootstrapping sequence generation capabilities without real construction-history training data. Zero-to-CAD bridges the gap between geometric scale and parametric interpretability, offering a vital resource for the next generation of CAD AI.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2412.14042v2",
+    "title": "CAD-Recode: Reverse Engineering CAD Code from Point Clouds",
+    "published": "2024-12-18T16:55:42Z",
+    "updated": "2025-03-11T15:54:17Z",
+    "authors": [
+     "Danila Rukhovich",
+     "Elona Dupont",
+     "Dimitrios Mallis",
+     "Kseniya Cherenkova",
+     "Anis Kacem",
+     "Djamila Aouada"
+    ],
+    "abstract": "Computer-Aided Design (CAD) models are typically constructed by sequentially drawing parametric sketches and applying CAD operations to obtain a 3D model. The problem of 3D CAD reverse engineering consists of reconstructing the sketch and CAD operation sequences from 3D representations such as point clouds. In this paper, we address this challenge through novel contributions across three levels: CAD sequence representation, network design, and training dataset. In particular, we represent CAD sketch-extrude sequences as Python code. The proposed CAD-Recode translates a point cloud into Python code that, when executed, reconstructs the CAD model. Taking advantage of the exposure of pre-trained Large Language Models (LLMs) to Python code, we leverage a relatively small LLM as a decoder for CAD-Recode and combine it with a lightweight point cloud projector. CAD-Recode is trained on a procedurally generated dataset of one million CAD sequences. CAD-Recode significantly outperforms existing methods across the DeepCAD, Fusion360 and real-world CC3D datasets. Furthermore, we show that our CAD Python code output is interpretable by off-the-shelf LLMs, enabling CAD editing and CAD-specific question answering from point clouds.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   }
+  ]
+ }
+}

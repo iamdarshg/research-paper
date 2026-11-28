@@ -1,0 +1,82 @@
+{
+ "DeepCAD: A Deep Generative Network for Computer-Aided Design Models": [
+  {
+   "doi": "10.1109/iccv48922.2021.00670",
+   "title": "DeepCAD: A Deep Generative Network for Computer-Aided Design Models",
+   "container": "2021 IEEE/CVF International Conference on Computer Vision (ICCV)",
+   "year": 2021,
+   "page": "6752-6762",
+   "authors": [
+    "Wu, Rundi",
+    "Xiao, Chang",
+    "Zheng, Changxi"
+   ]
+  },
+  {
+   "doi": "10.1016/j.cad.2023.103609",
+   "title": "Beyond Statistical Similarity: Rethinking Metrics for Deep Generative Models in Engineering Design",
+   "container": "Computer-Aided Design",
+   "year": 2023,
+   "page": "103609",
+   "authors": [
+    "Regenwetter, Lyle",
+    "Srivastava, Akash",
+    "Gutfreund, Dan",
+    "Ahmed, Faez"
+   ]
+  }
+ ],
+ "MeshDiffusion: Score-based Generative 3D Mesh Modeling": [
+  {
+   "doi": "10.1007/978-3-031-64087-2_9",
+   "title": "Score-Based Generative Models",
+   "container": "Deep Generative Modeling",
+   "year": 2024,
+   "page": "217-257",
+   "authors": [
+    "Tomczak, Jakub M."
+   ]
+  },
+  {
+   "doi": "10.21203/rs.3.rs-1855828/v1",
+   "title": "ProteinSGM: Score-based generative modeling for de novo protein design",
+   "container": "",
+   "year": 2022,
+   "page": "",
+   "authors": [
+    "Lee, Jin Sub",
+    "Kim, Philip"
+   ]
+  }
+ ],
+ "AircraftVerse: A Large-Scale Multimodal Dataset of Aerial Vehicle Designs": [
+  {
+   "doi": "10.52202/075280-1928",
+   "title": "AircraftVerse: A Large-Scale Multimodal Dataset of Aerial Vehicle Designs",
+   "container": "Advances in Neural Information Processing Systems 36",
+   "year": 2023,
+   "page": "44524-44543",
+   "authors": [
+    "Cobb, Adam",
+    "Roy, Anirban",
+    "Elenius, Daniel",
+    "Heim, Frederick",
+    "Swenson, Brian",
+    "Whittington, Sydney"
+   ]
+  },
+  {
+   "doi": "10.1109/icpr48806.2021.9412353",
+   "title": "EAGLE: Large-Scale Vehicle Detection Dataset in Real-World Scenarios using Aerial Imagery",
+   "container": "2020 25th International Conference on Pattern Recognition (ICPR)",
+   "year": 2021,
+   "page": "6920-6927",
+   "authors": [
+    "Azimi, Seyed Majid",
+    "Bahmanyar, Reza",
+    "Henry, Corentin",
+    "Kurz, Franz"
+   ]
+  }
+ ]
+}

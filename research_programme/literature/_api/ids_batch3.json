@@ -1,0 +1,737 @@
+[
+ {
+  "arxiv_id": "2212.12611v5",
+  "title": "Your diffusion model secretly knows the dimension of the data manifold",
+  "published": "2022-12-23T23:15:14Z",
+  "updated": "2023-05-25T14:03:25Z",
+  "authors": [
+   "Jan Stanczuk",
+   "Georgios Batzolis",
+   "Teo Deveney",
+   "Carola-Bibiane Schönlieb"
+  ],
+  "abstract": "In this work, we propose a novel framework for estimating the dimension of the data manifold using a trained diffusion model. A diffusion model approximates the score function i.e. the gradient of the log density of a noise-corrupted version of the target distribution for varying levels of corruption. We prove that, if the data concentrates around a manifold embedded in the high-dimensional ambient space, then as the level of corruption decreases, the score function points towards the manifold, as this direction becomes the direction of maximal likelihood increase. Therefore, for small levels of corruption, the diffusion model provides us with access to an approximation of the normal bundle of the data manifold. This allows us to estimate the dimension of the tangent space, thus, the intrinsic dimension of the data manifold. To the best of our knowledge, our method is the first estimator of the data manifold dimension based on diffusion models and it outperforms well established statistical estimators in controlled experiments on both Euclidean and image data.",
+  "comment": "arXiv admin note: text overlap with arXiv:2207.09786",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "stat.ML"
+  ]
+ },
+ {
+  "arxiv_id": "2605.30153v1",
+  "title": "Diffusion Models Are Statistically Optimal for Learning Low-Dimensional Multi-Modal Distributions",
+  "published": "2026-05-28T16:13:44Z",
+  "updated": "2026-05-28T16:13:44Z",
+  "authors": [
+   "Jingda Wu",
+   "Changxiao Cai"
+  ],
+  "abstract": "Score-based diffusion models have demonstrated remarkable empirical success in learning high-dimensional distributions, particularly those exhibiting low-dimensional and multi-modal structures. However, theoretical understanding of their statistical efficiency remains limited. Existing theories typically rely on strong regularity assumptions, such as uniformly bounded densities or globally smooth score functions, which fail to capture such intrinsic structures. In this work, we study the sample complexity of diffusion models for learning distributions supported on a union of low-dimensional subspaces. Assuming that the data distribution within each subspace is subgaussian, we show that diffusion models require at most $\\widetilde{O}(\\varepsilon^{-k \\vee 2})$ samples to achieve $\\varepsilon$ error in 1-Wasserstein distance, where $k$ is the intrinsic dimension. This near-optimal convergence rate depends only on the intrinsic dimension and significantly improves upon prior theoretical guarantees that suffer from the curse of dimensionality. Notably, our analysis applies to a broad collection of distributions without imposing smoothness, bounded-density, or log-concavity assumptions. Overall, our results show that diffusion models can statistically adapt to intrinsic low-dimensional structure while naturally accommodating multi-modal data, offering a rigorous theoretical justification for their success in complex high-dimensional learning tasks.",
+  "comment": "accepted to ICML 2026",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "stat.ML",
+  "categories": [
+   "stat.ML",
+   "cs.IT",
+   "cs.LG",
+   "math.ST"
+  ]
+ },
+ {
+  "arxiv_id": "2605.20763v2",
+  "title": "ShapeBench: A Scalable Benchmark and Diagnostic Suite for Standardized Evaluation in Aerodynamic Shape Optimization",
+  "published": "2026-05-20T06:05:57Z",
+  "updated": "2026-06-10T23:48:06Z",
+  "authors": [
+   "Shaghayegh Fazliani",
+   "Krissh Chawla",
+   "Jack Guo",
+   "Yiren Shen",
+   "Matthias Ihme",
+   "Madeleine Udell"
+  ],
+  "abstract": "Rapid progress in aerodynamic shape optimization (ASO) has outpaced currently-available standardized evaluation frameworks. Fair comparison requires a unified benchmark spanning diverse shape classes, objective formulations, and matched-budget state-of-the-art baselines. We introduce ShapeBench, an open-source ASO benchmark with a unified API spanning 103 tasks across eight shape categories and multiple optimization regimes. Each ShapeBench task includes a validated surrogate for fast search; when feasible, a high-fidelity Computational Fluid Dynamics (CFD) pipeline for final verification is available, enabling systematic fidelity-gap analysis. ShapeBench provides a reproducible protocol with well-configured baselines to compare fairly using a consistent budget metric, allowing for comparison among both classical and LLM-driven methods, including general-purpose optimizers and a new domain-specialized evolutionary LLM baseline, ShapeEvolve. Results on ShapeBench demonstrate substantial variance in optimizer rankings across shape categories and problem formulations, with mean pairwise Spearman $ρ= 0.013$, so single-task conclusions do not reliably generalize across problem classes. The benchmark is also far from saturation; classical methods are rarely applicable across all shape categories and tasks, further highlighting the need for more general-purpose approaches.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ]
+ },
+ {
+  "arxiv_id": "2606.03578v1",
+  "title": "Diffusing in the Right Space: A Systematic Study of Latent Diffusability",
+  "published": "2026-06-02T12:47:14Z",
+  "updated": "2026-06-02T12:47:14Z",
+  "authors": [
+   "Tianxiong Zhong",
+   "Xingye Tian",
+   "Xuebo Wang",
+   "Xin Tao",
+   "Pengfei Wan"
+  ],
+  "abstract": "Latent diffusion models leverage visual tokenizers to compress images into latent spaces for efficient generative modeling. However, better reconstruction quality of a tokenizer does not necessarily translate into better generation quality, suggesting that latent representations should be evaluated not only by fidelity but also by their diffusability. Recent studies have proposed diverse explanations for diffusion-friendly latent spaces, including semantic separability, affine equivariance, distribution uniformity, spatial structure, spectral smoothness, and manifold continuity. Yet these properties are often validated on a limited set of tokenizers, leaving it unclear which factors are most predictive of downstream generation quality and whether such conclusions hold beyond the specific settings in which they are introduced. In this work, we conduct a systematic study of latent diffusability by training a large collection of tokenizers with diverse regularization strategies, architectures, and latent configurations, and evaluating them with multiple downstream diffusion backbones. Our analysis identifies several latent properties that consistently correlate with generation quality and exhibit strong generalization across experimental settings. Beyond existing metrics, we introduce Velocity Irreducible Variance (VIV), a measure of velocity ambiguity induced by trajectory crossings. Extensive experiments show that VIV is one of the most stable predictors of generation quality.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "arxiv_id": "2604.02847v1",
+  "title": "HiDiGen: Hierarchical Diffusion for B-Rep Generation with Explicit Topological Constraints",
+  "published": "2026-04-03T08:06:51Z",
+  "updated": "2026-04-03T08:06:51Z",
+  "authors": [
+   "Shurui Liu",
+   "Weide Chen",
+   "Ancong Wu"
+  ],
+  "abstract": "Boundary representation (B-rep) is the standard 3D modeling format in CAD systems, encoding both geometric primitives and topological connectivity. Despite its prevalence, deep generative modeling of valid B-rep structures remains challenging due to the intricate interplay between discrete topology and continuous geometry. In this paper, we propose HiDiGen, a hierarchical generation framework that decouples geometry modeling into two stages, each guided by explicitly modeled topological constraints. Specifically, our approach first establishes face-edge incidence relations to define a coherent topological scaffold, upon which face proxies and initial edge curves are generated. Subsequently, multiple Transformer-based diffusion modules are employed to refine the geometry by generating precise face surfaces and vertex positions, with edge-vertex adjacencies dynamically established and enforced to preserve structural consistency. This progressive geometry hierarchy enables the generation of more novel and diverse shapes, while two-stage topological modeling ensures high validity. Experimental results show that HiDiGen achieves strong performance, generating novel, diverse, and topologically sound CAD models.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "arxiv_id": "2604.11263v1",
+  "title": "Signal-Aware Conditional Diffusion Surrogates for Transonic Wing Pressure Prediction",
+  "published": "2026-04-13T10:18:07Z",
+  "updated": "2026-04-13T10:18:07Z",
+  "authors": [
+   "Víctor Francés-Belda",
+   "Carlos Sanmiguel Vila",
+   "Rodrigo Castellanos"
+  ],
+  "abstract": "Accurate and efficient surrogate models for aerodynamic surface pressure fields are essential for accelerating aircraft design and analysis, yet deterministic regressors trained with pointwise losses often smooth sharp nonlinear features. This work presents a conditional denoising diffusion probabilistic model for predicting surface pressure distributions on the NASA Common Research Model wing under varying conditions of Mach number, angle of attack, and four control surface deflections. The framework operates on unstructured surface data through a principal component representation used as a non-truncated, reversible linear reparameterization of the pressure field, enabling a fully connected architecture. A signal-aware training objective is derived by propagating a reconstruction loss through the diffusion process, yielding a timestep-dependent weighting that improves fidelity in regions with strong pressure gradients. The stochastic sampling process is analyzed through repeated conditional generations, and two diagnostic metrics are introduced, the Local Reliability Index and Global Reliability Index, to relate sampling-induced spread to reconstruction error. Relative to the considered deterministic baselines, the proposed formulation reduces mean absolute error and improves the reconstruction of suction peaks, shock structures, and control surface discontinuities. The sampling-induced spread exhibits strong correspondence with surrogate error, supporting its interpretation as a qualitative reliability indicator rather than calibrated uncertainty quantification.",
+  "comment": "18 pages, 9 figures",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "physics.flu-dyn",
+  "categories": [
+   "physics.flu-dyn",
+   "cs.LG"
+  ]
+ },
+ {
+  "arxiv_id": "2410.08727v2",
+  "title": "Losing dimensions: Geometric memorization in generative diffusion",
+  "published": "2024-10-11T11:31:20Z",
+  "updated": "2026-03-11T14:02:48Z",
+  "authors": [
+   "Beatrice Achilli",
+   "Enrico Ventura",
+   "Gianluigi Silvestri",
+   "Bao Pham",
+   "Gabriel Raya",
+   "Dmitry Krotov",
+   "Carlo Lucibello",
+   "Luca Ambrogioni"
+  ],
+  "abstract": "Diffusion models power leading generative AI, but when and how they memorize training data, especially on low-dimensional manifolds, remains unclear. We find memorization emerges gradually, not abruptly: as data become scarce, diffusion models experience a smooth collapse where their capacity to vary across independent directions diminishes. Measuring latent dimensionality via the learned score field, we reveal how generative behavior increasingly centers on a few examples while other variations \"freeze out\". We propose a geometric memorization theory, showing that salient features collapse first, then finer details, leading to near point-wise replication. This mirrors physical systems condensing into a few low-energy configurations. Our theoretical predictions align with both synthetic and real data, identifying geometric memorization as a distinct phase between generalization and exact copying.",
+  "comment": "17 pages, 9 figures",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "stat.ML",
+  "categories": [
+   "stat.ML",
+   "cs.LG"
+  ]
+ },
+ {
+  "arxiv_id": "2504.14257v3",
+  "title": "HoLa: B-Rep Generation using a Holistic Latent Representation",
+  "published": "2025-04-19T10:34:24Z",
+  "updated": "2025-05-12T08:37:00Z",
+  "authors": [
+   "Yilin Liu",
+   "Duoteng Xu",
+   "Xingyao Yu",
+   "Xiang Xu",
+   "Daniel Cohen-Or",
+   "Hao Zhang",
+   "Hui Huang"
+  ],
+  "abstract": "We introduce a novel representation for learning and generating Computer-Aided Design (CAD) models in the form of $\\textit{boundary representations}$ (B-Reps). Our representation unifies the continuous geometric properties of B-Rep primitives in different orders (e.g., surfaces and curves) and their discrete topological relations in a $\\textit{holistic latent}$ (HoLa) space. This is based on the simple observation that the topological connection between two surfaces is intrinsically tied to the geometry of their intersecting curve. Such a prior allows us to reformulate topology learning in B-Reps as a geometric reconstruction problem in Euclidean space. Specifically, we eliminate the presence of curves, vertices, and all the topological connections in the latent space by learning to distinguish and derive curve geometries from a pair of surface primitives via a neural intersection network. To this end, our holistic latent space is only defined on surfaces but encodes a full B-Rep model, including the geometry of surfaces, curves, vertices, and their topological relations. Our compact and holistic latent space facilitates the design of a first diffusion-based generator to take on a large variety of inputs including point clouds, single/multi-view images, 2D sketches, and text prompts. Our method significantly reduces ambiguities, redundancies, and incoherences among the generated B-Rep primitives, as well as training complexities inherent in prior multi-step B-Rep learning pipelines, while achieving greatly improved validity rate over current state of the art: 82% vs. $\\approx$50%.",
+  "comment": "ACM TOG and SIGGRAPH 2025 (Patent Protected); Project page: https://vcc.tech/research/2025/HolaBrep; Demo page: https://huggingface.co/spaces/YuXingyao/HoLa-BRep",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.GR",
+  "categories": [
+   "cs.GR",
+   "cs.CV"
+  ]
+ },
+ {
+  "arxiv_id": "2511.14870v1",
+  "title": "B-Rep Distance Functions (BR-DF): How to Represent a B-Rep Model by Volumetric Distance Functions?",
+  "published": "2025-11-18T19:40:34Z",
+  "updated": "2025-11-18T19:40:34Z",
+  "authors": [
+   "Fuyang Zhang",
+   "Pradeep Kumar Jayaraman",
+   "Xiang Xu",
+   "Yasutaka Furukawa"
+  ],
+  "abstract": "This paper presents a novel geometric representation for CAD Boundary Representation (B-Rep) based on volumetric distance functions, dubbed B-Rep Distance Functions (BR-DF). BR-DF encodes the surface mesh geometry of a CAD model as signed distance function (SDF). B-Rep vertices, edges, faces and their topology information are encoded as per-face unsigned distance functions (UDFs). An extension of the Marching Cubes algorithm converts BR-DF directly into watertight CAD B-Rep model (strictly speaking a faceted B-Rep model). A surprising characteristic of BR-DF is that this conversion process never fails. Leveraging the volumetric nature of BR-DF, we propose a multi-branch latent diffusion with 3D U-Net backbone for jointly generating the SDF and per-face UDFs of a BR-DF model. Our approach achieves comparable CAD generation performance against SOTA methods while reaching the unprecedented 100% success rate in producing (faceted) B-Rep models.",
+  "comment": "Project page: https://zhangfuyang.github.io/brdf/",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI"
+  ]
+ },
+ {
+  "arxiv_id": "2512.12867v1",
+  "title": "OptiWing3D: A Diverse Dataset of Optimized Wing Designs",
+  "published": "2025-12-14T22:59:08Z",
+  "updated": "2025-12-14T22:59:08Z",
+  "authors": [
+   "Cashen Diniz",
+   "Mark D. Fuge"
+  ],
+  "abstract": "OptiWing3D is the first publicly available dataset of high-fidelity shape optimized 3D wing geometries. Existing aerodynamics datasets are either limited to 2D simulations, lack optimization, or derive diversity solely from perturbations to a single baseline design, constraining their application as benchmarks to inverse design approaches and in the study of design diversity. The OptiWing3D dataset addresses these gaps, consisting of 1552 simulations resulting in 776 wing designs initialized from distinct extruded airfoil cross-sections. Additionally, a majority of the optimized wings in the dataset are paired to 2D counterparts optimized under identical conditions, creating the first multi-fidelity aerodynamic shape optimization dataset. Moreover, this structure allows for a direct comparison between 2D and 3D aerodynamic simulations. It is observed that 3D optimized designs diverge most prominently from the 2D-optimized designs near the wingtip, where three-dimensional effects are strongest, a finding made possible by the paired nature of the dataset. Finally, we demonstrate a constraint-aware conditional latent diffusion model capable of generating optimized wings from flow conditions, establishing a baseline for future inverse design approaches. The dataset, containing wing geometries and surface pressure distributions is publicly released to advance research in data-driven aerodynamic design.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.CE",
+  "categories": [
+   "cs.CE"
+  ]
+ },
+ {
+  "arxiv_id": "2605.22691v2",
+  "title": "Latent Spectroscopy: Posterior Collapse as a Feature",
+  "published": "2026-05-21T16:36:10Z",
+  "updated": "2026-08-10T16:18:37Z",
+  "authors": [
+   "Johannes Hirn"
+  ],
+  "abstract": "We show that, in linear Gaussian VAEs, posterior collapse is a form of latent feature selection. Feature importance is set by each latent coordinate's contribution to reconstruction, itself given by the corresponding PCA eigenvalue. Varying the regularizer strength $β$ reveals a ranked spectrum of collapse events, with thresholds set by the utility/PCA spectrum. A mode-by-mode analysis identifies the scale-invariant signal fraction as an order parameter obeying Landau scaling near collapse. WorldClim experiments confirm both the utility-threshold calibration and the predicted near-collapse scaling.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cond-mat.stat-mech"
+  ]
+ },
+ {
+  "arxiv_id": "2605.19565v2",
+  "title": "HiLiftAeroML: A High-Fidelity Computational Fluid Dynamics Dataset for High-Lift Aircraft Aerodynamics",
+  "published": "2026-05-19T09:12:10Z",
+  "updated": "2026-09-25T13:50:15Z",
+  "authors": [
+   "Neil Ashton",
+   "Adam Clark",
+   "Konrad Goc",
+   "Liam Heidt",
+   "Christopher Ivey",
+   "Rahul Agrawal",
+   "Sanjeeb T Bose",
+   "Corey Adams",
+   "Peter Sharpe",
+   "Daniel Leibovici",
+   "Semih Akkurt",
+   "Sheel Nidhan",
+   "Rishi Ranade",
+   "Jean Kossaifi"
+  ],
+  "abstract": "HiLiftAeroML is, to our knowledge, the first open high-fidelity computational fluid dynamics dataset dedicated to high-lift aircraft aerodynamics. It contains 1,800 simulations spanning 180 variants of the NASA Common Research Model high-lift configuration and ten angles of attack from $4^\\circ$ to $22^\\circ$. Each case was generated with a GPU-accelerated explicit wall-modeled large-eddy simulation approach on solution-adapted grids of 300--500 million cells, covering attached, separated, and post-stall flow conditions. Comparisons with wind-tunnel measurements for reference landing configurations show good agreement in integrated loads and sectional pressures, with grid adaptation substantially improving drag and pitching-moment predictions. The CC-BY-4.0 release includes geometries, time-averaged surface and volume fields, integrated loads, validation material, and deterministic benchmark splits. Initial GeoTransolver and Transolver baselines, evaluated on the complete native surface and volume support of every held-out case rather than on a sampled subset, reconstruct the fields well for several interpolation and held-out-geometry tests, while high-angle separated flow, limited-data training, and out-of-distribution flow-regime shifts remain substantially harder. The dataset and baselines provide a common resource for developing and assessing data-driven models for realistic high-lift aerodynamics.",
+  "comment": "70 pages. v2: expanded with GeoTransolver and Transolver baselines, native-support evaluation, updated CFD and data-quality documentation, computational-cost analysis, and public score-reproduction artifacts and checkpoints (https://doi.org/10.6084/m9.figshare.33993865)",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "physics.flu-dyn",
+  "categories": [
+   "physics.flu-dyn",
+   "cs.LG"
+  ]
+ },
+ {
+  "arxiv_id": "2206.14882v2",
+  "title": "LIDL: Local Intrinsic Dimension Estimation Using Approximate Likelihood",
+  "published": "2022-06-29T19:47:46Z",
+  "updated": "2022-07-11T09:11:31Z",
+  "authors": [
+   "Piotr Tempczyk",
+   "Rafał Michaluk",
+   "Łukasz Garncarek",
+   "Przemysław Spurek",
+   "Jacek Tabor",
+   "Adam Goliński"
+  ],
+  "abstract": "Most of the existing methods for estimating the local intrinsic dimension of a data distribution do not scale well to high-dimensional data. Many of them rely on a non-parametric nearest neighbors approach which suffers from the curse of dimensionality. We attempt to address that challenge by proposing a novel approach to the problem: Local Intrinsic Dimension estimation using approximate Likelihood (LIDL). Our method relies on an arbitrary density estimation method as its subroutine and hence tries to sidestep the dimensionality challenge by making use of the recent progress in parametric neural methods for likelihood estimation. We carefully investigate the empirical properties of the proposed method, compare them with our theoretical predictions, and show that LIDL yields competitive results on the standard benchmarks for this problem and that it scales to thousands of dimensions. What is more, we anticipate this approach to improve further with the continuing advances in the density estimation literature.",
+  "comment": "ICML 2022",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "stat.ML",
+  "categories": [
+   "stat.ML",
+   "cs.LG"
+  ]
+ },
+ {
+  "arxiv_id": "2401.15563v3",
+  "title": "BrepGen: A B-rep Generative Diffusion Model with Structured Latent Geometry",
+  "published": "2024-01-28T04:07:59Z",
+  "updated": "2024-11-03T18:04:52Z",
+  "authors": [
+   "Xiang Xu",
+   "Joseph G. Lambourne",
+   "Pradeep Kumar Jayaraman",
+   "Zhengqing Wang",
+   "Karl D. D. Willis",
+   "Yasutaka Furukawa"
+  ],
+  "abstract": "This paper presents BrepGen, a diffusion-based generative approach that directly outputs a Boundary representation (B-rep) Computer-Aided Design (CAD) model. BrepGen represents a B-rep model as a novel structured latent geometry in a hierarchical tree. With the root node representing a whole CAD solid, each element of a B-rep model (i.e., a face, an edge, or a vertex) progressively turns into a child-node from top to bottom. B-rep geometry information goes into the nodes as the global bounding box of each primitive along with a latent code describing the local geometric shape. The B-rep topology information is implicitly represented by node duplication. When two faces share an edge, the edge curve will appear twice in the tree, and a T-junction vertex with three incident edges appears six times in the tree with identical node features. Starting from the root and progressing to the leaf, BrepGen employs Transformer-based diffusion models to sequentially denoise node features while duplicated nodes are detected and merged, recovering the B-Rep topology information. Extensive experiments show that BrepGen advances the task of CAD B-rep generation, surpassing existing methods on various benchmarks. Results on our newly collected furniture dataset further showcase its exceptional capability in generating complicated geometry. While previous methods were limited to generating simple prismatic shapes, BrepGen incorporates free-form and doubly-curved surfaces for the first time. Additional applications of BrepGen include CAD autocomplete and design interpolation. The code, pretrained models, and dataset are available at https://github.com/samxuxiang/BrepGen.",
+  "comment": "Accepted to ACM SIGGRAPH 2024. Code at https://github.com/samxuxiang/BrepGen",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.LG"
+  ]
+ },
+ {
+  "arxiv_id": "2407.06365v4",
+  "title": "Comment on \"Apparent horizons of the Thakurta spacetime and the description of cosmological black holes\"",
+  "published": "2024-07-08T20:07:13Z",
+  "updated": "2024-12-19T08:25:28Z",
+  "authors": [
+   "Alan Maciel",
+   "Vilson T. Zanchin"
+  ],
+  "abstract": "The findings discussed in \"Apparent Horizons of the Thakurta Spacetime and the Description of Cosmological Black Holes\" deviate from prior research, particularly our study in Phys. Rev. D 95, 084031 (2017). We clarify this inconsistency, which arises from employing a coordinate transformation covering a distinct region of spacetime -- specifically one considered inaccessible due to its location beyond a singularity, making it unreachable from infinity. Additionally, we provide a concrete example where the distinct horizons and spacetime regions are readily discernible.",
+  "comment": "Comment on arXiv:2112.13921 [gr-qc]; DOI: 10.1140/epjc/s10052-022-10312-1 Extended version of the article https://doi.org/10.1140/epjc/s10052-024-13489-9",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "gr-qc",
+  "categories": [
+   "gr-qc"
+  ]
+ },
+ {
+  "arxiv_id": "2603.20645v2",
+  "title": "Diffusion Model for Manifold Data: Score Decomposition, Curvature, and Statistical Complexity",
+  "published": "2026-03-21T04:40:19Z",
+  "updated": "2026-04-28T08:05:44Z",
+  "authors": [
+   "Zixuan Zhang",
+   "Kaixuan Huang",
+   "Tuo Zhao",
+   "Mengdi Wang",
+   "Minshuo Chen"
+  ],
+  "abstract": "Diffusion models have become a leading framework in generative modeling, yet their theoretical understanding -- especially for high-dimensional data concentrated on low-dimensional structures -- remains incomplete. This paper investigates how diffusion models learn such structured data, focusing on two key aspects: statistical complexity and influence of data geometric properties. By modeling data as samples from a smooth Riemannian manifold, our analysis reveals crucial decompositions of score functions in diffusion models under different levels of injected noise. We also highlight the interplay of manifold curvature with the structures in the score function. These analyses enable an efficient neural network approximation to the score function, built upon which we further provide statistical rates for score estimation and distribution learning. Remarkably, the obtained statistical rates are governed by the intrinsic dimension of data and the manifold curvature. These results advance the statistical foundations of diffusion models, bridging theory and practice for generative modeling on manifolds.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ]
+ },
+ {
+  "arxiv_id": "2109.02596v1",
+  "title": "Scikit-dimension: a Python package for intrinsic dimension estimation",
+  "published": "2021-09-06T16:46:38Z",
+  "updated": "2021-09-06T16:46:38Z",
+  "authors": [
+   "Jonathan Bac",
+   "Evgeny M. Mirkes",
+   "Alexander N. Gorban",
+   "Ivan Tyukin",
+   "Andrei Zinovyev"
+  ],
+  "abstract": "Dealing with uncertainty in applications of machine learning to real-life data critically depends on the knowledge of intrinsic dimensionality (ID). A number of methods have been suggested for the purpose of estimating ID, but no standard package to easily apply them one by one or all at once has been implemented in Python. This technical note introduces \\texttt{scikit-dimension}, an open-source Python package for intrinsic dimension estimation. \\texttt{scikit-dimension} package provides a uniform implementation of most of the known ID estimators based on scikit-learn application programming interface to evaluate global and local intrinsic dimension, as well as generators of synthetic toy and benchmark datasets widespread in the literature. The package is developed with tools assessing the code quality, coverage, unit testing and continuous integration. We briefly describe the package and demonstrate its use in a large-scale (more than 500 datasets) benchmarking of methods for ID estimation in real-life and synthetic data. The source code is available from https://github.com/j-bac/scikit-dimension , the documentation is available from https://scikit-dimension.readthedocs.io .",
+  "comment": "12 pages, 4 figures, 1 table",
+  "journal_ref": "Entropy, 2021, 23(10), 1368",
+  "doi": "10.3390/e23101368",
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "stat.ML"
+  ]
+ },
+ {
+  "arxiv_id": "2606.08957v1",
+  "title": "Rethinking 3D Shape Generation: Diffusion over Superquadrics",
+  "published": "2026-06-08T02:59:15Z",
+  "updated": "2026-06-08T02:59:15Z",
+  "authors": [
+   "Zhiyang Liu",
+   "Wanze Li",
+   "Yuwei Wu",
+   "Chengran Yuan",
+   "Jiawei Sun",
+   "Rui Zheng",
+   "Marcelo H Ang"
+  ],
+  "abstract": "Diffusion models have advanced 3D shape generation, yet most methods still denoise in high-cardinality spaces (e.g., voxel/SDF grids, meshes, or point clouds), which is computationally and memory intensive and makes it difficult to scale in terms of both higher resolution and stronger controllability. We rethink the diffusion representation and propose to move diffusion from dense geometry to compact geometric primitives, representing each shape as a small set of superquadrics. Instead of operating on thousands to millions of geometric representation values, we leverage 7KB superquadric parameters (pose, size, and shape), drastically reducing diffusion-state dimensionality and per-step compute/memory. Our diffusion-over-superquadrics improves scalability by supporting broader capabilities (e.g., resolution-free point-cloud decoding, part-level editing, and constraint-based design) and achieving competitive surface-fidelity and distributional performance on standard benchmarks after point-cloud decoding, while enabling efficient generation within 0.6s per shape for most conditions.",
+  "comment": "Accepted to ICML2026",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "arxiv_id": "2606.26408v4",
+  "title": "Exploring the Intrinsic Geometry of Diffusion Models with Constrained Inverse Kinematics",
+  "published": "2026-06-24T22:00:13Z",
+  "updated": "2026-10-14T20:26:03Z",
+  "authors": [
+   "Miguel Angel Rogel Garcia",
+   "Phone Thiha Kyaw",
+   "Jonathan Kelly"
+  ],
+  "abstract": "Recent studies suggest that diffusion models can recover geometric structure in the data they are trained on, yet the supporting evidence has so far come mostly from natural-image data, where the underlying geometry itself is unknown. We study this question in a setting where the geometry is analytically tractable: constrained inverse kinematics (IK). Each task-space constraint defines a configuration-space manifold with known intrinsic dimension, giving direct ground truth for evaluating the geometry learned by the model. For each of the 6-DoF UR5 and 7-DoF Franka, we train a single conditional diffusion model across seven constraint families, spanning solution manifolds from discrete IK branches to self-motion manifolds. Our empirical results reveal that the intrinsic dimension recovered from the model's score function matches the analytical degrees of freedom of the corresponding constraint manifold across both robots. Moreover, linear interpolation in the latent space leads to generated solutions that remain close to the appropriate constraint manifold, indicating that the learned representation further captures geometric structure of the constraint family beyond intrinsic dimension alone. Constrained IK therefore offers a controlled setting for studying the intrinsic geometry learned by diffusion models.",
+  "comment": "In Proceedings of the Conference on Robot Learning (CoRL), Austin, Texas, US, November 9-12, 2026. Spotlight paper at the RSS 2026 Workshop on Diffusion for Robot Learning. Project site: https://papers.starslab.ca/diffusion-ik-geometry/",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.RO",
+  "categories": [
+   "cs.RO"
+  ]
+ },
+ {
+  "arxiv_id": "2410.09046v2",
+  "title": "Linear Convergence of Diffusion Models Under the Manifold Hypothesis",
+  "published": "2024-10-11T17:58:30Z",
+  "updated": "2025-04-23T18:53:37Z",
+  "authors": [
+   "Peter Potaptchik",
+   "Iskander Azangulov",
+   "George Deligiannidis"
+  ],
+  "abstract": "Score-matching generative models have proven successful at sampling from complex high-dimensional data distributions. In many applications, this distribution is believed to concentrate on a much lower $d$-dimensional manifold embedded into $D$-dimensional space; this is known as the manifold hypothesis. The current best-known convergence guarantees are either linear in $D$ or polynomial (superlinear) in $d$. The latter exploits a novel integration scheme for the backward SDE. We take the best of both worlds and show that the number of steps diffusion models require in order to converge in Kullback-Leibler~(KL) divergence is linear (up to logarithmic terms) in the intrinsic dimension $d$. Moreover, we show that this linear dependency is sharp.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "stat.ML",
+  "categories": [
+   "stat.ML",
+   "cs.LG",
+   "math.ST"
+  ]
+ },
+ {
+  "arxiv_id": "2507.23443v1",
+  "title": "Adjoint-Based Aerodynamic Shape Optimization with a Manifold Constraint Learned by Diffusion Models",
+  "published": "2025-07-31T11:21:20Z",
+  "updated": "2025-07-31T11:21:20Z",
+  "authors": [
+   "Long Chen",
+   "Emre Oezkaya",
+   "Jan Rottmayer",
+   "Nicolas R. Gauger",
+   "Zebang Shen",
+   "Yinyu Ye"
+  ],
+  "abstract": "We introduce an adjoint-based aerodynamic shape optimization framework that integrates a diffusion model trained on existing designs to learn a smooth manifold of aerodynamically viable shapes. This manifold is enforced as an equality constraint to the shape optimization problem. Central to our method is the computation of adjoint gradients of the design objectives (e.g., drag and lift) with respect to the manifold space. These gradients are derived by first computing shape derivatives with respect to conventional shape design parameters (e.g., Hicks-Henne parameters) and then backpropagating them through the diffusion model to its latent space via automatic differentiation. Our framework preserves mathematical rigor and can be integrated into existing adjoint-based design workflows with minimal modification. Demonstrated on extensive transonic RANS airfoil design cases using off-the-shelf and general-purpose nonlinear optimizers, our approach eliminates ad hoc parameter tuning and variable scaling, maintains robustness across initialization and optimizer choices, and achieves superior aerodynamic performance compared to conventional approaches. This work establishes how AI generated priors integrates effectively with adjoint methods to enable robust, high-fidelity aerodynamic shape optimization through automatic differentiation.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.CE",
+  "categories": [
+   "cs.CE",
+   "cs.LG",
+   "math.OC"
+  ]
+ },
+ {
+  "arxiv_id": "2512.19469v2",
+  "title": "GLUE: Coordinating Pre-Trained Generative Models for System-Level Design",
+  "published": "2025-12-22T15:23:19Z",
+  "updated": "2026-04-07T15:00:29Z",
+  "authors": [
+   "Tim Aebersold",
+   "Soheyl Massoudi",
+   "Mark D. Fuge"
+  ],
+  "abstract": "Engineering complex systems (aircraft, buildings, vehicles) requires coordinating geometric and performance couplings across subsystems. As generative models proliferate for specialized domains, a key research gap is how to coordinate frozen, pre-trained submodels to generate full-system designs that are feasible, diverse, and high-performing. We introduce GLUE, which orchestrates pre-trained, frozen generators while enforcing system-level feasibility, optimality, and diversity. Compatible models must be end-to-end differentiable with a smooth, well-behaved latent-to-output mapping. We propose and benchmark (i) data-driven GLUE models trained on pre-generated system-level designs and (ii) a data-free GLUE model trained on a differentiable geometry layer. On a UAV design problem with five coupling constraints, we find that data-driven approaches yield diverse, high-performing designs but require large datasets to satisfy constraints reliably. The data-free approach is competitive with Bayesian optimization and gradient-based optimization in performance and feasibility while training a full generative model in only ~10 min on an RTX 4090 GPU, requiring more than two orders of magnitude fewer geometry evaluations and FLOPs than the data-driven method. We identify equality constraint satisfaction as a key difficulty and remaining limitation, and ablate approaches that improve this for the data-free approach. As a first step toward scaling generative design to complex, real-world engineering systems, this work explores how unmodified, domain-informed submodels can be integrated into a modular generative workflow.",
+  "comment": "12 pages, 10 figures, Preprint",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.CE",
+  "categories": [
+   "cs.CE",
+   "cs.LG"
+  ]
+ },
+ {
+  "arxiv_id": "2104.03670v3",
+  "title": "3D Shape Generation and Completion through Point-Voxel Diffusion",
+  "published": "2021-04-08T10:38:03Z",
+  "updated": "2021-08-29T23:03:30Z",
+  "authors": [
+   "Linqi Zhou",
+   "Yilun Du",
+   "Jiajun Wu"
+  ],
+  "abstract": "We propose a novel approach for probabilistic generative modeling of 3D shapes. Unlike most existing models that learn to deterministically translate a latent vector to a shape, our model, Point-Voxel Diffusion (PVD), is a unified, probabilistic formulation for unconditional shape generation and conditional, multi-modal shape completion. PVD marries denoising diffusion models with the hybrid, point-voxel representation of 3D shapes. It can be viewed as a series of denoising steps, reversing the diffusion process from observed point cloud data to Gaussian noise, and is trained by optimizing a variational lower bound to the (conditional) likelihood function. Experiments demonstrate that PVD is capable of synthesizing high-fidelity shapes, completing partial point clouds, and generating multiple completion results from single-view depth scans of real objects.",
+  "comment": "Project page: https://alexzhou907.github.io/pvd",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "arxiv_id": "2509.26560v2",
+  "title": "Estimating Dimensionality of Neural Representations from Finite Samples",
+  "published": "2025-09-30T17:26:22Z",
+  "updated": "2026-03-02T02:11:42Z",
+  "authors": [
+   "Chanwoo Chun",
+   "Abdulkadir Canatar",
+   "SueYeon Chung",
+   "Daniel Lee"
+  ],
+  "abstract": "The global dimensionality of a neural representation manifold provides rich insight into the computational process underlying both artificial and biological neural networks. However, all existing measures of global dimensionality are sensitive to the number of samples, i.e., the number of rows and columns of the sample matrix. We show that, in particular, the participation ratio of eigenvalues, a popular measure of global dimensionality, is highly biased with small sample sizes, and propose a bias-corrected estimator that is more accurate with finite samples and with noise. On synthetic data examples, we demonstrate that our estimator can recover the true known dimensionality. We apply our estimator to neural brain recordings, including calcium imaging, electrophysiological recordings, and fMRI data, and to the neural activations in a large language model and show our estimator is invariant to the sample size. Finally, our estimators can additionally be used to measure the local dimensionalities of curved neural manifolds by weighting the finite samples appropriately.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "stat.ML",
+  "categories": [
+   "stat.ML",
+   "cs.LG",
+   "q-bio.NC"
+  ]
+ },
+ {
+  "arxiv_id": "2311.09952v1",
+  "title": "Score-based generative models learn manifold-like structures with constrained mixing",
+  "published": "2023-11-16T15:15:15Z",
+  "updated": "2023-11-16T15:15:15Z",
+  "authors": [
+   "Li Kevin Wenliang",
+   "Ben Moran"
+  ],
+  "abstract": "How do score-based generative models (SBMs) learn the data distribution supported on a low-dimensional manifold? We investigate the score model of a trained SBM through its linear approximations and subspaces spanned by local feature vectors. During diffusion as the noise decreases, the local dimensionality increases and becomes more varied between different sample sequences. Importantly, we find that the learned vector field mixes samples by a non-conservative field within the manifold, although it denoises with normal projections as if there is an energy function in off-manifold directions. At each noise level, the subspace spanned by the local features overlap with an effective density function. These observations suggest that SBMs can flexibly mix samples with the learned score field while carefully maintaining a manifold-like structure of the data distribution.",
+  "comment": "NeurIPS 2022 Workshop on Score-Based Methods",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "stat.ML",
+  "categories": [
+   "stat.ML",
+   "cs.CV",
+   "cs.LG"
+  ]
+ },
+ {
+  "arxiv_id": "2305.04461v2",
+  "title": "Locally Attentional SDF Diffusion for Controllable 3D Shape Generation",
+  "published": "2023-05-08T05:07:23Z",
+  "updated": "2023-05-09T01:36:00Z",
+  "authors": [
+   "Xin-Yang Zheng",
+   "Hao Pan",
+   "Peng-Shuai Wang",
+   "Xin Tong",
+   "Yang Liu",
+   "Heung-Yeung Shum"
+  ],
+  "abstract": "Although the recent rapid evolution of 3D generative neural networks greatly improves 3D shape generation, it is still not convenient for ordinary users to create 3D shapes and control the local geometry of generated shapes. To address these challenges, we propose a diffusion-based 3D generation framework -- locally attentional SDF diffusion, to model plausible 3D shapes, via 2D sketch image input. Our method is built on a two-stage diffusion model. The first stage, named occupancy-diffusion, aims to generate a low-resolution occupancy field to approximate the shape shell. The second stage, named SDF-diffusion, synthesizes a high-resolution signed distance field within the occupied voxels determined by the first stage to extract fine geometry. Our model is empowered by a novel view-aware local attention mechanism for image-conditioned shape generation, which takes advantage of 2D image patch features to guide 3D voxel feature learning, greatly improving local controllability and model generalizability. Through extensive experiments in sketch-conditioned and category-conditioned 3D shape generation tasks, we validate and demonstrate the ability of our method to provide plausible and diverse 3D shapes, as well as its superior controllability and generalizability over existing work. Our code and trained models are available at https://zhengxinyang.github.io/projects/LAS-Diffusion.html",
+  "comment": "Accepted to SIGGRAPH 2023 (Journal version)",
+  "journal_ref": "ACM Transactions on Graphics (SIGGRAPH), 42, 4 (August 2023), 13 pages",
+  "doi": "10.1145/3592103",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.GR"
+  ]
+ },
+ {
+  "arxiv_id": "2502.10712v4",
+  "title": "FuncGenFoil: Airfoil Generation and Editing Model in Function Space",
+  "published": "2025-02-15T07:56:58Z",
+  "updated": "2025-12-12T04:03:43Z",
+  "authors": [
+   "Jinouwen Zhang",
+   "Junjie Ren",
+   "Qianhong Ma",
+   "Jianyu Wu",
+   "Aobo Yang",
+   "Yan Lu",
+   "Lu Chen",
+   "Hairun Xie",
+   "Jing Wang",
+   "Miao Zhang",
+   "Wanli Ouyang",
+   "Shixiang Tang"
+  ],
+  "abstract": "Aircraft manufacturing is the jewel in the crown of industry, in which generating high-fidelity airfoil geometries with controllable and editable representations remains a fundamental challenge. Existing deep learning methods, which typically rely on predefined parametric representations (e.g., Bézier) or discrete point sets, face an inherent trade-off between expressive power and resolution adaptability. To tackle this challenge, we introduce FuncGenFoil, a novel function-space generative model that directly reconstructs airfoil geometries as function curves. Our method inherits the advantages of arbitrary-resolution sampling and smoothness from parametric functions, as well as the strong expressiveness of discrete point-based representations. Empirical evaluations demonstrate that FuncGenFoil improves upon state-of-the-art methods in airfoil generation, achieving a relative 74.4% reduction in label error and a 23.2% increase in diversity on the AF-200K dataset. Our results highlight the advantages of function-space modeling for aerodynamic shape optimization, offering a powerful and flexible framework for high-fidelity airfoil design.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.AI"
+  ]
+ },
+ {
+  "arxiv_id": "2405.00998v5",
+  "title": "Part-aware Shape Generation with Latent 3D Diffusion of Neural Voxel Fields",
+  "published": "2024-05-02T04:31:17Z",
+  "updated": "2025-05-01T21:24:06Z",
+  "authors": [
+   "Yuhang Huang",
+   "SHilong Zou",
+   "Xinwang Liu",
+   "Kai Xu"
+  ],
+  "abstract": "This paper presents a novel latent 3D diffusion model for the generation of neural voxel fields, aiming to achieve accurate part-aware structures. Compared to existing methods, there are two key designs to ensure high-quality and accurate part-aware generation. On one hand, we introduce a latent 3D diffusion process for neural voxel fields, enabling generation at significantly higher resolutions that can accurately capture rich textural and geometric details. On the other hand, a part-aware shape decoder is introduced to integrate the part codes into the neural voxel fields, guiding the accurate part decomposition and producing high-quality rendering results. Through extensive experimentation and comparisons with state-of-the-art methods, we evaluate our approach across four different classes of data. The results demonstrate the superior generative capabilities of our proposed method in part-aware shape generation, outperforming existing state-of-the-art methods.",
+  "comment": "This paper is accepted by TVCG",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV"
+  ]
+ },
+ {
+  "arxiv_id": "2610.35963v1",
+  "title": "Condition-Enhanced Generative Adversarial Network for Aerodynamic Configuration Design of Commercial Aircraft",
+  "published": "2026-10-25T11:30:33Z",
+  "updated": "2026-10-25T11:30:33Z",
+  "authors": [
+   "Youzheng Yu",
+   "Jiaqing Kou",
+   "Weiwei Zhang"
+  ],
+  "abstract": "Generative machine learning provides an end-to-end framework for aerodynamic design optimization by generating diverse aerodynamic configurations conditioned on target performance. However, the generated designs may violate geometric constraints or deviate from the prescribed aerodynamic performance. Therefore, we propose a Condition-Enhanced Generative Adversarial Network (CEGAN) that embeds geometric and aerodynamic information into the generative process. A condition-informed loss function is developed by combining a geometry-guided feasibility penalty with an aerodynamic performance penalty evaluated by surrogate models trained on the same dataset. Additionally, an output filtering mechanism discards infeasible designs using these surrogate models, ensuring compliance with prescribed conditions. The method is demonstrated on aircraft configurations similar to the Cessna Citation X. Each configuration is represented by 28 shape parameters, whose aerodynamic performance is evaluated using OpenVSP. Interpolation and extrapolation tests are conducted for different network architectures and conditioning strategies. Compared with the baseline model, CEGAN reduces the average generation error by at least 36% for interpolated conditions and by at least 46% under extreme extrapolation conditions, while successfully producing diverse and physically feasible designs that extend beyond the training distribution. Therefore, the proposed CEGAN framework offers a robust and accurate tool for rapid aerodynamic configuration exploration during the conceptual design phase.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ]
+ },
+ {
+  "arxiv_id": "2406.08070v2",
+  "title": "CFG++: Manifold-constrained Classifier Free Guidance for Diffusion Models",
+  "published": "2024-06-12T10:40:10Z",
+  "updated": "2024-09-12T04:39:16Z",
+  "authors": [
+   "Hyungjin Chung",
+   "Jeongsol Kim",
+   "Geon Yeong Park",
+   "Hyelin Nam",
+   "Jong Chul Ye"
+  ],
+  "abstract": "Classifier-free guidance (CFG) is a fundamental tool in modern diffusion models for text-guided generation. Although effective, CFG has notable drawbacks. For instance, DDIM with CFG lacks invertibility, complicating image editing; furthermore, high guidance scales, essential for high-quality outputs, frequently result in issues like mode collapse. Contrary to the widespread belief that these are inherent limitations of diffusion models, this paper reveals that the problems actually stem from the off-manifold phenomenon associated with CFG, rather than the diffusion models themselves. More specifically, inspired by the recent advancements of diffusion model-based inverse problem solvers (DIS), we reformulate text-guidance as an inverse problem with a text-conditioned score matching loss and develop CFG++, a novel approach that tackles the off-manifold challenges inherent in traditional CFG. CFG++ features a surprisingly simple fix to CFG, yet it offers significant improvements, including better sample quality for text-to-image generation, invertibility, smaller guidance scales, reduced mode collapse, etc. Furthermore, CFG++ enables seamless interpolation between unconditional and conditional sampling at lower guidance scales, consistently outperforming traditional CFG at all scales. Moreover, CFG++ can be easily integrated into high-order diffusion solvers and naturally extends to distilled diffusion models. Experimental results confirm that our method significantly enhances performance in text-to-image generation, DDIM inversion, editing, and solving inverse problems, suggesting a wide-ranging impact and potential applications in various fields that utilize text guidance. Project Page: https://cfgpp-diffusion.github.io/.",
+  "comment": "25 pages, 21 figures. Project Page: https://cfgpp-diffusion.github.io/",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.AI",
+   "cs.LG"
+  ]
+ },
+ {
+  "arxiv_id": "1002.2050v1",
+  "title": "Intrinsic dimension estimation of data by principal component analysis",
+  "published": "2010-02-10T10:16:57Z",
+  "updated": "2010-02-10T10:16:57Z",
+  "authors": [
+   "Mingyu Fan",
+   "Nannan Gu",
+   "Hong Qiao",
+   "Bo Zhang"
+  ],
+  "abstract": "Estimating intrinsic dimensionality of data is a classic problem in pattern recognition and statistics. Principal Component Analysis (PCA) is a powerful tool in discovering dimensionality of data sets with a linear structure; it, however, becomes ineffective when data have a nonlinear structure. In this paper, we propose a new PCA-based method to estimate intrinsic dimension of data with nonlinear structures. Our method works by first finding a minimal cover of the data set, then performing PCA locally on each subset in the cover and finally giving the estimation result by checking up the data variance on all small neighborhood regions. The proposed method utilizes the whole data set to estimate its intrinsic dimension and is convenient for incremental learning. In addition, our new PCA procedure can filter out noise in data and converge to a stable estimation with the neighborhood region size increasing. Experiments on synthetic and real world data sets show effectiveness of the proposed method.",
+  "comment": "8 pages, submitted for publication",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.CV",
+  "categories": [
+   "cs.CV",
+   "cs.LG"
+  ]
+ },
+ {
+  "arxiv_id": "2101.02744v1",
+  "title": "Deep Generative Model for Efficient 3D Airfoil Parameterization and Generation",
+  "published": "2021-01-07T19:55:23Z",
+  "updated": "2021-01-07T19:55:23Z",
+  "authors": [
+   "Wei Chen",
+   "Arun Ramamurthy"
+  ],
+  "abstract": "In aerodynamic shape optimization, the convergence and computational cost are greatly affected by the representation capacity and compactness of the design space. Previous research has demonstrated that using a deep generative model to parameterize two-dimensional (2D) airfoils achieves high representation capacity/compactness, which significantly benefits shape optimization. In this paper, we propose a deep generative model, Free-Form Deformation Generative Adversarial Networks (FFD-GAN), that provides an efficient parameterization for three-dimensional (3D) aerodynamic/hydrodynamic shapes like aircraft wings, turbine blades, car bodies, and hulls. The learned model maps a compact set of design variables to 3D surface points representing the shape. We ensure the surface smoothness and continuity of generated geometries by incorporating an FFD layer into the generative model. We demonstrate FFD-GAN's performance using a wing shape design example. The results show that FFD-GAN can generate realistic designs and form a reasonable parameterization. We further demonstrate FFD-GAN's high representation compactness and capacity by testing its design space coverage, the feasibility ratio of the design space, and its performance in design optimization. We demonstrate that over 94% feasibility ratio is achieved among wings randomly generated by the FFD-GAN, while FFD and B-spline only achieve less than 31%. We also show that the FFD-GAN leads to an order of magnitude faster convergence in a wing shape optimization problem, compared to the FFD and the B-spline parameterizations.",
+  "comment": "",
+  "journal_ref": "",
+  "doi": "10.2514/6.2021-1690",
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.CE",
+   "cs.CG"
+  ]
+ },
+ {
+  "arxiv_id": "2404.02954v2",
+  "title": "Deep Generative Models through the Lens of the Manifold Hypothesis: A Survey and New Connections",
+  "published": "2024-04-03T18:00:00Z",
+  "updated": "2024-09-25T18:00:00Z",
+  "authors": [
+   "Gabriel Loaiza-Ganem",
+   "Brendan Leigh Ross",
+   "Rasa Hosseinzadeh",
+   "Anthony L. Caterini",
+   "Jesse C. Cresswell"
+  ],
+  "abstract": "In recent years there has been increased interest in understanding the interplay between deep generative models (DGMs) and the manifold hypothesis. Research in this area focuses on understanding the reasons why commonly-used DGMs succeed or fail at learning distributions supported on unknown low-dimensional manifolds, as well as developing new models explicitly designed to account for manifold-supported data. This manifold lens provides both clarity as to why some DGMs (e.g. diffusion models and some generative adversarial networks) empirically surpass others (e.g. likelihood-based models such as variational autoencoders, normalizing flows, or energy-based models) at sample generation, and guidance for devising more performant DGMs. We carry out the first survey of DGMs viewed through this lens, making two novel contributions along the way. First, we formally establish that numerical instability of likelihoods in high ambient dimensions is unavoidable when modelling data with low intrinsic dimension. We then show that DGMs on learned representations of autoencoders can be interpreted as approximately minimizing Wasserstein distance: this result, which applies to latent diffusion models, helps justify their outstanding empirical results. The manifold lens provides a rich perspective from which to understand DGMs, and we aim to make this perspective more accessible and widespread.",
+  "comment": "TMLR 2024 (survey certification, expert certification)",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG",
+   "cs.AI",
+   "stat.ML"
+  ]
+ },
+ {
+  "arxiv_id": "2602.02735v1",
+  "title": "TabPFN for Zero-shot Parametric Engineering Design Generation",
+  "published": "2026-02-02T19:51:40Z",
+  "updated": "2026-02-02T19:51:40Z",
+  "authors": [
+   "Ke Wang",
+   "Yifan Tang",
+   "Nguyen Gia Hien Vu",
+   "Faez Ahmed",
+   "G. Gary Wang"
+  ],
+  "abstract": "Deep generative models for engineering design often require substantial computational cost, large training datasets, and extensive retraining when design requirements or datasets change, limiting their applicability in real-world engineering design workflow. In this work, we propose a zero-shot generation framework for parametric engineering design based on TabPFN, enabling conditional design generation using only a limited number of reference samples and without any task-specific model training or fine-tuning. The proposed method generates design parameters sequentially conditioned on target performance indicators, providing a flexible alternative to conventional generative models. The effectiveness of the proposed approach is evaluated on three engineering design datasets, i.e., ship hull design, BlendedNet aircraft, and UIUC airfoil. Experimental results demonstrate that the proposed method achieves competitive diversity across highly structured parametric design spaces, remains robust to variations in sampling, resolution and parameter dimensionality of geometry generation, and achieves a low performance error (e.g., less than 2% in generated ship hull designs' performance). Compared with diffusion-based generative models, the proposed framework significantly reduces computational overhead and data requirements while preserving reliable generation performance. These results highlight the potential of zero-shot, data-efficient generation as a practical and efficient tool for engineering design, enabling rapid deployment, flexible adaptation to new design settings, and ease of integration into real-world engineering workflows.",
+  "comment": "14 pages, 8 figures",
+  "journal_ref": "",
+  "doi": "",
+  "primary": "cs.LG",
+  "categories": [
+   "cs.LG"
+  ]
+ }
+]

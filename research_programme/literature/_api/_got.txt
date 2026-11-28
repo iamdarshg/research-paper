@@ -1,0 +1,4 @@
+1904.06151v1 | Geometry-Aware Maximum Likelihood Estimation of Intrinsic Dimension
+A: Marina Gomtsyan; Nikita Mokrov; Maxim Panov; Yury Yanovich
+JR: 
+ABS: The existing approaches to intrinsic dimension estimation usually are not reliable when the data are nonlinearly embedded in the high dimensional space. In this work, we show that the explicit accounting to geometric properties of unknown support leads to the polynomial correction to the standard maximum likelihood estimate of intrinsic dimension for flat manifolds. The proposed algorithm (GeoMLE)

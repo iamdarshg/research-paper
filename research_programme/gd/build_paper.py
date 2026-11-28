@@ -1,0 +1,67 @@
+"""Deterministic manuscript build: regenerate tables/figures from recorded data, stage
+beside main.tex, compile with tectonic. No inference required; safe to re-run at any time.
+
+Usage: python gd/build_paper.py
+"""
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+TECTONIC = Path(r"D:\tmp\tectonic\tectonic.exe")
+
+
+def run(cmd, **kw):
+    print("$", " ".join(str(c) for c in cmd))
+    return subprocess.run(cmd, cwd=kw.pop("cwd", ROOT), capture_output=True, text=True, **kw)
+
+
+def main():
+    # 1. Regenerate every table that has a generator.
+    gens = ["tab_capacity.py"]
+    for g in gens:
+        p = ROOT / "gd" / g
+        if not p.exists():
+            print(f"SKIP {g} (absent)")
+            continue
+        r = run([sys.executable, str(p)])
+        if r.returncode != 0:
+            print(f"FAILED {g}:\n{r.stderr[-2000:]}")
+            return 1
+
+    # 2. Regenerate figures/tables from JSON only.
+    for g in ["topo_figures.py", "fig_blindness2.py", "figures.py"]:
+        p = ROOT / "gd" / g
+        if not p.exists():
+            continue
+        r = run([sys.executable, str(p)])
+        print(f"figures {g}: rc={r.returncode}")
+        if r.returncode != 0:
+            print(r.stderr[-2000:])
+
+    # 3. Stage beside main.tex so relative paths resolve.
+    ms = ROOT / "manuscript"
+    for sub, pat in (("figs", "*.pdf"), ("tables", "*.tex")):
+        (ms / sub).mkdir(exist_ok=True)
+        for f in (ROOT / sub).glob(pat):
+            shutil.copy2(f, ms / sub / f.name)
+
+    # 4. Compile.
+    if not TECTONIC.exists():
+        print(f"ERROR tectonic missing at {TECTONIC}")
+        return 1
+    r = run([str(TECTONIC), "--keep-logs", "-o", "manuscript", "manuscript/main.tex"])
+    errs = [ln for ln in (r.stdout + r.stderr).splitlines()
+            if ln.startswith("error:") or "Overfull" in ln or "Underfull" in ln]
+    print("\n".join(errs[:40]))
+    pdf = ms / "main.pdf"
+    if pdf.exists():
+        print(f"\nOK main.pdf {pdf.stat().st_size} bytes")
+        return 0
+    print("FAILED: no PDF produced")
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

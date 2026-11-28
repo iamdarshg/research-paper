@@ -1,0 +1,155 @@
+# Method
+
+## Problem setting
+
+Let $\mathcal{X} = \{0,1\}^{N}$ with $N = 32^3$ be the space of binary voxel
+occupancies, and let $p_{\text{data}}$ be a distribution on $\mathcal{X}$ supported on
+voxelised multirotor airframes. A latent generative model consists of an encoder
+$E_\phi : \mathcal{X} \to \mathbb{R}^k$, a decoder $D_\theta : \mathbb{R}^k \to [0,1]^{N}$,
+and a *sampling prior* $p(z)$ used at generation time. Training minimises a reconstruction
+term plus a prior-matching term, and induces an **aggregate posterior**
+
+$$q_\phi(z) \;=\; \mathbb{E}_{x \sim p_{\text{data}}}\big[ q_\phi(z \mid x) \big].$$
+
+Two requirements are routinely conflated:
+
+* **Reconstruction** succeeds when $D_\theta$ is accurate on $\operatorname{supp}(q_\phi)$.
+* **Generation** succeeds when $D_\theta$ is accurate on $\operatorname{supp}(p)$ *and* $p$
+  approximates $q_\phi$.
+
+Nothing in the standard objective forces the second. A model can therefore achieve low
+reconstruction error and still emit free-running samples that are displaced from the data
+distribution. This paper does not merely assert that gap; it **decomposes** it.
+
+## The matched-sampler decomposition
+
+The central methodological device is to hold the model fixed and vary **only the
+distribution imposed on $z$**. For a trained VAE we evaluate four samplers:
+
+| sampler | distribution on $z$ | what it isolates |
+|---|---|---|
+| **mean** | $z = \mu_{\text{agg}}$ (constant) | the degenerate baseline that must be beaten |
+| **gauss** | $z \sim \mathcal{N}(\mu_{\text{agg}}, \Sigma_{\text{agg}})$ | **oracle**: the best prior expressible given only first and second moments of $q_\phi$ |
+| **raw** | DDPM trained in centred latent space, $\mathcal{N}(0,I)$ at $t=T$ | the historical configuration |
+| **white** | DDPM trained in whitened space, $\mathcal{N}(0,I)$ at $t=T$ | scale-corrected prior |
+
+The **Gaussian oracle is a falsification instrument, not a competitor.** If a Gaussian
+fitted directly to the aggregate posterior — which by construction cannot be worse than a
+learned prior at matching $q_\phi$ up to second-order statistics — already produces
+degenerate or off-distribution populations, then prior mismatch is *not* the binding
+constraint, and the thesis is falsified. If the oracle succeeds while DDPM-on-raw-latents
+fails, the failure is localised in the learned score model. Both outcomes are informative;
+neither depends on a particular choice of diagnostic statistic.
+
+Because all four samplers share one checkpoint, one evaluation set and one sample count,
+differences between them cannot be attributed to model capacity, data or evaluation budget.
+
+## Latent spectrum and decoder gain
+
+For the aggregate posterior we compute the eigendecomposition
+$\Sigma_{\text{agg}} = U \Lambda U^\top$ with $\lambda_1 \ge \dots \ge \lambda_k$, and
+define $\sigma_i = \sqrt{\lambda_i}$. For each eigendirection $v_i$ we measure the decoder's
+response by a central difference on $n_{\text{probe}}$ aggregate-posterior samples:
+
+$$j_i \;=\; \sqrt{\ \mathbb{E}_{z}\Big[ \big\| \tfrac{1}{2\varepsilon}\big(D_\theta(z + \varepsilon v_i) - D_\theta(z - \varepsilon v_i)\big) \big\|^2 \Big]\ },$$
+
+i.e. the per-voxel RMS change in decoder logits under a unit step along $v_i$. The quantity
+that governs how much a direction can contribute to the decoded object is then
+
+$$\boxed{\ \text{gain}_i \;=\; \sigma_i \, j_i\ }$$
+
+a direction with small $\sigma_i$ but large $j_i$ still matters (the decoder is sensitive
+there even though the data are not variable), while a direction with small $\sigma_i$ *and*
+small $j_i$ contributes nothing above the decoder's own resolution. We also report the
+participation ratio $\mathrm{PR} = (\sum_i \lambda_i)^2 / \sum_i \lambda_i^2$ and the number
+of directions needed for 90/95/99% of the variance.
+
+$\text{gain}_i$ is reported because the literature already establishes a per-direction
+spectral collapse criterion in other domains (see §Related work); our contribution is to
+*measure* it on voxelised engineering geometry and to use it predictively, not to claim it
+as a new mechanism.
+
+## Latent parameterisations and truncation
+
+Whitening maps $z \mapsto \hat z = \Lambda^{-1/2} U^\top (z - \mu)$, after which every
+direction has unit variance and a diffusion process corrupts all directions at the same
+signal-to-noise ratio. The truncation variant retains only the leading $r$ whitened
+coordinates and pins the remainder to their mean:
+
+$$\hat z_{1:r} \sim \text{DDPM}_r, \qquad \hat z_{r+1:k} \equiv 0 .$$
+
+Reconstructing a latent from a truncated sample is exactly the orthogonal projection of the
+sampled latent onto the leading $r$-dimensional principal subspace; this identity is pinned
+by a unit test (`test_truncated_coordinates_pin_discarded_directions_to_mean`,
+`test_truncated_sampler_pins_discarded_directions_to_mean`) so that a coordinate-handling bug
+cannot masquerade as a scientific result. The truncation ablation is run at $k = 64$ with
+$r \in \{4, 8, 16, 32\}$, with full whitening ($r=k$) as the reference point.
+
+## Evaluation battery
+
+Every generated population is scored on four axes that are deliberately kept separate,
+because collapsing them into one number is how degenerate generators pass validity gates.
+
+1. **Validity / plausibility** — occupancy relative to the corpus, single-component fraction,
+   solidity. These are necessary and, as we show, *not sufficient*.
+2. **Diversity / collapse** — distinct-array fraction, mean pairwise IoU, duplicate fraction
+   (fraction of samples having a near-twin among the *other* samples), occupancy coefficient
+   of variation, and entropy of the detected arm-count distribution. The constant emitter is
+   included explicitly so that any metric which fails to reject it is exposed.
+3. **Novelty / memorisation** — nearest-neighbour IoU to the training split and to the
+   **held-out families**, plus the memorisation fraction at IoU $> 0.995$.
+4. **Distribution fidelity** — per-descriptor Wasserstein-1 distance normalised by the
+   corpus inter-quartile range, a joint energy distance, **and the spread ratio**
+   $\operatorname{median}_j \operatorname{sd}_{\text{gen},j} / \operatorname{sd}_{\text{corpus},j}$.
+
+Axis 4's spread ratio exists because of a measured defect: a constant emitter achieves a
+*lower* median marginal distance than either diffusion sampler (0.98 vs 3.86 and 4.88 in
+normalised units) purely by sitting at the centroid, while its spread ratio is 0.00. Any
+evaluation reporting distance without spread will therefore rank a constant above a real
+generator. We report both, and we state explicitly that no model is ranked on distance alone.
+
+## Leakage-free splitting
+
+The corpus contains near-duplicate geometries. A random row split would place a shape's
+near-twin in the training set and inflate apparent novelty. We therefore cluster shapes on a
+coarse $12^3$ max-pooled signature with a greedy centroid rule (cosine threshold 0.90) and
+assign **whole families** to the held-out side, targeting 15% of *shapes* rather than 15% of
+families (families differ in size by an order of magnitude, so controlling family count
+gives an uncontrolled validation set). The split is committed to disk
+(`data/families_32.npy`, `data/split_train.npy`, `data/split_val.npy`) so every reported
+number is traceable to one immutable partition.
+
+## The feasible-by-construction alternative
+
+To test whether the latent representation is the binding constraint at all, we compare
+against a **parametric grammar** over the same corpus: a shape is
+$G = (k, r_{\text{hub}}, h_{\text{hub}}, \{(\theta_i, L_i, w_i, r_{\text{rotor},i}, \Delta z_i)\})$,
+of dimension $\approx 4 + 5k$, every member of which rasterises to a connected object by
+construction. Parameters are *measured* from the corpus by deterministic extraction — arm
+count from the strongest non-DC harmonic of the radius-weighted angular occupancy profile,
+hub radius from the largest central disc that is spatially $\sim$80% filled — and sampling
+draws each parameter independently from its empirical marginal. Independent marginals are
+the *weakest possible* grammar prior, so a favourable grammar result cannot be an artefact of
+a strong joint model. Axis convention is fixed to `descriptors.py` (axis 0 = x, axis 1 = y,
+axis 2 = z = vertical) and is pinned by tests, since a transposed projection silently
+produces a plausible-looking but wrong comparison.
+
+## Statistical treatment
+
+The independent experimental unit is the **(latent width $k$, training seed)** configuration,
+not the individual generated sample: hundreds of samples from one checkpoint are one
+training run. Comparisons are therefore made across seeds with the sample-level metrics
+aggregated within a configuration, and uncertainty is reported over training seeds. With six
+levels of $k$ and three seeds per level the design supports effect-size estimation and
+rank-based agreement but not high-power hypothesis testing; we say so rather than reporting
+$p$-values that the design cannot support. Falsifiers F1–F4 were fixed in
+`THEORY.md` before any model was trained.
+
+## Reproducibility
+
+Each configuration writes a checkpoint (`runs/<tag>/vae.pt`, `diff_white.pt`), an incremental
+JSONL record, and the split arrays. Figure and table generation (`gd/figures.py`) reads only
+those records and refuses to draw a panel whose data are absent. All reported numbers are
+regenerated by re-running the committed scripts; the unit-test suite (23 tests) pins the
+coordinate conventions, the sampler contracts, the metric definitions and the leakage-free
+split.

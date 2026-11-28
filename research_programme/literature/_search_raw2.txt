@@ -1,0 +1,130 @@
+
+### L2-rankme  [q: ti:%22RankMe%22]
+  1803.05928v1 | 2018-03-15 | RankME: Reliable Human Ratings for Natural Language Generation | Jekaterina Novikova, Ondřej Dušek, Verena Rieser
+  2210.02885v3 | 2022-10-05 | RankMe: Assessing the downstream performance of pretrained self-supervised representations by their rank | Quentin Garrido, Randall Balestriero, Laurent Najman, et al.
+
+### L2-pope-intdim  [q: ti:%22Diffusion+Models+Encode+the+Intrinsic+Dimension%22]
+  ERR: You cannot call a method on a null-valued expression.
+
+### L2-neuralcollapse  [q: ti:%22Neural+Collapse%22]
+  2311.07444v2 | 2023-11-13 | On the Robustness of Neural Collapse and the Neural Collapse of Robustness | Jingtong Su, Ya Shi Zhang, Nikolaos Tsilivis, et al.
+  2611.28894v1 | 2026-11-21 | Topological Neural Collapse | Nicholas Enbar-Salo, Jeova Farias Sales Rocha Neto
+  2405.14468v2 | 2024-05-23 | Neural Collapse versus Low-rank Bias: Is Deep Neural Collapse Really Optimal? | Peter Súkeník, Marco Mondelli, Christoph Lampert
+  2411.12914v3 | 2024-11-19 | Trojan Cleansing with Neural Collapse | Xihe Gu, Greg Fields, Yaman Jandali, et al.
+  2210.16658v2 | 2022-10-29 | Perturbation Analysis of Neural Collapse | Tom Tirer, Haoxiang Huang, Jonathan Niles-Weed
+  2011.11619v1 | 2020-11-23 | Neural collapse with unconstrained features | Dustin G. Mixon, Hans Parshall, Jianzong Pi
+  2412.11788v1 | 2024-12-16 | Neural Collapse Inspired Knowledge Distillation | Shuoxi Zhang, Zijian Song, Kun He
+  2603.20587v1 | 2026-03-21 | Neural collapse in the orthoplex regime | James Alcala, Rayna Andreeva, Vladimir A. Kobzar, et al.
+
+### L2-vae-anisotropy  [q: abs:%22anisotropy%22+AND+abs:%22variational+autoencoder%22]
+  2111.01112v1 | 2021-11-01 | Application of the Variational Autoencoder to Detect the Critical Points of the Anisotropic Ising Model | Anshumitra Baul, Nicholas Walker, Juana Moreno, et al.
+  2505.19110v2 | 2025-05-25 | An Interpretable Representation Learning Approach for Diffusion Tensor Imaging | Vishwa Mohan Singh, Alberto Gaston Villagran Asiares, Luisa Sophie Schuhmacher, et al.
+  2509.19771v7 | 2025-09-24 | Frictional Q-Learning | Hyunwoo Kim, Hyo Kyung Lee
+  2602.23230v1 | 2026-02-26 | Efficient training of generative models from multireference simulations and its application to the design of Dy complexes with large magnetic anisotropy | Zahra Khatibi, Lorenzo A. Mariano, Lion Frangoulis, et al.
+
+### L2-lowrank-gen  [q: abs:%22low-rank%22+AND+abs:%22generative+model%22+AND+abs:%22collapse%22]
+  2605.00435v3 | 2026-05-01 | Escaping Mode Collapse in LLM Generation via Geometric Regulation | Xin Du, Kumiko Tanaka-Ishii
+  2611.12156v1 | 2026-11-09 | The balance between feature learning and collapse in dynamical systems-based generative models | Julian Brandon, Bruno Loureiro, N Alex Cayco-Gajic, et al.
+  2512.21788v3 | 2025-12-25 | InstructMoLE: Instruction-Guided Mixture of Low-rank Experts for Multi-Conditional Image Generation | Jinqi Xiao, Qing Yan, Liming Jiang, et al.
+  2403.12931v6 | 2024-03-19 | You Only Sample Once: Taming One-Step Text-to-Image Synthesis by Self-Cooperative Diffusion GANs | Yihong Luo, Xiaolong Chen, Xinghua Qu, et al.
+  2603.16134v1 | 2026-03-17 | When Generative Augmentation Hurts: A Benchmark Study of GAN and Diffusion Models for Bias Correction in AI Classification Systems | Shesh Narayan Gupta, Nik Bear Brown
+  2405.20743v2 | 2024-05-31 | Trajectory Forecasting through Low-Rank Adaptation of Discrete Latent Codes | Riccardo Benaglia, Angelo Porrello, Pietro Buzzega, et al.
+  2605.15806v2 | 2026-05-15 | Martingale Neural Operators: Learning Stochastic Marginals via Doob-Meyer Factorization | Kai Hidajat
+
+### L4-decoder-sensitivity  [q: abs:%22decoder%22+AND+abs:%22latent+diffusion%22+AND+abs:%22sensitivity%22]
+  2405.14021v2 | 2024-05-22 | A Study of Posterior Stability for Time-Series Latent Diffusion | Yangming Li, Yixin Cheng, Mihaela van der Schaar
+  2611.13955v1 | 2026-11-10 | RB-LDC: Redundancy-Balanced Latent Coding for Noise-Robust Diffusion Latents | Hyunseok Jeong, Jaeho Jeon, Young-Sik Kim
+  2602.08620v1 | 2026-02-09 | Improving Reconstruction of Representation Autoencoder | Siyu Liu, Chujie Qin, Hubery Yin, et al.
+  2606.26592v1 | 2026-06-25 | Latent Diffusion Posterior Sampling with Surrogate Likelihood Guidance for PDE Inverse Problems | Yuanzhe Wang, Alexandre M. Tartakovsky
+  2610.14726v1 | 2026-10-10 | LightVAE: Towards Compact and Efficient Video Autoencoders | Shiqiao Gu, Yang Yong, Fengjun Zhong, et al.
+  2605.22851v1 | 2026-05-17 | VAMP-Diff: VampPrior Latent Diffusion for Photoplethysmography Modeling | Fatemeh Ghasemi Balouei, Nathan Willemsen, Mahesh Banavar, et al.
+  2505.15152v1 | 2025-05-21 | Sculpting Features from Noise: Reward-Guided Hierarchical Diffusion for Task-Optimal Feature Transformation | Nanxu Gong, Zijun Li, Sixun Dong, et al.
+  2406.14847v2 | 2024-06-21 | Fair Text to Medical Image Diffusion Model with Subgroup Distribution Aligned Tuning | Xu Han, Fangfang Fan, Jingzhao Rong, et al.
+
+### L4-decoder-diffusion  [q: ti:%22decoder%22+AND+ti:%22latent+diffusion%22]
+  2409.18442v1 | 2024-09-27 | Gradient-free Decoder Inversion in Latent Diffusion Models | Seongmin Hong, Suh Yoon Jeon, Kyeonghyun Lee, et al.
+  2405.09062v6 | 2024-05-15 | Naturalistic Music Decoding from EEG Data via Latent Diffusion Models | Emilian Postolache, Natalia Polouliakh, Hiroaki Kitano, et al.
+  2403.10255v1 | 2024-03-15 | Arbitrary-Scale Image Generation and Upsampling using Latent Diffusion Model and Implicit Neural Decoder | Jinseok Kim, Tae-Kyun Kim
+  2310.00318v1 | 2023-09-30 | Decoding Realistic Images from Brain Activity with Contrastive Self-supervision and Latent Diffusion | Jingyuan Sun, Mingxiao Li, Marie-Francine Moens
+  2309.07149v1 | 2023-09-08 | Decoding visual brain representations from electroencephalography through Knowledge Distillation and latent diffusion models | Matteo Ferrante, Tommaso Boccato, Stefano Bargione, et al.
+  2310.12004v3 | 2023-10-18 | Image Super-resolution Via Latent Diffusion: A Sampling-space Mixture Of Experts And Frequency-augmented Decoder Approach | Feng Luo, Jinxi Xiang, Jun Zhang, et al.
+  2306.11536v1 | 2023-06-20 | Improving visual image reconstruction from human brain activity using latent diffusion models via multiple decoded inputs | Yu Takagi, Shinji Nishimoto
+
+### L4-pullback  [q: ti:%22Directional+Pullback+Regularization%22]
+  2610.16139v1 | 2026-10-12 | Directional Pullback Regularization for Long-Horizon Rollout of Latent World Models in Autonomous Driving | Shatadal Mishra, Ahmadreza Moradipari, Nejib Ammar
+
+### L0-exposure-bias  [q: ti:%22exposure+bias%22+AND+abs:diffusion]
+  2308.15321v6 | 2023-08-29 | Elucidating the Exposure Bias in Diffusion Models | Mang Ning, Mingxiao Li, Jianlin Su, et al.
+  2409.14014v1 | 2024-09-21 | Mitigating Exposure Bias in Score-Based Generation of Molecular Conformations | Sijia Wang, Chen Wang, Zhenhao Zhao, et al.
+  2507.10072v3 | 2025-07-14 | Frequency Regulation for Exposure Bias Mitigation in Diffusion Models | Meng Yu, Kun Zhan
+  2311.11164v1 | 2023-11-18 | Mitigating Exposure Bias in Discriminator Guided Diffusion Models | Eleftherios Tsonis, Paraskevi Tzouveli, Athanasios Voulodimos
+  2607.22091v1 | 2026-07-24 | Spectral Prior for Reducing Exposure Bias in Diffusion Models | Yuya Kobayashi, Masato Ishii, Yuhta Takida, et al.
+  2301.11706v3 | 2023-01-27 | Input Perturbation Reduces Exposure Bias in Diffusion Models | Mang Ning, Enver Sangineto, Angelo Porrello, et al.
+  2503.07120v3 | 2025-03-10 | FEB-Cache: Frequency-Guided Exposure Bias Reduction for Enhancing Diffusion Transformer Caching | Zhen Zou, Feng Zhao
+  2512.19311v2 | 2025-12-22 | MixFlow Training: Alleviating Exposure Bias with Slowed Interpolation Mixture | Hui Li, Fu-Yun Wang, Haoyuan Xia, et al.
+
+### L0-sampling-drift  [q: abs:%22distribution+shift%22+AND+abs:%22diffusion+sampling%22+AND+abs:%22error+accumulation%22]
+  ERR: You cannot call a method on a null-valued expression.
+
+### L0-rollout-drift  [q: abs:%22rollout%22+AND+abs:%22latent%22+AND+abs:%22drift%22+AND+abs:%22world+model%22]
+  2606.13817v1 | 2026-06-11 | FlowMo-WM: A World Model with Object Momentum and Hidden Ambient Drift | Yitao Jiang, Luyang Zhao, Muhao Chen, et al.
+  2607.26712v2 | 2026-07-29 | ActSWM: Action-Sensitive World Models for Long-Horizon Planning in Open-World Games | Zhenfeng Gan, ZiTong Zeng, Jiajun Cheng, et al.
+  2605.05951v3 | 2026-05-07 | HaM-World: Soft-Hamiltonian World Models with Selective Memory for Planning | Haoyun Tang, Haodong Cui, Keyao Xu, et al.
+  2606.28712v2 | 2026-06-27 | J-LAW: Joint Localization and Action-Conditioned World Modeling via Coupled Latent Factor Graphs | Guanqun Cao, Liang Chen
+  2608.01773v1 | 2026-08-03 | NeuroWorld: A Latent Brain World Model for Stimulus-Conditioned Human Brain Dynamics | Zijian Dong, Jianxiong Zhou, Kwun Kei Ng, et al.
+  2605.08279v1 | 2026-05-08 | LaWM: Least Action World Models for Long-Horizon Physical Consistency from Visual Observations | Qixin Xiao, Maani Ghaffari
+  2608.23526v1 | 2026-08-24 | Correcting a learned physical invariant improves world-model rollouts | Richard Bao
+  2606.19889v1 | 2026-06-18 | SurgVista: Long-Horizon Surgical World Modeling with Plausible Instrument-Tissue Dynamics | Wentao Pan, Wuyang Li, Shengyuan Liu, et al.
+
+### L5-shumailov  [q: ti:%22curious+case+of+neural+text%22+OR+au:Shumailov_I]
+  1904.09751v2 | 2019-04-22 | The Curious Case of Neural Text Degeneration | Ari Holtzman, Jan Buys, Li Du, et al.
+  2310.01693v1 | 2023-10-02 | Closing the Curious Case of Neural Text Degeneration | Matthew Finlayson, John Hewitt, Alexander Koller, et al.
+
+### L6-carlini-extract  [q: ti:%22Extracting+Training+Data+from+Diffusion+Models%22]
+  2301.13188v1 | 2023-01-30 | Extracting Training Data from Diffusion Models | Nicholas Carlini, Jamie Hayes, Milad Nasr, et al.
+
+### L7-cfg-ho  [q: ti:%22Classifier-Free+Diffusion+Guidance%22]
+  2207.12598v1 | 2022-07-26 | Classifier-Free Diffusion Guidance | Jonathan Ho, Tim Salimans
+  2210.08942v2 | 2022-10-17 | Meta-Learning via Classifier(-free) Diffusion Guidance | Elvis Nava, Seijin Kobayashi, Yifei Yin, et al.
+  2307.01924v1 | 2023-07-04 | ProtoDiffusion: Classifier-Free Diffusion Guidance with Prototype Learning | Gulcin Baykal, Halil Faruk Karagoz, Taha Binhuraib, et al.
+  2509.16131v2 | 2025-09-19 | Dynamic Classifier-Free Diffusion Guidance via Online Feedback | Pinelopi Papalampidi, Olivia Wiles, Ira Ktena, et al.
+  2603.03281v2 | 2026-03-03 | CFG-Ctrl: Control-Based Classifier-Free Diffusion Guidance | Hanyang Wang, Yiyang Liu, Jiawei Chi, et al.
+  2404.05384v1 | 2024-04-08 | Rethinking the Spatial Inconsistency in Classifier-Free Diffusion Guidance | Dazhong Shen, Guanglu Song, Zeyue Xue, et al.
+  2601.11440v3 | 2026-01-16 | GenDA: Generative Data Assimilation on Complex Urban Areas via Classifier-Free Diffusion Guidance | Francisco Giral, Álvaro Manzano, Ignacio Gómez, et al.
+  2406.05965v1 | 2024-06-10 | MakeSinger: A Semi-Supervised Training Method for Data-Efficient Singing Voice Synthesis via Classifier-free Diffusion Guidance | Semin Kim, Myeonghun Jeong, Hyeonseung Lee, et al.
+
+### L1-sdxl  [q: ti:%22SDXL%22]
+  2409.15997v2 | 2024-09-24 | Improvements to SDXL in NovelAI Diffusion V3 | Juan Ossa, Eren Doğan, Alex Birch, et al.
+  2402.13929v3 | 2024-02-21 | SDXL-Lightning: Progressive Adversarial Diffusion Distillation | Shanchuan Lin, Anran Wang, Xiao Yang
+  2509.15357v3 | 2025-09-18 | MaskAttn-SDXL: Controllable Region-Level Text-To-Image Generation | Yu Chang, Jiahao Chen, Anzhe Cheng, et al.
+  2307.01952v1 | 2023-07-04 | SDXL: Improving Latent Diffusion Models for High-Resolution Image Synthesis | Dustin Podell, Zion English, Kyle Lacey, et al.
+  2407.16292v3 | 2024-07-23 | Visual Stereotypes of Autism Spectrum in Janus-Pro-7B, DALL-E, Stable Diffusion, SDXL, FLUX, and Midjourney | Maciej Wodziński, Marcin Rządeczka, Anastazja Szuła, et al.
+  2403.05562v1 | 2024-02-20 | SDXL Finetuned with LoRA for Coloring Therapy: Generating Graphic Templates Inspired by United Arab Emirates Culture | Abdulla Alfalasi, Esrat Khan, Mohamed Alhashmi, et al.
+  2510.12954v2 | 2025-10-14 | CADE 2.5 - ZeResFDG: Frequency-Decoupled, Rescaled and Zero-Projected Guidance for SD/SDXL Latent Diffusion Models | Denis Rychkovskiy
+
+### L1-ldm  [q: ti:%22High-Resolution+Image+Synthesis+with+Latent+Diffusion+Models%22]
+  2112.10752v2 | 2021-12-20 | High-Resolution Image Synthesis with Latent Diffusion Models | Robin Rombach, Andreas Blattmann, Dominik Lorenz, et al.
+  2503.18352v2 | 2025-03-24 | Diffusion-4K: Ultra-High-Resolution Image Synthesis with Latent Diffusion Models | Jinjin Zhang, Qiuyu Huang, Junjie Liu, et al.
+
+### L1-sd3  [q: ti:%22Scaling+Rectified+Flow+Transformers%22]
+  2403.03206v1 | 2024-03-05 | Scaling Rectified Flow Transformers for High-Resolution Image Synthesis | Patrick Esser, Sumith Kulal, Andreas Blattmann, et al.
+
+### L8-sdfusion  [q: ti:%22SDFusion%22]
+  2212.04493v2 | 2022-12-08 | SDFusion: Multimodal 3D Shape Completion, Reconstruction, and Generation | Yen-Chi Cheng, Hsin-Ying Lee, Sergey Tulyakov, et al.
+
+### L8-deepsdf  [q: ti:%22DeepSDF%22]
+  2003.08593v3 | 2020-03-19 | Curriculum DeepSDF | Yueqi Duan, Haidong Zhu, He Wang, et al.
+  1901.05103v1 | 2019-01-16 | DeepSDF: Learning Continuous Signed Distance Functions for Shape Representation | Jeong Joon Park, Peter Florence, Julian Straub, et al.
+  2004.09048v3 | 2020-04-20 | Extending DeepSDF for automatic 3D shape retrieval and similarity transform estimation | Oladapo Afolabi, Allen Y. Yang, S. Shankar Sastry
+  2311.12602v1 | 2023-11-21 | TouchSDF: A DeepSDF Approach for 3D Shape Reconstruction using Vision-Based Tactile Sensing | Mauro Comi, Yijiong Lin, Alex Church, et al.
+  2309.16715v1 | 2023-08-21 | MV-DeepSDF: Implicit Modeling with Multi-Sweep Point Clouds for 3D Vehicle Reconstruction in Autonomous Driving | Yibo Liu, Kelly Zhu, Guile Wu, et al.
+
+### L8-abc-diff  [q: abs:%22ABC+dataset%22+AND+abs:diffusion]
+  2603.21978v1 | 2026-03-23 | GeoFusion-CAD: Structure-Aware Diffusion with Geometric State Space for Parametric 3D Design | Xiaolei Zhou, Chuangjie Fang, Jie Wu, et al.
+  2607.21928v1 | 2026-07-24 | TG-Diff: Coupling Discrete Topology Diffusion and Topology-conditioned Geometry Diffusions for B-Rep Generation | MingZe Sun, Haiyong Jiang, Bingchen Yang, et al.
+
+### L9-mapelites-orig  [q: ti:%22Illuminating+search+spaces%22]
+  ERR: Response status code does not indicate success: 429 (Unknown Error).
+
+### L9-abc-airfoil  [q: abs:%22airfoil%22+AND+abs:%22diffusion+model%22+AND+abs:%22design%22]
+  ERR: Response status code does not indicate success: 429 (Unknown Error).

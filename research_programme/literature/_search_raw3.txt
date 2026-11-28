@@ -1,0 +1,86 @@
+
+### ID-diffusion  [q: ti:%22Intrinsic+Dimension%22+AND+abs:diffusion]
+  ERR: Response status code does not indicate success: 429 (Unknown Error).
+
+### MC-shumailov  [q: ti:%22Curious+Case+of+Neural+Text+Collapse%22]
+  ERR: Response status code does not indicate success: 429 (Unknown Error).
+
+### FREE-bits-IAF  [q: ti:%22Improved+Variational+Inference+with+Inverse+Autoregressive+Flow%22]
+  ERR: Response status code does not indicate success: 429 (Unknown Error).
+
+### QD-mouret  [q: ti:%22Illuminating+search+spaces+by+mapping+elites%22]
+  ERR: Response status code does not indicate success: 429 (Unknown Error).
+
+### PHYS-cfd-diff  [q: abs:%22physics-informed%22+AND+abs:diffusion+AND+abs:%22shape%22]
+  ERR: Response status code does not indicate success: 429 (Unknown Error).
+
+### PHYS-cfd-surrogate  [q: abs:%22CFD%22+AND+abs:%22diffusion+model%22+AND+abs:%22generation%22]
+  ERR: Response status code does not indicate success: 429 (Unknown Error).
+
+### LOWDATA-fewshot-diff  [q: abs:diffusion+AND+abs:%22few-shot%22+AND+abs:%22overfitting%22]
+  2507.21816v1 | 2025-07-29 | Control Copy-Paste: Controllable Diffusion-Based Augmentation Method for Remote Sensing Few-Shot Object Detection | Yanxing Liu, Jiancheng Pan, Bingchen Zhang
+  2309.03729v1 | 2023-09-07 | Phasic Content Fusing Diffusion Model with Directional Distribution Consistency for Few-Shot Model Adaption | Teng Hu, Jiangning Zhang, Liang Liu, et al.
+  2305.11664v1 | 2023-05-19 | Few-shot 3D Shape Generation | Jingyuan Zhu, Huimin Ma, Jiansheng Chen, et al.
+  2306.14770v2 | 2023-06-26 | ProtoDiff: Learning to Learn Prototypical Networks by Task-Guided Diffusion | Yingjun Du, Zehao Xiao, Shengcai Liao, et al.
+  2509.01898v1 | 2025-09-02 | DroneSR: Rethinking Few-shot Thermal Image Super-Resolution from Drone-based Perspective | Zhipeng Weng, Xiaopeng Liu, Ce Liu, et al.
+  2405.19931v2 | 2024-05-30 | Exploring Diffusion Models' Corruption Stage in Few-Shot Fine-tuning and Mitigating with Bayesian Neural Networks | Xiaoyu Wu, Jiaru Zhang, Yang Hua, et al.
+  2507.02314v6 | 2025-07-03 | MAGIC: Few-Shot Mask-Guided Anomaly Inpainting with Prompt Perturbation, Spatially Adaptive Guidance, and Context Awareness | JaeHyuck Choi, MinJun Kim, Je Hyeong Hong
+  2211.03264v3 | 2022-11-07 | Few-shot Image Generation with Diffusion Models | Jingyuan Zhu, Huimin Ma, Jiansheng Chen, et al.
+
+### LOWDATA-smalldata3d  [q: abs:%223D%22+AND+abs:diffusion+AND+abs:%22limited+data%22+AND+abs:generation]
+  2512.18161v1 | 2025-12-20 | Local Patches Meet Global Context: Scalable 3D Diffusion Priors for Computed Tomography Reconstruction | Taewon Yang, Jason Hu, Jeffrey A. Fessler, et al.
+  2605.04412v4 | 2026-05-06 | Structured 3D Latents Are Surprisingly Powerful: Unleashing Generalizable Style with 2D Diffusion | Yiran Qiao, Yiren Lu, Yunlai Zhou, et al.
+  2403.12032v2 | 2024-03-18 | Generic 3D Diffusion Adapter Using Controlled Multi-View Editing | Hansheng Chen, Ruoxi Shi, Yulin Liu, et al.
+  2505.09998v1 | 2025-05-15 | From Air to Wear: Personalized 3D Digital Fashion with AR/VR Immersive 3D Sketching | Ying Zang, Yuanqi Hu, Xinyu Chen, et al.
+  2403.18036v1 | 2024-03-26 | Move as You Say, Interact as You Can: Language-guided Human Motion Generation with Scene Affordance | Zan Wang, Yixin Chen, Baoxiong Jia, et al.
+  2305.11664v1 | 2023-05-19 | Few-shot 3D Shape Generation | Jingyuan Zhu, Huimin Ma, Jiansheng Chen, et al.
+  2512.19560v1 | 2025-12-22 | BabyFlow: 3D modeling of realistic and expressive infant faces | Antonia Alomar, Mireia Masias, Marius George Linguraru, et al.
+  2312.09682v1 | 2023-12-15 | Exploring the Feasibility of Generating Realistic 3D Models of Endangered Species Using DreamGaussian: An Analysis of Elevation Angle's Impact on Model Generation | Selcuk Anil Karatopak, Deniz Sen
+
+### COND-strength  [q: abs:%22conditioning%22+AND+abs:%22guidance+scale%22+AND+abs:%22diversity%22]
+  2310.17347v4 | 2023-10-26 | CADS: Unleashing the Diversity of Diffusion Models through Condition-Annealed Sampling | Seyedmorteza Sadat, Jakob Buhmann, Derek Bradley, et al.
+  2512.23628v1 | 2025-12-29 | Memorization in 3D Shape Generation: An Empirical Study | Shu Pu, Boya Zeng, Kaichen Zhou, et al.
+  2605.28036v2 | 2026-05-27 | Stay Fair! Ensuring Group Fairness in Diffusion Models Across Guidance Scales | Myeongsoo Kim, Eunji Kim, Minwoo Chae, et al.
+  2609.34525v1 | 2026-09-28 | SAGE: Subspace Alignment for Classifier-Free Guidance in Mixture-of-Experts Diffusion Models | Boyu Zhang, Yangming Cheng, Ning Zhang, et al.
+  2512.02012v2 | 2025-12-01 | Improved Mean Flows: On the Challenges of Fastforward Generative Models | Zhengyang Geng, Yiyang Lu, Zongze Wu, et al.
+  2609.38154v1 | 2026-09-29 | LongLive-Plug: Once-for-All Distillation for Video Generation | Shuai Yang, Luozhou Wang, Wei Huang, et al.
+  2312.07586v5 | 2023-12-11 | Characteristic Guidance: Non-linear Correction for Diffusion Model at Large Guidance Scale | Candi Zheng, Yuan Lan
+  2506.19713v1 | 2025-06-24 | Guidance in the Frequency Domain Enables High-Fidelity Sampling at Low CFG Scales | Seyedmorteza Sadat, Tobias Vontobel, Farnood Salehi, et al.
+
+### COND-ignore  [q: abs:%22conditional+diffusion%22+AND+abs:%22ignore+the+condition%22]
+  ERR: You cannot call a method on a null-valued expression.
+
+### LATENT-snr-mismatch  [q: abs:%22latent%22+AND+abs:%22noise+schedule%22+AND+abs:%22mismatch%22]
+  2607.21529v2 | 2026-07-23 | ElasticTTT: Prior-Preserving Test-Time Tuning for Video Editing | Yueyi Liu, Chi Zhang, Sen Cui, et al.
+  2607.17585v3 | 2026-07-20 | Pixel-Space Diffusion Transformers | Renye Yan, Jikang Cheng, You Wu, et al.
+  2608.01127v2 | 2026-08-02 | MiniWorld: Democratizing the Training of Video World Models from Scratch | Yian Zhao, Ruochong Zheng, Hongcan Guo, et al.
+
+### LATENT-scaling-factor  [q: abs:%22scaling+factor%22+AND+abs:%22latent+diffusion%22]
+  2504.02154v3 | 2025-04-02 | FreSca: Scaling in Frequency Space Enhances Diffusion Models | Chao Huang, Susan Liang, Yunlong Tang, et al.
+  2511.14481v1 | 2025-11-18 | Segmentation-Aware Latent Diffusion for Satellite Image Super-Resolution: Enabling Smallholder Farm Boundary Delineation | Aditi Agarwal, Anjali Jain, Nikita Saxena, et al.
+  2410.22830v1 | 2024-10-30 | Latent Diffusion, Implicit Amplification: Efficient Continuous-Scale Super-Resolution for Remote Sensing Images | Hanlin Wu, Jiangwei Mo, Xiaohui Sun, et al.
+
+### LOSS-vae-recon-generation  [q: abs:%22reconstruction%22+AND+abs:%22generation+quality%22+AND+abs:%22latent+diffusion%22]
+  2603.21085v1 | 2026-03-22 | Taming Sampling Perturbations with Variance Expansion Loss for Latent Diffusion Models | Qifan Li, Xingyu Zhou, Jinhua Zhang, et al.
+  2410.14758v2 | 2024-10-18 | Improving Vector-Quantized Image Modeling with Latent Consistency-Matching Diffusion | Bac Nguyen, Chieh-Hsin Lai, Yuhta Takida, et al.
+  2606.03578v1 | 2026-06-02 | Diffusing in the Right Space: A Systematic Study of Latent Diffusability | Tianxiong Zhong, Xingye Tian, Xuebo Wang, et al.
+  2605.07915v1 | 2026-05-08 | What Matters for Diffusion-Friendly Latent Manifold? Prior-Aligned Autoencoders for Latent Diffusion | Zhengrong Yue, Taihang Hu, Mengting Chen, et al.
+  2605.12778v1 | 2026-05-12 | Generative Motion In-betweening by Diffusion over Continuous Implicit Representations | Shiyu Fan, Paul Henderson, Edmond S. L. Ho
+  2602.08620v1 | 2026-02-09 | Improving Reconstruction of Representation Autoencoder | Siyu Liu, Chujie Qin, Hubery Yin, et al.
+  2611.10160v1 | 2026-11-06 | Improving the Diffusability of Motion Tokenizer | Guanhe Huang, Songqiao Han, Tangzheng Lian, et al.
+  2508.00413v1 | 2025-08-01 | DC-AE 1.5: Accelerating Diffusion Model Convergence with Structured Latent Space | Junyu Chen, Dongyun Zou, Wenkun He, et al.
+
+### 3D-aero-cond  [q: abs:%22pressure+field%22+AND+abs:%22generative%22+AND+abs:%22airfoil%22]
+  2302.05809v1 | 2023-02-11 | Airfoil trailing-edge noise source identification using large-eddy simulation and wavelet transform | Seongkyu Lee, Donghun Kang, Davy Joao Etienne Brouzet, et al.
+  2501.06060v2 | 2025-01-10 | Advection-based multiframe iterative correction for pressure estimation from velocity fields | Junwei Chen, Marco Raiola, Stefano Discetti
+  2105.03854v1 | 2021-05-09 | Surrogate Modeling of Fluid Dynamics with a Multigrid Inspired Neural Network Architecture | Quang Tuyen Le, Chin Chun Ooi
+  2609.19532v1 | 2026-09-17 | Mollified-sharp decomposition: a probabilistic regularization of parametric POD for shock-bearing flows | Oliver T. Schmidt
+
+### 3D-wing-gen  [q: abs:%22wing%22+AND+abs:%22generative+design%22+AND+abs:%22diffusion%22]
+  ERR: You cannot call a method on a null-valued expression.
+
+### QD-latent-diffusion  [q: abs:%22MAP-Elites%22+AND+abs:%22latent+space%22]
+  2102.12463v2 | 2021-02-24 | Generating and Blending Game Levels via Quality-Diversity in the Latent Space of a Variational Autoencoder | Anurag Sarkar, Seth Cooper
+  2007.05674v4 | 2020-07-11 | Illuminating Mario Scenes in the Latent Space of a Generative Adversarial Network | Matthew C. Fontaine, Ruilin Liu, Ahmed Khalifa, et al.
+  2106.03894v3 | 2021-06-07 | Differentiable Quality Diversity | Matthew C. Fontaine, Stefanos Nikolaidis
+  2306.05138v2 | 2023-06-08 | Gradient-Informed Quality Diversity for the Illumination of Discrete Spaces | Raphael Boige, Guillaume Richard, Jérémie Dona, et al.

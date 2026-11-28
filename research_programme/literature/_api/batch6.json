@@ -1,0 +1,1254 @@
+{
+ "N1_rank_reduction_vae": {
+  "query": "abs:\"rank\" AND abs:\"reduction\" AND abs:\"autoencoder\"",
+  "rows": [
+   {
+    "arxiv_id": "2007.00936v3",
+    "title": "Deep Neural Networks for Nonlinear Model Order Reduction of Unsteady Flows",
+    "published": "2020-07-02T07:24:03Z",
+    "updated": "2020-10-02T17:20:11Z",
+    "authors": [
+     "Hamidreza Eivazi",
+     "Hadi Veisi",
+     "Mohammad Hossein Naderi",
+     "Vahid Esfahanian"
+    ],
+    "abstract": "Unsteady fluid systems are nonlinear high-dimensional dynamical systems that may exhibit multiple complex phenomena both in time and space. Reduced Order Modeling (ROM) of fluid flows has been an active research topic in the recent decade with the primary goal to decompose complex flows to a set of features most important for future state prediction and control, typically using a dimensionality reduction technique. In this work, a novel data-driven technique based on the power of deep neural networks for reduced order modeling of the unsteady fluid flows is introduced. An autoencoder network is used for nonlinear dimension reduction and feature extraction as an alternative for singular value decomposition (SVD). Then, the extracted features are used as an input for long short-term memory network (LSTM) to predict the velocity field at future time instances. The proposed autoencoder-LSTM method is compared with non-intrusive reduced order models based on dynamic mode decomposition (DMD) and proper orthogonal decomposition (POD). Moreover, an autoencoder-DMD algorithm is introduced for reduced order modeling, which uses the autoencoder network for dimensionality reduction rather than SVD rank truncation. Results show that the autoencoder-LSTM method is considerably capable of predicting fluid flow evolution, where higher values for coefficient of determination $R^{2}$ are obtained using autoencoder-LSTM compared to other models.",
+    "comment": "This article may be downloaded for personal use only. Any other use requires prior permission of the author and AIP Publishing. This article appeared in Phys. Fluids 32, 105104 (2020), and may be found at https://doi.org/10.1063/5.0020526",
+    "journal_ref": "Phys. Fluids 32, 105104 (2020)",
+    "doi": "10.1063/5.0020526",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn",
+     "cs.LG",
+     "physics.comp-ph"
+    ]
+   },
+   {
+    "arxiv_id": "2306.14194v1",
+    "title": "Autoencoders for a manifold learning problem with a Jacobian rank constraint",
+    "published": "2023-06-25T10:19:00Z",
+    "updated": "2023-06-25T10:19:00Z",
+    "authors": [
+     "Rustem Takhanov",
+     "Y. Sultan Abylkairov",
+     "Maxat Tezekbayev"
+    ],
+    "abstract": "We formulate the manifold learning problem as the problem of finding an operator that maps any point to a close neighbor that lies on a ``hidden'' $k$-dimensional manifold. We call this operator the correcting function. Under this formulation, autoencoders can be viewed as a tool to approximate the correcting function. Given an autoencoder whose Jacobian has rank $k$, we deduce from the classical Constant Rank Theorem that its range has a structure of a $k$-dimensional manifold. A $k$-dimensionality of the range can be forced by the architecture of an autoencoder (by fixing the dimension of the code space), or alternatively, by an additional constraint that the rank of the autoencoder mapping is not greater than $k$. This constraint is included in the objective function as a new term, namely a squared Ky-Fan $k$-antinorm of the Jacobian function. We claim that this constraint is a factor that effectively reduces the dimension of the range of an autoencoder, additionally to the reduction defined by the architecture. We also add a new curvature term into the objective. To conclude, we experimentally compare our approach with the CAE+H method on synthetic and real-world datasets.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2110.11402v1",
+    "title": "On the Regularization of Autoencoders",
+    "published": "2021-10-21T18:28:25Z",
+    "updated": "2021-10-21T18:28:25Z",
+    "authors": [
+     "Harald Steck",
+     "Dario Garcia Garcia"
+    ],
+    "abstract": "While much work has been devoted to understanding the implicit (and explicit) regularization of deep nonlinear networks in the supervised setting, this paper focuses on unsupervised learning, i.e., autoencoders are trained with the objective of reproducing the output from the input. We extend recent results [Jin et al. 2021] on unconstrained linear models and apply them to (1) nonlinear autoencoders and (2) constrained linear autoencoders, obtaining the following two results: first, we show that the unsupervised setting by itself induces strong additional regularization, i.e., a severe reduction in the model-capacity of the learned autoencoder: we derive that a deep nonlinear autoencoder cannot fit the training data more accurately than a linear autoencoder does if both models have the same dimensionality in their last hidden layer (and under a few additional assumptions). Our second contribution is concerned with the low-rank EDLAE model [Steck 2020], which is a linear autoencoder with a constraint on the diagonal of the learned low-rank parameter-matrix for improved generalization: we derive a closed-form approximation to the optimum of its non-convex training-objective, and empirically demonstrate that it is an accurate approximation across all model-ranks in our experiments on three well-known data sets.",
+    "comment": "10 pages",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2505.09458v2",
+    "title": "Variational Rank Reduction Autoencoders",
+    "published": "2025-05-14T15:08:28Z",
+    "updated": "2025-10-14T14:42:53Z",
+    "authors": [
+     "Jad Mounayer",
+     "Alicia Tierz",
+     "Jerome Tomezyk",
+     "Chady Ghnatios",
+     "Francisco Chinesta"
+    ],
+    "abstract": "Deterministic Rank Reduction Autoencoders (RRAEs) enforce by construction a regularization on the latent space by applying a truncated SVD. While this regularization makes Autoencoders more powerful, using them for generative purposes is counter-intuitive due to their deterministic nature. On the other hand, Variational Autoencoders (VAEs) are well known for their generative abilities by learning a probabilistic latent space. In this paper, we present Variational Rank Reduction Autoencoders (VRRAEs), a model that leverages the advantages of both RRAEs and VAEs. Our claims and results show that when carefully sampling the latent space of RRAEs and further regularizing with the Kullback-Leibler (KL) divergence (similarly to VAEs), VRRAEs outperform RRAEs and VAEs. Additionally, we show that the regularization induced by the SVD not only makes VRRAEs better generators than VAEs, but also reduces the possibility of posterior collapse. Our results include a synthetic dataset of a small size that showcases the robustness of VRRAEs against collapse, and three real-world datasets; the MNIST, CelebA, and CIFAR-10, over which VRRAEs are shown to outperform both VAEs and RRAEs on many random generation and interpolation tasks based on the FID score. We developed an open-source implementation of VRRAEs in JAX (Equinox), available at https://github.com/JadM133/RRAEs.git.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2405.13980v3",
+    "title": "Rank Reduction Autoencoders",
+    "published": "2024-05-22T20:33:09Z",
+    "updated": "2025-03-25T09:41:34Z",
+    "authors": [
+     "Jad Mounayer",
+     "Sebastian Rodriguez",
+     "Chady Ghnatios",
+     "Charbel Farhat",
+     "Francisco Chinesta"
+    ],
+    "abstract": "The choice of an appropriate bottleneck dimension and the application of effective regularization are both essential for Autoencoders to learn meaningful representations from unlabeled data. In this paper, we introduce a new class of deterministic autoencoders, Rank Reduction Autoencoders (RRAEs), which regularize their latent spaces by employing a truncated singular value decomposition (SVD) during training. In RRAEs, the bottleneck is defined by the rank of the latent matrix, thereby alleviating the dependence of the encoder/decoder architecture on the bottleneck size. This approach enabled us to propose an adaptive algorithm (aRRAEs) that efficiently determines the optimal bottleneck size during training. We empirically demonstrate that both RRAEs and aRRAEs are stable, scalable, and reliable, as they do not introduce any additional training hyperparameters. We evaluate our proposed architecture on a synthetic data set, as well as on MNIST, Fashion MNIST, and CelebA. Our results show that RRAEs offer several advantages over Vanilla AEs with both large and small latent spaces, and outperform other regularizing AE architectures.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "1507.08429v1",
+    "title": "Multilinear Map Layer: Prediction Regularization by Structural Constraint",
+    "published": "2015-07-30T09:34:30Z",
+    "updated": "2015-07-30T09:34:30Z",
+    "authors": [
+     "Shuchang Zhou",
+     "Yuxin Wu"
+    ],
+    "abstract": "In this paper we propose and study a technique to impose structural constraints on the output of a neural network, which can reduce amount of computation and number of parameters besides improving prediction accuracy when the output is known to approximately conform to the low-rankness prior. The technique proceeds by replacing the output layer of neural network with the so-called MLM layers, which forces the output to be the result of some Multilinear Map, like a hybrid-Kronecker-dot product or Kronecker Tensor Product. In particular, given an \"autoencoder\" model trained on SVHN dataset, we can construct a new model with MLM layer achieving 62\\% reduction in total number of parameters and reduction of $\\ell_2$ reconstruction error from 0.088 to 0.004. Further experiments on other autoencoder model variants trained on SVHN datasets also demonstrate the efficacy of MLM layers.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2410.22283v2",
+    "title": "Leveraging Recurrent Neural Networks for Predicting Motor Movements from Primate Motor Cortex Neural Recordings",
+    "published": "2024-10-29T17:36:10Z",
+    "updated": "2024-11-01T15:00:44Z",
+    "authors": [
+     "Yuanxi Wang",
+     "Zuowen Wang",
+     "Shih-Chii Liu"
+    ],
+    "abstract": "This paper presents an efficient deep learning solution for decoding motor movements from neural recordings in non-human primates. An Autoencoder Gated Recurrent Unit (AEGRU) model was adopted as the model architecture for this task. The autoencoder is only used during the training stage to achieve better generalization. Together with the preprocessing techniques, our model achieved 0.71 $R^2$ score, surpassing the baseline models in Neurobench and is ranked first for $R^2$ in the IEEE BioCAS 2024 Grand Challenge on Neural Decoding. Model pruning is also applied leading to a reduction of 41.4% of the multiply-accumulate (MAC) operations with little change in the $R^2$ score compared to the unpruned model.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "eess.SP",
+    "categories": [
+     "eess.SP",
+     "cs.LG",
+     "q-bio.NC"
+    ]
+   },
+   {
+    "arxiv_id": "2607.05653v1",
+    "title": "Orthogonal Dendritic Intrinsic Networks: An Architecture for Significance-Ordered, Orthogonal Latent Spaces",
+    "published": "2026-07-06T21:51:01Z",
+    "updated": "2026-07-06T21:51:01Z",
+    "authors": [
+     "Jeanie Schreiber",
+     "Tyrus Berry",
+     "Zeeshan Ahmed"
+    ],
+    "abstract": "Principal Component Analysis or PCA-like properties (orthogonality, variance ranking) are seldom realized in deep autoencoder architectures. In this work, we present ODIN (Orthogonal Dendritic Intrinsic Network), a novel autoencoder architecture that recovers PCA-like latent structure in a fully non-linear regime. By incorporating a set of geometric constraints directly into the training objective, ODIN encourages latent dimensions to be mutually orthogonal and ordered by explained variance, mirroring the interpretable decomposition of PCA while retaining the expressive power of deep networks. We provide theoretical grounding for these constraints and demonstrate their compatibility with standard encoder-decoder frameworks. We also establish empirical results for both synthetic and real world datasets, establishing a principled path toward interpretable, structured feature learning and dimensionality reduction.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG",
+     "math.OC"
+    ]
+   },
+   {
+    "arxiv_id": "2404.19660v1",
+    "title": "Decoder Decomposition for the Analysis of the Latent Space of Nonlinear Autoencoders With Wind-Tunnel Experimental Data",
+    "published": "2024-04-25T10:09:37Z",
+    "updated": "2024-04-25T10:09:37Z",
+    "authors": [
+     "Yaxin Mo",
+     "Tullio Traverso",
+     "Luca Magri"
+    ],
+    "abstract": "Turbulent flows are chaotic and multi-scale dynamical systems, which have large numbers of degrees of freedom. Turbulent flows, however, can be modelled with a smaller number of degrees of freedom when using the appropriate coordinate system, which is the goal of dimensionality reduction via nonlinear autoencoders. Autoencoders are expressive tools, but they are difficult to interpret. The goal of this paper is to propose a method to aid the interpretability of autoencoders. This is the decoder decomposition. First, we propose the decoder decomposition, which is a post-processing method to connect the latent variables to the coherent structures of flows. Second, we apply the decoder decomposition to analyse the latent space of synthetic data of a two-dimensional unsteady wake past a cylinder. We find that the dimension of latent space has a significant impact on the interpretability of autoencoders. We identify the physical and spurious latent variables. Third, we apply the decoder decomposition to the latent space of wind-tunnel experimental data of a three-dimensional turbulent wake past a bluff body. We show that the reconstruction error is a function of both the latent space dimension and the decoder size, which are correlated. Finally, we apply the decoder decomposition to rank and select latent variables based on the coherent structures that they represent. This is useful to filter unwanted or spurious latent variables, or to pinpoint specific coherent structures of interest. The ability to rank and select latent variables will help users design and interpret nonlinear autoencoders.",
+    "comment": "",
+    "journal_ref": "DCE 5 (2024) e38",
+    "doi": "10.1017/dce.2024.31",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG",
+     "physics.flu-dyn"
+    ]
+   },
+   {
+    "arxiv_id": "2604.02644v2",
+    "title": "Conditional Sampling via Wasserstein Autoencoders and Triangular Transport",
+    "published": "2026-04-03T02:14:53Z",
+    "updated": "2026-10-27T08:23:28Z",
+    "authors": [
+     "Mohammad Al-Jarrah",
+     "Michele Martino",
+     "Marcus Yim",
+     "Bamdad Hosseini",
+     "Amirhossein Taghvaei"
+    ],
+    "abstract": "We present Conditional Wasserstein Autoencoders (CWAEs), a framework for conditional simulation that exploits low-dimensional structure in both the conditioned and the conditioning variables. The key idea is to modify a Wasserstein autoencoder to use a (block-) triangular decoder and impose an appropriate independence assumption on the latent variables. We show that the resulting model gives an autoencoder that can exploit low-dimensional structure while simultaneously the decoder can be used for conditional simulation. We explore various theoretical properties of CWAEs, including their connections to conditional optimal transport (OT) problems. We also present alternative formulations that lead to three architectural variants forming the foundation of our algorithms. We present a series of numerical experiments that demonstrate that our different CWAE variants achieve substantial reductions in approximation error relative to the low-rank ensemble Kalman filter (LREnKF), particularly in problems where the support of the conditional measures is truly low-dimensional.",
+    "comment": "Accepted to the 65th IEEE Conference on Decision and Control (CDC 2026). 8 pages, 5 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG",
+     "math.OC"
+    ]
+   },
+   {
+    "arxiv_id": "2409.09227v2",
+    "title": "Exploring Dimensionality Reduction of SDSS Spectral Abundances",
+    "published": "2024-09-13T22:51:52Z",
+    "updated": "2024-09-19T03:14:38Z",
+    "authors": [
+     "Qianyu Fan"
+    ],
+    "abstract": "High-resolution stellar spectra offer valuable insights into atmospheric parameters and chemical compositions. However, their inherent complexity and high-dimensionality present challenges in fully utilizing the information they contain. In this study, we utilize data from the Apache Point Observatory Galactic Evolution Experiment (APOGEE) within the Sloan Digital Sky Survey IV (SDSS-IV) to explore latent representations of chemical abundances by applying five dimensionality reduction techniques: PCA, t-SNE, UMAP, Autoencoder, and VAE. Through this exploration, we evaluate the preservation of information and compare reconstructed outputs with the original 19 chemical abundance data. Our findings reveal a performance ranking of PCA < UMAP < t-SNE < VAE < Autoencoder, through comparing their explained variance under optimized MSE. The performance of non-linear (Autoencoder and VAE) algorithms has approximately 10\\% improvement compared to linear (PCA) algorithm. This difference can be referred to as the \"non-linearity gap.\" Future work should focus on incorporating measurement errors into extension VAEs, thereby enhancing the reliability and interpretability of chemical abundance exploration in astronomical spectra.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "astro-ph.IM",
+    "categories": [
+     "astro-ph.IM",
+     "stat.AP"
+    ]
+   },
+   {
+    "arxiv_id": "2504.07490v1",
+    "title": "Geological Inference from Textual Data using Word Embeddings",
+    "published": "2025-04-10T06:46:38Z",
+    "updated": "2025-04-10T06:46:38Z",
+    "authors": [
+     "Nanmanas Linphrachaya",
+     "Irving Gómez-Méndez",
+     "Adil Siripatana"
+    ],
+    "abstract": "This research explores the use of Natural Language Processing (NLP) techniques to locate geological resources, with a specific focus on industrial minerals. By using word embeddings trained with the GloVe model, we extract semantic relationships between target keywords and a corpus of geological texts. The text is filtered to retain only words with geographical significance, such as city names, which are then ranked by their cosine similarity to the target keyword. Dimensional reduction techniques, including Principal Component Analysis (PCA), Autoencoder, Variational Autoencoder (VAE), and VAE with Long Short-Term Memory (VAE-LSTM), are applied to enhance feature extraction and improve the accuracy of semantic relations. For benchmarking, we calculate the proximity between the ten cities most semantically related to the target keyword and identified mine locations using the haversine equation. The results demonstrate that combining NLP with dimensional reduction techniques provides meaningful insights into the spatial distribution of natural resources. Although the result shows to be in the same region as the supposed location, the accuracy has room for improvement.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CL",
+    "categories": [
+     "cs.CL",
+     "stat.ME"
+    ]
+   },
+   {
+    "arxiv_id": "2606.28145v1",
+    "title": "Autoencoder Architectures for Athlete Performance Scoring from Wearable Telemetry",
+    "published": "2026-06-26T14:41:24Z",
+    "updated": "2026-06-26T14:41:24Z",
+    "authors": [
+     "Mateusz Kubita",
+     "Jan Zubalewicz",
+     "Krzysztof Siwek"
+    ],
+    "abstract": "Wearable devices produce large, high dimensional training logs for everyday runners, and interpretation rather than data collection is now the limiting step. This paper evaluates five dimensionality reduction models, three autoencoder variants, PCA, and a Variational Autoencoder, on their ability to compress nine sensor runner profiles into a single scalar performance indicator, the latent score. Because the setting is fully unsupervised, model quality is assessed along two complementary axes: reconstruction error (Mean Squared Error) and latent score interpretability, measured via Spearman and Kendall rank correlations, Mutual Information, and Permutation Importance. These are combined into a composite selection criterion that prevents selecting models on reconstruction accuracy alone. Feature rankings from the four metrics are aggregated via a modified Borda count, and their stability is confirmed by bootstrap validation. A two feature linear baseline is included to anchor the comparison. Deep autoencoder achieved the lowest reconstruction error and the highest composite score. Once the PCA hidden layers were widened, the deeper variants became closely competitive with Deep AE on the composite criterion, indicating that the limiting factor was hidden layer capacity rather than the one dimensional bottleneck. Running pace, aerobic decoupling, and average heart rate emerged as the dominant latent score drivers across all models and resampling runs, consistent with established physiology.",
+    "comment": "6 pages, 3 figures, submitted to SPA 2026 Conference https://spaconference.org.pl/",
+    "journal_ref": "",
+    "doi": "10.23919/SPA70513.2026.11766635",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2006.05534v4",
+    "title": "Novelty Detection via Robust Variational Autoencoding",
+    "published": "2020-06-09T22:34:27Z",
+    "updated": "2023-03-01T09:03:21Z",
+    "authors": [
+     "Chieh-Hsin Lai",
+     "Dongmian Zou",
+     "Gilad Lerman"
+    ],
+    "abstract": "We propose a new method for novelty detection that can tolerate high corruption of the training points, whereas previous works assumed either no or very low corruption. Our method trains a robust variational autoencoder (VAE), which aims to generate a model for the uncorrupted training points. To gain robustness to high corruption, we incorporate the following four changes to the common VAE: 1. Extracting crucial features of the latent code by a carefully designed dimension reduction component for distributions; 2. Modeling the latent distribution as a mixture of Gaussian low-rank inliers and full-rank outliers, where the testing only uses the inlier model; 3. Applying the Wasserstein-1 metric for regularization, instead of the Kullback-Leibler (KL) divergence; and 4. Using a robust error for reconstruction. We establish both robustness to outliers and suitability to low-rank modeling of the Wasserstein metric as opposed to the KL divergence. We illustrate state-of-the-art results on standard benchmarks.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG",
+     "stat.ML"
+    ]
+   },
+   {
+    "arxiv_id": "1805.09547v1",
+    "title": "Interpretable and Compositional Relation Learning by Joint Training with an Autoencoder",
+    "published": "2018-05-24T08:32:53Z",
+    "updated": "2018-05-24T08:32:53Z",
+    "authors": [
+     "Ryo Takahashi",
+     "Ran Tian",
+     "Kentaro Inui"
+    ],
+    "abstract": "Embedding models for entities and relations are extremely useful for recovering missing facts in a knowledge base. Intuitively, a relation can be modeled by a matrix mapping entity vectors. However, relations reside on low dimension sub-manifolds in the parameter space of arbitrary matrices---for one reason, composition of two relations $\\boldsymbol{M}_1,\\boldsymbol{M}_2$ may match a third $\\boldsymbol{M}_3$ (e.g. composition of relations currency_of_country and country_of_film usually matches currency_of_film_budget), which imposes compositional constraints to be satisfied by the parameters (i.e. $\\boldsymbol{M}_1\\cdot \\boldsymbol{M}_2\\approx \\boldsymbol{M}_3$). In this paper we investigate a dimension reduction technique by training relations jointly with an autoencoder, which is expected to better capture compositional constraints. We achieve state-of-the-art on Knowledge Base Completion tasks with strongly improved Mean Rank, and show that joint training with an autoencoder leads to interpretable sparse codings of relations, helps discovering compositional constraints and benefits from compositional training. Our source code is released at github.com/tianran/glimvec.",
+    "comment": "Equal contribution from first two authors. Accepted for publication in the ACL 2018",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG",
+     "stat.ML"
+    ]
+   }
+  ]
+ },
+ "N2_low_rank_latent_gen": {
+  "query": "abs:\"low-rank\" AND abs:\"latent\" AND abs:\"generative design\"",
+  "rows": []
+ },
+ "N3_variance_collapse_latent": {
+  "query": "abs:\"variance collapse\" AND abs:\"latent\"",
+  "rows": [
+   {
+    "arxiv_id": "2509.24335v2",
+    "title": "Hyperspherical Latents Improve Continuous-Token Autoregressive Generation",
+    "published": "2025-09-29T06:34:24Z",
+    "updated": "2026-03-05T14:20:53Z",
+    "authors": [
+     "Guolin Ke",
+     "Hui Xue"
+    ],
+    "abstract": "Autoregressive (AR) models are promising for image generation, yet continuous-token AR variants often trail latent diffusion and masked-generation models. The core issue is heterogeneous variance in VAE latents, which is amplified during AR decoding, especially under classifier-free guidance (CFG), and can cause variance collapse. We propose SphereAR to address this issue. Its core design is to constrain all AR inputs and outputs -- including after CFG -- to lie on a fixed-radius hypersphere (constant $\\ell_2$ norm), leveraging hyperspherical VAEs. Our theoretical analysis shows that hyperspherical constraint removes the scale component (the primary cause of variance collapse), thereby stabilizing AR decoding. Empirically, on ImageNet generation, SphereAR-H (943M) sets a new state of the art for AR models, achieving FID 1.34. Even at smaller scales, SphereAR-L (479M) reaches FID 1.54 and SphereAR-B (208M) reaches 1.92, matching or surpassing much larger baselines such as MAR-H (943M, 1.55) and VAR-d30 (2B, 1.92). To our knowledge, this is the first time a pure next-token AR image generator with raster order surpasses diffusion and masked-generation models at comparable parameter scales.",
+    "comment": "ICLR version",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2603.21085v1",
+    "title": "Taming Sampling Perturbations with Variance Expansion Loss for Latent Diffusion Models",
+    "published": "2026-03-22T06:56:12Z",
+    "updated": "2026-03-22T06:56:12Z",
+    "authors": [
+     "Qifan Li",
+     "Xingyu Zhou",
+     "Jinhua Zhang",
+     "Weiyi You",
+     "Shuhang Gu"
+    ],
+    "abstract": "Latent diffusion models have emerged as the dominant framework for high-fidelity and efficient image generation, owing to their ability to learn diffusion processes in compact latent spaces. However, while previous research has focused primarily on reconstruction accuracy and semantic alignment of the latent space, we observe that another critical factor, robustness to sampling perturbations, also plays a crucial role in determining generation quality. Through empirical and theoretical analyses, we show that the commonly used $β$-VAE-based tokenizers in latent diffusion models, tend to produce overly compact latent manifolds that are highly sensitive to stochastic perturbations during diffusion sampling, leading to visual degradation. To address this issue, we propose a simple yet effective solution that constructs a latent space robust to sampling perturbations while maintaining strong reconstruction fidelity. This is achieved by introducing a Variance Expansion loss that counteracts variance collapse and leverages the adversarial interplay between reconstruction and variance expansion to achieve an adaptive balance that preserves reconstruction accuracy while improving robustness to stochastic sampling. Extensive experiments demonstrate that our approach consistently enhances generation quality across different latent diffusion architectures, confirming that robustness in latent space is a key missing ingredient for stable and faithful diffusion sampling.",
+    "comment": "Accepted to CVPR 2026",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2309.13160v3",
+    "title": "How to train your VAE",
+    "published": "2023-09-22T19:52:28Z",
+    "updated": "2024-06-21T19:15:54Z",
+    "authors": [
+     "Mariano Rivera"
+    ],
+    "abstract": "Variational Autoencoders (VAEs) have become a cornerstone in generative modeling and representation learning within machine learning. This paper explores a nuanced aspect of VAEs, focusing on interpreting the Kullback-Leibler (KL) Divergence, a critical component within the Evidence Lower Bound (ELBO) that governs the trade-off between reconstruction accuracy and regularization. Meanwhile, the KL Divergence enforces alignment between latent variable distributions and a prior imposing a structure on the overall latent space but leaves individual variable distributions unconstrained. The proposed method redefines the ELBO with a mixture of Gaussians for the posterior probability, introduces a regularization term to prevent variance collapse, and employs a PatchGAN discriminator to enhance texture realism. Implementation details involve ResNetV2 architectures for both the Encoder and Decoder. The experiments demonstrate the ability to generate realistic faces, offering a promising solution for enhancing VAE-based generative models.",
+    "comment": "5 pages, 3 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG",
+     "cs.AI",
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2611.31998v1",
+    "title": "ADE: A Zero-Training Unlearning Method for Latent World Models",
+    "published": "2026-11-24T05:49:20Z",
+    "updated": "2026-11-24T05:49:20Z",
+    "authors": [
+     "Sirui He",
+     "Chi Zhang"
+    ],
+    "abstract": "Latent world models learn compact recurrent dynamics from offline trajectories, yet deployed simulators can retain backdoor triggers or stale transitions from outdated physical regimes. Existing unlearning methods fail in autoregressive physics: gradient updates distort latent manifolds and compound rollout drift, naive output zeroing suppresses valid control responses on trigger onset, and single-step deletion leaves corruption inside recurrent hidden states. We propose Analytical Dynamics Excision (ADE), a deterministic, zero-training closed-form unlearning algorithm for latent world models. Using only cached pretraining moments, ADE recovers retain covariances via single-pass matrix downdating without raw retain data and cascades closed-form edits across the input bottleneck, hidden states, and downstream heads. Pairing orthogonal excision with whitened recurrent damping and mean-preserving affine calibration neutralizes out-of-manifold backdoors and realigns in-manifold shifts without variance collapse. Across four regimes on three MuJoCo benchmarks, ADE outperforms seven tuned baselines on DreamerV1, eliminating HalfCheetah and Hopper velocity-flip triggers $4.4\\times$ faster than fine-tuning, and transfers zero-shot to DreamerV3.",
+    "comment": "21 pages, 5 figures, 10 tables",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG",
+     "cs.AI"
+    ]
+   },
+   {
+    "arxiv_id": "2412.08635v1",
+    "title": "Multimodal Latent Language Modeling with Next-Token Diffusion",
+    "published": "2024-12-11T18:57:32Z",
+    "updated": "2024-12-11T18:57:32Z",
+    "authors": [
+     "Yutao Sun",
+     "Hangbo Bao",
+     "Wenhui Wang",
+     "Zhiliang Peng",
+     "Li Dong",
+     "Shaohan Huang",
+     "Jianyong Wang",
+     "Furu Wei"
+    ],
+    "abstract": "Multimodal generative models require a unified approach to handle both discrete data (e.g., text and code) and continuous data (e.g., image, audio, video). In this work, we propose Latent Language Modeling (LatentLM), which seamlessly integrates continuous and discrete data using causal Transformers. Specifically, we employ a variational autoencoder (VAE) to represent continuous data as latent vectors and introduce next-token diffusion for autoregressive generation of these vectors. Additionally, we develop $σ$-VAE to address the challenges of variance collapse, which is crucial for autoregressive modeling. Extensive experiments demonstrate the effectiveness of LatentLM across various modalities. In image generation, LatentLM surpasses Diffusion Transformers in both performance and scalability. When integrated into multimodal large language models, LatentLM provides a general-purpose interface that unifies multimodal generation and understanding. Experimental results show that LatentLM achieves favorable performance compared to Transfusion and vector quantized models in the setting of scaling up training tokens. In text-to-speech synthesis, LatentLM outperforms the state-of-the-art VALL-E 2 model in speaker similarity and robustness, while requiring 10x fewer decoding steps. The results establish LatentLM as a highly effective and scalable approach to advance large multimodal models.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CL",
+    "categories": [
+     "cs.CL",
+     "cs.CV",
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2607.17226v1",
+    "title": "Bayesian Seasonal Adjustment for Survey Time Series",
+    "published": "2026-07-19T12:28:12Z",
+    "updated": "2026-07-19T12:28:12Z",
+    "authors": [
+     "Siu-Ming Tam"
+    ],
+    "abstract": "Seasonal adjustment procedures used by national statistical offices -- X-11 and X-12-ARIMA -- treat each survey estimate as an exact observation, discarding the accompanying standard errors that survey methodologists routinely compute. This paper closes that gap by embedding time-varying sampling error variances into a Basic Structural Model (BSM), extending a recently proposed Dynamic Mini-Max (DMM) Bayesian framework for survey estimation. Via the Harvey-Todd equivalence, BSM with zero measurement error variance reduces to X-11-style seasonal adjustment, so DMM-BSM is a principled Bayesian generalisation of existing practice rather than a departure from it. A two-block Gibbs sampler delivers the full joint smoothing posterior of the latent state trajectory. Exact credible intervals for the trend level, k-step trend movements (k=1,2,...), and seasonally adjusted estimates follow directly, together with posterior probabilities of directional change -- outputs that X-11 cannot provide. Simulation studies with within-replication parameter estimation confirm substantially higher credible interval coverage than the X-11-equivalent model across both large and small survey domains. Applied to 120 months of Australian Bureau of Statistics Labour Force Survey data, once sampling variance is modelled the maximum likelihood estimate of stochastic seasonal variance collapses to zero -- evidence that apparent seasonal fluctuations in the published series are largely attributable to measurement noise rather than genuine seasonal drift, a distinction X-11 cannot make.",
+    "comment": "23 pages, 12 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "stat.ME",
+    "categories": [
+     "stat.ME"
+    ]
+   }
+  ]
+ },
+ "N4_engineering_design_metrics": {
+  "query": "abs:\"generative models\" AND abs:\"engineering design\" AND abs:\"metrics\"",
+  "rows": [
+   {
+    "arxiv_id": "2302.02913v5",
+    "title": "Beyond Statistical Similarity: Rethinking Metrics for Deep Generative Models in Engineering Design",
+    "published": "2023-02-06T16:34:16Z",
+    "updated": "2025-11-17T18:40:20Z",
+    "authors": [
+     "Lyle Regenwetter",
+     "Akash Srivastava",
+     "Dan Gutfreund",
+     "Faez Ahmed"
+    ],
+    "abstract": "Deep generative models such as Variational Autoencoders (VAEs), Generative Adversarial Networks (GANs), Diffusion Models, and Transformers, have shown great promise in a variety of applications, including image and speech synthesis, natural language processing, and drug discovery. However, when applied to engineering design problems, evaluating the performance of these models can be challenging, as traditional statistical metrics based on likelihood may not fully capture the requirements of engineering applications. This paper doubles as a review and practical guide to evaluation metrics for deep generative models (DGMs) in engineering design. We first summarize the well-accepted `classic' evaluation metrics for deep generative models grounded in machine learning theory. Using case studies, we then highlight why these metrics seldom translate well to design problems but see frequent use due to the lack of established alternatives. Next, we curate a set of design-specific metrics which have been proposed across different research communities and can be used for evaluating deep generative models. These metrics focus on unique requirements in design and engineering, such as constraint satisfaction, functional performance, novelty, and conditioning. Throughout our discussion, we apply the metrics to models trained on simple-to-visualize 2-dimensional example problems. Finally, we evaluate four deep generative models on a bicycle frame design problem and structural topology generation problem. In particular, we showcase the use of proposed metrics to quantify performance target achievement, design novelty, and geometric constraints. We publicly release the code for the datasets, models, and metrics used throughout the paper at https://decode.mit.edu/projects/metrics/.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2206.07170v1",
+    "title": "Towards Goal, Feasibility, and Diversity-Oriented Deep Generative Models in Design",
+    "published": "2022-06-14T20:57:23Z",
+    "updated": "2022-06-14T20:57:23Z",
+    "authors": [
+     "Lyle Regenwetter",
+     "Faez Ahmed"
+    ],
+    "abstract": "Deep Generative Machine Learning Models (DGMs) have been growing in popularity across the design community thanks to their ability to learn and mimic complex data distributions. DGMs are conventionally trained to minimize statistical divergence between the distribution over generated data and distribution over the dataset on which they are trained. While sufficient for the task of generating \"realistic\" fake data, this objective is typically insufficient for design synthesis tasks. Instead, design problems typically call for adherence to design requirements, such as performance targets and constraints. Advancing DGMs in engineering design requires new training objectives which promote engineering design objectives. In this paper, we present the first Deep Generative Model that simultaneously optimizes for performance, feasibility, diversity, and target achievement. We benchmark performance of the proposed method against several Deep Generative Models over eight evaluation metrics that focus on feasibility, diversity, and satisfaction of design performance targets. Methods are tested on a challenging multi-objective bicycle frame design problem with skewed, multimodal data of different datatypes. The proposed framework was found to outperform all Deep Generative Models in six of eight metrics.",
+    "comment": "arXiv admin note: substantial text overlap with arXiv:2205.03005",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2306.06110v1",
+    "title": "Surrogate Modeling of Car Drag Coefficient with Depth and Normal Renderings",
+    "published": "2023-05-26T09:33:12Z",
+    "updated": "2023-05-26T09:33:12Z",
+    "authors": [
+     "Binyang Song",
+     "Chenyang Yuan",
+     "Frank Permenter",
+     "Nikos Arechiga",
+     "Faez Ahmed"
+    ],
+    "abstract": "Generative AI models have made significant progress in automating the creation of 3D shapes, which has the potential to transform car design. In engineering design and optimization, evaluating engineering metrics is crucial. To make generative models performance-aware and enable them to create high-performing designs, surrogate modeling of these metrics is necessary. However, the currently used representations of three-dimensional (3D) shapes either require extensive computational resources to learn or suffer from significant information loss, which impairs their effectiveness in surrogate modeling. To address this issue, we propose a new two-dimensional (2D) representation of 3D shapes. We develop a surrogate drag model based on this representation to verify its effectiveness in predicting 3D car drag. We construct a diverse dataset of 9,070 high-quality 3D car meshes labeled by drag coefficients computed from computational fluid dynamics (CFD) simulations to train our model. Our experiments demonstrate that our model can accurately and efficiently evaluate drag coefficients with an $R^2$ value above 0.84 for various car categories. Moreover, the proposed representation method can be generalized to many other product categories beyond cars. Our model is implemented using deep neural networks, making it compatible with recent AI image generation tools (such as Stable Diffusion) and a significant step towards the automatic generation of drag-optimized car designs. We have made the dataset and code publicly available at https://decode.mit.edu/projects/dragprediction/.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG",
+     "cs.CE",
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2201.10004v1",
+    "title": "Thixotropic spectra and Ashby-style charts for thixotropy",
+    "published": "2022-01-24T23:32:09Z",
+    "updated": "2022-01-24T23:32:09Z",
+    "authors": [
+     "Samya Sen",
+     "Randy H. Ewoldt"
+    ],
+    "abstract": "There is no universal model for thixotropy, and comparing thixotropic effects between different fluids is a subtle yet challenging problem. We introduce a generalized (model-insensitive) framework for comparing thixotropic properties based on thixotropic spectra. A superposition of exponential stress modes distributed over thixotropic timescales is used to quantify buildup and breakdown times and mode strengths in response to step-change input. This mathematical framework is tested with several experimental step-shear rate data on colloidal suspensions. Low-dimensional metrics based on moments of the distribution reveal characteristic average thixotropic properties which are visualized on Ashby-style diagrams. This method outlines a framework for describing thixotropy across a diverse range of microstructures, supporting scientific studies as well as material selection for engineering design applications.",
+    "comment": "27 pages, 7 figures, Supplementary Information included in ancillary files as SI.pdf",
+    "journal_ref": "J. Rheol. 66(5), 1041-1053 September/October (2022)",
+    "doi": "10.1122/8.0000446",
+    "primary": "cond-mat.soft",
+    "categories": [
+     "cond-mat.soft",
+     "cond-mat.mtrl-sci"
+    ]
+   },
+   {
+    "arxiv_id": "2309.13985v2",
+    "title": "Physics-Driven ML-Based Modelling for Correcting Inverse Estimation",
+    "published": "2023-09-25T09:37:19Z",
+    "updated": "2023-10-29T11:29:07Z",
+    "authors": [
+     "Ruiyuan Kang",
+     "Tingting Mu",
+     "Panos Liatsis",
+     "Dimitrios C. Kyritsis"
+    ],
+    "abstract": "When deploying machine learning estimators in science and engineering (SAE) domains, it is critical to avoid failed estimations that can have disastrous consequences, e.g., in aero engine design. This work focuses on detecting and correcting failed state estimations before adopting them in SAE inverse problems, by utilizing simulations and performance metrics guided by physical laws. We suggest to flag a machine learning estimation when its physical model error exceeds a feasible threshold, and propose a novel approach, GEESE, to correct it through optimization, aiming at delivering both low error and high efficiency. The key designs of GEESE include (1) a hybrid surrogate error model to provide fast error estimations to reduce simulation cost and to enable gradient based backpropagation of error feedback, and (2) two generative models to approximate the probability distributions of the candidate states for simulating the exploitation and exploration behaviours. All three models are constructed as neural networks. GEESE is tested on three real-world SAE inverse problems and compared to a number of state-of-the-art optimization/search approaches. Results show that it fails the least number of times in terms of finding a feasible state correction, and requires physical evaluations less frequently in general.",
+    "comment": "19 pages, the paper is accepted by Neurips 2023 as a spotlight",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG",
+     "cs.NE"
+    ]
+   }
+  ]
+ },
+ "N5_design_novelty_metric": {
+  "query": "abs:\"novelty\" AND abs:\"generative design\" AND abs:\"metric\"",
+  "rows": [
+   {
+    "arxiv_id": "1804.00921v2",
+    "title": "DeSIGN: Design Inspiration from Generative Networks",
+    "published": "2018-04-03T11:54:57Z",
+    "updated": "2018-09-14T10:17:31Z",
+    "authors": [
+     "Othman Sbai",
+     "Mohamed Elhoseiny",
+     "Antoine Bordes",
+     "Yann LeCun",
+     "Camille Couprie"
+    ],
+    "abstract": "Can an algorithm create original and compelling fashion designs to serve as an inspirational assistant? To help answer this question, we design and investigate different image generation models associated with different loss functions to boost creativity in fashion generation. The dimensions of our explorations include: (i) different Generative Adversarial Networks architectures that start from noise vectors to generate fashion items, (ii) novel loss functions that encourage novelty, inspired from Sharma-Mittal divergence, a generalized mutual information measure for the widely used relative entropies such as Kullback-Leibler, and (iii) a generation process following the key elements of fashion design (disentangling shape and texture components). A key challenge of this study is the evaluation of generated designs and the retrieval of best ones, hence we put together an evaluation protocol associating automatic metrics and human experimental studies that we hope will help ease future research. We show that our proposed creativity criterion yield better overall appreciation than the one employed in Creative Adversarial Networks. In the end, about 61% of our images are thought to be created by human designers rather than by a computer while also being considered original per our human subject experiments, and our proposed loss scores the highest compared to existing losses in both novelty and likability.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG",
+     "stat.ML"
+    ]
+   },
+   {
+    "arxiv_id": "2408.06002v1",
+    "title": "Generative Design of Multimodal Soft Pneumatic Actuators",
+    "published": "2024-08-12T08:49:27Z",
+    "updated": "2024-08-12T08:49:27Z",
+    "authors": [
+     "Saswath Ghosh",
+     "Sitikantha Roy"
+    ],
+    "abstract": "The recent advancements in machine learning techniques have steered us towards the data-driven design of products. Motivated by this objective, the present study proposes an automated design methodology that employs data-driven methods to generate new designs of soft actuators. One of the bottlenecks in the data-driven automated design process is having publicly available data to train the model. Due to its unavailability, a synthetic data set of soft pneumatic network (Pneu-net) actuators has been created. The parametric design data set for the training of the generative model is created using data augmentation. Next, the Gaussian mixture model has been applied to generate novel parametric designs of Pneu-net actuators. The distance-based metric defines the novelty and diversity of the generated designs. In addition, it is noteworthy that the model has the potential to generate a multimodal Pneu-net actuator that could perform in-plane bending and out-of-plane twisting. Later, the novel design is passed through finite element analysis to evaluate the quality of the generated design. Moreover, the trajectory of each category of Pneu-net actuators evaluates the performance of the generated Pneu-net actuators and emphasizes the necessity of multimodal actuation. The proposed model could accelerate the design of new soft robots by selecting a soft actuator from the developed novel pool of soft actuators.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.RO",
+    "categories": [
+     "cs.RO"
+    ]
+   },
+   {
+    "arxiv_id": "2205.03005v1",
+    "title": "Design Target Achievement Index: A Differentiable Metric to Enhance Deep Generative Models in Multi-Objective Inverse Design",
+    "published": "2022-05-06T04:14:34Z",
+    "updated": "2022-05-06T04:14:34Z",
+    "authors": [
+     "Lyle Regenwetter",
+     "Faez Ahmed"
+    ],
+    "abstract": "Deep Generative Machine Learning Models have been growing in popularity across the design community thanks to their ability to learn and mimic complex data distributions. While early works are promising, further advancement will depend on addressing several critical considerations such as design quality, feasibility, novelty, and targeted inverse design. We propose the Design Target Achievement Index (DTAI), a differentiable, tunable metric that scores a design's ability to achieve designer-specified minimum performance targets. We demonstrate that DTAI can drastically improve the performance of generated designs when directly used as a training loss in Deep Generative Models. We apply the DTAI loss to a Performance-Augmented Diverse GAN (PaDGAN) and demonstrate superior generative performance compared to a set of baseline Deep Generative Models including a Multi-Objective PaDGAN and specialized tabular generation algorithms like the Conditional Tabular GAN (CTGAN). We further enhance PaDGAN with an auxiliary feasibility classifier to encourage feasible designs. To evaluate methods, we propose a comprehensive set of evaluation metrics for generative methods that focus on feasibility, diversity, and satisfaction of design performance targets. Methods are tested on a challenging benchmarking problem: the FRAMED bicycle frame design dataset featuring mixed-datatype parametric data, heavily skewed and multimodal distributions, and ten competing performance objectives.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG"
+    ]
+   }
+  ]
+ },
+ "N6_voxel_iou_generative_3d": {
+  "query": "abs:\"IoU\" AND abs:\"3D generation\" AND abs:\"evaluation\"",
+  "rows": [
+   {
+    "arxiv_id": "2610.39038v1",
+    "title": "LightGenBench: A Benchmark for 3D Emission Generation",
+    "published": "2026-10-28T23:11:57Z",
+    "updated": "2026-10-28T23:11:57Z",
+    "authors": [
+     "Dongchen Yang",
+     "Xingguang Yan",
+     "Manolis Savva"
+    ],
+    "abstract": "Recent generation methods produce 3D assets with detailed geometry and rich textures. However, these assets are non-emissive: they reflect light but emit none. We study a new task, emission generation: predicting spatially varying RGB emission over a 3D asset's surface from its geometry, non-emissive materials, and a rendered view. To support this task, we introduce LightGenBench. Our benchmark makes three contributions. First, we curate a dataset of 37k artist-authored emissive assets in UV, voxel, and multi-view form. Second, we establish baselines across four method families: UV-domain, sparse-voxel, multi-view, and segmentation-based generation. Third, we design an evaluation protocol that measures where an asset emits and how, complemented by user-study comparisons on renderings with varying emission strength. Across the four families, the sparse-voxel baseline TRELLIS.2-Emission performs best because generating emission natively in 3D avoids the failure modes of the other representations, such as the fracturing artifacts of UV space and the occluded emitters that multi-view generation cannot see. However, TRELLIS.2-Emission only reaches an IoU of 0.271, leaving the task far from solved. We hope LightGenBench establishes emission generation as a benchmarkable problem for 3D generation.",
+    "comment": "Project page: https://3dlg-hcvc.github.io/lightgenbench/",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2410.01816v1",
+    "title": "Automatic Scene Generation: State-of-the-Art Techniques, Models, Datasets, Challenges, and Future Prospects",
+    "published": "2024-09-14T19:09:10Z",
+    "updated": "2024-09-14T19:09:10Z",
+    "authors": [
+     "Awal Ahmed Fime",
+     "Saifuddin Mahmud",
+     "Arpita Das",
+     "Md. Sunzidul Islam",
+     "Hong-Hoon Kim"
+    ],
+    "abstract": "Automatic scene generation is an essential area of research with applications in robotics, recreation, visual representation, training and simulation, education, and more. This survey provides a comprehensive review of the current state-of-the-arts in automatic scene generation, focusing on techniques that leverage machine learning, deep learning, embedded systems, and natural language processing (NLP). We categorize the models into four main types: Variational Autoencoders (VAEs), Generative Adversarial Networks (GANs), Transformers, and Diffusion Models. Each category is explored in detail, discussing various sub-models and their contributions to the field. We also review the most commonly used datasets, such as COCO-Stuff, Visual Genome, and MS-COCO, which are critical for training and evaluating these models. Methodologies for scene generation are examined, including image-to-3D conversion, text-to-3D generation, UI/layout design, graph-based methods, and interactive scene generation. Evaluation metrics such as Frechet Inception Distance (FID), Kullback-Leibler (KL) Divergence, Inception Score (IS), Intersection over Union (IoU), and Mean Average Precision (mAP) are discussed in the context of their use in assessing model performance. The survey identifies key challenges and limitations in the field, such as maintaining realism, handling complex scenes with multiple objects, and ensuring consistency in object relationships and spatial arrangements. By summarizing recent advances and pinpointing areas for improvement, this survey aims to provide a valuable resource for researchers and practitioners working on automatic scene generation.",
+    "comment": "59 pages, 16 figures, 3 tables, 36 equations, 348 references",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.AI"
+    ]
+   },
+   {
+    "arxiv_id": "2511.19198v1",
+    "title": "Three-Dimensional Anatomical Data Generation Based on Artificial Neural Networks",
+    "published": "2025-11-24T15:07:45Z",
+    "updated": "2025-11-24T15:07:45Z",
+    "authors": [
+     "Ann-Sophia Müller",
+     "Moonkwang Jeong",
+     "Meng Zhang",
+     "Jiyuan Tian",
+     "Arkadiusz Miernik",
+     "Stefanie Speidel",
+     "Tian Qiu"
+    ],
+    "abstract": "Surgical planning and training based on machine learning requires a large amount of 3D anatomical models reconstructed from medical imaging, which is currently one of the major bottlenecks. Obtaining these data from real patients and during surgery is very demanding, if even possible, due to legal, ethical, and technical challenges. It is especially difficult for soft tissue organs with poor imaging contrast, such as the prostate. To overcome these challenges, we present a novel workflow for automated 3D anatomical data generation using data obtained from physical organ models. We additionally use a 3D Generative Adversarial Network (GAN) to obtain a manifold of 3D models useful for other downstream machine learning tasks that rely on 3D data. We demonstrate our workflow using an artificial prostate model made of biomimetic hydrogels with imaging contrast in multiple zones. This is used to physically simulate endoscopic surgery. For evaluation and 3D data generation, we place it into a customized ultrasound scanner that records the prostate before and after the procedure. A neural network is trained to segment the recorded ultrasound images, which outperforms conventional, non-learning-based computer vision techniques in terms of intersection over union (IoU). Based on the segmentations, a 3D mesh model is reconstructed, and performance feedback is provided.",
+    "comment": "6 pages, 4 figures, 1 table, IEEE International Conference on Intelligent Robots and Systems (IROS)",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.RO"
+    ]
+   },
+   {
+    "arxiv_id": "2611.16701v1",
+    "title": "Sprint3D: Accelerating End-to-End 3D Asset Generation through Pipeline Optimization",
+    "published": "2026-11-12T12:18:49Z",
+    "updated": "2026-11-12T12:18:49Z",
+    "authors": [
+     "Sho Kuno",
+     "Ruihan Yu",
+     "Yonghao Yu",
+     "Guixu Lin",
+     "Lian Fu",
+     "Muyao Niu",
+     "Yu-Ju Tsai",
+     "Zheng-Hui Huang",
+     "Yi-Chuan Huang",
+     "Siqi Yang",
+     "Fengbo Lan",
+     "Erwin Wu",
+     "Kaipeng Zhang",
+     "Zhixiang Wang"
+    ],
+    "abstract": "Image-to-3D generative models now produce asset-quality textured meshes, but at minutes per asset they remain slow to iterate with and costly to deploy. Prior work has mostly accelerated the sampling of the networks, and where it also optimizes the mesh processing, it trains its own generators. We instead start from a publicly released pipeline and ask how much of its end-to-end time can be saved. Profiling the public Pixal3D pipeline shows that its latency is dominated by what happens after the networks: the four rectified flows take 14% of the wall-clock time and mesh post-processing takes 85%, most of it in CPU-based UV unwrapping. We therefore first rebuild the mesh post-processing on the GPU and take it off the critical path, then cut the per-evaluation overhead of the flows and distill them from 76 to 8 network evaluations. The resulting pipeline, Sprint3D, reduces the median time per asset from 133 s to 4.05 s on one H200 GPU at the same export settings (33$\\times$). At the same time, on 2,653 held-out Toys4K objects it improves every input-view normal metric of the Pixal3D protocol, with a slightly lower mean silhouette IoU, lower point-cloud alignment scores and less fine texture detail. The rebuilt post-processing alone also speeds up TRELLIS.2, which uses the same export code, by 6.7$\\times$ without a detectable change in the evaluated metrics.",
+    "comment": "Project page: https://alaya-lab.github.io/sprint3d/ Code: https://github.com/AlayaLab/sprint3d",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV",
+     "cs.GR"
+    ]
+   },
+   {
+    "arxiv_id": "2608.23930v1",
+    "title": "SceneReGen: Generative Reconstruction of 3D Scenes from a Single Image",
+    "published": "2026-08-25T00:29:37Z",
+    "updated": "2026-08-25T00:29:37Z",
+    "authors": [
+     "Zefan Tian",
+     "Yuteng Ye",
+     "Yiheng Zhang",
+     "Yuhang Yang",
+     "Xueqiang Lv",
+     "Shizhou Zhang",
+     "Le Liu",
+     "Di Xu"
+    ],
+    "abstract": "Single-image 3D scene reconstruction must complete partially observed objects and place them coherently in a shared observation-aligned scene frame. Object-level generative priors offer strong completion ability, but their centered, scale-normalized outputs are typically expressed in an object frame, creating a fundamental representation gap between object generation and scene reconstruction. We introduce SceneReGen, a generative reconstruction framework that reinterprets scene reconstruction as the generation and assembly of complete object assets in a shared observation-aligned scene frame. SceneReGen addresses the generation-reconstruction gap through selective pose factorization: each object's observed orientation is encoded directly in the generated mesh, while translation and scale are estimated from instance-level and global scene evidence. Given a scene image and instance masks, a geometry encoder extracts dense cues; learnable shape queries condition a pretrained DiT-based 3D generator to produce complete meshes in their observed orientations, while position queries fuse object and scene features to assemble them in the shared frame. On the 3D-FUTURE evaluation subset, SceneReGen achieves the best scene-level CD, scene-level F-Score, and 3D bounding-box IoU among the evaluated methods, ties the best object-level CD, and ranks second in object-level F-Score. Qualitative outputs in autonomous-driving and embodied-AI scenes further illustrate the potential of asset-centric reconstruction beyond indoor furniture.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CV",
+    "categories": [
+     "cs.CV"
+    ]
+   }
+  ]
+ },
+ "N7_d3q27_validation": {
+  "query": "abs:\"D3Q27\" AND abs:\"validation\"",
+  "rows": [
+   {
+    "arxiv_id": "2107.14774v2",
+    "title": "Three-Dimensional Central Moment Lattice Boltzmann Method on a Cuboid Lattice for Anisotropic and Inhomogeneous Flows",
+    "published": "2021-07-27T20:46:10Z",
+    "updated": "2021-08-29T19:20:34Z",
+    "authors": [
+     "Eman Yahia",
+     "William Schupbach",
+     "Kannan Premnath"
+    ],
+    "abstract": "We present a new 3D lattice Boltzmann (LB) algorithm based on central moments for the D3Q27 lattice using a cuboid grid, which is parameterized by two grid aspect ratios that are related to the ratios of the particle speeds with respect to that along a reference coordinate direction. The use of the cuboid lattice grid enables the method to compute flows having different characteristic length scales in different directions more efficiently. It is constructed to simulate the Navier-Stokes equations consistently via introducing counteracting corrections to the second order moment equilibria obtained via a Chapman-Enskog analysis that eliminate the errors associated with the grid anisotropy and the non-Galilean invariant terms. The implementation is shown to be compact and modular, with an interpretation based on special matrices, admitting ready extension of the standard algorithm for the cubic lattice to the cuboid lattice via appropriate scaling of moments based on grid aspect ratios before and after collision step and equilibria corrections. The resulting formulation is general in that the same grid corrections developed for the D3Q27 lattice for recovering the correct viscous stress tensor is applicable for other lattice subsets, and a variety of collision models, including those based on the relaxation of raw moments, central moments and cumulants, as well as their special case involving the distribution functions. The cuboid central moment LBM is validated against a variety of benchmark flows, and when used in lieu of the corresponding raw moment formulation for simulating shear flows, we show that it results in significant improvements in numerical stability. Finally, we demonstrate that our cuboid LB approach is efficient in simulating anisotropic shear flow problems with significant savings in computational cost and memory storage when compared to that based on the cubic lattice.",
+    "comment": "60 pages, 14 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.CE",
+    "categories": [
+     "cs.CE",
+     "nlin.CG",
+     "physics.comp-ph",
+     "physics.flu-dyn"
+    ]
+   },
+   {
+    "arxiv_id": "2605.14505v1",
+    "title": "Systematic Evaluation of Stencil Configuration, Forcing Scheme, and Resolution Effects in the Stratified Taylor--Green Vortex: A Lattice Boltzmann Study",
+    "published": "2026-05-14T07:48:42Z",
+    "updated": "2026-05-14T07:48:42Z",
+    "authors": [
+     "Hongxuan Zhang"
+    ],
+    "abstract": "The rigorous simulation of stratified turbulence remains challenging due to pronounced flow anisotropy, suppressed vertical transport, and high sensitivity to numerical dissipation. This study systematically evaluates the predictive capability of the lattice Boltzmann method (LBM) for a three-dimensional stratified Taylor--Green vortex. Within a double-distribution-function framework under the Boussinesq approximation, we examine the influence of stencil configurations, forcing formulations, and spatial resolutions up to $256^3$, with validation against spectral DNS benchmarks. The results demonstrate that the D3Q27$\\times$19 configuration achieves an optimal balance between numerical accuracy and computational efficiency, accurately reproducing the temporal evolution of kinetic and potential energies as well as the characteristic double-peak dissipation structure. Grid-sensitivity analysis further reveals that potential energy and fine-scale turbulent structures are significantly more resolution-dependent than kinetic energy, requiring a minimum resolution of $256^3$ for quantitative convergence. Moreover, under strongly stratified conditions, the velocity-shift forcing schemes outperform discrete source-term approaches, reducing the overall error by approximately 45.54\\%. Overall, this work provides practical guidelines for high-fidelity LBM simulations of stratified turbulence and highlights that the coordinated selection of stencil isotropy, spatial resolution, and force discretization is essential for accurately capturing energy cascade and mixing dynamics.",
+    "comment": "25 pages, 20 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn"
+    ]
+   },
+   {
+    "arxiv_id": "2302.04951v1",
+    "title": "Experimental and LBM analysis of medium-Reynolds number fluid flow around NACA0012 airfoil",
+    "published": "2023-02-09T21:40:44Z",
+    "updated": "2023-02-09T21:40:44Z",
+    "authors": [
+     "Andro Rak",
+     "Luka Grbčić",
+     "Ante Sikirica",
+     "Lado Kranjčević"
+    ],
+    "abstract": "Cornerstone of this research is the examination of fluid flow around NACA0012 airfoil, with the aim of the numerical validation between the experimental results in the wind tunnel and the Lattice Boltzmann Method (LBM) analysis, for the medium Reynolds number (Re = 191000). The LBM-Large Eddy Simulation (LES) method described in this paper opens up opportunities for faster computational fluid dynamics (CFD) analysis, because of the LBM scalability on high performance computing architectures, more specifically general purpose graphics processing units (GPGPUs), pertaining at the same time the high resolution LES approach. Process starts with data collection in open-circuit wind tunnel experiment. Furthermore, the pressure coefficient, as a comparative variable, has been used with varying angle of attack (2, 4, 6 and 8 degrees) for both experiment and LBM analysis. To numerically reproduce the experimental results, the LBM coupled with the LES turbulence model, the generalized wall function (GWF) and the cumulant collision operator with D3Q27 velocity set has been employed. Also, a mesh independence study has been provided to ensure result congruence. The proposed LBM methodology is capable of highly accurate predictions when compared to experimental data. Besides, the special significance of this work is the possibility of experimental and CFD comparison for the same domain dimensions. Considering the quality of results, Root-Mean-Square Error (RMSE) shows good correlations both for airfoil's upper and lower surface. More precisely, maximal RMSE for the upper surface is 0.105, while 0.089 for the lower surface, regarding all angles of attack.",
+    "comment": "41 pages",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn"
+    ]
+   },
+   {
+    "arxiv_id": "2610.36971v1",
+    "title": "Local Metrics for Exact Streaming on Curvilinear Lattices: A Curvilinear D3Q27 Cumulant Lattice-Boltzmann Method",
+    "published": "2026-10-27T10:26:45Z",
+    "updated": "2026-10-27T10:26:45Z",
+    "authors": [
+     "Maher Sawaf",
+     "Jonas Latt",
+     "Nikolaus A. Adams",
+     "Mostafa S. Shadloo"
+    ],
+    "abstract": "A three-dimensional curvilinear lattice-Boltzmann method is introduced for simulations on smoothly deformed grids while retaining exact one-to-one streaming on a uniform computational lattice. The coordinate transformation is represented locally through a metric-Gaussian equilibrium and a Christoffel-connection source in moment space. A dynamically reconstructed homogeneous-state perturbation streaming procedure preserves homogeneous physical states on warped meshes without interpolation in the advection step. The method is implemented on a D3Q27 lattice with a cumulant collision operator, while the geometric construction remains compatible with other local collision models. The formulation is assessed using two sets of tests. First, static non-orthogonal warped-cube cases validate the bulk curvilinear solver through a convected helical shear wave, the Taylor--Green vortex, and Arnold--Beltrami--Childress flow. These tests verify viscous decay, clean freestream preservation, vortex-breakdown dynamics, and the nonlinear inertial--pressure balance induced by geometric acceleration. Second, wall-bounded and moving-boundary demonstrations assess the boundary-compatible extension through warped plane Poiseuille flow, arbitrary Lagrangian--Eulerian (ALE) peristaltic pumping, and a two-way fluid--structure interaction (FSI) case with added-mass frequency shift. The results show that the proposed curvilinear LBM avoids interpolation-based transport, reduces geometry-locked numerical modes, preserves global mass and momentum to round-off accuracy in the tested warped periodic cases, and extends to wall-bounded ALE/FSI configurations with conservative treatment of mass and physically consistent momentum exchange.",
+    "comment": "65 pages, 18 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn",
+     "physics.comp-ph"
+    ]
+   },
+   {
+    "arxiv_id": "2203.01316v3",
+    "title": "A comparative study of 3D Cumulant and Central Moments lattice Boltzmann schemes with interpolated boundary conditions for the simulation of thermal flows in high Prandtl number regime",
+    "published": "2022-03-02T18:59:42Z",
+    "updated": "2022-07-14T07:52:56Z",
+    "authors": [
+     "G. Gruszczyński",
+     "Ł. Łaniewski-Wołłk"
+    ],
+    "abstract": "Thermal flows characterized by high Prandtl number are numerically challenging as the transfer of momentum and heat occurs at different time scales. To account for very low thermal conductivity and obey the Courant-Friedrichs-Lewy condition, the numerical diffusion of the scheme has to be reduced. As a consequence, the numerical artefacts are dominated by dispersion errors commonly known as wiggles. In this study, we explore possible remedies in the framework of the lattice Boltzmann method by applying novel collision kernels, lattices with a large number of discrete velocities, namely D3Q27, and second-order boundary conditions. For the first time, the cumulant-based collision operator is utilised to simulate both the hydrodynamic and the thermal field. Alternatively, the advected field is computed using the central moments' collision operator. Different relaxation strategies have been examined to account for additional degrees of freedom introduced by a higher-order lattice. To validate the proposed kernels for a pure advection-diffusion problem, the numerical simulations are compared against an analytical solution of a Gaussian hill. The structure of the numerical dispersion is shown by simulating advection and diffusion of a square indicator function. Finally, a study of steady forced heat convection from a confined cylinder is performed and compared against a FEM solution. Numerical results confirm that the relaxation scheme of the advected field must be adjusted to profit from lattice with a larger number of discrete velocities. In all of the performed benchmarks, the beneficial effect of the two relaxation time approach has been shown to be superior or at least as good as counter-candidating kernels.",
+    "comment": "",
+    "journal_ref": "International Journal of Heat and Mass Transfer Volume 197, 15 November 2022, 123259",
+    "doi": "10.1016/j.ijheatmasstransfer.2022.123259",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn"
+    ]
+   },
+   {
+    "arxiv_id": "1904.12948v4",
+    "title": "Comprehensive comparison of collision models in the lattice Boltzmann framework: Theoretical investigations",
+    "published": "2019-04-29T21:12:38Z",
+    "updated": "2019-05-30T12:22:37Z",
+    "authors": [
+     "C. Coreixas",
+     "B. Chopard",
+     "J. Latt"
+    ],
+    "abstract": "Over the last decades, several types of collision models have been proposed to extend the validity domain of the lattice Boltzmann method (LBM), each of them being introduced in its own formalism. The present article proposes a formalism that describes all these methods within a common mathematical framework, and in this way allows us to draw direct links between them. Here, the focus is put on single and multirelaxation time collision models in either their raw moment, central moment, cumulant or regularized form. In parallel with that, several bases (non orthogonal, orthogonal, Hermite) are considered for the polynomial expansion of populations. General relationships between moments are first derived to understand how moment spaces are related to each other. In addition, a review of collision models further sheds light on collision models that can be rewritten in a linear matrix form. More quantitative mathematical studies are then carried out by comparing explicit expressions for the post collision populations. Thanks to this, it is possible to deduce the impact of both the polynomial basis (raw, Hermite, central, central Hermite, cumulant) and the inclusion of regularization steps on isothermal LBMs. Extensive results are provided for the D1Q3, D2Q9, and D3Q27 lattices, the latter being further extended to the D3Q19 velocity discretization. Links with the most common two and multirelaxation time collision models are also provided for the sake of completeness. The present work ends by emphasizing the importance of an accurate representation of the equilibrium state, independently of the choice of moment space. As an addition to the theoretical purpose of the present article, general instructions are provided to help the reader with the implementation of the most complicated collision models.",
+    "comment": "Last submitted version to PRE",
+    "journal_ref": "Phys. Rev. E 100, 033305 (2019)",
+    "doi": "10.1103/PhysRevE.100.033305",
+    "primary": "physics.comp-ph",
+    "categories": [
+     "physics.comp-ph"
+    ]
+   },
+   {
+    "arxiv_id": "2504.04465v3",
+    "title": "GPU-based compressible lattice Boltzmann simulations on non-uniform grids using standard C++ parallelism: From best practices to aerodynamics, aeroacoustics and supersonic flow simulations",
+    "published": "2025-04-06T12:34:03Z",
+    "updated": "2025-08-06T13:09:24Z",
+    "authors": [
+     "Christophe Coreixas",
+     "Jonas Latt"
+    ],
+    "abstract": "Despite decades of research, creating accurate, robust, and efficient lattice Boltzmann methods (LBM) on non-uniform grids with seamless GPU acceleration remains challenging. This work introduces a novel strategy to address this challenge by integrating simple yet effective components: (1) parallel algorithms in modern C++, (2) conservative cell-centered grid refinement, (3) local boundary conditions, and (4) robust collision models. Our framework supports multiple lattices (D2Q9, D2Q13, D2Q21, D2Q37, D3Q27, etc) tailored to various flow conditions. It includes collision models with polynomial and numerical equilibria, a second distribution for polyatomic behavior, a Jameson-like shock sensor, and generalizes Rohde's refinement strategy. The framework's accuracy and robustness is validated across diverse benchmarks, including lid-driven cavity flows, Aeolian noise, 30P30N airfoil aerodynamics, inviscid Riemann problems, and viscous flows past a NACA airfoil in transonic and supersonic regimes. Modern C++ further enables our framework to reach GPU-native performance, while ensuring high portability, modularity, and ease of implementation. Notably, weakly compressible LBMs achieve state-of-the-art GPU efficiency on non-uniform grids, while fully compressible LBMs benefit from acceleration equivalent to thousands of CPU cores in the most compute-intensive cases. Our advanced performance models incorporate neighbor-list and asynchronous time-stepping effects, providing new insights into the performance decomposition of LB simulations on non-uniform grids. Overall, this study sets a new standard for portable, tree-based LBMs, demonstrating that a combination of well-chosen components can achieve high performance, accuracy, and robustness across various flow conditions. As a final proof-of-concept, adaptive mesh refinement is proposed for subsonic and supersonic applications.",
+    "comment": "under review",
+    "journal_ref": "Computer Physics Communications (Volume 317, December 2025, 109833)",
+    "doi": "10.1016/j.cpc.2025.109833",
+    "primary": "physics.comp-ph",
+    "categories": [
+     "physics.comp-ph",
+     "math-ph"
+    ]
+   },
+   {
+    "arxiv_id": "2602.14667v3",
+    "title": "Recursive regularisation in lattice Boltzmann magnetohydrodynamics",
+    "published": "2026-02-16T11:46:20Z",
+    "updated": "2026-11-15T19:49:18Z",
+    "authors": [
+     "Alessandro De Rosis"
+    ],
+    "abstract": "Recursive regularisation (RR) improves the stability of lattice Boltzmann schemes, but its structure and limitations in magnetohydrodynamics (MHD) remain insufficiently understood. This work connects RR to central-Hermite-moment (CHM) collisions on D2Q9 and D3Q27 through a closed-form reconstruction valid for arbitrary second-order relaxation rates. The central moments of the Maxwell stress coincide, up to sign, with the recursion coefficients, providing a systematic basis for MHD collision operators. Common two-dimensional raw- and central-moment schemes thus correspond to regularisation with a unit bulk relaxation rate. In three dimensions, a CHM implementation reproduces RR to round-off, while a monomial central-moment collision differs at fourth order and produces a four- to twelve-fold larger kinetic-energy error in the tested flow. Chapman--Enskog analysis shows that, with a magnetic field, the hydrodynamic recursion reconstructs the third-order non-equilibrium with a relative error of $78$--$96\\%$ ($4\\%$ without a field). A local correction largely removes it, yet changes the solutions by less than their discretisation error, consistent with its Burnett-order character. Three-dimensional vortex simulations show approximately second-order convergence at $\\mathrm{Re}=100$ and agree with pseudo-spectral solutions through the peak current at $\\mathrm{Re}=1000$ and, with a unit bulk rate, at $\\mathrm{Re}=3000$. There, single-rate RR develops a compressive instability whose onset depends on the grid, lattice Mach number and initial magnetic configuration. For the standard initial field, a unit bulk rate suppresses it at $\\mathrm{Ma}=0.034$ for $N\\ge128$. This improvement does not extend to BGK collisions or prevent failure at $\\mathrm{Re}=10,000$. These results show that robust three-dimensional MHD simulations require regularisation and bulk dissipation to be considered together.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn",
+     "physics.comp-ph"
+    ]
+   }
+  ]
+ },
+ "N8_lbm_aero_coefficients": {
+  "query": "abs:\"lattice Boltzmann\" AND abs:\"drag coefficient\" AND abs:\"airfoil\"",
+  "rows": [
+   {
+    "arxiv_id": "2110.00967v1",
+    "title": "About fluid forces computation for Volume Penalization coupled with Lattice Boltzmann method (VP-LBM)",
+    "published": "2021-10-03T09:53:37Z",
+    "updated": "2021-10-03T09:53:37Z",
+    "authors": [
+     "E. Liberge",
+     "C. Béghein"
+    ],
+    "abstract": "In this paper, two different approaches fluid forces computation approaches are compared in the frame of Volume Penalization - Lattice Boltzmann Method (VP-LBM). The first method, the momentum exchange method, uses the variation of the distribution functions near the fluid solid interface, while the second one, the stress integration method, allows direct integration of fluid forces onto this interface. Applied to the VP-LBM, which consists in penalizing the solid in the LBM, these two methods lead to significantly different results. The tests are performed to study on one hand the lift and drag coefficients of a Naca 0012 airfoil at different angles of attack, at Reynolds number 1000, and on the other hand, the particle sedimentation under gravity in a channel.",
+    "comment": "20 pages, 10 figures. arXiv admin note: substantial text overlap with arXiv:1905.05110",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "physics.flu-dyn",
+    "categories": [
+     "physics.flu-dyn",
+     "physics.comp-ph"
+    ]
+   }
+  ]
+ },
+ "N9_asme_vv20": {
+  "query": "abs:\"ASME\" AND abs:\"V&V\" AND abs:\"CFD\"",
+  "rows": []
+ },
+ "N10_uncertainty_aware_acquisition": {
+  "query": "abs:\"uncertainty-aware\" AND abs:\"acquisition\" AND abs:\"design\"",
+  "rows": [
+   {
+    "arxiv_id": "2602.19578v1",
+    "title": "Goal-Oriented Influence-Maximizing Data Acquisition for Learning and Optimization",
+    "published": "2026-02-23T07:57:11Z",
+    "updated": "2026-02-23T07:57:11Z",
+    "authors": [
+     "Weichi Yao",
+     "Bianca Dumitrascu",
+     "Bryan R. Goldsmith",
+     "Yixin Wang"
+    ],
+    "abstract": "Active data acquisition is central to many learning and optimization tasks in deep neural networks, yet remains challenging because most approaches rely on predictive uncertainty estimates that are difficult to obtain reliably. To this end, we propose Goal-Oriented Influence- Maximizing Data Acquisition (GOIMDA), an active acquisition algorithm that avoids explicit posterior inference while remaining uncertainty-aware through inverse curvature. GOIMDA selects inputs by maximizing their expected influence on a user-specified goal functional, such as test loss, predictive entropy, or the value of an optimizer-recommended design. Leveraging first-order influence functions, we derive a tractable acquisition rule that combines the goal gradient, training-loss curvature, and candidate sensitivity to model parameters. We show theoretically that, for generalized linear models, GOIMDA approximates predictive-entropy minimization up to a correction term accounting for goal alignment and prediction bias, thereby, yielding uncertainty-aware behavior without maintaining a Bayesian posterior. Empirically, across learning tasks (including image and text classification) and optimization tasks (including noisy global optimization benchmarks and neural-network hyperparameter tuning), GOIMDA consistently reaches target performance with substantially fewer labeled samples or function evaluations than uncertainty-based active learning and Gaussian-process Bayesian optimization baselines.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "stat.ML",
+    "categories": [
+     "stat.ML",
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2610.26605v1",
+    "title": "A Probabilistic, Rotation-Preserving Kernel Operator Surrogate for Continuum-Robot Design Spaces",
+    "published": "2026-10-19T15:45:57Z",
+    "updated": "2026-10-19T15:45:57Z",
+    "authors": [
+     "Branden Frieden",
+     "Alan Kuntz",
+     "Varun Shankar"
+    ],
+    "abstract": "We develop an uncertainty-aware, operator-learning-based surrogate for tendon-driven continuum robots (TDCRs) that generalizes across robot design and actuation while predicting the complete equilibrium configuration. Our central idea is a nonstationary Gaussian-process (GP) kernel whose metric is learned by a shallow neural network from mechanics-aware design coordinates. The network learns how similarity changes across design space, while the resulting kernel defines the design-to-pose operator, its posterior uncertainty, and a criterion for sequential simulator acquisition. We represent backbone position and rotational strain with spatial kernels and reconstruct orientation directly on SO(3), preserving valid material frames and tendon geometry. We use ASkotch with Nystrom preconditioning for scalable kernel operator solves and a separate Nystrom approximation for posterior covariance. Experiments show that kernel-coverage acquisition reduces mean trajectory error by approximately 15% relative to IID sampling, while posterior variance increases for increasingly unsupported designs. Compared with prior neural-operator TDCR models, the method is 30-50% more accurate using approximately 5x fewer training designs while additionally providing posterior uncertainty estimates.",
+    "comment": "Submitted to the 2027 IEEE International Conference on Robotics and Automation (ICRA)",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.RO",
+    "categories": [
+     "cs.RO",
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2111.02771v1",
+    "title": "The role of MRI physics in brain segmentation CNNs: achieving acquisition invariance and instructive uncertainties",
+    "published": "2021-11-04T11:52:49Z",
+    "updated": "2021-11-04T11:52:49Z",
+    "authors": [
+     "Pedro Borges",
+     "Richard Shaw",
+     "Thomas Varsavsky",
+     "Kerstin Klaser",
+     "David Thomas",
+     "Ivana Drobnjak",
+     "Sebastien Ourselin",
+     "M Jorge Cardoso"
+    ],
+    "abstract": "Being able to adequately process and combine data arising from different sites is crucial in neuroimaging, but is difficult, owing to site, sequence and acquisition-parameter dependent biases. It is important therefore to design algorithms that are not only robust to images of differing contrasts, but also be able to generalise well to unseen ones, with a quantifiable measure of uncertainty. In this paper we demonstrate the efficacy of a physics-informed, uncertainty-aware, segmentation network that employs augmentation-time MR simulations and homogeneous batch feature stratification to achieve acquisition invariance. We show that the proposed approach also accurately extrapolates to out-of-distribution sequence samples, providing well calibrated volumetric bounds on these. We demonstrate a significant improvement in terms of coefficients of variation, backed by uncertainty based volumetric validation.",
+    "comment": "10 pages, 3 figures, published in: Simulation and Synthesis in Medical Imaging 6th International Workshop, SASHIMI 2021, Held in Conjunction with MICCAI 2021, Strasbourg, France, September 27, 2021, Proceedings",
+    "journal_ref": "",
+    "doi": "10.1007/978-3-030-87592-3_7",
+    "primary": "eess.IV",
+    "categories": [
+     "eess.IV",
+     "cs.CV",
+     "cs.LG",
+     "physics.med-ph"
+    ]
+   },
+   {
+    "arxiv_id": "2502.00550v2",
+    "title": "Active Learning with Bayesian Multi-Fidelity Laplace Neural Operators for Oscillatory Parametric PDEs",
+    "published": "2025-02-01T20:38:50Z",
+    "updated": "2026-09-14T14:12:49Z",
+    "authors": [
+     "Bongseok Kim",
+     "Haoyang Zheng",
+     "Michael Penwarden",
+     "Guang Lin"
+    ],
+    "abstract": "Surrogate models of parametric dynamical systems are essential for many-query and real-time predictions in engineering applications such as design optimization and digital twins. However, generating high-fidelity (HF) training data over a broad range of parameters and operating conditions remains computationally expensive. To address this challenge, we propose a Bayesian multi-fidelity Laplace neural operator (MF-LNO) for uncertainty-aware active learning of oscillatory parametric PDEs. Specifically, the proposed Bayesian MF-LNO iteratively calibrates the discrepancy between low- and high-fidelity data, where predictive uncertainty guides the adaptive acquisition of informative HF trajectories. Such predictive uncertainty is quantified via replica-exchange stochastic gradient Langevin dynamics (reSGLD), whose broad posterior exploration enables uncertainty to serve as an error indicator for adaptive HF sample acquisition. Numerical experiments on the Lorenz system, Duffing oscillator, and beam dynamics demonstrate that uncertainty-guided HF sample acquisition consistently outperforms random sampling, while the proposed Bayesian MF-LNO achieves higher prediction accuracy than MF-DeepONet with predictive uncertainty quantification. These results demonstrate that Bayesian multi-fidelity LNOs, combined with uncertainty-guided active learning, provide a data-efficient framework for operator learning in engineering dynamical systems.",
+    "comment": "33 pages, 17 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG",
+     "math.NA",
+     "physics.comp-ph"
+    ]
+   },
+   {
+    "arxiv_id": "2605.26147v1",
+    "title": "Neural Bayesian Sequential Routing",
+    "published": "2026-05-22T22:45:56Z",
+    "updated": "2026-05-22T22:45:56Z",
+    "authors": [
+     "Yongchao Huang"
+    ],
+    "abstract": "Human decision-making is sequential and uncertainty-aware, yet standard neural networks often rely on static, dense forward computation with limited visibility into evidence acquisition, uncertainty evolution, or when computation should stop. We introduce \\textbf{Neural Bayesian Sequential Routing (NBSR)}, a framework that models neural inference as active evidence accumulation over a hierarchical Directed Acyclic Graph (DAG). Within a Dirichlet--Categorical conjugate framework, neural experts query a persistent global knowledge oracle to extract positive evidence vectors, which act as pseudo-counts and update a Dirichlet belief state by exact conjugate addition. Coupled with a Gumbel-Softmax Straight-Through estimator, this update enables hard, path-dependent routing while preserving surrogate gradients for end-to-end training. The resulting Dirichlet precision and entropy provide mechanisms for uncertainty quantification, entropy-based early exiting, OOD abstention, and cost-aware evidence acquisition. We prove that, under strictly positive evidence extraction, total Dirichlet precision increases monotonically along any valid trajectory and marginal predictive variance is bounded, formalizing sequential ``hypothesis sharpening''; under idealized capacity and optimization assumptions, the terminal Dirichlet expectation recovers the Bayes-optimal conditional distribution. Empirical evaluations across visual categorization, structured medical diagnosis, language modeling, partially observable control, and cost-aware Bayesian experimental design show that NBSR achieves competitive predictive performance while providing transparent routing traces, path-dependent evidence attribution, uncertainty-aware decision control, and resource-rational inference. Overall, NBSR offers a mathematically grounded framework for interpretable, modular, and resource-rational agentic AI.",
+    "comment": "71 pages",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2511.16815v2",
+    "title": "BITS for GAPS: Bayesian Information-Theoretic Sampling for hierarchical GAussian Process Surrogates",
+    "published": "2025-11-20T21:36:21Z",
+    "updated": "2026-03-23T15:05:20Z",
+    "authors": [
+     "Kyla D. Jones",
+     "Alexander W. Dowling"
+    ],
+    "abstract": "We introduce Bayesian Information-Theoretic Sampling for hierarchical GAussian Process Surrogates (BITS for GAPS), a framework enabling information-theoretic experimental design of Gaussian process-based surrogate models. Unlike standard methods, which use fixed or point-estimated hyperparameters in acquisition functions, our approach propagates hyperparameter uncertainty into the sampling criterion through Bayesian hierarchical modeling. In this framework, a latent function receives a Gaussian process prior, while hyperparameters are assigned additional priors to capture the modeler's knowledge of the governing physical phenomena. Consequently, the acquisition function incorporates uncertainties from both the latent function and its hyperparameters, ensuring that sampling is guided by both data scarcity and model uncertainty. We further establish theoretical results in this context: a closed-form approximation and a lower bound of the posterior differential entropy. We demonstrate the framework's utility for hybrid modeling with a vapor-liquid equilibrium case study. Specifically, we build a surrogate model for latent activity coefficients in a binary mixture. We construct a hybrid model by embedding the surrogate into an extended form of Raoult's law. This hybrid model then informs distillation design. This case study shows how partial physical knowledge can be translated into a hierarchical Gaussian process surrogate. It also shows that using BITS for GAPS increases expected information gain and predictive accuracy by targeting high-uncertainty regions of the Wilson activity model. Overall, BITS for GAPS is a generalized uncertainty-aware framework for adaptive data acquisition in complex physical systems.",
+    "comment": "",
+    "journal_ref": "Computers & Chemical Engineering, 197, 109041 (2026)",
+    "doi": "10.1016/j.compchemeng.2026.109650",
+    "primary": "stat.ML",
+    "categories": [
+     "stat.ML",
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2405.07412v1",
+    "title": "Non-intrusive optimal experimental design for large-scale nonlinear Bayesian inverse problems using a Bayesian approximation error approach",
+    "published": "2024-05-13T01:19:51Z",
+    "updated": "2024-05-13T01:19:51Z",
+    "authors": [
+     "Karina Koval",
+     "Ruanui Nicholson"
+    ],
+    "abstract": "We consider optimal experimental design (OED) for nonlinear inverse problems within the Bayesian framework. Optimizing the data acquisition process for large-scale nonlinear Bayesian inverse problems is a computationally challenging task since the posterior is typically intractable and commonly-encountered optimality criteria depend on the observed data. Since these challenges are not present in OED for linear Bayesian inverse problems, we propose an approach based on first linearizing the associated forward problem and then optimizing the experimental design. Replacing an accurate but costly model with some linear surrogate, while justified for certain problems, can lead to incorrect posteriors and sub-optimal designs if model discrepancy is ignored. To avoid this, we use the Bayesian approximation error (BAE) approach to formulate an A-optimal design objective for sensor selection that is aware of the model error. In line with recent developments, we prove that this uncertainty-aware objective is independent of the exact choice of linearization. This key observation facilitates the formulation of an uncertainty-aware OED objective function using a completely trivial linear map, the zero map, as a surrogate to the forward dynamics. The base methodology is also extended to marginalized OED problems, accommodating uncertainties arising from both linear approximations and unknown auxiliary parameters. Our approach only requires parameter and data sample pairs, hence it is particularly well-suited for black box forward models. We demonstrate the effectiveness of our method for finding optimal designs in an idealized subsurface flow inverse problem and for tsunami detection.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "math.NA",
+    "categories": [
+     "math.NA"
+    ]
+   },
+   {
+    "arxiv_id": "2503.02983v2",
+    "title": "BLADE: Bayesian Langevin Active Discovery with Replica Exchange for Identification of Complex Systems",
+    "published": "2025-03-04T20:17:24Z",
+    "updated": "2026-04-12T13:06:48Z",
+    "authors": [
+     "Cindy Xiangrui Kong",
+     "Haoyang Zheng",
+     "Guang Lin"
+    ],
+    "abstract": "Traditional methods for system discovery frequently struggle with efficient data usage and uncertainty quantification. Identifying the governing equations of complex dynamical systems from data presents a significant challenge in scientific discovery, especially when high-quality measurements are scarce and expensive to obtain. To overcome these limitations, we propose Bayesian Langevin Active Discovery with Replica Exchange for Identification of Complex Systems (BLADE), a novel Bayesian framework that combines replica-exchange stochastic gradient Langevin Monte Carlo with active learning. By balancing gradient-driven exploration and exploitation in coefficient space, BLADE provides probabilistic parameter estimation and principled uncertainty quantification. Faced with data scarcity, the probabilistic foundation of BLADE further facilitates the integration of active learning through a hybrid acquisition strategy that combines predictive uncertainty with space-filling design, enabling efficient selection of informative samples. Across benchmark systems, BLADE reduces measurement requirements by roughly 60% for Lotka-Volterra and 40% for Burgers' equation relative to random sampling, demonstrating substantial data-efficiency gains. These results highlight BLADE as a general uncertainty-aware framework for discovering interpretable dynamical systems, particularly valuable when high-fidelity data acquisition is prohibitively expensive.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "10.1088/2632-2153/ae5b36",
+    "primary": "stat.ML",
+    "categories": [
+     "stat.ML",
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2606.23757v1",
+    "title": "Synergizing Physically Constrained MCMC and Chemical-Informed Gaussian Processes for Reaction Network Discovery",
+    "published": "2026-06-22T08:43:04Z",
+    "updated": "2026-06-22T08:43:04Z",
+    "authors": [
+     "Runzhe Liu",
+     "Zihao Wang",
+     "Wenbo Yang",
+     "Shengyang Tao"
+    ],
+    "abstract": "Extracting interpretable governing equations from sparse, noisy chemical time-series data remains difficult because discrete reaction topology and continuous kinetic parameters are tightly coupled. We present PC-MCMC-CIGP, a reproducible gray-box workflow that combines spike-and-slab topology sampling, hard conservation and thermodynamic screening, and a Chemical-Informed Gaussian Process (CIGP) residual model for parameter calibration and experimental design. The methodological contribution is not a new MCMC or GP family in isolation; rather, it is the integration of these components into a physically constrained workflow with explicit uncertainty-aware acquisition choices. On the H2 + Br2 benchmark, the constrained sampler distinguishes elementary radical pathways from deceptive phenomenological fits in our experiments. On styrene epoxidation, the CIGP optimization loop improves final yield by 12.5% over the reported GP-BO baseline. A new 10-seed acquisition study shows that EI, GWU, PC-EI, uncertainty sampling, discrepancy hunting, and random search have different trade-offs: PC-EI substantially reduces low-yield BO suggestions, while EI-style criteria give the strongest final-yield performance.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG",
+     "cs.AI"
+    ]
+   },
+   {
+    "arxiv_id": "2604.10963v1",
+    "title": "Delving Aleatoric Uncertainty in Medical Image Segmentation via Vision Foundation Models",
+    "published": "2026-04-13T03:59:54Z",
+    "updated": "2026-04-13T03:59:54Z",
+    "authors": [
+     "Ruiyang Li",
+     "Fang Liu",
+     "Licheng Jiao",
+     "Xinglin Xie",
+     "Jiayao Hao",
+     "Shuo Li",
+     "Xu Liu",
+     "Jingyi Yang",
+     "Lingling Li",
+     "Puhua Chen",
+     "Wenping Ma"
+    ],
+    "abstract": "Medical image segmentation supports clinical workflows by precisely delineating anatomical structures and lesions. However, medical image datasets medical image datasets suffer from acquisition noise and annotation ambiguity, causing pervasive data uncertainty that substantially undermines model robustness. Existing research focuses primarily on model architectural improvements and predictive reliability estimation, while systematic exploration of the intrinsic data uncertainty remains insufficient. To address this gap, this work proposes leveraging the universal representation capabilities of visual foundation models to estimate inherent data uncertainty. Specifically, we analyze the feature diversity of the model's decoded representations and quantify their singular value energy to define the semantic perception scale for each class, thereby measuring sample difficulty and aleatoric uncertainty. Based on this foundation, we design two uncertainty-driven application strategies: (1) the aleatoric uncertainty-aware data filtering mechanism to eliminate potentially noisy samples and enhance model learning quality; (2) the dynamic uncertainty-aware optimization strategy that adaptively adjusts class-specific loss weights during training based on the semantic perception scale, combined with a label denoising mechanism to improve training stability. Experimental results on five public datasets encompassing CT and MRI modalities and involving multi-organ and tumor segmentation tasks demonstrate that our method achieves significant and robust performance improvements across various mainstream network architectures, revealing the broad application potential of aleatoric uncertainty in medical image understanding and segmentation tasks.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.AI",
+    "categories": [
+     "cs.AI"
+    ]
+   },
+   {
+    "arxiv_id": "2404.12445v1",
+    "title": "Adaptive Catalyst Discovery Using Multicriteria Bayesian Optimization with Representation Learning",
+    "published": "2024-04-18T18:11:06Z",
+    "updated": "2024-04-18T18:11:06Z",
+    "authors": [
+     "Jie Chen",
+     "Pengfei Ou",
+     "Yuxin Chang",
+     "Hengrui Zhang",
+     "Xiao-Yan Li",
+     "Edward H. Sargent",
+     "Wei Chen"
+    ],
+    "abstract": "High-performance catalysts are crucial for sustainable energy conversion and human health. However, the discovery of catalysts faces challenges due to the absence of efficient approaches to navigating vast and high-dimensional structure and composition spaces. In this study, we propose a high-throughput computational catalyst screening approach integrating density functional theory (DFT) and Bayesian Optimization (BO). Within the BO framework, we propose an uncertainty-aware atomistic machine learning model, UPNet, which enables automated representation learning directly from high-dimensional catalyst structures and achieves principled uncertainty quantification. Utilizing a constrained expected improvement acquisition function, our BO framework simultaneously considers multiple evaluation criteria. Using the proposed methods, we explore catalyst discovery for the CO2 reduction reaction. The results demonstrate that our approach achieves high prediction accuracy, facilitates interpretable feature extraction, and enables multicriteria design optimization, leading to significant reduction of computing power and time (10x reduction of required DFT calculations) in high-performance catalyst discovery.",
+    "comment": "",
+    "journal_ref": "J. Mech. Des. 2025, 148(2): 021707",
+    "doi": "10.1115/1.4070206",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG",
+     "cs.CE",
+     "physics.chem-ph"
+    ]
+   },
+   {
+    "arxiv_id": "2409.07020v2",
+    "title": "DDEvENet: Evidence-based Ensemble Learning for Uncertainty-aware Brain Parcellation Using Diffusion MRI",
+    "published": "2024-09-11T05:26:23Z",
+    "updated": "2025-01-04T03:20:29Z",
+    "authors": [
+     "Chenjun Li",
+     "Dian Yang",
+     "Shun Yao",
+     "Shuyue Wang",
+     "Ye Wu",
+     "Le Zhang",
+     "Qiannuo Li",
+     "Kang Ik Kevin Cho",
+     "Johanna Seitz-Holland",
+     "Lipeng Ning",
+     "Jon Haitz Legarreta",
+     "Yogesh Rathi",
+     "Carl-Fredrik Westin",
+     "Lauren J. O'Donnell",
+     "Nir A. Sochen",
+     "Ofer Pasternak",
+     "Fan Zhang"
+    ],
+    "abstract": "In this study, we developed an Evidence-based Ensemble Neural Network, namely EVENet, for anatomical brain parcellation using diffusion MRI. The key innovation of EVENet is the design of an evidential deep learning framework to quantify predictive uncertainty at each voxel during a single inference. To do so, we design an evidence-based ensemble learning framework for uncertainty-aware parcellation to leverage the multiple dMRI parameters derived from diffusion MRI. Using EVENet, we obtained accurate parcellation and uncertainty estimates across different datasets from healthy and clinical populations and with different imaging acquisitions. The overall network includes five parallel subnetworks, where each is dedicated to learning the FreeSurfer parcellation for a certain diffusion MRI parameter. An evidence-based ensemble methodology is then proposed to fuse the individual outputs. We perform experimental evaluations on large-scale datasets from multiple imaging sources, including high-quality diffusion MRI data from healthy adults and clinically diffusion MRI data from participants with various brain diseases (schizophrenia, bipolar disorder, attention-deficit/hyperactivity disorder, Parkinson's disease, cerebral small vessel disease, and neurosurgical patients with brain tumors). Compared to several state-of-the-art methods, our experimental results demonstrate highly improved parcellation accuracy across the multiple testing datasets despite the differences in dMRI acquisition protocols and health conditions. Furthermore, thanks to the uncertainty estimation, our EVENet approach demonstrates a good ability to detect abnormal brain regions in patients with lesions, enhancing the interpretability and reliability of the segmentation results.",
+    "comment": "16 pages, 5 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "eess.IV",
+    "categories": [
+     "eess.IV",
+     "cs.CV"
+    ]
+   },
+   {
+    "arxiv_id": "2412.14048v1",
+    "title": "Evidential Deep Learning for Probabilistic Modelling of Extreme Storm Events",
+    "published": "2024-12-18T17:03:19Z",
+    "updated": "2024-12-18T17:03:19Z",
+    "authors": [
+     "Ayush Khot",
+     "Xihaier Luo",
+     "Ai Kagawa",
+     "Shinjae Yoo"
+    ],
+    "abstract": "Uncertainty quantification (UQ) methods play an important role in reducing errors in weather forecasting. Conventional approaches in UQ for weather forecasting rely on generating an ensemble of forecasts from physics-based simulations to estimate the uncertainty. However, it is computationally expensive to generate many forecasts to predict real-time extreme weather events. Evidential Deep Learning (EDL) is an uncertainty-aware deep learning approach designed to provide confidence about its predictions using only one forecast. It treats learning as an evidence acquisition process where more evidence is interpreted as increased predictive confidence. We apply EDL to storm forecasting using real-world weather datasets and compare its performance with traditional methods. Our findings indicate that EDL not only reduces computational overhead but also enhances predictive uncertainty. This method opens up novel opportunities in research areas such as climate risk assessment, where quantifying the uncertainty about future climate is crucial.",
+    "comment": "14 pages, 10 figures",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cs.LG",
+    "categories": [
+     "cs.LG"
+    ]
+   },
+   {
+    "arxiv_id": "2607.28874v1",
+    "title": "Active Learning for Data-Efficient Calibration of Stochastic Simulation Models",
+    "published": "2026-07-30T22:36:46Z",
+    "updated": "2026-07-30T22:36:46Z",
+    "authors": [
+     "Özge Sürer"
+    ],
+    "abstract": "Simulation-based calibration aims to infer unknown parameters of complex simulation models by aligning model outputs with real-world observations. When simulation runs are computationally expensive, statistical emulators trained on simulation data are used to efficiently approximate the model. An intelligent, adaptive selection of simulation inputs for building the emulator can substantially improve the efficiency of the calibration process. This task is particularly challenging for stochastic simulations with noisy outputs, since both selecting new input locations (exploration) and allocating repeated runs at existing inputs (replication) are essential for efficiently learning the input-output relationship. In this paper, we introduce an active learning framework that adaptively balances exploration and replication for data-efficient calibration. Our uncertainty-aware acquisition criterion targets learning the posterior density of the unknown simulation parameters, and we derive two corresponding forms of the acquisition function for exploration and replication. Building on these, we propose a strategy that, at each stage of the sequential design, chooses between exploration and replication to most effectively reduce the uncertainty in the estimate of the posterior density of the simulation parameters. Experiments on synthetic benchmarks and a real epidemiological model demonstrate that our approach significantly improves learning of the posterior distribution of the simulation parameters while reducing the number of required simulations, making it well-suited for expensive stochastic simulation settings.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "10.1080/00224065.2026.2710639",
+    "primary": "stat.ME",
+    "categories": [
+     "stat.ME"
+    ]
+   },
+   {
+    "arxiv_id": "2509.14408v1",
+    "title": "Deep Gaussian Process-based Cost-Aware Batch Bayesian Optimization for Complex Materials Design Campaigns",
+    "published": "2025-09-17T20:22:08Z",
+    "updated": "2025-09-17T20:22:08Z",
+    "authors": [
+     "Sk Md Ahnaf Akif Alvi",
+     "Brent Vela",
+     "Vahid Attari",
+     "Jan Janssen",
+     "Danny Perez",
+     "Douglas Allaire",
+     "Raymundo Arroyave"
+    ],
+    "abstract": "The accelerating pace and expanding scope of materials discovery demand optimization frameworks that efficiently navigate vast, nonlinear design spaces while judiciously allocating limited evaluation resources. We present a cost-aware, batch Bayesian optimization scheme powered by deep Gaussian process (DGP) surrogates and a heterotopic querying strategy. Our DGP surrogate, formed by stacking GP layers, models complex hierarchical relationships among high-dimensional compositional features and captures correlations across multiple target properties, propagating uncertainty through successive layers. We integrate evaluation cost into an upper-confidence-bound acquisition extension, which, together with heterotopic querying, proposes small batches of candidates in parallel, balancing exploration of under-characterized regions with exploitation of high-mean, low-variance predictions across correlated properties. Applied to refractory high-entropy alloys for high-temperature applications, our framework converges to optimal formulations in fewer iterations with cost-aware queries than conventional GP-based BO, highlighting the value of deep, uncertainty-aware, cost-sensitive strategies in materials campaigns.",
+    "comment": "",
+    "journal_ref": "",
+    "doi": "",
+    "primary": "cond-mat.mtrl-sci",
+    "categories": [
+     "cond-mat.mtrl-sci",
+     "cs.LG"
+    ]
+   }
+  ]
+ }
+}

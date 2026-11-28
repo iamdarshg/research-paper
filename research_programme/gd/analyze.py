@@ -66,6 +66,14 @@ F3_FLOOR_C = 0.10                   # §6 F3 degenerate guard
 N_BOOT = 2000
 BOOT_SEED = 20261128
 FWER_ALPHA = 0.05
+MIN_K_LEVELS = 4        # plan §10: below this every verdict is NOT ADJUDICABLE
+MIN_CLUSTERS = 6        # plan §10: below this correlations are not computed
+# C is a probability-scale quantity averaged over n=128 samples per population.
+# Near p~0 the binomial standard error of static_frac is sqrt(p(1-p)/128) ~ 0.006,
+# so two populations whose C differs by less than ~0.01 are indistinguishable at
+# the population level. If C's own spread across clusters is below that, no
+# association can be estimated and the outcome is NOT INTERPRETABLE.
+OUTCOME_MIN_SD = 0.01
 
 SAMPLERS = (FLOOR_SAMPLER, ORACLE_SAMPLER, REPLICATION_SAMPLER, PRIMARY_SAMPLER)
 TRUNC_SAMPLERS = tuple("trunc%d" % r for r in TRUNC_RS)
@@ -104,6 +112,7 @@ class Dataset:
     pops: dict = field(default_factory=dict)        # (k,seed,sampler) -> rec
     vaes: dict = field(default_factory=dict)        # (k,seed) -> rec
     truncs: list = field(default_factory=list)      # trunc_summary records
+    grammar: list = field(default_factory=list)     # Stage B grammar-arm records
     n_lines: int = 0
     n_bad: int = 0
     skipped: list = field(default_factory=list)
@@ -193,6 +202,24 @@ def load(path):
                     ds.n_bad += 1
                     ds.skipped.append((i, str(e)))
                 continue
+            # ---- Stage B grammar arm (from data/stage_b.jsonl). Schema differs:
+            # k is the literal string "grammar" and the metrics are nested.
+            if str(rec.get("sampler")) == "grammar" or str(rec.get("k")) == "grammar":
+                try:
+                    if "metrics" not in rec:
+                        raise AnalysisError(f"record {where}: grammar record has no 'metrics' key")
+                    met = rec["metrics"]
+                    _need(met, POP_REQUIRED[4:], "grammar-population", where)
+                    out = dict(met)
+                    out.update({"tag": rec.get("tag"), "sampler": "grammar",
+                                "seed": int(rec.get("seed", 0)),
+                                "dim": rec.get("dim")})
+                    out.update({c: _finite(met[c], c, where) for c in POP_REQUIRED[4:]})
+                    ds.grammar.append(out)
+                except AnalysisError as e:
+                    ds.n_bad += 1
+                    ds.skipped.append((i, str(e)))
+                continue
             if kind is not None and kind != "vae_summary":
                 ds.n_bad += 1
                 ds.skipped.append((i, f"unknown kind={kind!r}"))
@@ -238,6 +265,10 @@ def outcomes(rec):
         "S_iou": rec["mean_pair_iou"],
         "S_mem": rec["memorised_frac"],
         "n": rec["n"],
+        "occ_mean": rec["occ_mean"],
+        "occ_cv": rec["occ_cv"],
+        "nn_val_iou_mean": rec["nn_val_iou_mean"],
+        "frac_nn_val_gt_095": rec["frac_nn_val_gt_095"],
     }
     hist = rec.get("arms_hist") or {}
     if sum(hist.values()) > 0:
@@ -297,8 +328,26 @@ def diagnostics(vae_rec, gfloor=G_FLOOR, d_m=D_M_CENTRAL):
         "recon_occ_mean": vae_rec.get("recon_occ_mean"),
         "gain_lt_1_count": int(np.sum(gain < gfloor)),
         "gain_max": float(gain.max()) if len(gain) else float("nan"),
+        "gain_min": float(gain.min()) if len(gain) else float("nan"),
+        "gain_median": float(np.median(gain)) if len(gain) else float("nan"),
         "lambda_l1": float(lam[0] / lam.sum()) if lam.sum() > 0 else float("nan"),
+        # MATH_NOTES 5.3(e): if log gain is collinear with log sigma within a
+        # checkpoint, the decoder-Jacobian term adds nothing and the diagnostic
+        # degenerates into plain spectrum truncation. Required output, not optional.
+        "corr_log_gain_log_sigma": _safe_corr(np.log(np.clip(gain, 1e-12, None)),
+                                               np.log(np.clip(sig, 1e-12, None))),
+        "j_rms_median": float(np.median(j)) if len(j) else float("nan"),
+        "j_rms_cv": (float(np.std(j) / np.mean(j))
+                      if len(j) and np.mean(j) > 0 else float("nan")),
+        "RIG_saturated": bool(_rig(lam, gain, gfloor) in (0.0, 1.0)),
     }
+
+
+def _safe_corr(a, b):
+    a = np.asarray(a, float); b = np.asarray(b, float)
+    if len(a) < 3 or np.std(a) == 0 or np.std(b) == 0:
+        return float("nan")
+    return float(np.corrcoef(a, b)[0, 1])
 
 
 # ---------------------------------------------------------------------------
@@ -554,9 +603,66 @@ def adjudicate(ds, gfloor=G_FLOOR, d_m=D_M_CENTRAL, primary_sampler=PRIMARY_SAMP
         notes.append("HARNESS SUSPECT: the degenerate 'mean' emitter failed to "
                      "collapse (C<0.9) in >1 cluster; all verdicts downgraded.")
 
+    # ---- global admissibility gates (plan §10). Applied BEFORE any statistic, so
+    # that a partial sweep cannot produce a confident-looking number.
+    gate_reasons = []
+    if n_k < MIN_K_LEVELS:
+        gate_reasons.append(
+            f"only {n_k} k-level(s) present; plan §10 requires >= {MIN_K_LEVELS} "
+            f"for adjudication (k={sorted(set(kv['_k']))})")
+    if n_clu < MIN_CLUSTERS:
+        gate_reasons.append(f"only {n_clu} analysable clusters; plan §10 requires "
+                            f">= {MIN_CLUSTERS}")
+    y_sd = float(np.std(yv)) if n_clu else 0.0
+    floor_mean_tmp = float(np.mean([C(k, s, FLOOR_SAMPLER) for (k, s) in usable
+                                    if (k, s, FLOOR_SAMPLER) in out_rows] or [float('nan')]))
+    if y_sd < OUTCOME_MIN_SD:
+        # Distinguish the two very different worlds that both give a flat outcome.
+        legible = [C(k, s, m) for (k, s) in usable
+                   for m in (PRIMARY_SAMPLER, REPLICATION_SAMPLER, ORACLE_SAMPLER)
+                   if (k, s, m) in out_rows]
+        no_collapse = bool(legible) and max(legible) < 0.10
+        if no_collapse:
+            gate_reasons.append(
+                f"NO COLLAPSE OBSERVED: every legitimate sampler at every analysable "
+                f"cluster has C < 0.10 (max {max(legible):.3f}, spread sd={y_sd:.4f}); "
+                f"the degenerate floor sampler still has C={floor_mean_tmp:.2f}, so the "
+                f"metric works but there is no collapse gradient to predict. Sensitivity "
+                f"to collapse is NOT TESTABLE in this configuration (plan §10)")
+            res.setdefault("_no_collapse", True)
+        else:
+            gate_reasons.append(
+                f"outcome C({primary_sampler}) is degenerate (sd={y_sd:.4f} < "
+                f"{OUTCOME_MIN_SD}); rho and R2 are undefined")
+    # ---- predictor degeneracy gate (MATH_NOTES 5.3(e) + saturation admission).
+    # RIG is a share in [0,1]; if it hits 0 or 1 in most clusters it cannot rank
+    # anything, and if it is collinear with log sigma the Jacobian term is idle.
+    diag_used = [diags[c] for c in usable if c in diags]
+    sat_frac = float(np.mean([d["RIG_saturated"] for d in diag_used])) if diag_used else 0.0
+    coll = [d["corr_log_gain_log_sigma"] for d in diag_used]
+    coll = [x for x in coll if x is not None and math.isfinite(x)]
+    coll_med = float(np.median(coll)) if coll else float("nan")
+    n_distinct_rig = len({round(float(v), 9) for v in kv["RIG"]})
+    if sat_frac > 0.5:
+        gate_reasons.append(
+            f"RIG is SATURATED at g_floor={gfloor}: {sat_frac*100:.0f}% of clusters "
+            f"have RIG exactly 0 or 1 ({n_distinct_rig} distinct values over "
+            f"{n_clu} clusters). A share pinned at its bound carries no ranking "
+            f"information; the g_floor is below the bulk of the decoded gains. "
+            f"See the g_floor sweep in sensitivity.gfloor_grid.")
+    if math.isfinite(coll_med) and coll_med > 0.95 and sat_frac <= 0.5:
+        gate_reasons.append(
+            f"decoder-Jacobian term is IDLE: median corr(log gain, log sigma) = "
+            f"{coll_med:.3f} within checkpoints, so g_i is proportional to "
+            f"sigma_i and RIG reduces to plain spectrum truncation (MATH_NOTES "
+            f"5.3(e)). Report as a spectrum statistic, not as a decoder statistic.")
+    admissible = not gate_reasons
     # ---- primary: H1 and H2
-    prim = {"sampler": primary_sampler, "n_clusters": n_clu, "n_k_levels": n_k}
-    if n_clu >= 6 and len(set(kv["RIG"])) >= 3:
+    prim = {"sampler": primary_sampler, "n_clusters": n_clu, "n_k_levels": n_k,
+            "admissible": admissible}
+    if gate_reasons:
+        prim["error"] = "NOT ADJUDICABLE: " + "; ".join(gate_reasons)
+    elif len(set(kv["RIG"])) >= 2 and n_clu >= MIN_CLUSTERS:
         rho_rig = spearman(kv["RIG"], yv)
         rho_gam = spearman(kv["Gamma"], yv)
         ci_rig = cluster_bootstrap(kv["RIG"], yv, seeds_used)
@@ -580,8 +686,9 @@ def adjudicate(ds, gfloor=G_FLOOR, d_m=D_M_CENTRAL, primary_sampler=PRIMARY_SAMP
             "cluster_labels": [f"k{k}_s{s}" for (k, s) in usable],
         })
     else:
-        prim.update({"error": f"insufficient clusters for correlation (n={n_clu}, "
-                              f"distinct RIG values={len(set(kv['RIG']))})"})
+        prim.update({"error": f"predictor is constant across clusters "
+                              f"(distinct RIG values={len(set(kv['RIG']))}); "
+                              f"no correlation is defined"})
     res["primary"] = prim
 
     # ---- F1
@@ -589,10 +696,10 @@ def adjudicate(ds, gfloor=G_FLOOR, d_m=D_M_CENTRAL, primary_sampler=PRIMARY_SAMP
     for tag, key, rho_key, ci_key, p_key in (
             ("F1_gamma", "Gamma", "rho_Gamma_vs_C", "rho_Gamma_ci", "p_perm_Gamma"),
             ("F1_rig", "RIG", "rho_RIG_vs_C", "rho_RIG_ci", "p_perm_RIG")):
-        if "error" in prim or n_clu < 6:
+        if not admissible:
             f1[tag] = {"status": "NOT_ADJUDICABLE", "statistic": "spearman",
-                       "value": None, "threshold": RHO_MIN,
-                       "detail": "fewer than 6 analysable clusters"}
+                       "value": None, "threshold_abs_rho": RHO_MIN,
+                       "detail": prim.get("error", "not admissible")}
             continue
         rho = prim[rho_key]; lo, hi = prim[ci_key]; p = prim[p_key]
         # thesis predicts POSITIVE rho (higher diagnostic => higher severity)
@@ -615,8 +722,11 @@ def adjudicate(ds, gfloor=G_FLOOR, d_m=D_M_CENTRAL, primary_sampler=PRIMARY_SAMP
     res["falsifiers"].update(f1)
 
     # ---- F2
-    if "error" in prim or n_clu < 6:
-        f2 = {"status": "NOT_ADJUDICABLE", "detail": "fewer than 6 analysable clusters"}
+    if not admissible:
+        f2 = {"status": "NOT_ADJUDICABLE",
+              "statistic": "delta R2cv (leave-one-k-out)",
+              "threshold": [DELTA_F2, DELTA_WIN],
+              "detail": prim.get("error", "not admissible")}
     else:
         delta = prim["delta_r2cv"]; nb = prim["n_folds_rig_better"]
         nf = prim["n_folds"]
@@ -651,7 +761,7 @@ def adjudicate(ds, gfloor=G_FLOOR, d_m=D_M_CENTRAL, primary_sampler=PRIMARY_SAMP
     # ---- F3
     f3 = {"statistic": "ratio of mean collapse severity, wide-k / k=2",
           "threshold": F3_RATIO, "status": "NOT_ADJUDICABLE"}
-    if n_clu >= 6:
+    if admissible:
         def meanC(kk, m=primary_sampler):
             v = [C(k, s, m) for (k, s) in usable if k == kk and C(k, s, m) is not None]
             return (float(np.mean(v)), len(v)) if v else (None, 0)
@@ -679,38 +789,77 @@ def adjudicate(ds, gfloor=G_FLOOR, d_m=D_M_CENTRAL, primary_sampler=PRIMARY_SAMP
                                   f"{ratios[best_k]['C_wide']:.3f}/{c2:.3f} = {r:.3f} "
                                   f"vs threshold {F3_RATIO}")})
     else:
-        f3["detail"] = "fewer than 6 analysable clusters"
+        f3["detail"] = prim.get("error", "not admissible")
     res["falsifiers"]["F3"] = f3
 
-    # ---- F4
-    grammar = [m for m in {mm for (_k, _s, mm) in ds.pops} if "grammar" in str(m).lower()]
-    if not grammar:
+    # ---- F4 (plan s6 F4 rule, pre-registered before stage_b existed)
+    if not ds.grammar:
         res["falsifiers"]["F4"] = {
             "status": "NOT_ADJUDICABLE",
             "statistic": "grammar-vs-latent diversity/novelty",
-            "threshold": "preregistered rule in plan §6 F4",
-            "detail": ("no grammar-arm records exist in this schema (record kinds are "
-                       "population / vae_summary / trunc_summary only). F4 is a "
-                       "different experiment and is NOT adjudicated here. This is "
-                       "reported, not silently skipped."),
+            "threshold": "preregistered rule in plan s6 F4",
+            "detail": ("no grammar-arm records found (data/stage_b.jsonl absent or "
+                       "empty). F4 is a different experiment and is NOT adjudicated "
+                       "here. This is reported, not silently skipped."),
         }
     else:
-        g = grammar[0]
-        lat = [m for m in {mm for (_k, _s, mm) in ds.pops} if m in SAMPLERS]
-        cutil = lambda m: [outcomes(r)["S_dup"] for (kk, ss, mm), r in ds.pops.items() if mm == m]
-        dv = {m: 1.0 - float(np.mean(cutil(m))) for m in lat}
-        nv = {m: float(np.mean([r["frac_nn_val_gt_095"] for (kk, ss, mm), r
-                                in ds.pops.items() if mm == m])) for m in lat}
-        gd = 1.0 - float(np.mean(cutil(g)))
-        gn = float(np.mean([r["frac_nn_val_gt_095"] for (kk, ss, mm), r
-                            in ds.pops.items() if mm == g]))
-        fires = bool(gd <= max(dv.values()) and gn >= min(nv.values()))
+        gm = ds.grammar
+        g_distinct = max(o["S_dup"] for o in (outcomes(r) for r in gm))
+        g_distinct = 1.0 - g_distinct            # max distinct_frac over grammar seeds
+        g_nn = min(float(r["frac_nn_val_gt_095"]) for r in gm)
+        # latent side: over the legitimate samplers only (never the floor/oracle)
+        lat_m = [m for m in (PRIMARY_SAMPLER, REPLICATION_SAMPLER, ORACLE_SAMPLER)
+                 if any(mm == m for (_k, _s, mm) in ds.pops)]
+        lat_distinct = {m: max(1.0 - outcomes(r)["S_dup"] for (kk, ss, mm), r
+                               in ds.pops.items() if mm == m) for m in lat_m}
+        lat_nn = {m: min(float(r["frac_nn_val_gt_095"]) for (kk, ss, mm), r
+                         in ds.pops.items() if mm == m) for m in lat_m}
+        fires = bool(lat_distinct and
+                     g_distinct <= max(lat_distinct.values()) and
+                     g_nn >= min(lat_nn.values()))
+        # A conjunction of two one-sided comparisons is satisfied VACUOUSLY when both
+        # sides sit on the metric's bound (distinct_frac=1 is the ceiling; 0 is the
+        # floor of frac_nn_val_gt_095). Then the rule cannot discriminate and its
+        # verdict carries no evidence. Detect that explicitly rather than report a
+        # falsification that is an artefact of ties at the bound.
+        tie_bound = bool(
+            lat_distinct and
+            min(g_distinct, max(lat_distinct.values())) >= 0.999 and
+            max(g_nn, min(lat_nn.values())) <= 0.001)
         res["falsifiers"]["F4"] = {
-            "status": "FIRES" if fires else "DOES_NOT_FIRE",
-            "statistic": "max distinct_frac and min frac_nn_val_gt_095",
-            "grammar_distinct_frac": gd, "latent_distinct_frac": dv,
-            "grammar_nn_val_gt_095": gn, "latent_nn_val_gt_095": nv,
-            "detail": f"grammar distinct={gd:.3f} vs latent max={max(dv.values()):.3f}",
+            "status": ("NOT_INTERPRETABLE" if tie_bound
+                        else ("FIRES" if fires else "DOES_NOT_FIRE")),
+            "preregistered_status": "FIRES" if fires else "DOES_NOT_FIRE",
+            "tie_at_bound": tie_bound,
+            "statistic": "max distinct_frac (grammar) vs max (latent); min frac_nn_val_gt_095",
+            "threshold": "plan s6 F4 conjunction",
+            "grammar_distinct_frac_max": g_distinct,
+            "grammar_nn_val_gt_095_min": g_nn,
+            "latent_distinct_frac_max": lat_distinct,
+            "latent_nn_val_gt_095_min": lat_nn,
+            "grammar_n": len(gm), "grammar_dim": [r.get("dim") for r in gm],
+            "grammar_occ_mean": [round(float(r["occ_mean"]), 4) for r in gm],
+            "latent_occ_mean": {m: round(float(np.mean([r["occ_mean"] for
+                                    (kk, ss, mm), r in ds.pops.items() if mm == m])), 4)
+                                 for m in lat_m},
+            "occupancy_warning": (
+                "grammar occupancy is far from the corpus value (~0.013); the "
+                "grammar is feasible-by-construction geometrically but NOT "
+                "distributionally, so its diversity is achieved by producing a "
+                "different (denser) class of object. F4 must be read with this."
+                if any(float(r["occ_mean"]) > 0.05 for r in gm) else ""),
+            "detail": (f"grammar distinct_frac={g_distinct:.3f} vs latent best "
+                       f"{max(lat_distinct.values()):.3f}; grammar "
+                       f"frac_nn_val>0.95={g_nn:.3f} vs latent min "
+                       f"{min(lat_nn.values()):.3f}. Fires iff the grammar is no "
+                       f"more diverse AND at least as derivative."
+                       + (" BOTH comparisons are ties at the metric bound, so the "
+                          "conjunction is satisfied vacuously and carries no "
+                          "evidence: every arm is at distinct_frac=1 and "
+                          "frac_nn_val>0.95=0, i.e. the metrics are saturated for "
+                          "BOTH arms and cannot separate them. F4 is therefore NOT "
+                          "INTERPRETABLE from these columns."
+                          if tie_bound else "")),
         }
 
     # ---- H3 ordering (descriptive, no verdict)
@@ -782,8 +931,14 @@ def _gfloor_sensitivity(ds, usable, out_rows):
                      "n_quantised_at_1": int(sum(1 for v in x if v >= 1))})
     rhos = [r["rho"] for r in rows if r["rho"] is not None and math.isfinite(r["rho"])]
     signs = {np.sign(r) for r in rhos}
-    return {"rows": rows, "sign_stable": bool(len(signs) == 1),
-            "verdict_stable": bool(len(signs) == 1 and len(rhos) == len(rows))}
+    # a single finite rho cannot establish stability: the check must have power
+    enough = len(rhos) >= 2
+    return {"rows": rows, "n_finite": len(rhos),
+            "sign_stable": bool(enough and len(signs) == 1),
+            "verdict_stable": bool(enough and len(signs) == 1 and len(rhos) == len(rows)),
+            "note": ("fewer than 2 finite rho values: the g_floor grid is "
+                     "quantised at this k, so sensitivity cannot be assessed"
+                     if not enough else "")}
 
 
 def _weight_sensitivity(ds, usable, out_rows):
@@ -1037,6 +1192,24 @@ def print_report(res, stream=sys.stdout):
         w(f"  {mname:9s} n={len(v):3d}  mean C={v.mean():.3f}  "
           f"min={v.min():.3f}  max={v.max():.3f}\n")
 
+    # ---- validity / off-manifold panel. Added because on the first partial data
+    # the collapse outcome was flat while the populations were visibly wrong in a
+    # DIFFERENT way (occupancy and novelty), and that distinction must be visible.
+    w("\n---- validity: occupancy and novelty by sampler ----\n")
+    w("  (corpus occupancy is ~0.013; a sampler whose occ_mean is far from it is "
+      "producing off-manifold mass, not collapsed mass)\n")
+    val = {}
+    for kk, o in res["outcomes"].items():
+        parts = kk.split("_")
+        val.setdefault("_".join(parts[2:]), []).append(o)
+    for mname in sorted(val):
+        rows = val[mname]
+        occ = [o["occ_mean"] for o in rows if o.get("occ_mean") is not None]
+        nnv = [o["nn_val_iou_mean"] for o in rows if o.get("nn_val_iou_mean") is not None]
+        mm = [o["S_mem"] for o in rows]
+        w(f"  {mname:9s} n={len(rows):3d}  occ_mean={np.mean(occ):.4f}  "
+          f"nn_val_iou={np.mean(nnv):.3f}  memorised_frac={np.mean(mm):.3f}\n")
+
     p = res["primary"]
     w("\n---- primary (sampler=%s, n=%d clusters, %d k-levels) ----\n"
       % (p.get("sampler"), p.get("n_clusters", 0), p.get("n_k_levels", 0)))
@@ -1064,7 +1237,7 @@ def print_report(res, stream=sys.stdout):
     w("\n---- FALSIFIER VERDICTS (THEORY.md §5) ----\n")
     for name in ("F1_gamma", "F1_rig", "F2", "F3", "F4"):
         f = res["falsifiers"].get(name, {})
-        w(f"\n  {name}: {f.get('status')}\n")
+        w(f"\n  {name}: {str(f.get('status')).replace('_', ' ')}\n")
         w(f"    statistic : {f.get('statistic')}\n")
         if f.get("value") is not None:
             w(f"    value     : {f['value']:.4f}   threshold: {f.get('threshold')}\n")
@@ -1083,7 +1256,9 @@ def print_report(res, stream=sys.stdout):
     w("\n---- sensitivity ----\n")
     g = s["gfloor_grid"]
     w("  g_floor grid: " + "  ".join(f"{r['gfloor']}:{_f(r['rho'])}" for r in g["rows"])
-      + f"   sign_stable={g['sign_stable']}\n")
+      + f"   sign_stable={g['sign_stable']} (n_finite={g['n_finite']})\n")
+    if g.get("note"):
+        w(f"    {g['note']}\n")
     if s["train_val_pr"]["rows"]:
         w(f"  train/val PR flagged: {s['train_val_pr']['n_flagged']} clusters"
           f" (>30% shift) sample_dependent={s['train_val_pr']['sample_dependent']}\n")
@@ -1259,6 +1434,7 @@ def make_synthetic(path, driver, n_seeds=3, jitter=0.06, noise=0.02, seed=7):
 
 def run_selftest(verbose=True):
     checks = []
+    N_NULL = 20
 
     def check(name, cond, detail=""):
         checks.append((name, bool(cond), detail))
@@ -1306,24 +1482,59 @@ def run_selftest(verbose=True):
     check("case1: truncation table populated",
           bool(r1["truncation"].get("rows")), f"{len(r1['truncation'].get('rows', []))} rows")
 
-    # ---------------- case 2: null
-    print("\nCASE 2: NULL — C independent of RIG and of recon error")
-    p2 = make_synthetic(os.path.join(tmp, "null.jsonl"), "null", seed=11)
-    ds2 = load(p2); ds2.path = p2
-    r2 = adjudicate(ds2)
-    pr2 = r2["primary"]
-    check("case2: H1 not supported (|rho|<0.5 or CI spans 0)",
-          abs(pr2["rho_RIG_vs_C"]) < 0.5
-          or (pr2["rho_RIG_ci"][0] <= 0 <= pr2["rho_RIG_ci"][1]),
-          f"rho={pr2['rho_RIG_vs_C']:+.3f} CI=[{pr2['rho_RIG_ci'][0]:+.3f},"
-          f"{pr2['rho_RIG_ci'][1]:+.3f}]")
-    check("case2: F1_rig fires on the null",
-          r2["falsifiers"]["F1_rig"]["status"] == "FIRES",
-          r2["falsifiers"]["F1_rig"]["status"])
-    check("case2: H2 NOT claimed (delta < 0.10)",
-          pr2["delta_r2cv"] < DELTA_WIN, f"delta={pr2['delta_r2cv']:+.3f}")
+    # ---------------- case 2: null, tested as CALIBRATION over replicates
+    # A single null draw is not a test of the procedure: with only 6 effective
+    # k-levels a null realisation can show |rho|~0.6 by chance, which is exactly
+    # the power limitation recorded in the plan (§8.1). The defensible assertion
+    # is that the inference procedure is CALIBRATED: unbiased on average and with
+    # a false-positive rate near nominal across independent null replicates.
+    print("\nCASE 2: NULL -- C independent of RIG and of recon error")
+    print("        (testing the PROCEDURE's calibration over "
+          f"{N_NULL} independent null replicates)")
+    rho_null, p_null, delta_null, win_null, folds_null = [], [], [], [], []
+    single = None
+    for rep in range(N_NULL):
+        pth = os.path.join(tmp, f"null_{rep}.jsonl")
+        make_synthetic(pth, "null", seed=1000 + 37 * rep)
+        _ds = load(pth); _ds.path = pth
+        _r = adjudicate(_ds)
+        _p = _r["primary"]
+        rho_null.append(_p["rho_RIG_vs_C"]); p_null.append(_p["p_perm_RIG"])
+        delta_null.append(_p["delta_r2cv"])
+        folds_null.append(_p["n_folds_rig_better"])
+        win_null.append(_p["delta_r2cv"] >= DELTA_WIN
+                        and _p["n_folds_rig_better"] >= FOLD_WIN)
+        if rep == 0:
+            single = _r
+    rho_null = np.asarray(rho_null, float)
+    p_null = np.asarray(p_null, float)
+    delta_null = np.asarray(delta_null, float)
+    win_null = np.asarray(win_null, bool)
+    fpr = float(np.nanmean(p_null < 0.05))
+    win_rate = float(win_null.mean())
+    pr2 = single["primary"]
+    print(f"  null distribution of rho: mean={rho_null.mean():+.4f} "
+          f"sd={rho_null.std(ddof=1):.4f} "
+          f"mean|rho|={np.nanmean(np.abs(rho_null)):.4f}")
+    print(f"  permutation p<0.05 in {fpr*100:.0f}% of null replicates (nominal 5%)")
+    print(f"  delta R2cv under the null: mean={delta_null.mean():+.4f} "
+          f"max={delta_null.max():+.4f} (R2cv is unstable at this n - reported, not hidden)")
+    print(f"  FULL H2 win rule (delta>={DELTA_WIN} AND >={FOLD_WIN}/{6} folds) fires in "
+          f"{win_rate*100:.0f}% of null replicates")
+    check("case2: rho is unbiased under the null (|mean rho| < 0.15)",
+          abs(rho_null.mean()) < 0.15, f"mean rho={rho_null.mean():+.4f}")
+    check("case2: permutation test is calibrated (FPR <= 0.20)",
+          fpr <= 0.20, f"FPR={fpr:.3f} over {N_NULL} replicates")
+    check("case2: H2 win rule rarely fires under the null (<= 0.15)",
+          win_rate <= 0.15,
+          f"win rate={win_rate:.3f} over {N_NULL} replicates "
+          f"(max delta {delta_null.max():+.4f} yet fold condition saves it)")
     check("case2: no verdict is CONFIRMED anywhere",
-          all(f.get("status") != "CONFIRMED" for f in r2["falsifiers"].values()))
+          all(f.get("status") != "CONFIRMED" for f in single["falsifiers"].values()))
+    print(f"  (single null draw for illustration: rho={pr2['rho_RIG_vs_C']:+.4f}, "
+          f"p_perm={pr2['p_perm_RIG']:.4f}, F1_rig={single['falsifiers']['F1_rig']['status']})")
+    print("  NOTE: a single null draw showing |rho|>0.3 is EXPECTED at this sample size;")
+    print("        that is the power limitation of plan section 8.1, not a code fault.")
 
     # ---------------- case 3: reverse world
     print("\nCASE 3: reverse world — C driven by RECONSTRUCTION ERROR, RIG irrelevant")
@@ -1407,10 +1618,11 @@ def run_selftest(verbose=True):
           f"rho_s(Gamma,C) = {pr['rho_Gamma_vs_C']:+.4f}")
     print(f"  R2cv RIG       = {pr['r2cv_RIG']:+.4f}   "
           f"R2cv recon = {pr['r2cv_rec']:+.4f}   delta = {pr['delta_r2cv']:+.4f}")
-    print("Recovered numbers (case 2, null):")
-    print(f"  rho_s(RIG,C)   = {pr2['rho_RIG_vs_C']:+.4f}   "
-          f"delta = {pr2['delta_r2cv']:+.4f}   "
-          f"F1_rig={r2['falsifiers']['F1_rig']['status']}")
+    print("Recovered numbers (case 2, null, 20 replicates):")
+    print(f"  mean rho       = {rho_null.mean():+.4f}   mean|rho| = "
+          f"{np.nanmean(np.abs(rho_null)):.4f}   perm FPR = {fpr:.3f}")
+    print(f"  H2 win rate under null = {win_rate:.3f}   "
+          f"max delta = {delta_null.max():+.4f}")
     print("Recovered numbers (case 3, recon driver):")
     print(f"  delta = {pr3['delta_r2cv']:+.4f}   "
           f"F2={r3['falsifiers']['F2']['status']}")
@@ -1433,6 +1645,8 @@ def main(argv=None):
                          "else data/stage_a.jsonl)")
     ap.add_argument("--out", default=os.path.join(DATA, "analysis_results.json"))
     ap.add_argument("--tables", default=os.path.join(DATA, "analysis_tables"))
+    ap.add_argument("--grammar", default=os.path.join(DATA, "stage_b.jsonl"),
+                    help="Stage B grammar-arm JSONL merged in for F4 (optional)")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--gfloor", type=float, default=G_FLOOR)
     ap.add_argument("--quiet", action="store_true")
@@ -1452,6 +1666,19 @@ def main(argv=None):
     except AnalysisError as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 2
+    # Stage B grammar arm lives in a separate file with a different schema. Merge it
+    # when present so that F4 becomes adjudicable; its absence is not an error.
+    gpath = args.grammar
+    if gpath and os.path.exists(gpath):
+        try:
+            gds = load(gpath)
+            ds.grammar = gds.grammar
+            ds.n_lines += gds.n_lines
+            ds.n_bad += gds.n_bad
+            ds.skipped.extend(gds.skipped)
+            print(f"grammar arm: {len(ds.grammar)} record(s) from {gpath}")
+        except AnalysisError as e:
+            print(f"WARNING: grammar file {gpath} unreadable: {e}", file=sys.stderr)
     if not ds.pops and not ds.vaes:
         print(f"ERROR: {path} contains no usable records "
               f"({ds.n_lines} lines, {ds.n_bad} malformed). Nothing written.",
@@ -1462,7 +1689,9 @@ def main(argv=None):
 
     res = adjudicate(ds, gfloor=args.gfloor)
     res["tables"] = write_tables(res, args.tables)
-    os.makedirs(os.path.dirname(args.out), exist_ok=True)
+    # dirname can be empty for a bare filename; makedirs('') raises on Windows
+    outdir = os.path.dirname(os.path.abspath(args.out))
+    os.makedirs(outdir, exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(res, fh, indent=1, default=float)
     if not args.quiet:

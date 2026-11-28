@@ -1,0 +1,90 @@
+=== 1503.03337v1 | 2015-03-11 | 14-velocity and 18-velocity multiple-relaxation-time lattice Boltzmann models for three-dimensional incompressible flows
+  A: Wenhuan Zhang; Baochang Shi; Yihang Wang
+  JR:Computers & Mathematics with Applications, 2015, 69(9): 997-1019
+  ABS: In this paper, 14-velocity and 18-velocity multiple-relaxation-time (MRT) lattice Boltzmann (LB) models are proposed for three-dimensional incompressible flows. These two models are constructed based on the incompressible LBGK model proposed by He et al. (Chin. Phys., 2004, 13: 40-46) and the MRT LB model proposed by d'Humières et al. (Philos. Trans. R. Soc., A, 2002, 360: 437-451), which have advantages in the computational efficiency and stability, respectively. Through the Chapman-Enskog analysis, the models can recover to three-dimensional incompressible Navier-Stokes equations in the low Mach number limit. To verify the present models, the steady Poiseuille flow, unsteady pulsatile flow and lid-driven cavity flow in three dimensions ar
+
+=== 1707.02392v3 | 2017-07-08 | Learning Representations and Generative Models for 3D Point Clouds
+  A: Panos Achlioptas; Olga Diamanti; Ioannis Mitliagkas; Leonidas Guibas
+  JR:35th International Conference on Machine Learning (ICML), 2018
+  ABS: Three-dimensional geometric data offer an excellent domain for studying representation learning and generative modeling. In this paper, we look at geometric data represented as point clouds. We introduce a deep AutoEncoder (AE) network with state-of-the-art reconstruction quality and generalization ability. The learned representations outperform existing methods on 3D recognition tasks and enable shape editing via simple algebraic manipulations, such as semantic part editing, shape analogies and shape interpolation, as well as shape completion. We perform a thorough study of different generative models including GANs operating on the raw point clouds, significantly improved GANs trained in the fixed latent space of our AEs, and Gaussian Mix
+
+=== 1809.05284v2 | 2018-09-14 | Variational Autoencoder with Implicit Optimal Priors
+  A: Hiroshi Takahashi; Tomoharu Iwata; Yuki Yamanaka; Masanori Yamada; Satoshi Yagi
+  JR:
+  ABS: The variational autoencoder (VAE) is a powerful generative model that can estimate the probability of a data point by using latent variables. In the VAE, the posterior of the latent variable given the data point is regularized by the prior of the latent variable using Kullback Leibler (KL) divergence. Although the standard Gaussian distribution is usually used for the prior, this simple prior incurs over-regularization. As a sophisticated prior, the aggregated posterior has been introduced, which is the expectation of the posterior over the data distribution. This prior is optimal for the VAE in terms of maximizing the training objective function. However, KL divergence with the aggregated posterior cannot be calculated in a closed form, wh
+
+=== 1810.01118v3 | 2018-10-02 | Sinkhorn AutoEncoders
+  A: Giorgio Patrini; Rianne van den Berg; Patrick Forré; Marcello Carioni; Samarth Bhargav
+  JR:
+  ABS: Optimal transport offers an alternative to maximum likelihood for learning generative autoencoding models. We show that minimizing the p-Wasserstein distance between the generator and the true data distribution is equivalent to the unconstrained min-min optimization of the p-Wasserstein distance between the encoder aggregated posterior and the prior in latent space, plus a reconstruction error. We also identify the role of its trade-off hyperparameter as the capacity of the generator: its Lipschitz constant. Moreover, we prove that optimizing the encoder over any class of universal approximators, such as deterministic neural networks, is enough to come arbitrarily close to the optimum. We therefore advertise this framework, which holds for 
+
+=== 1905.13452v1 | 2019-05-31 | On the Necessity and Effectiveness of Learning the Prior of Variational Auto-Encoder
+  A: Haowen Xu; Wenxiao Chen; Jinlin Lai; Zhihan Li; Youjian Zhao
+  JR:
+  ABS: Using powerful posterior distributions is a popular approach to achieving better variational inference. However, recent works showed that the aggregated posterior may fail to match unit Gaussian prior, thus learning the prior becomes an alternative way to improve the lower-bound. In this paper, for the first time in the literature, we prove the necessity and effectiveness of learning the prior when aggregated posterior does not match unit Gaussian prior, analyze why this situation may happen, and propose a hypothesis that learning the prior may improve reconstruction loss, all of which are supported by our extensive experiment results. We show that using learned Real NVP prior and just one latent variable in VAE, we can achieve test NLL com
+
+=== 1906.12320v3 | 2019-06-28 | PointFlow: 3D Point Cloud Generation with Continuous Normalizing Flows
+  A: Guandao Yang; Xun Huang; Zekun Hao; Ming-Yu Liu; Serge Belongie
+  JR:
+  ABS: As 3D point clouds become the representation of choice for multiple vision and graphics applications, the ability to synthesize or reconstruct high-resolution, high-fidelity point clouds becomes crucial. Despite the recent success of deep learning models in discriminative tasks of point clouds, generating point clouds remains challenging. This paper proposes a principled probabilistic framework to generate 3D point clouds by modeling them as a distribution of distributions. Specifically, we learn a two-level hierarchy of distributions where the first level is the distribution of shapes and the second level is the distribution of points given a shape. This formulation allows us to both sample shapes and sample an arbitrary number of points f
+
+=== 2006.10487v1 | 2020-06-18 | Fluid flow around NACA 0012 airfoil at low-Reynolds numbers with hybrid lattice Boltzmann method
+  A: Giovanni Di Ilio; Daniele Chiappini; Stefano Ubertini; Gino Bella; Sauro Succi
+  JR:Computers & Fluids, 2018, 166: 200-208
+  ABS: We simulate the two-dimensional fluid flow around National Advisory Committee for Aeronautics (NACA) 0012 airfoil using a hybrid lattice Boltzmann method (HLBM), which combines the standard lattice Boltzmann method with an unstructured finite-volume formulation. The aim of the study is to assess the numerical performances and the robustness of the computational method. To this purpose, after providing a convergence study to estimate the overall accuracy of the method, we analyze the numerical solution for different values of the angle of attack at a Reynolds number equal to $10^3$. Subsequently, flow fields at Reynolds numbers up to $10^4$ are computed for a zero angle of attack configuration. A grid refinement scheme is applied to the unif
+
+=== 2211.00321v1 | 2022-11-01 | Improving Variational Autoencoders with Density Gap-based Regularization
+  A: Jianfei Zhang; Jun Bai; Chenghua Lin; Yanmeng Wang; Wenge Rong
+  JR:
+  ABS: Variational autoencoders (VAEs) are one of the powerful unsupervised learning frameworks in NLP for latent representation learning and latent-directed generation. The classic optimization goal of VAEs is to maximize the Evidence Lower Bound (ELBo), which consists of a conditional likelihood for generation and a negative Kullback-Leibler (KL) divergence for regularization. In practice, optimizing ELBo often leads the posterior distribution of all samples converge to the same degenerated local optimum, namely posterior collapse or KL vanishing. There are effective ways proposed to prevent posterior collapse in VAEs, but we observe that they in essence make trade-offs between posterior collapse and hole problem, i.e., mismatch between the aggr
+
+=== 2306.02565v1 | 2023-06-05 | Coupled Variational Autoencoder
+  A: Xiaoran Hao; Patrick Shafto
+  JR:
+  ABS: Variational auto-encoders are powerful probabilistic models in generative tasks but suffer from generating low-quality samples which are caused by the holes in the prior. We propose the Coupled Variational Auto-Encoder (C-VAE), which formulates the VAE problem as one of Optimal Transport (OT) between the prior and data distributions. The C-VAE allows greater flexibility in priors and natural resolution of the prior hole problem by enforcing coupling between the prior and the data distribution and enables flexible optimization through the primal, dual, and semi-dual formulations of entropic OT. Simulations on synthetic and real data show that the C-VAE outperforms alternatives including VAE, WAE, and InfoVAE in fidelity to the data, quality 
+
+=== 2311.07693v2 | 2023-11-13 | Matching aggregate posteriors in the variational autoencoder
+  A: Surojit Saha; Sarang Joshi; Ross Whitaker
+  JR:
+  ABS: The variational autoencoder (VAE) is a well-studied, deep, latent-variable model (DLVM) that efficiently optimizes the variational lower bound of the log marginal data likelihood and has a strong theoretical foundation. However, the VAE's known failure to match the aggregate posterior often results in \emph{pockets/holes} in the latent distribution (i.e., a failure to match the prior) and/or \emph{posterior collapse}, which is associated with a loss of information in the latent space. This paper addresses these shortcomings in VAEs by reformulating the objective function associated with VAEs in order to match the aggregate/marginal posterior distribution to the prior. We use kernel density estimate (KDE) to model the aggregate posterior in 
+
+=== 2312.07231v1 | 2023-12-12 | Fast Training of Diffusion Transformer with Extreme Masking for 3D Point Clouds Generation
+  A: Shentong Mo; Enze Xie; Yue Wu; Junsong Chen; Matthias Nießner
+  JR:
+  ABS: Diffusion Transformers have recently shown remarkable effectiveness in generating high-quality 3D point clouds. However, training voxel-based diffusion models for high-resolution 3D voxels remains prohibitively expensive due to the cubic complexity of attention operators, which arises from the additional dimension of voxels. Motivated by the inherent redundancy of 3D compared to 2D, we propose FastDiT-3D, a novel masked diffusion transformer tailored for efficient 3D point cloud generation, which greatly reduces training costs. Specifically, we draw inspiration from masked autoencoders to dynamically operate the denoising process on masked voxelized point clouds. We also propose a novel voxel-aware masking strategy to adaptively aggregate b
+
+=== 2402.04412v3 | 2024-02-06 | The VampPrior Mixture Model
+  A: Andrew A. Stirn; David A. Knowles
+  JR:
+  ABS: Widely used deep latent variable models (DLVMs), in particular Variational Autoencoders (VAEs), employ overly simplistic priors on the latent space. To achieve strong clustering performance, existing methods that replace the standard normal prior with a Gaussian mixture model (GMM) require defining the number of clusters to be close to the number of expected ground truth classes a-priori and are susceptible to poor initializations. We leverage VampPrior concepts (Tomczak and Welling, 2018) to fit a Bayesian GMM prior, resulting in the VampPrior Mixture Model (VMM), a novel prior for DLVMs. In a VAE, the VMM attains highly competitive clustering performance on benchmark datasets. Integrating the VMM into scVI (Lopez et al., 2018), a popular 
+
+=== 2411.02058v3 | 2024-11-04 | Intrinsic Dimensionality of Fermi-Pasta-Ulam-Tsingou High-Dimensional Trajectories Through Manifold Learning: A Linear Approach
+  A: Gionni Marchetti
+  JR:Chaos 35, 103118 (2025)
+  ABS: A data-driven approach based on unsupervised machine learning is proposed to infer the intrinsic dimension $m^{\ast}$ of the high-dimensional trajectories of the Fermi-Pasta-Ulam-Tsingou (FPUT) model. Principal component analysis (PCA) is applied to trajectory data consisting of $n_s = 4,000,000$ datapoints, of the FPUT $β$ model with $N = 32$ coupled oscillators, revealing a critical relationship between $m^{\ast}$ and the model's nonlinear strength. By estimating the intrinsic dimension $m^{\ast}$ using multiple methods (participation ratio, Kaiser rule, and the Kneedle algorithm), it is found that $m^{\ast}$ increases with the model nonlinearity. Interestingly, in the weakly nonlinear regime, for trajectories initialized by exciting the 
+
+=== 2412.01373v1 | 2024-12-02 | Hierarchical VAE with a Diffusion-based VampPrior
+  A: Anna Kuzina; Jakub M. Tomczak
+  JR:
+  ABS: Deep hierarchical variational autoencoders (VAEs) are powerful latent variable generative models. In this paper, we introduce Hierarchical VAE with Diffusion-based Variational Mixture of the Posterior Prior (VampPrior). We apply amortization to scale the VampPrior to models with many stochastic layers. The proposed approach allows us to achieve better performance compared to the original VampPrior work and other deep hierarchical VAEs, while using fewer parameters. We empirically validate our method on standard benchmark datasets (MNIST, OMNIGLOT, CIFAR10) and demonstrate improved training stability and latent space utilization.
+
+=== 2510.01621v2 | 2025-10-02 | Posterior Collapse as a Phase Transition in Variational Autoencoders
+  A: Zhen Li; Fan Zhang; Zheng Zhang; Yu Chen
+  JR:
+  ABS: We investigate the phenomenon of posterior collapse in variational autoencoders (VAEs) from the perspective of statistical physics, and reveal that it constitutes a phase transition governed jointly by data structure and model hyper-parameters. By analyzing the stability of the trivial solution associated with posterior collapse, we identify a critical hyper-parameter threshold. In particular, we derive an explicit criterion for the onset of collapse: posterior collapse occurs when the decoder variance exceeds the largest eigenvalue of the data covariance matrix. This critical boundary, separating meaningful latent inference from collapse, is characterized by a discontinuity in the KL divergence between the approximate posterior and the pri
+
+=== 2604.20276v1 | 2026-04-22 | Rethinking Intrinsic Dimension Estimation in Neural Representations
+  A: Rickmer Schulte; David Rügamer
+  JR:
+  ABS: The analysis of neural representation has become an integral part of research aiming to better understand the inner workings of neural networks. While there are many different approaches to investigate neural representations, an important line of research has focused on doing so through the lens of intrinsic dimensions (IDs). Although this perspective has provided valuable insights and stimulated substantial follow-up research, important limitations of this approach have remained largely unaddressed. In this paper, we highlight a crucial discrepancy between theory and practice of IDs in neural representations, theoretically and empirically showing that common ID estimators are, in fact, not tracking the true underlying ID of the representat
+
+=== 2605.22691v2 | 2026-05-21 | Latent Spectroscopy: Posterior Collapse as a Feature
+  A: Johannes Hirn
+  JR:
+  ABS: We show that, in linear Gaussian VAEs, posterior collapse is a form of latent feature selection. Feature importance is set by each latent coordinate's contribution to reconstruction, itself given by the corresponding PCA eigenvalue. Varying the regularizer strength $β$ reveals a ranked spectrum of collapse events, with thresholds set by the utility/PCA spectrum. A mode-by-mode analysis identifies the scale-invariant signal fraction as an order parameter obeying Landau scaling near collapse. WorldClim experiments confirm both the utility-threshold calibration and the predicted near-collapse scaling.
+
+=== 2606.19268v4 | 2026-06-17 | Patnaik-Pearson intrinsic dimension for internal representations of neural networks
+  A: Tom Hadfield
+  JR:
+  ABS: We define a new measure of intrinsic dimension of a data manifold, which we call the Patnaik-Pearson dimension, and apply this to internal representations of neural networks, in particular transformers. The inspiration for this comes from the HTSR and SETOL work of Martin, Mahoney and Hinrichs, combined with the TwoNN intrinsic dimension estimator of Facco et al. We prove various properties of this intrinsic dimension estimator. Treating weight matrices of neural networks as data manifolds, for weight matrices whose empirical spectral density follows a Pareto (power law) distribution, we relate the Patnaik-Pearson dimension to the HTSR and SETOL analysis, and show that critical values of the tail exponent coincide for the two approaches. Us
+

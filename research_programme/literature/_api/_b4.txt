@@ -1,0 +1,256 @@
+=== 1406.2661v1 | 2014-06-10 | Generative Adversarial Networks
+  A: Ian J. Goodfellow; Jean Pouget-Abadie; Mehdi Mirza; Bing Xu
+  JR:
+  ABS: We propose a new framework for estimating generative models via an adversarial process, in which we simultaneously train two models: a generative model G that captures the data distribution, and a discriminative model D that estimates the probability that a sample came from the training data rather than G. The training procedure for G is to maximize the probability of D making a mistake. This framework corresponds to a minimax two-player game. In the space of arbitrary functions G and D, a unique solution exists, with G recovering the training data distribution and D equal to 1/2 everywhere. I
+
+=== 1504.04909v1 | 2015-04-20 | Illuminating search spaces by mapping elites
+  A: Jean-Baptiste Mouret; Jeff Clune
+  JR:
+  ABS: Many fields use search algorithms, which automatically explore a search space to find high-performing solutions: chemists search through the space of molecules to discover new drugs; engineers search for stronger, cheaper, safer designs, scientists search for models that best explain data, etc. The goal of search algorithms has traditionally been to return the single highest-performing solution in a search space. Here we describe a new, fundamentally different type of algorithm that is more useful because it provides a holistic view of how high-performing solutions are distributed throughout a
+
+=== 1610.07584v2 | 2016-10-24 | Learning a Probabilistic Latent Space of Object Shapes via 3D Generative-Adversarial Modeling
+  A: Jiajun Wu; Chengkai Zhang; Tianfan Xue; William T. Freeman
+  JR:
+  ABS: We study the problem of 3D object generation. We propose a novel framework, namely 3D Generative Adversarial Network (3D-GAN), which generates 3D objects from a probabilistic space by leveraging recent advances in volumetric convolutional networks and generative adversarial nets. The benefits of our model are three-fold: first, the use of an adversarial criterion, instead of traditional heuristic criteria, enables the generator to capture object structure implicitly and to synthesize high-quality 3D objects; second, the generator establishes a mapping from a low-dimensional probabilistic space
+
+=== 1612.00593v2 | 2016-12-02 | PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation
+  A: Charles R. Qi; Hao Su; Kaichun Mo; Leonidas J. Guibas
+  JR:
+  ABS: Point cloud is an important type of geometric data structure. Due to its irregular format, most researchers transform such data to regular 3D voxel grids or collections of images. This, however, renders data unnecessarily voluminous and causes issues. In this paper, we design a novel type of neural network that directly consumes point clouds and well respects the permutation invariance of points in the input. Our network, named PointNet, provides a unified architecture for applications ranging from object classification, part segmentation, to scene semantic parsing. Though simple, PointNet is 
+
+=== 1706.03762v7 | 2017-06-12 | Attention Is All You Need
+  A: Ashish Vaswani; Noam Shazeer; Niki Parmar; Jakob Uszkoreit
+  JR:
+  ABS: The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the W
+
+=== 1803.06992v1 | 2018-03-19 | Estimating the intrinsic dimension of datasets by a minimal neighborhood information
+  A: Elena Facco; Maria d'Errico; Alex Rodriguez; Alessandro Laio
+  JR:
+  ABS: Analyzing large volumes of high-dimensional data is an issue of fundamental importance in data science, molecular simulations and beyond. Several approaches work on the assumption that the important content of a dataset belongs to a manifold whose Intrinsic Dimension (ID) is much lower than the crude large number of coordinates. Such manifold is generally twisted and curved, in addition points on it will be non-uniformly distributed: two factors that make the identification of the ID and its exploitation really hard. Here we propose a new ID estimator using only the distance of the first and t
+
+=== 1803.10974v2 | 2018-03-29 | Measurement of the inelastic $pp$ cross-section at a centre-of-mass energy of 13\,TeV
+  A:  LHCb collaboration; R. Aaij; B. Adeva; M. Adinolfi
+  JR:JHEP 06 (2018) 100
+  ABS: The cross-section for inelastic proton-proton collisions at a centre-of-mass energy of 13\,TeV is measured with the LHCb detector. The fiducial cross-section for inelastic interactions producing at least one prompt long-lived charged particle with momentum $p>2$\,GeV/$c$ in the pseudorapidity range $2<η<5$ is determined to be $σ_{\rm acc}= 62.2 \pm 0.2 \pm 2.5$\,mb. The first uncertainty is the intrinsic systematic uncertainty of the measurement, the second is due to the uncertainty on the integrated luminosity. The statistical uncertainty is negligible. Extrapolation to full phase space yield
+
+=== 1806.05865v1 | 2018-06-15 | Data-Efficient Design Exploration through Surrogate-Assisted Illumination
+  A: Adam Gaier; Alexander Asteroth; Jean-Baptiste Mouret
+  JR:
+  ABS: Design optimization techniques are often used at the beginning of the design process to explore the space of possible designs. In these domains illumination algorithms, such as MAP-Elites, are promising alternatives to classic optimization algorithms because they produce diverse, high-quality solutions in a single run, instead of only a single near-optimal solution. Unfortunately, these algorithms currently require a large number of function evaluations, limiting their applicability. In this article we introduce a new illumination algorithm, Surrogate-Assisted Illumination (SAIL), that leverag
+
+=== 1812.03828v2 | 2018-12-10 | Occupancy Networks: Learning 3D Reconstruction in Function Space
+  A: Lars Mescheder; Michael Oechsle; Michael Niemeyer; Sebastian Nowozin
+  JR:
+  ABS: With the advent of deep neural networks, learning-based approaches for 3D reconstruction have gained popularity. However, unlike for images, in 3D there is no canonical representation which is both computationally and memory efficient yet allows for representing high-resolution geometry of arbitrary topology. Many of the state-of-the-art learning-based 3D reconstruction approaches can hence only represent very coarse 3D geometry or are limited to a restricted domain. In this paper, we propose Occupancy Networks, a new representation for learning-based 3D reconstruction methods. Occupancy netwo
+
+=== 1812.06216v2 | 2018-12-15 | ABC: A Big CAD Model Dataset For Geometric Deep Learning
+  A: Sebastian Koch; Albert Matveev; Zhongshi Jiang; Francis Williams
+  JR:
+  ABS: We introduce ABC-Dataset, a collection of one million Computer-Aided Design (CAD) models for research of geometric deep learning methods and applications. Each model is a collection of explicitly parametrized curves and surfaces, providing ground truth for differential quantities, patch segmentation, geometric feature detection, and shape reconstruction. Sampling the parametric descriptions of surfaces and curves allows generating data in different formats and resolutions, enabling fair comparisons for a wide range of geometric learning algorithms. As a use case for our dataset, we perform a l
+
+=== 1901.05103v1 | 2019-01-16 | DeepSDF: Learning Continuous Signed Distance Functions for Shape Representation
+  A: Jeong Joon Park; Peter Florence; Julian Straub; Richard Newcombe
+  JR:
+  ABS: Computer graphics, 3D computer vision and robotics communities have produced multiple approaches to representing 3D geometry for rendering and reconstruction. These provide trade-offs across fidelity, efficiency and compression capabilities. In this work, we introduce DeepSDF, a learned continuous Signed Distance Function (SDF) representation of a class of shapes that enables high quality shape representation, interpolation and completion from partial and noisy 3D input data. DeepSDF, like its classical counterpart, represents a shape's surface by a continuous volumetric field: the magnitude o
+
+=== 1901.05534v2 | 2019-01-16 | Lagging Inference Networks and Posterior Collapse in Variational Autoencoders
+  A: Junxian He; Daniel Spokoyny; Graham Neubig; Taylor Berg-Kirkpatrick
+  JR:
+  ABS: The variational autoencoder (VAE) is a popular combination of deep latent variable model and accompanying variational learning technique. By using a neural inference network to approximate the model's posterior on latent variables, VAEs efficiently parameterize a lower bound on marginal data likelihood that can be optimized directly via gradient methods. In practice, however, VAE training often results in a degenerate local optimum known as "posterior collapse" where the model learns to ignore the latent variable and the approximate posterior mimics the prior. In this paper, we investigate pos
+
+=== 1903.10145v3 | 2019-03-25 | Cyclical Annealing Schedule: A Simple Approach to Mitigating KL Vanishing
+  A: Hao Fu; Chunyuan Li; Xiaodong Liu; Jianfeng Gao
+  JR:
+  ABS: Variational autoencoders (VAEs) with an auto-regressive decoder have been applied for many natural language processing (NLP) tasks. The VAE objective consists of two terms, (i) reconstruction and (ii) KL regularization, balanced by a weighting hyper-parameter β. One notorious training difficulty is that the KL term tends to vanish. In this paper we study scheduling schemes for β, and show that KL vanishing is caused by the lack of good latent codes in training the decoder at the beginning of optimization. To remedy this, we propose a cyclical annealing schedule, which repeats the process of in
+
+=== 1912.10702v1 | 2019-12-23 | The Usual Suspects? Reassessing Blame for VAE Posterior Collapse
+  A: Bin Dai; Ziyu Wang; David Wipf
+  JR:
+  ABS: In narrow asymptotic settings Gaussian VAE models of continuous data have been shown to possess global optima aligned with ground-truth distributions. Even so, it is well known that poor solutions whereby the latent posterior collapses to an uninformative prior are sometimes obtained in practice. However, contrary to conventional wisdom that largely assigns blame for this phenomena on the undue influence of KL-divergence regularization, we will argue that posterior collapse is, at least in part, a direct consequence of bad local minima inherent to the loss surface of deep autoencoder networks.
+
+=== 2003.04618v2 | 2020-03-10 | Convolutional Occupancy Networks
+  A: Songyou Peng; Michael Niemeyer; Lars Mescheder; Marc Pollefeys
+  JR:
+  ABS: Recently, implicit neural representations have gained popularity for learning-based 3D reconstruction. While demonstrating promising results, most implicit approaches are limited to comparably simple geometry of single objects and do not scale to more complicated or large-scale scenes. The key limiting factor of implicit methods is their simple fully-connected network architecture which does not allow for integrating local information in the observations or incorporating inductive biases such as translational equivariance. In this paper, we propose Convolutional Occupancy Networks, a more flex
+
+=== 2007.05674v4 | 2020-07-11 | Illuminating Mario Scenes in the Latent Space of a Generative Adversarial Network
+  A: Matthew C. Fontaine; Ruilin Liu; Ahmed Khalifa; Jignesh Modi
+  JR:
+  ABS: Generative adversarial networks (GANs) are quickly becoming a ubiquitous approach to procedurally generating video game levels. While GAN generated levels are stylistically similar to human-authored examples, human designers often want to explore the generative design space of GANs to extract interesting levels. However, human designers find latent vectors opaque and would rather explore along dimensions the designer specifies, such as number of enemies or obstacles. We propose using state-of-the-art quality diversity algorithms designed to optimize continuous spaces, i.e. MAP-Elites with a di
+
+=== 2102.12463v2 | 2021-02-24 | Generating and Blending Game Levels via Quality-Diversity in the Latent Space of a Variational Autoencoder
+  A: Anurag Sarkar; Seth Cooper
+  JR:
+  ABS: Several works have demonstrated the use of variational autoencoders (VAEs) for generating levels in the style of existing games and blending levels across different games. Further, quality-diversity (QD) algorithms have also become popular for generating varied game content by using evolution to explore a search space while focusing on both variety and quality. To reap the benefits of both these approaches, we present a level generation and game blending approach that combines the use of VAEs and QD algorithms. Specifically, we train VAEs on game levels and run the MAP-Elites QD algorithm usin
+
+=== 2104.13478v2 | 2021-04-27 | Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges
+  A: Michael M. Bronstein; Joan Bruna; Taco Cohen; Petar Veličković
+  JR:
+  ABS: The last decade has witnessed an experimental revolution in data science and machine learning, epitomised by deep learning methods. Indeed, many high-dimensional learning tasks previously thought to be beyond reach -- such as computer vision, playing Go, or protein folding -- are in fact feasible with appropriate computational scale. Remarkably, the essence of deep learning is built from two simple algorithmic principles: first, the notion of representation or feature learning, whereby adapted, often hierarchical, features capture the appropriate notion of regularity for each task, and second,
+
+=== 2301.13188v1 | 2023-01-30 | Extracting Training Data from Diffusion Models
+  A: Nicholas Carlini; Jamie Hayes; Milad Nasr; Matthew Jagielski
+  JR:
+  ABS: Image diffusion models such as DALL-E 2, Imagen, and Stable Diffusion have attracted significant attention due to their ability to generate high-quality synthetic images. In this work, we show that diffusion models memorize individual images from their training data and emit them at generation time. With a generate-and-filter pipeline, we extract over a thousand training examples from state-of-the-art models, ranging from photographs of individual people to trademarked company logos. We also train hundreds of diffusion models in various settings to analyze how different modeling and data decis
+
+=== 2306.08183v2 | 2023-06-14 | ZeroForge: Feedforward Text-to-Shape Without 3D Supervision
+  A: Kelly O. Marshall; Minh Pham; Ameya Joshi; Anushrut Jignasu
+  JR:
+  ABS: Current state-of-the-art methods for text-to-shape generation either require supervised training using a labeled dataset of pre-defined 3D shapes, or perform expensive inference-time optimization of implicit neural representations. In this work, we present ZeroForge, an approach for zero-shot text-to-shape generation that avoids both pitfalls. To achieve open-vocabulary shape generation, we require careful architectural adaptation of existing feed-forward approaches, as well as a combination of data-free CLIP-loss and contrastive losses to avoid mode collapse. Using these techniques, we are ab
+
+=== 2310.17347v4 | 2023-10-26 | CADS: Unleashing the Diversity of Diffusion Models through Condition-Annealed Sampling
+  A: Seyedmorteza Sadat; Jakob Buhmann; Derek Bradley; Otmar Hilliges
+  JR:The Twelfth International Conference on Learning Representations (ICLR 2024)
+  ABS: While conditional diffusion models are known to have good coverage of the data distribution, they still face limitations in output diversity, particularly when sampled with a high classifier-free guidance scale for optimal image quality or when trained on small datasets. We attribute this problem to the role of the conditioning signal in inference and offer an improved sampling strategy for diffusion models that can increase generation diversity, especially at high guidance scales, with minimal loss of sample quality. Our sampling strategy anneals the conditioning signal by adding scheduled, m
+
+=== 2404.05090v1 | 2024-04-07 | How Bad is Training on Synthetic Data? A Statistical Analysis of Language Model Collapse
+  A: Mohamed El Amine Seddik; Suei-Wen Chen; Soufiane Hayou; Pierre Youssef
+  JR:
+  ABS: The phenomenon of model collapse, introduced in (Shumailov et al., 2023), refers to the deterioration in performance that occurs when new models are trained on synthetic data generated from previously trained models. This recursive training loop makes the tails of the original distribution disappear, thereby making future-generation models forget about the initial (real) distribution. With the aim of rigorously understanding model collapse in language models, we consider in this paper a statistical model that allows us to characterize the impact of various recursive training scenarios. Specifi
+
+=== 2408.15898v3 | 2024-08-28 | Airfoil Diffusion: Denoising Diffusion Model For Conditional Airfoil Generation
+  A: Reid Graves; Amir Barati Farimani
+  JR:
+  ABS: The design of aerodynamic shapes, such as airfoils, has traditionally required significant computational resources and relied on predefined design parameters, which limit the potential for novel shape synthesis. In this work, we introduce a data-driven methodology for airfoil generation using a diffusion model. Trained on a dataset of preexisting airfoils, our model can generate an arbitrary number of new airfoils from random vectors, which can be conditioned on specific aerodynamic performance metrics such as lift and drag, or geometric criteria. Our results demonstrate that the diffusion mod
+
+=== 2412.17646v1 | 2024-12-23 | Rate of Model Collapse in Recursive Training
+  A: Ananda Theertha Suresh; Andrew Thangaraj; Aditya Nanda Kishore Khandavally
+  JR:
+  ABS: Given the ease of creating synthetic data from machine learning models, new models can be potentially trained on synthetic data generated by previous models. This recursive training process raises concerns about the long-term impact on model quality. As models are recursively trained on generated data from previous rounds, their ability to capture the nuances of the original human-generated data may degrade. This is often referred to as \emph{model collapse}. In this work, we ask how fast model collapse occurs for some well-studied distribution families under maximum likelihood (ML or near ML)
+
+=== 2503.07056v1 | 2025-03-10 | Generative method for aerodynamic optimization based on classifier-free guided denoising diffusion probabilistic model
+  A: Shisong Deng; Qiang Zhang; Zhengyang Cai
+  JR:
+  ABS: Inverse design approach, which directly generates optimal aerodynamic shape with neural network models to meet designated performance targets, has drawn enormous attention. However, the current state-of-the-art inverse design approach for airfoils, which is based on generative adversarial network, demonstrates insufficient precision in its generating and training processes and struggles to reveal the coupling relationship among specified performance indicators. To address these issues, the airfoil inverse design framework based on the classifier-free guided denoising diffusion probabilistic mo
+
+=== 2505.10311v4 | 2025-05-15 | Whitened Score Diffusion: A Structured Prior for Imaging Inverse Problems
+  A: Jeffrey Alido; Tongyu Li; Yu Sun; Lei Tian
+  JR:
+  ABS: Conventional score-based diffusion models (DMs) may struggle with anisotropic Gaussian diffusion processes due to the required inversion of covariance matrices in the denoising score matching training objective \cite{vincent_connection_2011}. We propose Whitened Score (WS) diffusion models, a novel framework based on stochastic differential equations that learns the Whitened Score function instead of the standard score. This approach circumvents covariance inversion, extending score-based DMs by enabling stable training of DMs on arbitrary Gaussian forward noising processes. WS DMs establish e
+
+=== 2505.13947v2 | 2025-05-20 | A Probabilistic Perspective on Model Collapse
+  A: Shirong Xu; Hengzhi He; Guang Cheng
+  JR:
+  ABS: In recent years, model collapse has become a critical issue in language model training, making it essential to understand the underlying mechanisms driving this phenomenon. In this paper, we investigate recursive parametric model training from a probabilistic perspective, aiming to characterize the conditions under which model collapse occurs and, crucially, how it can be mitigated. We conceptualize the recursive training process as a random walk of the model estimate, highlighting how the sample size influences the step size and how the estimation procedure determines the direction and potent
+
+=== 2512.23628v1 | 2025-12-29 | Memorization in 3D Shape Generation: An Empirical Study
+  A: Shu Pu; Boya Zeng; Kaichen Zhou; Mengyu Wang
+  JR:
+  ABS: Generative models are increasingly used in 3D vision to synthesize novel shapes, yet it remains unclear whether their generation relies on memorizing training shapes. Understanding their memorization could help prevent training data leakage and improve the diversity of generated results. In this paper, we design an evaluation framework to quantify memorization in 3D generative models and study the influence of different data and modeling designs on memorization. We first apply our framework to quantify memorization in existing methods. Next, through controlled experiments with a latent vector-
+
+=== 2601.16228v2 | 2026-01-20 | Diffusion Model Driven Airfoil Design: From Geometry Encoding to Practical Applications
+  A: Yingfan Geng; Jinhong Wang; Teng Cao
+  JR:
+  ABS: The diffusion model, the state-of-the-art generative machine-learning architecture, has shown promising results in airfoil inverse designs. In this study, we implement and trained a series of diffusion models on three different airfoil geometry data encoding formats -- principal component weights, ordered $x$-$y$ coordinates, and 2D signed distance functions (SDF) -- to generate 2D airfoils. By systematically comparing the performance of diffusion models trained on different data structures, it is found that for 2D airfoil design problems, the diffusion model performs the best when directly tr
+
+=== 2605.20303v2 | 2026-05-19 | AirfoilGen: A valid-by-construction and performance-aware latent diffusion model for airfoil generation
+  A: Zhijie Yang; Min Tang; Peng Du; Qiang Zou
+  JR:
+  ABS: Airfoil shape design is a fundamental task in aerospace engineering, with a direct impact on flight stability and fuel consumption. Deep learning has recently emerged as a promising tool for this task, but existing deep generative approaches remain limited in both geometric validity and physical controllability. They offer little control over the generated shapes, yielding invalid geometries, and they typically do not condition effectively on aerodynamic performance. To address these issues, this paper proposes AirfoilGen, a valid-by-construction and performance-aware latent diffusion model fo
+
+=== 2607.05531v1 | 2026-07-06 | $\mathbfλ$-VAE: Variance Equalization for Posterior Collapse
+  A: Girum Demisse
+  JR:
+  ABS: Variational Autoencoders (VAEs) frequently suffer from posterior collapse, a failure mode in which the approximate posterior converges to the prior, rendering the latent code uninformative. Despite extensive research, a unified account of why collapse occurs has remained an open question. We identify and formalize two logically independent but coupled causes. \emph{Gradient imbalance} occurs when the decoder's reconstruction signal vanishes faster than the $\mathbb{KL}$ regularization pressure as the posterior widens. \emph{Information gap} occurs when the stochastic sampling step discards a s
+
+=== 2609.00812v1 | 2026-09-01 | Aerodynamic Shape Design Space Exploration with Deep Latent Diffusion Model
+  A: Zhen Wei; Edouard Dufour; Colin Pelletier; Michaël Bauerheim
+  JR:AIAA Journal, 2026
+  ABS: We propose DiffGeo, a latent space diffusion-based generative framework for aerodynamic design space exploration under extreme data scarcity. DiffGeo combines a learned latent space model for automatic shape parameterization, with a diffusion sampler to directly generate novel, geometry-valid and controllable designs. We validate the approach on a series of case studies: (i) a 2D airfoil generation benchmark, where DiffGeo's latent diffusion model is compared against GAN- and VAE-based baselines in terms of sample quality, diversity and constraint adherence under limited data; (ii) integration
+
+=== 2609.01740v1 | 2026-09-01 | ZipTok3D: High-Fidelity 3D Tokenization with Compact Token Prefixes
+  A: Mingda Lin; Weijie Wang; Zeyu Zhang; Bowen Cui
+  JR:
+  ABS: Compact token sequences are essential for efficient 3D generation. However, existing 3D tokenizers typically organize latent representations either over spatial regions or as fixed-size sets of global tokens, both suffering sharp reconstruction degradation when compressed to extremely low token budgets. In this paper, we present ZipTok3D, a 3D tokenizer designed for high-fidelity reconstruction from extremely short token sequences. Its key idea is to organize object geometry into progressively informative global-token prefixes and unfold these compact representations through iterative decoding
+
+=== 2610.07206v1 | 2026-10-05 | Energy-Conditioned Noise Schedule and Whitening for Spectral Diffusion
+  A: Bata Vasic; Bane Vasic
+  JR:
+  ABS: This paper introduces an energy-adaptive noise scheduling and whitening strategy for transform-domain diffusion models. Existing spectral diffusion methods account for the non-uniform statistics of transform coefficients through coefficient scaling, normalization, or frequency prioritization, while the forward diffusion noise schedule remains largely independent of the underlying spectral-energy distribution. We investigate whether the temporal evolution of the forward diffusion process should also follow the spectral organization of natural images. The proposed formulation combines global spe
+
+=== 2611.33719v1 | 2026-11-25 | Understanding Mode Collapse in Diffusion Models under Classifier-Free Guidance
+  A: Daniel Pfrommer; Chenyang Yuan; Frank Permenter; Ali Jadbabaie
+  JR:
+  ABS: The use of classifier-free guidance in diffusion and flow models has proven critical to their empirical success, as it allows for the controllable generation of lower-temperature and higher-fidelity samples. Despite its widespread use, classifier-free guidance remains both empirically and theoretically poorly understood, owing to the difficulty of solving the associated transport equations for arbitrary normalizing flows. In this paper, we observe that the effects of classifier-free guidance arise from a mismatch between the representation capabilities of the conditional and unconditional dist
+
+
+
+##### DOI RESULTS #####
+{"doi": "10.1038/s41586-024-07566-y", "title": "AI models collapse when trained on recursively generated data", "container": "Nature", "volume": "631", "issue": "8022", "page": "755-759", "publisher": "Springer Science and Business Media LLC", "year": 2024, "authors": ["Shumailov, Ilia", "Shumaylov, Zakhar", "Zhao, Yiren", "Papernot, Nicolas", "Anderson, Ross", "Gal, Yarin"], "type": "journal-article"}
+
+{"doi": "10.2514/1.j066320", "title": "Aerodynamic Shape Design Space Exploration with Deep Latent Diffusion Model", "container": "AIAA Journal", "volume": "", "issue": "", "page": "1-22", "publisher": "American Institute of Aeronautics and Astronautics (AIAA)", "year": 2026, "authors": ["Wei, Zhen", "Dufour, Edouard", "Pelletier, Colin", "Bauerheim, Michaël", "Fua, Pascal"], "type": "journal-article"}
+
+{"doi": "10.2514/1.j066962", "title": "Diffusion Model Driven Airfoil Design: From Geometry Encoding to Practical Applications", "container": "AIAA Journal", "volume": "", "issue": "", "page": "1-14", "publisher": "American Institute of Aeronautics and Astronautics (AIAA)", "year": 2026, "authors": ["Geng, Yingfan", "Wang, Jinhong", "Cao, Teng"], "type": "journal-article"}
+
+{"doi": "10.1109/iccv48922.2021.00035", "title": "Image2Reverb: Cross-Modal Reverb Impulse Response Synthesis", "container": "2021 IEEE/CVF International Conference on Computer Vision (ICCV)", "volume": "", "issue": "", "page": "286-295", "publisher": "IEEE", "year": 2021, "authors": ["Singh, Nikhil", "Mentch, Jeff", "Ng, Jerry", "Beveridge, Matthew", "Drori, Iddo"], "type": "proceedings-article"}
+
+{"doi": "10.1145/566654.566612", "title": "Precomputed radiance transfer for real-time rendering in dynamic, low-frequency lighting environments", "container": "ACM Transactions on Graphics", "volume": "21", "issue": "3", "page": "527-536", "publisher": "Association for Computing Machinery (ACM)", "year": 2002, "authors": ["Sloan, Peter-Pike", "Kautz, Jan", "Snyder, John"], "type": "journal-article"}
+
+{"doi": "10.1038/s41598-017-11873-y", "title": "Estimating the intrinsic dimension of datasets by a minimal neighborhood information", "container": "Scientific Reports", "volume": "7", "issue": "1", "page": "", "publisher": "Springer Science and Business Media LLC", "year": 2017, "authors": ["Facco, Elena", "d’Errico, Maria", "Rodriguez, Alex", "Laio, Alessandro"], "type": "journal-article"}
+
+
+
+##### SEARCHES #####
+### K1_lid-driven_cavity_lbm3d
+  1503.03337v1  | 2015-03-11 | 14-velocity and 18-velocity multiple-relaxation-time lattice Boltzmann models for three-dimensional incompressible flows
+  2506.09242v2  | 2025-06-10 | Multi-GPU Acceleration of PALABOS Fluid Solver using C++ Standard Parallelism
+
+### K2_lbm_re_validation
+  2006.10487v1  | 2020-06-18 | Fluid flow around NACA 0012 airfoil at low-Reynolds numbers with hybrid lattice Boltzmann method
+  1507.02509v1  | 2015-07-09 | Entropic Multi-Relaxation Models for Simulation of Fluid Turbulence
+  0812.3242v2   | 2008-12-17 | Shear stress in lattice Boltzmann simulations
+  2509.01099v2  | 2025-09-01 | Interpolation-supplemented lattice Boltzmann simulation of thermal convection on non-uniform meshes
+  1908.05396v2  | 2019-08-15 | Cascaded Lattice Boltzmann Modeling and Simulations of Three-Dimensional Non-Newtonian Fluid Flows
+  2609.39474v2  | 2026-09-30 | Residual correction for accelerating dual-time-stepping lattice Boltzmann methods
+
+### K3_asm_vv
+  2311.01355v2  | 2023-11-02 | Physically constrained eigenspace perturbation for turbulence model uncertainty estimation
+  1706.08200v6  | 2017-06-26 | Cell Size Effect on Computational Fluid Dynamics: The Limitation Principle for Flow Simulation
+  2103.14559v1  | 2021-03-25 | On the quantification of discretization uncertainty: comparison of two paradigms
+  1807.08507v1  | 2018-07-23 | Verification and Validation of a Numerical Wave Tank Using Waves2FOAM
+  2202.04480v1  | 2022-02-09 | Adjoint Node-Based Shape Optimization of Free Floating Vessels
+
+### K5_drag_coefficient_normalisation
+  2606.07625v2  | 2026-05-30 | Building drag and shielding in a realistic urban environment
+  2112.06783v2  | 2021-12-13 | A sea surface-based drag model for Large Eddy Simulation of wind-wave interaction
+  2406.08737v1  | 2024-06-13 | Field investigation of 3D snow settling dynamics under weak atmospheric turbulence
+
+### K6_abc_dataset
+  1812.06216v2  | 2018-12-15 | ABC: A Big CAD Model Dataset For Geometric Deep Learning
+
+### K7_pointflow
+  1906.12320v3  | 2019-06-28 | PointFlow: 3D Point Cloud Generation with Continuous Normalizing Flows
+  2103.06564v1  | 2021-03-11 | PointFlow: Flowing Semantics Through Points for Aerial Image Segmentation
+  2504.17784v1  | 2025-04-24 | Gripper Keypose and Object Pointflow as Interfaces for Bimanual Robotic Manipulation
+
+### K8_1nna
+  2610.22720v1  | 2026-10-15 | HilbertGen-3D:Hilbert--Multifractal Conditioning for Topology-Aware 3D Generation
+  2312.07231v1  | 2023-12-12 | Fast Training of Diffusion Transformer with Extreme Masking for 3D Point Clouds Generation
+  2307.01831v1  | 2023-07-04 | DiT-3D: Exploring Plain Diffusion Transformers for 3D Shape Generation
+
+### K9_voxel_iou
+  2412.00731v1  | 2024-12-01 | Refine3DNet: Scaling Precision in 3D Object Reconstruction from Multi-View RGB Images using Attention
+  2508.08117v1  | 2025-08-11 | GRASPTrack: Geometry-Reasoned Association via Segmentation and Projection for Multi-Object Tracking
+  2504.15888v2  | 2025-04-22 | MS-Occ: Multi-Stage LiDAR-Camera Fusion for 3D Semantic Occupancy Prediction
+  2608.09778v1  | 2026-08-10 | RoboSeg: Online Part-Level Semantic Reconstruction for Robotic Manipulation via a Single Eye-in-Hand Camera
+  2511.17777v2  | 2025-11-21 | See, Plan, Cut: MPC-Based Autonomous Volumetric Robotic Laser Surgery with OCT Guidance
+  1811.09800v1  | 2018-11-24 | Bayesian QuickNAT: Model Uncertainty in Deep Whole-Brain Segmentation for Structure-wise Quality Control
+  2611.10318v1  | 2026-11-06 | AI-Driven Repair of Missing Automotive Components
+  2508.12917v1  | 2025-08-18 | CMF-IoU: Multi-Stage Cross-Modal Fusion 3D Object Detection with IoU Joint Prediction
+  2011.09141v3  | 2020-11-18 | Semantic Scene Completion using Local Deep Implicit Functions on LiDAR Data
+  1802.10271v1  | 2018-02-28 | Multimodal Sensor-Based Semantic 3D Mapping for a Large-Scale Environment
+
+### K10_d3q27_lbm
+  1401.0399v1   | 2014-01-02 | On rotational invariance of lattice Boltzmann schemes
+  2610.36971v1  | 2026-10-27 | Local Metrics for Exact Streaming on Curvilinear Lattices: A Curvilinear D3Q27 Cumulant Lattice-Boltzmann Method
+  1705.03141v2  | 2017-05-09 | Lattice Boltzmann modeling and simulation of liquid jet breakup
+  1001.5331v3   | 2010-01-29 | Quartic Parameters for Acoustic Applications of Lattice Boltzmann Scheme
+  2601.03806v1  | 2026-01-07 | Ghost-Mode Filtered Fluctuating Lattice Boltzmann Method
+  1803.04937v2  | 2018-03-13 | An improved lattice Boltzmann D3Q19 method based on an alternative equilibrium discretization
+  2507.08820v2  | 2025-06-29 | Regularized Fluctuating Lattice Boltzmann Model
+  1206.0389v1   | 2012-06-02 | Turbulent jet computations based on MRT and Cascaded Lattice Boltzmann models
+  2010.01628v2  | 2020-10-04 | Multiphysics flow simulations using D3Q19 lattice Boltzmann methods based on central moments
+  2101.03982v2  | 2021-01-11 | Cubature rules for weakly and fully compressible off-lattice Boltzmann methods
+  2602.16486v1  | 2026-02-18 | A fluctuating lattice Boltzmann formulation based on orthogonal central moments
+  2609.33328v1  | 2026-09-27 | When does the moment basis matter in lattice Boltzmann methods?
+

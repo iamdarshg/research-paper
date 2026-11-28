@@ -1,0 +1,225 @@
+### PAPER SECTIONS
+4234  conclusion.tex
+3017  introduction.tex
+15528  methodology.tex
+8369  related-work.tex
+31549  results-and-discussion.tex
+1881  validation-and-testing-standards.tex
+
+### paper/analysis
+5649  paper\analysis\00-ai-checker-summary.md
+3490  paper\analysis\abstract.md
+12322  paper\analysis\conclusion.md
+7822  paper\analysis\introduction.md
+1992  paper\analysis\local-paraphrase-and-style-pass.md
+29213  paper\analysis\methodology.md
+7111  paper\analysis\originality-and-relevance-comparison.md
+19238  paper\analysis\related-work.md
+47729  paper\analysis\results-and-discussion.md
+5816  paper\analysis\validation-and-testing-standards.md
+
+### paper/figures count
+
+### main.tex
+
+### data tree (depth2)
+aircraftverse_2k  files=2318 bytes=20501050098
+
+### checkpoints
+     8906737  checkpoints\checkpoint_optimized_grid96_ep10.pt
+     8906737  checkpoints\checkpoint_optimized_grid96_ep15.pt
+     8906737  checkpoints\checkpoint_optimized_grid96_ep20.pt
+     8906737  checkpoints\checkpoint_optimized_grid96_ep25.pt
+     8905767  checkpoints\checkpoint_optimized_grid96_ep5.pt
+   847695491  checkpoints_protocol_final\final_optimized_model.pt
+
+### runs
+Aug17_16-03-26_Laptop-Darsh
+
+### CLI files
+    132796  advanced_lbm_solver.py
+    587598  aircraft_diffusion_cfd.py
+     38624  aircraft_validity.py
+     15312  ARCHITECTURE.md
+      1393  baseline_config.yaml
+      7443  benchmark_task10_batch.py
+      8326  build_aircraft_flight_path_manifest.py
+      4421  build_aircraft_validity_inputs.py
+     37095  build_aircraftverse_corpus.py
+     24664  build_airshow_corpus.py
+      4010  build_baseline_statistics.py
+     29855  build_exact_cad_catalog.py
+     36053  build_faa_flight_regime_corpus.py
+     10573  build_faa_geometry_case_manifest.py
+     32794  build_grounded_aircraft_corpus.py
+     19601  build_hiliftaeroml_voxel_manifest.py
+     43720  build_nasa_crm_whole_aircraft_context.py
+     13878  build_openvsp_airshow_corpus.py
+     13072  build_reference_evidence.py
+     23997  cascaded_lbm.py
+     24210  cfd_simulator.py
+      8610  combine_grounded_corpora.py
+      6614  compressibility_evidence_report.py
+      8305  condition_feasibility.py
+      3405  conditioning_schema.yaml
+     14104  config.py
+     19516  config.yaml
+     18277  constraints.py
+     25949  d3q27_kernels.py
+     15219  data_utils.py
+     51370  diagnose_training_branches.py
+      8701  evaluate_checkpoint_geometry.py
+     10189  examples.py
+      1528  experiment_config.py
+      8661  filter_manifest_by_aircraft_validity.py
+      5066  final_evidence.py
+     12047  gate_readiness.py
+     17651  generator.py
+      7369  geometry_store.py
+      3626  geometry.py
+      1404  gpu_sdf.py
+      4163  GROUND_TRUTH_SPEC.md
+      2095  INDEX.md
+     14642  kernel_fusion_graph.py
+      1894  lbm_diagnostics.py
+      1598  lbm_logger.py
+      7221  lbm_utils.py
+      6912  measure_direct_solver_variance.py
+      3057  measure_task10_direct.py
+      4049  mesh_utils.py
+      8303  mhc.py
+      4301  mixed_precision_solver.py
+      5761  model_capacity_sweep.py
+     27209  models.py
+     11829  multi_seed_eval.py
+     35786  multiobjective_gradients.py
+     20328  offline_densify.py
+      5602  openfoam_case_utils.py
+     15479  openfoam_mach_sweep.py
+       144  openvsp_export_stl.vspscript
+      7973  perturb_corpus.py
+     15099  procedural_aircraft_generator.py
+     10181  profile_d3q27_kernels.py
+     25480  profile_training_update.py
+      5146  QUICKSTART.md
+     27472  raw_solver_diagnostics.py
+     12378  README.md
+     74833  rebuild_final_training_corpus.py
+     13619  recovery_safeguards.py
+     11214  render_airshow_figures.py
+      5284  render_grid_loss_plot.py
+      5351  render_low_mach_plotly.py
+      6524  render_simplefoam_heatmaps.py
+      1966  report_metadata.py
+       238  requirements-gpu.txt
+       466  requirements.txt
+       272  rlvr_dataset_bootstrap.py
+     16366  run_airshow_flight_path_tests.py
+     10599  run_condition_benchmark.py
+     91349  run_monitored_training.py
+     29293  run_protocol.py
+     10204  run_simplefoam_low_mach_suite.py
+     11410  run_with_resource_monitor.py
+      9145  scientific_claim_scaffolds.py
+       322  script.py
+     17148  sdf_utils.py
+      7543  self_expand_corpus.py
+     16737  sequential_diagnostic_optimizer.py
+      2404  smoke_test_128.py
+      7519  solver_compressibility_audit.py
+     13955  solver_grid_speed_study.py
+     24124  thermal_lbm_solver.py
+     15427  trainer.py
+     11994  training_stability.py
+     14819  training_tui.py
+      7045  update_model_capacity_report.py
+      1697  utils.py
+      8388  validate_manifest.py
+     28421  watch_cloud_checkpoints.py
+      4669  watch_training_progress.py
+      3254  write_run_metadata.py
+
+### scripts
+
+### docs
+      9479  docs\archive\2026-09\2026-09-01-128-model-parameter-ablation.md
+      8956  docs\archive\2026-09\2026-09-01-model-collapse-root-cause-and-safeguards.md
+      4599  docs\archive\2026-09\2026-09-03-16cubed-mhc-collapse-comparison.md
+      4317  docs\archive\2026-09\2026-09-03-gcp-t4-parallel-industry-stress-report.md
+      3146  docs\archive\2026-09\2026-09-03-gcp-t4-tiny-stabilizer-report.md
+      4863  docs\archive\2026-09\2026-09-03-std-weight-ablation-local-report.md
+     11330  docs\archive\2026-09\flame-graph-c1.md
+      6881  docs\archive\2026-09\flame-graph-launch-0816.md
+     19112  docs\archive\2026-09\optimization-plan.md
+      7815  docs\archive\2026-09\residual-blackbox-report.md
+      2351  docs\archive\2026-09\spsa-batch-chunk-retest-2026-08-15.md
+      1455  docs\benchmarks\aircraft_validity_suite.md
+      6871  docs\benchmarks\airshow_96_extended_run_20260621.md
+      7328  docs\benchmarks\airshow_96_overfit_profile_and_corpus_expansion_20260622.md
+      9282  docs\benchmarks\airshow_direct_solver_spsa_20260621.md
+      6879  docs\benchmarks\airshow_grounded_training_20260620.md
+     10710  docs\benchmarks\airshow_loss_debug_20260620.md
+     14891  docs\benchmarks\airshow_resolution_sweep_20260620.md
+      1018  docs\benchmarks\baseline_policy.md
+      2866  docs\benchmarks\condition_response_benchmark.md
+      8902  docs\benchmarks\constrained_recovery_smoke_20260813.md
+     12838  docs\benchmarks\hiliftaeroml_96_training_20260624.md
+      1007  docs\benchmarks\manufacturing_constraints.md
+      2466  docs\benchmarks\openfoam_sweep_todo.md
+      8121  docs\benchmarks\scientific_gate_sources.md
+     11948  docs\benchmarks\training_objective_integrity_20260718.md
+      5500  docs\benchmarks\grounded_500_28m_profile_20260715\cpu_gpu_residency_audit_20260716.md
+      7447  docs\benchmarks\grounded_500_28m_profile_20260715\fused_stream_bfl_implementation_20260716.md
+     16793  docs\benchmarks\grounded_500_28m_profile_20260715\mrt_fusion_parallelization_plan.md
+     12629  docs\benchmarks\grounded_500_28m_profile_20260715\README.md
+     90300  docs\benchmarks\grounded_500_28m_profile_20260715\training_flamegraph.svg
+    294357  docs\benchmarks\low_mach_openfoam_lbm_sweep_20260613\cd_error_surface.png
+      5030  docs\benchmarks\low_mach_openfoam_lbm_sweep_20260613\comparison_rows.csv
+     75855  docs\benchmarks\low_mach_openfoam_lbm_sweep_20260613\grid_speed_study_summary.json
+     22162  docs\benchmarks\low_mach_openfoam_lbm_sweep_20260613\low_mach_error_plotly.html
+      2024  docs\benchmarks\low_mach_openfoam_lbm_sweep_20260613\README.md
+      2323  docs\benchmarks\simplefoam_low_mach_suite_20260613\README.md
+     31780  docs\benchmarks\simplefoam_low_mach_suite_20260613\simplefoam_error_heatmaps.html
+      4111  docs\benchmarks\simplefoam_low_mach_suite_20260613\suite_rows.csv
+     98514  docs\benchmarks\simplefoam_low_mach_suite_20260613\suite_rows.json
+      6337  docs\cheapest-viable-conditioned-generator\README.md
+      2252  docs\dataset\aircraftverse_1k_expansion_20260716.md
+      6431  docs\dataset\airshow_corpus_addition_report_20260620.md
+      5691  docs\dataset\airshow_corpus_replication_20260620.md
+   3474326  docs\dataset\exact_cad_source_catalog_20260624.json
+      5559  docs\dataset\exact_cad_source_report_20260624.json
+      4527  docs\dataset\exact_cad_source_sweep_20260624.md
+      2558  docs\dataset\faa_geometry_case_corpus_20260624.md
+      4386  docs\dataset\faa_opensky_flight_regime_corpus_20260623.md
+      2270  docs\dataset\GROUNDED_CORPUS_SPEC.md
+      2097  docs\dataset\manifest_schema.example.json
+      2220  docs\dataset\military_flight_specs_seed.json
+      1067  docs\dataset\minimal_grounded_manifest.jsonl
+     37403  docs\dataset\nasa_crm_source_candidates.json
+     17841  docs\dataset\nasa_crm_source_catalog.json
+     11123  docs\dataset\NASA_CRM_SOURCE_SWEEP.md
+      4817  docs\dataset\nasa_crm_whole_aircraft_g96_20260622.md
+    145858  docs\dataset\nasa_crm_whole_aircraft_manifest.jsonl
+    186481  docs\dataset\nasa_crm_whole_aircraft_provenance.json
+      4819  docs\dataset\NASA_CRM_WHOLE_AIRCRAFT_REPORT.md
+      9099  docs\dataset\README.md
+  60126698  docs\dataset\nasa_crm_whole_aircraft\raw\3001000_fullspan_2p7_configs_2025_07_01.zip
+  10143816  docs\dataset\nasa_crm_whole_aircraft\raw\CRM-HL_Reference_LDG_20230224.stp.zip
+  10173513  docs\dataset\nasa_crm_whole_aircraft\raw\CRM-HL_Reference_TKO25_20230224.stp.zip
+   7669212  docs\dataset\nasa_crm_whole_aircraft\raw\CRM-HL_ReferenceSolid_09022022.zip
+  15663639  docs\dataset\nasa_crm_whole_aircraft\raw\DPW4_wbt_ih-0_n-p_v04.stp_.zip
+  69283009  docs\dataset\nasa_crm_whole_aircraft\raw\DPW6_v09_2016_01_28_STEP.zip
+   7380517  docs\dataset\nasa_crm_whole_aircraft\raw\NASA5p2_CRMHL_LDG_V02_stp.zip
+      7483  docs\dataset\nasa_crm_whole_aircraft\reports\crm_hl_reference_ldg.json
+      7512  docs\dataset\nasa_crm_whole_aircraft\reports\crm_hl_reference_tko25.json
+      7573  docs\dataset\nasa_crm_whole_aircraft\reports\analysis\crm_hl_ntf_2p7_landing.json
+      7601  docs\dataset\nasa_crm_whole_aircraft\reports\analysis\crm_hl_ntf_2p7_takeoff.json
+      7568  docs\dataset\nasa_crm_whole_aircraft\reports\analysis\crm_hl_ntf_5p2_landing.json
+      7421  docs\dataset\nasa_crm_whole_aircraft\reports\analysis\crm_hl_reference_ldg.json
+      7438  docs\dataset\nasa_crm_whole_aircraft\reports\analysis\crm_hl_reference_solid.json
+      7447  docs\dataset\nasa_crm_whole_aircraft\reports\analysis\crm_hl_reference_tko25.json
+      7355  docs\dataset\nasa_crm_whole_aircraft\reports\analysis\crm_hs_dpw4_wbnpt.json
+      7424  docs\dataset\nasa_crm_whole_aircraft\reports\analysis\crm_hs_dpw6_ae250.json
+      7431  docs\dataset\nasa_crm_whole_aircraft\reports\analysis\crm_hs_dpw6_ae275.json
+      7398  docs\dataset\nasa_crm_whole_aircraft\reports\analysis\crm_hs_dpw6_ae300.json
+

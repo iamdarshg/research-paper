@@ -1,0 +1,177 @@
+1310.0425v2     | 2013-10-01 | Testing the Manifold Hypothesis
+   A: Charles Fefferman; Sanjoy Mitter; Hariharan Narayanan
+   DOI: JR: C:47 pages, 7 figures
+1312.6114v11    | 2013-12-20 | Auto-Encoding Variational Bayes
+   A: Diederik P Kingma; Max Welling
+   DOI: JR: C:Fixes a typo in the abstract, no other changes
+1511.05644v2    | 2015-11-18 | Adversarial Autoencoders
+   A: Alireza Makhzani; Jonathon Shlens; Navdeep Jaitly; Ian Goodfellow et al
+   DOI: JR: C:
+1511.06349v4    | 2015-11-19 | Generating Sentences from a Continuous Space
+   A: Samuel R. Bowman; Luke Vilnis; Oriol Vinyals; Andrew M. Dai et al
+   DOI: JR:SIGNLL Conference on Computational Natural Language Learning (CONLL), 2016 C:First two authors contributed equally. Work was done when all authors were at Google, Inc
+1512.03012v1    | 2015-12-09 | ShapeNet: An Information-Rich 3D Model Repository
+   A: Angel X. Chang; Thomas Funkhouser; Leonidas Guibas; Pat Hanrahan et al
+   DOI: JR: C:
+1604.00449v1    | 2016-04-02 | 3D-R2N2: A Unified Approach for Single and Multi-view 3D Object Reconstruction
+   A: Christopher B. Choy; Danfei Xu; JunYoung Gwak; Kevin Chen et al
+   DOI: JR: C:Appendix can be found at http://cvgl.stanford.edu/papers/choy_16_appendix.pdf
+1703.00585v1    | 2017-03-02 | Specific Heat and Effects of Uniaxial Anisotropy of a $p$-wave Pairing Interaction in a Strongly Interacting Ultracold Fermi Gas
+   A: Daisuke Inotani; Pieter van Wyk; Yoji Ohashi
+   DOI:10.7566/JPSJ.86.044301 JR: C:21 pages, 7 figures
+1705.07120v5    | 2017-05-19 | VAE with a VampPrior
+   A: Jakub M. Tomczak; Max Welling
+   DOI: JR: C:16 pages, final version, AISTATS 2018
+1707.02392v3    | 2017-07-08 | Learning Representations and Generative Models for 3D Point Clouds
+   A: Panos Achlioptas; Olga Diamanti; Ioannis Mitliagkas; Leonidas Guibas
+   DOI: JR:35th International Conference on Machine Learning (ICML), 2018 C:
+1710.11379v3    | 2017-10-31 | Latent Space Oddity: on the Curvature of Deep Generative Models
+   A: Georgios Arvanitidis; Lars Kai Hansen; Søren Hauberg
+   DOI: JR: C:Published at International Conference on Learning Representations (ICLR) 2018
+1711.00464v3    | 2017-11-01 | Fixing a Broken ELBO
+   A: Alexander A. Alemi; Ben Poole; Ian Fischer; Joshua V. Dillon et al
+   DOI: JR: C:21 pages, 9 figures
+1711.08014v1    | 2017-11-21 | The Riemannian Geometry of Deep Generative Models
+   A: Hang Shao; Abhishek Kumar; P. Thomas Fletcher
+   DOI: JR: C:9 pages
+1804.03599v1    | 2018-04-10 | Understanding disentangling in $β$-VAE
+   A: Christopher P. Burgess; Irina Higgins; Arka Pal; Loic Matthey et al
+   DOI: JR: C:Presented at the 2017 NIPS Workshop on Learning Disentangled Representations
+1809.05284v2    | 2018-09-14 | Variational Autoencoder with Implicit Optimal Priors
+   A: Hiroshi Takahashi; Tomoharu Iwata; Yuki Yamanaka; Masanori Yamada et al
+   DOI: JR: C:9 pages, 9 figures, accepted at AAAI 2019. Code is available at https://github.com/takahas
+1809.11096v2    | 2018-09-28 | Large Scale GAN Training for High Fidelity Natural Image Synthesis
+   A: Andrew Brock; Jeff Donahue; Karen Simonyan
+   DOI: JR: C:
+1810.03272v1    | 2018-10-08 | Light-Weight RefineNet for Real-Time Semantic Segmentation
+   A: Vladimir Nekrasov; Chunhua Shen; Ian Reid
+   DOI: JR: C:Models are available here: https://github.com/drsleep/light-weight-refinenet, BMVC 2018
+1903.05789v2    | 2019-03-14 | Diagnosing and Enhancing VAE Models
+   A: Bin Dai; David Wipf
+   DOI: JR: C:
+1911.02469v1    | 2019-11-06 | Don't Blame the ELBO! A Linear VAE Perspective on Posterior Collapse
+   A: James Lucas; George Tucker; Roger Grosse; Mohammad Norouzi
+   DOI: JR: C:11 main pages, 10 appendix pages. 13 figures total. Accepted at 33rd Conference on Neural 
+2004.09984v3    | 2020-04-21 | BERT-ATTACK: Adversarial Attack Against BERT Using BERT
+   A: Linyang Li; Ruotian Ma; Qipeng Guo; Xiangyang Xue et al
+   DOI: JR: C:Accepted by EMNLP2020
+2006.11239v2    | 2020-06-19 | Denoising Diffusion Probabilistic Models
+   A: Jonathan Ho; Ajay Jain; Pieter Abbeel
+   DOI: JR: C:
+2011.13456v2    | 2020-11-26 | Score-Based Generative Modeling through Stochastic Differential Equations
+   A: Yang Song; Jascha Sohl-Dickstein; Diederik P. Kingma; Abhishek Kumar et al
+   DOI: JR: C:ICLR 2021 (Oral)
+2105.09492v2    | 2021-05-20 | DeepCAD: A Deep Generative Network for Computer-Aided Design Models
+   A: Rundi Wu; Chang Xiao; Changxi Zheng
+   DOI: JR: C:Accepted to ICCV 2021. Code and data are available at http://www.cs.columbia.edu/cg/deepca
+2112.10752v2    | 2021-12-20 | High-Resolution Image Synthesis with Latent Diffusion Models
+   A: Robin Rombach; Andreas Blattmann; Dominik Lorenz; Patrick Esser et al
+   DOI: JR: C:CVPR 2022
+2202.02763v3    | 2022-02-06 | Riemannian Score-Based Generative Modelling
+   A: Valentin De Bortoli; Emile Mathieu; Michael Hutchinson; James Thornton et al
+   DOI: JR: C:Neurips 2022 camera ready
+2207.04632v1    | 2022-07-11 | SkexGen: Autoregressive Generation of CAD Construction Sequences with Disentangled Codebooks
+   A: Xiang Xu; Karl D. D. Willis; Joseph G. Lambourne; Chin-Yi Cheng et al
+   DOI: JR: C:Accepted to ICML 2022
+2207.12598v1    | 2022-07-26 | Classifier-Free Diffusion Guidance
+   A: Jonathan Ho; Tim Salimans
+   DOI: JR: C:A short version of this paper appeared in the NeurIPS 2021 Workshop on Deep Generative Mod
+2210.02885v3    | 2022-10-05 | RankMe: Assessing the downstream performance of pretrained self-supervised representations by their rank
+   A: Quentin Garrido; Randall Balestriero; Laurent Najman; Yann Lecun
+   DOI: JR:The Fortieth International Conference on Machine Learning, 2023, Honolulu, United States C:
+2210.06978v1    | 2022-10-12 | LION: Latent Point Diffusion Models for 3D Shape Generation
+   A: Xiaohui Zeng; Arash Vahdat; Francis Williams; Zan Gojcic et al
+   DOI: JR: C:NeurIPS 2022
+2211.13757v2    | 2022-11-24 | Diffusion-SDF: Conditional Generative Modeling of Signed Distance Functions
+   A: Gene Chou; Yuval Bahat; Felix Heide
+   DOI: JR: C:revised experiments and added link to code and supplement
+2212.03293v2    | 2022-12-06 | Diffusion-SDF: Text-to-Shape via Voxelized Diffusion
+   A: Muheng Li; Yueqi Duan; Jie Zhou; Jiwen Lu
+   DOI: JR: C:Accepted to CVPR 2023, project page: https://ttlmh.github.io/DiffusionSDF/
+2212.04493v2    | 2022-12-08 | SDFusion: Multimodal 3D Shape Completion, Reconstruction, and Generation
+   A: Yen-Chi Cheng; Hsin-Ying Lee; Sergey Tulyakov; Alexander Schwing et al
+   DOI: JR: C:In CVPR 2023. Project page and code is available at: https://yccyenchicheng.github.io/SDFu
+2301.00537v1    | 2023-01-02 | Posterior Collapse and Latent Variable Non-identifiability
+   A: Yixin Wang; David M. Blei; John P. Cunningham
+   DOI: JR: C:19 pages, 4 figures; NeurIPS 2021
+2301.11445v3    | 2023-01-26 | 3DShape2VecSet: A 3D Shape Representation for Neural Fields and Generative Diffusion Models
+   A: Biao Zhang; Jiapeng Tang; Matthias Niessner; Peter Wonka
+   DOI: JR: C:Accepted by SIGGRAPH 2023 (Journal Track), Project website: https://1zb.github.io/3DShape2
+2303.08133v2    | 2023-03-14 | MeshDiffusion: Score-based Generative 3D Mesh Modeling
+   A: Zhen Liu; Yao Feng; Michael J. Black; Derek Nowrouzezahrai et al
+   DOI: JR: C:ICLR 2023 (Spotlight, Notable-top-25%)
+2305.08891v4    | 2023-05-15 | Common Diffusion Noise Schedules and Sample Steps are Flawed
+   A: Shanchuan Lin; Bingchen Liu; Jiashi Li; Xiao Yang
+   DOI: JR: C:
+2305.17493v3    | 2023-05-27 | The Curse of Recursion: Training on Generated Data Makes Models Forget
+   A: Ilia Shumailov; Zakhar Shumaylov; Yiren Zhao; Yarin Gal et al
+   DOI: JR: C:Fixed typos in eqn 4,5
+2306.05562v1    | 2023-06-08 | AircraftVerse: A Large-Scale Multimodal Dataset of Aerial Vehicle Designs
+   A: Adam D. Cobb; Anirban Roy; Daniel Elenius; F. Michael Heim et al
+   DOI: JR: C:The dataset is hosted at https://zenodo.org/record/6525446, baseline models and code at ht
+2307.01831v1    | 2023-07-04 | DiT-3D: Exploring Plain Diffusion Transformers for 3D Shape Generation
+   A: Shentong Mo; Enze Xie; Ruihang Chu; Lewei Yao et al
+   DOI: JR: C:Project Page: https://dit-3d.github.io/
+2311.07693v2    | 2023-11-13 | Matching aggregate posteriors in the variational autoencoder
+   A: Surojit Saha; Sarang Joshi; Ross Whitaker
+   DOI: JR: C:To appear at the International Conference on Pattern Recognition (ICPR), 2024
+2311.12202v2    | 2023-11-20 | Nepotistically Trained Generative-AI Models Collapse
+   A: Matyas Bohacek; Hany Farid
+   DOI: JR:Published in ICLR DATA-FM Workshop, 2025 C:
+2312.11417v1    | 2023-12-18 | PolyDiff: Generating 3D Polygonal Meshes with Diffusion Models
+   A: Antonio Alliegro; Yawar Siddiqui; Tatiana Tommasi; Matthias Nießner
+   DOI: JR: C:
+2402.17678v1    | 2024-02-27 | CAD-SIGNet: CAD Language Inference from Point Clouds using Layer-wise Sketch Instance Guided Attention
+   A: Mohammad Sadil Khan; Elona Dupont; Sk Aziz Ali; Kseniya Cherenkova et al
+   DOI: JR: C:
+2404.01413v2    | 2024-04-01 | Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data
+   A: Matthias Gerstgrasser; Rylan Schaeffer; Apratim Dey; Rafael Rafailov et al
+   DOI: JR: C:
+2405.12917v3    | 2024-05-21 | Commutativity and Kleisli laws of codensity monads of probability measures
+   A: Zev Shirazi
+   DOI: JR:Theory and Applications of Categories. 45 (2026), No. 14, 461-500 C:40 pages. Version published in Theory and Applications of Categories
+2408.14732v2    | 2024-08-27 | OctFusion: Octree-based Diffusion Models for 3D Shape Generation
+   A: Bojun Xiong; Si-Tong Wei; Xin-Yang Zheng; Yan-Pei Cao et al
+   DOI: JR: C:Accepted to Computer Graphics Forum (SGP), 2025
+2409.17106v1    | 2024-09-25 | Text2CAD: Generating Sequential CAD Models from Beginner-to-Expert Level Text Prompts
+   A: Mohammad Sadil Khan; Sankalp Sinha; Talha Uddin Sheikh; Didier Stricker et al
+   DOI: JR: C:Accepted in NeurIPS 2024 (Spotlight)
+2410.12954v2    | 2024-10-16 | A Note on Shumailov et al. (2024): `AI Models Collapse When Trained on Recursively Generated Data'
+   A: Ali Borji
+   DOI: JR: C:Comment on https://doi.org/10.1038/s41586-024-07566-y
+2504.08981v1    | 2025-04-11 | AGENT: An Aerial Vehicle Generation and Design Tool Using Large Language Models
+   A: Colin Samplawski; Adam D. Cobb; Susmit Jha
+   DOI: JR: C:
+2510.01621v2    | 2025-10-02 | Posterior Collapse as a Phase Transition in Variational Autoencoders
+   A: Zhen Li; Fan Zhang; Zheng Zhang; Yu Chen
+   DOI:10.1016/j.physa.2025.131228 JR: C:14 pages, 12 figures
+2512.05394v3    | 2025-12-05 | Delving into Latent Spectral Biasing of Video VAEs for Superior Diffusability
+   A: Shizhan Liu; Xinran Deng; Zhuoyi Yang; Jiayan Teng et al
+   DOI: JR: C:
+2602.08620v1    | 2026-02-09 | Improving Reconstruction of Representation Autoencoder
+   A: Siyu Liu; Chujie Qin; Hubery Yin; Qixin Yan et al
+   DOI: JR: C:
+2603.21085v1    | 2026-03-22 | Taming Sampling Perturbations with Variance Expansion Loss for Latent Diffusion Models
+   A: Qifan Li; Xingyu Zhou; Jinhua Zhang; Weiyi You et al
+   DOI: JR: C:Accepted to CVPR 2026
+2604.20276v1    | 2026-04-22 | Rethinking Intrinsic Dimension Estimation in Neural Representations
+   A: Rickmer Schulte; David Rügamer
+   DOI: JR: C:Accepted at the 29th International Conference on Artificial Intelligence and Statistics (A
+2605.07915v1    | 2026-05-08 | What Matters for Diffusion-Friendly Latent Manifold? Prior-Aligned Autoencoders for Latent Diffusion
+   A: Zhengrong Yue; Taihang Hu; Mengting Chen; Haiyu Zhang et al
+   DOI: JR: C:
+2606.03578v1    | 2026-06-02 | Diffusing in the Right Space: A Systematic Study of Latent Diffusability
+   A: Tianxiong Zhong; Xingye Tian; Xuebo Wang; Xin Tao et al
+   DOI: JR: C:
+2606.19268v4    | 2026-06-17 | Patnaik-Pearson intrinsic dimension for internal representations of neural networks
+   A: Tom Hadfield
+   DOI: JR: C:35 pages, 16 figures. Version Four: Tightened the exposition. Removed some unnecessary mat
+2610.27322v1    | 2026-10-19 | VampPrior Unleashed
+   A: Andrew A. Stirn; Abhejit Rajagopal; David A. Knowles; Grace Huynh
+   DOI: JR: C:
+2611.12852v1    | 2026-11-09 | What kills $v$-prediction? A Patch-wise PCA Perspective on Pixel-Space Flow Matching
+   A: Tianze Luo; Haofeng Huang; Yuan Yao
+   DOI: JR: C:Accepted as a Spotlight paper at NeurIPS 2026. Our code is available at https://github.com
+2611.13955v1    | 2026-11-10 | RB-LDC: Redundancy-Balanced Latent Coding for Noise-Robust Diffusion Latents
+   A: Hyunseok Jeong; Jaeho Jeon; Young-Sik Kim
+   DOI: JR: C:35 pages, 4 figures, including appendices

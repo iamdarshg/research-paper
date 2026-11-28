@@ -1,0 +1,144 @@
+### M1_truncated_latent
+  2411.12086v1  | 2024-11-18 | A Comparison of Zero-Inflated Models for Modern Biomedical Data
+  1807.05274v2  | 2018-07-13 | Sparse semiparametric canonical correlation analysis for data of mixed types
+  2208.03734v1  | 2022-08-07 | Sparse semiparametric discriminant analysis for high-dimensional zero-inflated data
+  2006.14600v1  | 2020-06-25 | Ensembles of Generative Adversarial Networks for Disconnected Data
+  2505.12483v1  | 2025-05-18 | Truncated Gaussian copula principal component analysis with application to pediatric acute lymphoblastic leukemia patients' gut microbiome
+  2607.22763v1  | 2026-07-23 | An Integrated Deep Learning and Statistical Framework for Whole-Network Gene--Environment Association with Leaf Vascular Architecture
+
+### M2_latent_trunc
+  2602.15552v1  | 2026-02-17 | Latent Regularization in Generative Test Input Generation
+  2202.05910v1  | 2022-02-11 | Multi-level Latent Space Structuring for Generative Control
+  2207.10541v3  | 2022-07-21 | Unveiling the Latent Space Geometry of Push-Forward Generative Models
+  2206.06014v1  | 2022-06-13 | Exploring and Exploiting Hubness Priors for High-Quality GAN Latent Sampling
+  2610.37024v1  | 2026-10-27 | StreamSE: Neural Audio Codec-based Streaming Speech Enhancement for On-device Inference
+  2402.07846v1  | 2024-02-12 | Generative Modeling of Discrete Joint Distributions by E-Geodesic Flow Matching on Assignment Manifolds
+  2012.12294v2  | 2020-12-22 | Evolutionary Variational Optimization of Generative Models
+  2509.08515v1  | 2025-09-10 | Variational Rank Reduction Autoencoders for Generative Thermal Design
+  2602.12045v1  | 2026-02-12 | Fourier Transformers for Latent Crystallographic Diffusion and Generative Modeling
+  2212.00235v1  | 2022-12-01 | VIDM: Video Implicit Diffusion Models
+  1902.03717v3  | 2019-02-11 | Truncated Gaussian-Mixture Variational AutoEncoder
+  2606.03827v2  | 2026-06-02 | Conditional Latent Diffusion Model with Fourier-based Motion Modelling for Virtual Population Synthesis
+  2006.14600v1  | 2020-06-25 | Ensembles of Generative Adversarial Networks for Disconnected Data
+  1902.06286v1  | 2019-02-17 | Semiparametric correction for endogenous truncation bias with Vox Populi based participation decision
+  2005.08136v3  | 2020-05-17 | Truncated Simulation and Inference in Edge-Exchangeable Networks
+  1508.01090v2  | 2015-08-05 | Truncation map estimation based on bivariate probabilities and validation for the truncated plurigaussian model
+
+### M3_spectral_vae
+  2610.11257v1  | 2026-10-08 | Residual spectral instabilities in representation learning
+  2608.10599v1  | 2026-08-11 | $β$-VAEs as Effective Theories: Tolerance-Dependent Dimension
+  2507.19602v1  | 2025-07-25 | Learning disentangled latent representations facilitates discovery and design of functional materials
+  2606.11308v2  | 2026-06-09 | pop-cosmos: Disentangling galaxy properties from observables using data-driven approaches
+  2102.05132v1  | 2021-02-09 | Using Deep LSD to build operators in GANs latent space with meaning in real space
+  2506.02574v2  | 2025-06-03 | Dynamic mapping from static labels: remote sensing dynamic sample generation with temporal-spectral embedding
+  1805.08501v3  | 2018-05-22 | Generative timbre spaces: regularizing variational auto-encoders with perceptual metrics
+
+### M5_latent_dims_generation
+  2510.08409v2  | 2025-10-09 | Optimal Stopping in Latent Diffusion Models
+  2509.23003v4  | 2025-09-26 | Discovering Phase Space Structure in Learned Hamiltonian Systems
+  1912.04564v2  | 2019-12-10 | MaskAAE: Latent space optimization for Adversarial Auto-Encoders
+  2205.13061v2  | 2022-05-25 | RENs: Relevance Encoding Networks
+  2409.18374v1  | 2024-09-27 | Adaptive Learning of the Latent Space of Wasserstein Generative Adversarial Networks
+
+### M6_3d_latent_collapse
+  2604.14914v2  | 2026-04-16 | Beyond Prompts: Unconditional 3D Inversion for Out-of-Distribution Shapes
+  2601.11194v2  | 2026-01-16 | ATATA: One Algorithm to Align Them All
+
+### M7_shape_grammar
+  2109.10217v1  | 2021-09-21 | Shape Inference and Grammar Induction for Example-based Procedural Generation
+  2010.14250v3  | 2020-10-25 | Geometry of Arrangements that Determine Shapes
+  2202.10774v1  | 2022-02-22 | Social Computational Design Method for Generating Product Shapes with GAN and Transformer Models
+  2106.00912v1  | 2021-06-02 | Translational Symmetry-Aware Facade Parsing for 3D Building Reconstruction
+  2111.14066v1  | 2021-11-28 | Natural Language and Spatial Rules
+  2404.14448v1  | 2024-04-20 | Object-Oriented Architecture: A Software Engineering-Inspired Shape Grammar for Durands Plates
+  2012.10949v3  | 2020-12-20 | Analysis of shape grammars: continuity of rules
+  2508.08561v1  | 2025-08-12 | Revisiting the City Tower Project: Geometric Principles and Structural Morphology in the Works of Louis I. Kahn and Anne Tyng
+  2011.10700v2  | 2020-11-21 | Some Open Problems Regarding the Number of Lines and Slopes in Arrangements that Determine Shapes
+  2506.15718v1  | 2025-06-03 | BuildingBRep-11K: Precise Multi-Storey B-Rep Building Solids with Rich Layout Metadata
+  2404.15303v1  | 2024-03-28 | State Space Paradox of Computational Research in Creativity
+
+### M9_rotorcraft_gen
+  2202.09783v1  | 2022-02-20 | Analysis and optimization of a novel energy storage flywheel for improved energy capacity
+  2604.06747v2  | 2026-04-08 | TurboAgent: An LLM-Driven Autonomous Multi-Agent Framework for Turbomachinery Aerodynamic Design
+  2505.05726v1  | 2025-05-09 | Connected C-Core Hybrid SRMs for EV Applications
+  2610.39121v1  | 2026-10-29 | Two faces of symmetry match in gear-like coupled rotary motors
+  2609.30577v1  | 2026-09-24 | Dual Topological Channels in a Programmable Mechanical Metamaterial
+
+### M11_beta_vae_pca_link
+  2508.00131v1  | 2025-07-31 | ECG Latent Feature Extraction with Autoencoders for Downstream Prediction Tasks
+  2410.02937v2  | 2024-10-03 | Comparison of Autoencoder Encodings for ECG Representation in Downstream Prediction Tasks
+  2507.19602v1  | 2025-07-25 | Learning disentangled latent representations facilitates discovery and design of functional materials
+  1911.13259v1  | 2019-11-27 | Flatsomatic: A Method for Compression of Somatic Mutation Profiles in Cancer
+
+### M14_intrinsic_dim_generative
+  2606.28854v1  | 2026-06-27 | Perspectives on Latent Factor Indeterminacy and its Implications for Data Representation
+  2406.15152v3  | 2024-06-21 | Generative Topological Networks
+
+### M8_procedural_grammar_uav
+  2502.05038v1  | 2025-02-07 | FlightForge: Advancing UAV Research with Procedural Generation of High-Fidelity Simulation and Integrated Autonomy
+  2606.14767v1  | 2026-06-09 | Synthetic-to-Real Pipeline for Safe Landing Zone Detection
+  1807.11660v3  | 2018-07-31 | Unmanned Aerial Vehicle Path Planning for Traffic Estimation and Detection of Non-Recurrent Congestion
+  2002.00294v1  | 2020-02-02 | Performance Analysis of Mobile Cellular-Connected Drones under Practical Antenna Configurations
+  2210.10013v1  | 2022-10-18 | Aerodynamic Optimization of the Angle of Attack of the Wing Design of a MQ-9 Reaper UAV
+  2006.15728v3  | 2020-06-28 | Energy-Efficient UAV Relaying Robust Resource Allocation in Uncertain Adversarial Networks
+  1912.07112v2  | 2019-12-15 | Joint Beamforming, User Association, and Height Control for Cellular-Enabled UAV Communications
+  1704.04574v1  | 2017-04-15 | Securing a UAV Using Individual Characteristics From an EEG Signal
+  2204.11504v2  | 2022-04-25 | Trajectory Optimization and NMPC Tracking for a Fixed Wing UAV in Deep Stall with Perch Landing
+  2103.17149v1  | 2021-03-31 | Lightweight UAV-based Measurement System for Air-to-Ground Channels at 28 GHz
+  2505.08382v1  | 2025-05-13 | Continuous World Coverage Path Planning for Fixed-Wing UAVs using Deep Reinforcement Learning
+  1801.02781v1  | 2018-01-09 | Minimum Throughput Maximization in UAV-Aided Wireless Powered Communication Networks
+  2512.01164v1  | 2025-12-01 | Reverse Engineering and Control-Aware Security Analysis of the ArduPilot UAV Framework
+  2511.19653v1  | 2025-11-24 | Flow-Based Path Planning for Multiple Homogenous UAVs for Outdoor Formation-Flying
+  2510.21739v1  | 2025-10-02 | Next-Generation LLM for UAV: From Natural Language to Autonomous Flight
+  2104.13236v1  | 2021-04-27 | UAV-Assisted Underwater Sensor Networks using RF and Optical Wireless Links
+
+### M10_voxel_occupancy_gen
+  2608.29187v1  | 2026-08-29 | OPUS-V2: Bridging the Gap between Sparse Points and Dense Voxels
+  2304.14365v3  | 2023-04-27 | Occ3D: A Large-Scale 3D Occupancy Prediction Benchmark for Autonomous Driving
+  2404.15014v1  | 2024-04-23 | OccGen: Generative Multi-modal 3D Occupancy Prediction for Autonomous Driving
+  2411.16072v3  | 2024-11-25 | Language Driven Occupancy Prediction
+  1802.00411v2  | 2018-02-01 | Dense 3D Object Reconstruction from a Single Depth View
+  2603.27238v1  | 2026-03-28 | An Instance-Centric Panoptic Occupancy Prediction Benchmark for Autonomous Driving
+  2107.00400v1  | 2021-07-01 | Lossless Coding of Point Cloud Geometry using a Deep Generative Model
+  2502.20316v1  | 2025-02-27 | Multi-Scale Neighborhood Occupancy Masked Autoencoder for Self-Supervised Learning in LiDAR Point Clouds
+  2607.02549v1  | 2026-06-25 | Learning 3D Affordances for Blade Insertion in Cluttered Stowing
+  2506.21185v3  | 2025-06-26 | Out-of-Distribution Semantic Occupancy Prediction
+  2304.05316v1  | 2023-04-11 | OccFormer: Dual-path Transformer for Vision-based 3D Semantic Occupancy Prediction
+  1708.07969v1  | 2017-08-26 | 3D Object Reconstruction from a Single Depth View with Adversarial Learning
+  2503.09941v1  | 2025-03-13 | TGP: Two-modal occupancy prediction with 3D Gaussian and sparse points for 3D Environment Awareness
+  2506.09541v1  | 2025-06-11 | 3DGeoDet: General-purpose Geometry-aware Image-based 3D Object Detection
+  2610.23537v1  | 2026-10-16 | PanoBench: A Panoptic Occupancy Prediction Benchmark for Autonomous Driving
+  2604.22240v2  | 2026-04-24 | OccDirector: Language-Guided Behavior and Interaction Generation in 4D Occupancy Space
+
+### M4_mode_collapse_vae
+  2409.10339v2  | 2024-09-16 | VAE-QWGAN: Addressing Mode Collapse in Quantum GANs via Autoencoding Priors
+  2002.02112v1  | 2020-02-06 | Unbalanced GANs: Pre-training the Generator of Generative Adversarial Network using Variational Autoencoder
+  1812.00068v5  | 2018-11-30 | GDPP: Learning Diverse Generations Using Determinantal Point Process
+  2509.11178v2  | 2025-09-14 | StegOT: Trade-offs in Steganography via Optimal Transport
+  2208.08655v2  | 2022-08-18 | Generating Synthetic Clinical Data that Capture Class Imbalanced Distributions with Generative Adversarial Networks: Example using Antiretroviral Therapy for HIV
+  2101.05679v1  | 2021-01-14 | Convex Smoothed Autoencoder-Optimal Transport model
+  2412.11292v1  | 2024-12-15 | Grassmannian Geometry Meets Dynamic Mode Decomposition in DMD-GEN: A New Metric for Mode Collapse in Time Series Generative Models
+  2408.08751v1  | 2024-08-16 | Comparative Analysis of Generative Models: Enhancing Image Synthesis with VAEs, GANs, and Stable Diffusion
+  1909.12598v1  | 2019-09-27 | "Best-of-Many-Samples" Distribution Matching
+  1910.04302v1  | 2019-10-09 | Prescribed Generative Adversarial Networks
+  1906.00446v1  | 2019-06-02 | Generating Diverse High-Fidelity Images with VQ-VAE-2
+  2303.03403v1  | 2023-02-17 | DA-VEGAN: Differentiably Augmenting VAE-GAN for microstructure reconstruction from extremely small data sets
+  2006.16531v3  | 2020-06-30 | Sliced Kernelized Stein Discrepancy
+  1812.05676v2  | 2018-12-13 | A Probe Towards Understanding GAN and VAE Models
+  2211.14024v2  | 2022-11-25 | Toward Unlimited Self-Learning MCMC with Parallel Adaptive Annealing
+  1910.13148v1  | 2019-10-29 | A Prior of a Googol Gaussians: a Tensor Ring Induced Prior for Generative Models
+
+
+##### CROSSREF TITLES #####
+Q: DeepCAD: A Deep Generative Network for Computer-Aided Design Models
+   10.1109/iccv48922.2021.00670 | DeepCAD: A Deep Generative Network for Computer-Aided Design Models | 2021 IEEE/CVF International Conference on Computer Vision (ICCV) (2021) p6752-6762 | Wu, Rundi; Xiao, Chang; Zheng, Changxi
+   10.1016/j.cad.2023.103609 | Beyond Statistical Similarity: Rethinking Metrics for Deep Generative Models in Engineering Design | Computer-Aided Design (2023) p103609 | Regenwetter, Lyle; Srivastava, Akash; Gutfreund, Dan; Ahmed, Faez
+
+Q: MeshDiffusion: Score-based Generative 3D Mesh Modeling
+   10.1007/978-3-031-64087-2_9 | Score-Based Generative Models | Deep Generative Modeling (2024) p217-257 | Tomczak, Jakub M.
+   10.21203/rs.3.rs-1855828/v1 | ProteinSGM: Score-based generative modeling for de novo protein design |  (2022) p | Lee, Jin Sub; Kim, Philip
+
+Q: AircraftVerse: A Large-Scale Multimodal Dataset of Aerial Vehicle Designs
+   10.52202/075280-1928 | AircraftVerse: A Large-Scale Multimodal Dataset of Aerial Vehicle Designs | Advances in Neural Information Processing Systems 36 (2023) p44524-44543 | Cobb, Adam; Roy, Anirban; Elenius, Daniel; Heim, Frederick
+   10.1109/icpr48806.2021.9412353 | EAGLE: Large-Scale Vehicle Detection Dataset in Real-World Scenarios using Aerial Imagery | 2020 25th International Conference on Pattern Recognition (ICPR) (2021) p6920-6927 | Azimi, Seyed Majid; Bahmanyar, Reza; Henry, Corentin; Kurz, Franz
+

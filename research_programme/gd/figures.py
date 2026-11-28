@@ -69,13 +69,15 @@ def load(paths):
                     vaes.append(r)
                 elif kind == "trunc_summary":
                     truncs.append(r)
+                elif "metrics" in r:          # grammar records: flatten first,
+                    m = dict(r["metrics"])    # because they also carry a top-level
+                    m["sampler"] = r.get("sampler", "grammar")  # "sampler" key
+                    m["k"] = "grammar"
+                    m.setdefault("seed", r.get("seed", 0))
+                    m.setdefault("tag", r.get("tag", ""))
+                    pops.append(m)
                 elif "sampler" in r:
                     pops.append(r)
-                elif "metrics" in r:          # grammar records
-                    m = dict(r["metrics"])
-                    m["sampler"] = "grammar"
-                    m["k"] = "grammar"
-                    pops.append(m)
     return pops, vaes, truncs
 
 

@@ -1,0 +1,112 @@
+=== 1812.05676v2 | 2018-12-13 | A Probe Towards Understanding GAN and VAE Models
+  A: Lu Mi; Macheng Shen; Jingzhao Zhang
+  JR:
+  ABS: This project report compares some known GAN and VAE models proposed prior to 2017. There has been significant progress after we finished this report. We upload this report as an introduction to generative models and provide some personal interpretations supported by empirical evidence. Both generative adversarial network models and variational autoencoders have been widely used to approximate probability distributions of data sets. Although they both use parametrized distributions to approximate the underlying data distribution, whose exact inference is intractable, their behaviors are very different. We summarize our experiment results that compare these two categories of models in terms of fidelity and mode collapse. We provide a hypothesis to explain their different behaviors and propos
+
+=== 1906.00446v1 | 2019-06-02 | Generating Diverse High-Fidelity Images with VQ-VAE-2
+  A: Ali Razavi; Aaron van den Oord; Oriol Vinyals
+  JR:
+  ABS: We explore the use of Vector Quantized Variational AutoEncoder (VQ-VAE) models for large scale image generation. To this end, we scale and enhance the autoregressive priors used in VQ-VAE to generate synthetic samples of much higher coherence and fidelity than possible before. We use simple feed-forward encoder and decoder networks, making our model an attractive candidate for applications where the encoding and/or decoding speed is critical. Additionally, VQ-VAE requires sampling an autoregressive model only in the compressed latent space, which is an order of magnitude faster than sampling in the pixel space, especially for large images. We demonstrate that a multi-scale hierarchical organization of VQ-VAE, augmented with powerful priors over the latent codes, is able to generate samples
+
+=== 2109.10217v1 | 2021-09-21 | Shape Inference and Grammar Induction for Example-based Procedural Generation
+  A: Gillis Hermans; Thomas Winters; Luc De Raedt
+  JR:International Conference on Computational Creativity 12 (2021) 342-349
+  ABS: Designers increasingly rely on procedural generation for automatic generation of content in various industries. These techniques require extensive knowledge of the desired content, and about how to actually implement such procedural methods. Algorithms for learning interpretable generative models from example content could alleviate both difficulties. We propose SIGI, a novel method for inferring shapes and inducing a shape grammar from grid-based 3D building examples. This interpretable grammar is well-suited for co-creative design. Applied to Minecraft buildings, we show how the shape grammar can be used to automatically generate new buildings in a similar style.
+
+=== 2206.06014v1 | 2022-06-13 | Exploring and Exploiting Hubness Priors for High-Quality GAN Latent Sampling
+  A: Yuanbang Liang; Jing Wu; Yu-Kun Lai; Yipeng Qin
+  JR:
+  ABS: Despite the extensive studies on Generative Adversarial Networks (GANs), how to reliably sample high-quality images from their latent spaces remains an under-explored topic. In this paper, we propose a novel GAN latent sampling method by exploring and exploiting the hubness priors of GAN latent distributions. Our key insight is that the high dimensionality of the GAN latent space will inevitably lead to the emergence of hub latents that usually have much larger sampling densities than other latents in the latent space. As a result, these hub latents are better trained and thus contribute more to the synthesis of high-quality images. Unlike the a posterior "cherry-picking", our method is highly efficient as it is an a priori method that identifies high-quality latents before the synthesis o
+
+=== 2207.10541v3 | 2022-07-21 | Unveiling the Latent Space Geometry of Push-Forward Generative Models
+  A: Thibaut Issenhuth; Ugo Tanielian; Jérémie Mary; David Picard
+  JR:
+  ABS: Many deep generative models are defined as a push-forward of a Gaussian measure by a continuous generator, such as Generative Adversarial Networks (GANs) or Variational Auto-Encoders (VAEs). This work explores the latent space of such deep generative models. A key issue with these models is their tendency to output samples outside of the support of the target distribution when learning disconnected distributions. We investigate the relationship between the performance of these models and the geometry of their latent space. Building on recent developments in geometric measure theory, we prove a sufficient condition for optimality in the case where the dimension of the latent space is larger than the number of modes. Through experiments on GANs, we demonstrate the validity of our theoretical
+
+=== 2502.05038v1 | 2025-02-07 | FlightForge: Advancing UAV Research with Procedural Generation of High-Fidelity Simulation and Integrated Autonomy
+  A: David Čapek; Jan Hrnčíř; Tomáš Báča; Jakub Jirkal; Vojtěch Vonásek
+  JR:
+  ABS: Robotic simulators play a crucial role in the development and testing of autonomous systems, particularly in the realm of Uncrewed Aerial Vehicles (UAV). However, existing simulators often lack high-level autonomy, hindering their immediate applicability to complex tasks such as autonomous navigation in unknown environments. This limitation stems from the challenge of integrating realistic physics, photorealistic rendering, and diverse sensor modalities into a single simulation environment. At the same time, the existing photorealistic UAV simulators use mostly hand-crafted environments with limited environment sizes, which prevents the testing of long-range missions. This restricts the usage of existing simulators to only low-level tasks such as control and collision avoidance. To this en
+
+=== 2509.08515v1 | 2025-09-10 | Variational Rank Reduction Autoencoders for Generative Thermal Design
+  A: Alicia Tierz; Jad Mounayer; Beatriz Moya; Francisco Chinesta
+  JR:
+  ABS: Generative thermal design for complex geometries is fundamental in many areas of engineering, yet it faces two main challenges: the high computational cost of high-fidelity simulations and the limitations of conventional generative models. Approaches such as autoencoders (AEs) and variational autoencoders (VAEs) often produce unstructured latent spaces with discontinuities, which restricts their capacity to explore designs and generate physically consistent solutions. To address these limitations, we propose a hybrid framework that combines Variational Rank-Reduction Autoencoders (VRRAEs) with Deep Operator Networks (DeepONets). The VRRAE introduces a truncated SVD within the latent space, leading to continuous, interpretable, and well-structured representations that mitigate posterior col
+
+=== 2606.28854v1 | 2026-06-27 | Perspectives on Latent Factor Indeterminacy and its Implications for Data Representation
+  A: Carel F. W. Peeters
+  JR:
+  ABS: The common factor analytic model is related to Helmholtz and Boltzmann machines, can be conceived as a linear autoencoder, or can be thought of as a single-hidden-layer generative neural network. We thus consider it a basal generative representation learner that can be used as a minimal model for studying the foundational characteristics of (deep) generative model architectures. We focus on the fundamental problem of indeterminacy in latent factor projections. This indeterminacy implies that, even when the intrinsic dimension of the latent vector is known, regularity conditions are met, and rotational indeterminacy is resolved, an inherent indefiniteness in the retrieval of causative latent sources remains: they will be uncertain, distributionally deviant, and non-unique. This can have maj
+
+=== 2608.10599v1 | 2026-08-11 | $β$-VAEs as Effective Theories: Tolerance-Dependent Dimension
+  A: Johannes Hirn
+  JR:
+  ABS: In a $β$-VAE, increasing the regularization strength acts as a spectral cutoff by collapsing low-utility latent coordinates. In the linear Gaussian VAE, the collapse order matches the ranking of reconstruction utilities exactly, because both are set by the PCA spectrum. We ask which parts of this picture survive in fully connected nonlinear VAEs trained on WorldClim. We find that nonlinear interactions shift and broaden collapse onsets, so thresholds no longer coincide exactly with utilities. However, the common ordering is preserved over the resolved ranks, so the spectral cutoff still acts as a utility cutoff and the effective-description logic carries through. The resulting effective-dimension curves reveal a head--tail tradeoff: increasing depth concentrates utility into the first few 
+
+=== 2610.11257v1 | 2026-10-08 | Residual spectral instabilities in representation learning
+  A: Zhen Li
+  JR:
+  ABS: Learned representations can lose latent degrees of freedom successively, suggesting a cascade of transitions whose underlying stability principle remains unclear. Here we formulate dimension-wise posterior collapse in variational autoencoder (VAE) as a fluctuation theory around partially collapsed states. Interpreting the negative evidence lower bound as an effective free energy, its quadratic expansion defines a Gaussian theory whose Hessian acts as a mass matrix for latent fluctuations. We show that the collapsed directions form an invariant fluctuation sector and derive its exact mass spectrum in terms of a conditional residual operator. A local reactivation direction lowers the free energy when the decoder variance falls below the residual spectral upper edge, with equality marking mar
+
+##### DOIS #####
+{"doi": "10.52202/075280-1928", "title": "AircraftVerse: A Large-Scale Multimodal Dataset of Aerial Vehicle Designs", "container": "Advances in Neural Information Processing Systems 36", "volume": "", "issue": "", "page": "44524-44543", "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)", "year": 2023, "authors": ["Cobb, Adam", "Roy, Anirban", "Elenius, Daniel", "Heim, Frederick", "Swenson, Brian", "Whittington, Sydney", "Walker, James", "Bapty, Theodore", "Hite, Jose
+
+{"doi": "10.1109/iccv48922.2021.00670", "title": "DeepCAD: A Deep Generative Network for Computer-Aided Design Models", "container": "2021 IEEE/CVF International Conference on Computer Vision (ICCV)", "volume": "", "issue": "", "page": "6752-6762", "publisher": "IEEE", "year": 2021, "authors": ["Wu, Rundi", "Xiao, Chang", "Zheng, Changxi"], "type": "proceedings-article"}
+
+{"doi": "10.1016/j.cad.2023.103609", "title": "Beyond Statistical Similarity: Rethinking Metrics for Deep Generative Models in Engineering Design", "container": "Computer-Aided Design", "volume": "165", "issue": "", "page": "103609", "publisher": "Elsevier BV", "year": 2023, "authors": ["Regenwetter, Lyle", "Srivastava, Akash", "Gutfreund, Dan", "Ahmed, Faez"], "type": "journal-article"}
+
+##### SEARCHES #####
+### N1_rank_reduction_vae
+  2007.00936v3  | 2020-07-02 | Deep Neural Networks for Nonlinear Model Order Reduction of Unsteady Flows
+  2306.14194v1  | 2023-06-25 | Autoencoders for a manifold learning problem with a Jacobian rank constraint
+  2110.11402v1  | 2021-10-21 | On the Regularization of Autoencoders
+  2505.09458v2  | 2025-05-14 | Variational Rank Reduction Autoencoders
+  2405.13980v3  | 2024-05-22 | Rank Reduction Autoencoders
+  1507.08429v1  | 2015-07-30 | Multilinear Map Layer: Prediction Regularization by Structural Constraint
+  2410.22283v2  | 2024-10-29 | Leveraging Recurrent Neural Networks for Predicting Motor Movements from Primate Motor Cortex Neural Recordings
+  2607.05653v1  | 2026-07-06 | Orthogonal Dendritic Intrinsic Networks: An Architecture for Significance-Ordered, Orthogonal Latent Spaces
+  2404.19660v1  | 2024-04-25 | Decoder Decomposition for the Analysis of the Latent Space of Nonlinear Autoencoders With Wind-Tunnel Experimental Data
+  2604.02644v2  | 2026-04-03 | Conditional Sampling via Wasserstein Autoencoders and Triangular Transport
+  2409.09227v2  | 2024-09-13 | Exploring Dimensionality Reduction of SDSS Spectral Abundances
+  2504.07490v1  | 2025-04-10 | Geological Inference from Textual Data using Word Embeddings
+
+### N3_variance_collapse_latent
+  2509.24335v2  | 2025-09-29 | Hyperspherical Latents Improve Continuous-Token Autoregressive Generation
+  2603.21085v1  | 2026-03-22 | Taming Sampling Perturbations with Variance Expansion Loss for Latent Diffusion Models
+  2309.13160v3  | 2023-09-22 | How to train your VAE
+  2611.31998v1  | 2026-11-24 | ADE: A Zero-Training Unlearning Method for Latent World Models
+  2412.08635v1  | 2024-12-11 | Multimodal Latent Language Modeling with Next-Token Diffusion
+  2607.17226v1  | 2026-07-19 | Bayesian Seasonal Adjustment for Survey Time Series
+
+### N4_engineering_design_metrics
+  2302.02913v5  | 2023-02-06 | Beyond Statistical Similarity: Rethinking Metrics for Deep Generative Models in Engineering Design
+  2206.07170v1  | 2022-06-14 | Towards Goal, Feasibility, and Diversity-Oriented Deep Generative Models in Design
+  2306.06110v1  | 2023-05-26 | Surrogate Modeling of Car Drag Coefficient with Depth and Normal Renderings
+  2201.10004v1  | 2022-01-24 | Thixotropic spectra and Ashby-style charts for thixotropy
+  2309.13985v2  | 2023-09-25 | Physics-Driven ML-Based Modelling for Correcting Inverse Estimation
+
+### N5_design_novelty_metric
+  1804.00921v2  | 2018-04-03 | DeSIGN: Design Inspiration from Generative Networks
+  2408.06002v1  | 2024-08-12 | Generative Design of Multimodal Soft Pneumatic Actuators
+  2205.03005v1  | 2022-05-06 | Design Target Achievement Index: A Differentiable Metric to Enhance Deep Generative Models in Multi-Objective Inverse Design
+
+### N6_voxel_iou_generative_3d
+  2610.39038v1  | 2026-10-28 | LightGenBench: A Benchmark for 3D Emission Generation
+  2410.01816v1  | 2024-09-14 | Automatic Scene Generation: State-of-the-Art Techniques, Models, Datasets, Challenges, and Future Prospects
+  2511.19198v1  | 2025-11-24 | Three-Dimensional Anatomical Data Generation Based on Artificial Neural Networks
+  2611.16701v1  | 2026-11-12 | Sprint3D: Accelerating End-to-End 3D Asset Generation through Pipeline Optimization
+  2608.23930v1  | 2026-08-25 | SceneReGen: Generative Reconstruction of 3D Scenes from a Single Image
+
+### N7_d3q27_validation
+  2107.14774v2  | 2021-07-27 | Three-Dimensional Central Moment Lattice Boltzmann Method on a Cuboid Lattice for Anisotropic and Inhomogeneous Flows
+  2605.14505v1  | 2026-05-14 | Systematic Evaluation of Stencil Configuration, Forcing Scheme, and Resolution Effects in the Stratified Taylor--Green Vortex: A Lattice Boltzmann Study
+  2302.04951v1  | 2023-02-09 | Experimental and LBM analysis of medium-Reynolds number fluid flow around NACA0012 airfoil
+  2610.36971v1  | 2026-10-27 | Local Metrics for Exact Streaming on Curvilinear Lattices: A Curvilinear D3Q27 Cumulant Lattice-Boltzmann Method
+  2203.01316v3  | 2022-03-02 | A comparative study of 3D Cumulant and Central Moments lattice Boltzmann schemes with interpolated boundary conditions for the simulation of thermal flows in high Prandtl number regime
+  1904.12948v4  | 2019-04-29 | Comprehensive comparison of collision models in the lattice Boltzmann framework: Theoretical investigations
+  2504.04465v3  | 2025-04-06 | GPU-based compressible lattice Boltzmann simulations on non-uniform grids using standard C++ parallelism: From best practices to aerodynamics, aeroacoustics and supersonic flow simulations
+  2602.14667v3  | 2026-02-16 | Recursive regularisation in lattice Boltzmann magnetohydrodynamics
+
+### N8_lbm_aero_coefficients
+  2110.00967v1  | 2021-10-03 | About fluid forces computation for Volume Penalization coupled with Lattice Boltzmann method (VP-LBM)
+
