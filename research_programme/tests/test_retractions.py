@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 
 import numpy as np
 import pytest
@@ -214,3 +215,30 @@ def test_the_n1_escape_class_is_absent_from_every_source_file():
 
     # and the check has teeth: the exact defect it is meant to catch must be reported
     assert re.search(r"\\\\%", strip_comment("a fraction \\\\% of a")), "the pattern is wrong"
+
+def _flat_tex():
+    """The manuscript exactly as gate_prose_checks() sees it: comments dropped, flattened."""
+    from gd.verify_numbers import read_tex_tree, strip_comment
+    raw = read_tex_tree()
+    body = "\n".join("" if ln.lstrip().startswith("%") else strip_comment(ln)
+                     for ln in raw.splitlines())
+    return re.sub(r"\s+", " ", body.replace("$", ""))
+
+
+def test_the_gate_section_prose_is_reconstructed_from_its_artefacts():
+    """The downstream-gate section is generated, and its generator hand-counted a number.
+
+    "fourteen of the seventeen bounds" was written by hand while the artefact recorded 13.
+    Nothing caught it: the value appears nowhere else, so no presence pin could see it, and
+    it is not a multiply-quoted number. gate_prose_checks() rebuilds the count from the
+    artefacts instead, and this test pins that the arm has teeth.
+    """
+    from gd.verify_numbers import gate_prose_checks
+
+    assert gate_prose_checks(_flat_tex()) == []
+
+    bad = gate_prose_checks(
+        _flat_tex().replace("driving thirteen of the seventeen bounds",
+                            "driving fourteen of the seventeen bounds"))
+    assert bad, "a hand count slipped through the gate-prose arm"
+    assert "fourteen" in bad[0] or "14" in bad[0], bad

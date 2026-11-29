@@ -726,6 +726,66 @@ def cohort_checks():
     return bad
 
 
+def gate_prose_checks(flat):
+    """The downstream-gate section is generated, but nothing was reading it back.
+
+    A hand-counted sentence in its generator said "fourteen of the seventeen bounds" while
+    the artefact recorded 13, and every other arm passed: the number appears nowhere else,
+    so no presence pin could see it, and it is not one of the multiply-quoted values. The
+    fix is to reconstruct from the artefacts the count each sentence asserts and compare.
+    """
+    bad = []
+    tg_dir = os.path.join(PROG, "data")
+    try:
+        with open(os.path.join(tg_dir, "gate_g1_joint.json"), encoding="utf-8") as f:
+            joint = json.load(f)
+        with open(os.path.join(tg_dir, "gate_g1_discriminative.json"), encoding="utf-8") as f:
+            dis = json.load(f)
+        with open(os.path.join(tg_dir, "gate_g1.json"), encoding="utf-8") as f:
+            g1 = json.load(f)
+    except FileNotFoundError:
+        return []  # the section is optional; absence is not a drift
+
+    n_nonbinding = sum(1 for v in joint["bounds"].values()
+                       if float(v["quantile_admits"] or 0.0) == 0.0)
+    words = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
+             "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12,
+             "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
+             "seventeen": 17, "eighteen": 18, "nineteen": 19}
+
+    m = re.search(r"driving\s+(\w+)\s+of the seventeen bounds", flat)
+    if m:
+        got = words.get(m.group(1).lower())
+        if got is None:
+            bad.append(f"non-binding-bounds count is not a word we can read: {m.group(1)!r}")
+        elif got != n_nonbinding:
+            bad.append(f"prose says {got} bounds were driven non-binding; "
+                       f"the artefact records {n_nonbinding}")
+
+    m = re.search(r"(\w+)\s+thresholds were doing the damage", flat)
+    if m:
+        got = words.get(m.group(1).lower())
+        n_damaging = sum(1 for v in joint["bounds"].values()
+                         if float(v["shipped_admits_frac"]) < 0.90)
+        if got != n_damaging:
+            bad.append(f"prose says {got} thresholds do the damage; "
+                       f"{n_damaging} shipped bounds admit under 90% of the split")
+
+    # The planform sentence quotes two different cohorts, and they differ by 11 points.
+    row = [r for r in g1["rows"] if r["tag"].startswith("corpus")][0]
+    held = 100.0 * row["check_pass_frac"]["planform_sparsity"]
+    train = 100.0 * dis["per_check"]["planform_fill_ratio"]["corpus_accept_shipped"]
+    m = re.search(r"admitting only\s+([0-9.]+)\\?%\s+of held-out real aircraft", flat)
+    if m and abs(float(m.group(1)) - held) > 0.15:
+        bad.append(f"prose says the planform bound admits {m.group(1)}% of held-out; "
+                   f"the held-out rate is {held:.1f}%")
+    m = re.search(r"\(([0-9.]+)\\?%\s+of the calibration split\)", flat)
+    if m and abs(float(m.group(1)) - train) > 0.15:
+        bad.append(f"prose says the planform bound admits {m.group(1)}% of the calibration "
+                   f"split; that rate is {train:.1f}%")
+    return bad
+
+
 def main():
     quiet = "--quiet" in sys.argv
     raw = read_tex_tree()
@@ -790,6 +850,12 @@ def main():
         print(f"  ok   {'relational phrases read in place':38s} "
               f"the yield margin is quoted with the artefact's value")
 
+    gate_bad = gate_prose_checks(flat)
+    gate_fail = [("gate prose", q) for q in gate_bad]
+    if not quiet and not gate_fail:
+        print(f"  ok   {'gate section prose from artefacts':38s} "
+              f"the non-binding, damaging-threshold and planform counts recompute")
+
     esc_bad = latex_escape_checks()
     esc_fail = [("latex escape", f"{n}:{i} {why} -- {txt}") for n, i, why, txt in esc_bad]
     if not quiet and not esc_fail:
@@ -805,9 +871,10 @@ def main():
         print(f"FAIL {len(bad_pred)} of {len(preds)} semantic predicates do not hold:")
         for label, n in bad_pred:
             print(f"  FALSE    {label:34s} {n[:120]}")
-    for label, msg in abs_fail + id_fail + coh_fail + dup_fail + rel_fail + esc_fail:
+    for label, msg in abs_fail + id_fail + coh_fail + dup_fail + rel_fail + esc_fail + gate_fail:
         print(f"FAIL {label:34s} {msg[:140]}")
-    if bad or bad_pred or abs_fail or id_fail or coh_fail or dup_fail or rel_fail or esc_fail:
+    if (bad or bad_pred or abs_fail or id_fail or coh_fail or dup_fail or rel_fail
+            or esc_fail or gate_fail):
         return 1
     print(f"OK all {len(checks)} reported values in main.tex match their artefacts, "
           f"all {len(preds)} semantic predicates hold, "

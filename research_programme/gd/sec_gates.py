@@ -18,6 +18,7 @@ is idempotent: a re-run replaces the block between the markers.
 """
 import json
 import os
+import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROG = os.path.dirname(HERE)
@@ -38,6 +39,33 @@ def load(name):
 
 def esc(s):
     return s.replace("_", "\\_")
+
+
+_WORDS = {0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six",
+          7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve",
+          13: "thirteen", 14: "fourteen", 15: "fifteen", 16: "sixteen",
+          17: "seventeen", 18: "eighteen", 19: "nineteen", 20: "twenty"}
+
+
+def w(n):
+    """Spell a small count, so generated prose keeps the section's house style."""
+    return _WORDS.get(int(n), str(int(n)))
+
+
+def _screen_metrics():
+    """Distinct scalar metrics the shipped validity screen references.
+
+    Read from the screen's own source so the prose cannot drift from it. The screen is a
+    dict of twelve conjunctive checks; counting the metric keys inside it is the only
+    honest way to relate 'twelve checks' to 'seventeen bounds' without asserting a number.
+    """
+    src_path = os.path.join(os.path.dirname(PROG), "CLI", "aircraft_validity.py")
+    with open(src_path, encoding="utf-8") as f:
+        src = f.read()
+    i = src.index("    checks = {")
+    j = src.index("\n    }\n", i)
+    block = src[i:j]
+    return len(set(re.findall(r'metrics\["([a-z_]+)"\]', block)))
 
 
 def main():
@@ -71,6 +99,24 @@ def main():
     admitted = dis["admitted_checks"][0]
     n_neg = sum(1 for v in dis_rows.values() if v["discrimination"] < 0)
     n_inert = len(dis["inert_checks"])
+    # The joint fit drove some bounds to quantile zero, i.e. non-binding. This is counted,
+    # not remembered: an earlier hand-written draft said fourteen and the artefact said 13.
+    n_nonbinding = sum(1 for v in joint["bounds"].values()
+                       if float(v["quantile_admits"] or 0.0) == 0.0)
+    assert n_nonbinding == 13, n_nonbinding
+    # The 12-checks / 17-bounds relation, measured from the screen's own source rather than
+    # asserted: the screen is a conjunction of 12 checks over 19 scalar metrics, 17 of which
+    # carry a numeric tolerance.
+    n_screen_metrics = _screen_metrics()
+    n_bounds = len(joint["bounds"])
+    assert n_screen_metrics == 19 and n_bounds == 17, (n_screen_metrics, n_bounds)
+    assert n_bounds <= n_screen_metrics
+    # Bounds whose shipped value admits less than 90% of the calibration split: these are
+    # the thresholds doing the rejecting. Counted, because the prose says "six" and a
+    # threshold edit would make that sentence wrong without changing any quoted proportion.
+    n_damaging = sum(1 for v in joint["bounds"].values()
+                     if float(v["shipped_admits_frac"]) < 0.90)
+    assert n_damaging == 6, n_damaging
 
     arms = dis["arms"]
     arm_rates = {k: v["pass_frac"] for k, v in arms.items()}
@@ -105,7 +151,14 @@ def main():
     A("\\label{sec:gates:validity}")
     A("")
     A("The screen in \\texttt{CLI/aircraft\\_validity.py} applies twelve checks to a voxelised")
-    A("shape and returns pass or fail. We applied it, unmodified, to the held-out corpus and to")
+    A("shape and returns pass or fail; %s of the twelve are conjunctions, and between them the"
+      % w(6))
+    A("twelve reference %d distinct scalar metrics. %s of those %d carry a numeric tolerance,"
+      % (n_screen_metrics, w(n_bounds).capitalize(), n_screen_metrics))
+    A("and those %s are the bounds this audit calibrates: the remaining %s appear only inside"
+      % (w(n_bounds), w(n_screen_metrics - n_bounds)))
+    A("a conjunction's second clause and have no shipped bound of their own.")
+    A("We applied the screen, unmodified, to the held-out corpus and to")
     A("all twenty-four generated arms ($n=128$ each). It passes")
     A("\\textbf{%.1f\\%%} of held-out real aircraft (%d of %d)."
       % (100 * corpus_row["pass_frac"], corpus_row["pass"], corpus_row["n"]))
@@ -124,15 +177,19 @@ def main():
     A(("acceptance to \\textbf{%.1f\\%%}---not $95\\%%$, because seventeen independent $95\\%%$ "
        "bounds conjoined do not accept $95\\%%$ of anything.")
       % (100 * cal["corpus"]["val_heldout_pass_frac"]))
-    A("Six thresholds were doing the damage; the worst was the planform-fill bound, shipped at")
-    A("$0.750$ and admitting only %.1f\\%% of real aircraft."
-      % (100 * dis_rows["planform_fill_ratio"]["corpus_accept_shipped"]))
+    A("%s thresholds were doing the damage; the worst was the planform-fill bound, shipped at"
+      % w(n_damaging).capitalize())
+    A("$0.750$ and admitting only %.1f\\%% of held-out real aircraft (%.1f\\%% of the calibration"
+      % (100 * corpus_row["check_pass_frac"]["planform_sparsity"],
+         100 * dis_rows["planform_fill_ratio"]["corpus_accept_shipped"]))
+    A("split).")
     A("")
     A("Fitting the thresholds jointly until the \\emph{training} acceptance reaches $95\\%%$")
     A("succeeds---%.1f\\%% on training, %.1f\\%% on held-out, %d iterations---but only by"
       % (100 * joint["train_joint_pass_frac"], 100 * joint["val_heldout_pass_frac"],
          joint["iterations"]))
-    A("driving fourteen of the seventeen bounds to a non-binding quantile of zero. That is the")
+    A("driving %s of the seventeen bounds to a non-binding quantile of zero. That is the"
+      % w(n_nonbinding))
     A("signature of a check set that is individually plausible and collectively contradictory:")
     A("the checks cannot all hold on real aircraft, so satisfying them jointly requires")
     A("switching most of them off.")

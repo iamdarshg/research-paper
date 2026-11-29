@@ -27,7 +27,7 @@ number cannot reach the PDF silently.
 ```powershell
 cd research_programme
 python gd/build_paper.py      # regenerate tables + figures + prose sections, verify, compile
-python -m pytest tests/ -q    # 131 tests
+python -m pytest tests/ -q    # 132 tests
 python gd/topo_stats.py --selftest   # 29/29
 python gd/analyze.py --selftest      # 31/31
 ```
@@ -49,7 +49,7 @@ gd/            analysis, training, measurement and figure scripts (one owner per
 data/          every committed measurement the paper cites, as JSON/JSONL
 tables/        generated LaTeX tables (7)          figs/    generated figures (14 + PDF/PNG)
 manuscript/    main.tex, refs.bib, staged figs/tables, main.pdf
-tests/         131 tests; the review-driven ones are mutation-verified
+tests/         132 tests; the review-driven ones are mutation-verified
 runs/          30 run directories, 60 checkpoints (18 at 32³ = 6 widths × 3 seeds;
                12 at 48³ = 6 widths × 2 seeds), each holding vae.pt and diff_white.pt
 literature/    141 verified bibliography entries and the novelty audit

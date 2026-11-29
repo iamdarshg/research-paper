@@ -1346,7 +1346,11 @@ nevertheless reduce to the same statistic once they are required to work.
 \label{sec:gates:validity}
 
 The screen in \texttt{CLI/aircraft\_validity.py} applies twelve checks to a voxelised
-shape and returns pass or fail. We applied it, unmodified, to the held-out corpus and to
+shape and returns pass or fail; six of the twelve are conjunctions, and between them the
+twelve reference 19 distinct scalar metrics. Seventeen of those 19 carry a numeric tolerance,
+and those seventeen are the bounds this audit calibrates: the remaining two appear only inside
+a conjunction's second clause and have no shipped bound of their own.
+We applied the screen, unmodified, to the held-out corpus and to
 all twenty-four generated arms ($n=128$ each). It passes
 \textbf{36.3\%} of held-out real aircraft (109 of 300).
 Two checks account for most of the rejections: the planform-sparsity check fails
@@ -1360,11 +1364,12 @@ information. Re-deriving each of the seventeen underlying bounds at its own $95\
 quantile on the \emph{training} split, and evaluating once on held-out data, raises
 acceptance to \textbf{81.0\%}---not $95\%$, because seventeen independent $95\%$ bounds conjoined do not accept $95\%$ of anything.
 Six thresholds were doing the damage; the worst was the planform-fill bound, shipped at
-$0.750$ and admitting only 61.7\% of real aircraft.
+$0.750$ and admitting only 50.7\% of held-out real aircraft (61.7\% of the calibration
+split).
 
 Fitting the thresholds jointly until the \emph{training} acceptance reaches $95\%$
 succeeds---95.0\% on training, 97.3\% on held-out, 13 iterations---but only by
-driving fourteen of the seventeen bounds to a non-binding quantile of zero. That is the
+driving thirteen of the seventeen bounds to a non-binding quantile of zero. That is the
 signature of a check set that is individually plausible and collectively contradictory:
 the checks cannot all hold on real aircraft, so satisfying them jointly requires
 switching most of them off.

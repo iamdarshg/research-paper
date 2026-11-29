@@ -96,6 +96,14 @@ results["double-backslash before percent"] = probe(
     lambda d: rep1(d, "at occupancy matched to within a fraction of a",
                    "at occupancy matched to within a fraction of a " + "\\\\" + "% of a"))
 
+# (8) the gate-section prose drifting back to a hand count. This is the exact defect the
+# arm was written for: "fourteen of the seventeen bounds" survived every other check
+# because the number appears nowhere else in the manuscript.
+results["gate count reverted to a hand count"] = probe(
+    "gate count reverted to a hand count", TEX,
+    lambda d: rep1(d, "driving thirteen of the seventeen bounds",
+                   "driving fourteen of the seventeen bounds"))
+
 print()
 print(f"caught {sum(results.values())}/{len(results)}; all files restored")
 sys.exit(0 if all(results.values()) else 1)
