@@ -169,6 +169,20 @@
         "by_pair": 4,
         "honest_rejected": 0
       }
+    },
+    {
+      "id": "F-WITNESS-1",
+      "claim": "A concrete pair of volumes with identical confusion matrices (hence identical accuracy, IoU, Dice, precision, recall, F1 to 1e-12) differs in component count, so arrangement-invariance is not a calibration defect.",
+      "evidence": "data/arrangement_witness.json (gd/arrangement_witness.py)",
+      "numbers": {
+        "gt_ncomp": 2,
+        "bridged_ncomp": 1,
+        "decorated_ncomp": 2,
+        "accuracy": 0.999969,
+        "iou": 0.99974,
+        "dice": 0.99987,
+        "control_counts_differ": true
+      }
     }
   ],
   "falsifier_status": {
@@ -209,7 +223,7 @@
   "manuscript": {
     "pdf": "research_programme/manuscript/main.pdf",
     "pages": 29,
-    "bytes": 285761,
+    "bytes": 287056,
     "tex": "research_programme/manuscript/main.tex",
     "bibliography": {
       "entries": 141,
