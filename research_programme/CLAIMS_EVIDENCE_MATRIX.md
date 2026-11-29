@@ -113,14 +113,27 @@ field reports.
 ## C6 — A one-voxel slit is a total topological failure at 0.04% accuracy cost
 
 **Statement.** A single-voxel slit through a clean held-out shape takes the single-component
-fraction from 1.000 to 0.000 while accuracy stays at 0.99958 and IoU at 0.9869; the loss
-registered by topology exceeds that registered by accuracy by a factor of ~2.4×10³.
+fraction from 1.000 to 0.000 while accuracy stays at 0.99960 and IoU at 0.9866; the signal the
+topology registers exceeds the cost accuracy registers by a factor of 2.5×10³ at 32³ and
+9.7×10³ at 48³.
 
-**Evidence.** `data/blindness.json`, `data/topo_stats.json` (`blindness`).
-**Regenerate.** `python gd/blindness.py && python gd/blindness_control.py`.
+**Evidence.** `data/blind_identity.json` (confusion matrices counted directly, both grids, all
+831 and 347 held-out shapes), `data/blindness.json`, `data/topo_stats.json` (`blindness`).
+**Regenerate.** `python gd/blind_identity.py && python gd/blindness.py`.
 **Displayed.** Table 3, Table 4, Fig. 2, §6.4.
-**Seed scope.** s0, n = 96 held-out shapes. **Status: verified**, with the worst-case caveat
-below.
+**Seed scope.** Both grids, full held-out splits. **Status: verified**, with the worst-case
+caveat below.
+
+**Correction recorded — the identity is algebra, not measurement.** We first reported the
+accuracy loss as "numerically equal to m/N to within four parts in a thousand, the size of the
+discretisation error in which cells count as removed", quoting a measured ratio of 0.996. A
+reviewer pointed out that the corruption can only *remove* voxels, so FP = 0 identically, hence
+`1 − accuracy = FN/N = m/N` exactly and there is no residual to explain. Counting the confusion
+matrix directly confirms it: **total false positives 0 and ratio 1.000000000 at every width on
+both grids.** The identity is now stated as Equation 1 with its one-line proof, and the only
+measured quantity left is the signal-to-cost ratio, which does grow with resolution. What the
+argument gains in honesty it loses in novelty: this is an argument, not a measurement.
+**Status: withdrawn interpretation, retained measurement.**
 
 **Disclosed limitation.** The slit is placed at the object's narrowest cross-section by a
 heuristic, so it is a worst case, not a typical corruption. The matched random-slab control
@@ -131,7 +144,13 @@ matched volume. The effect therefore does not depend on the adversarial placemen
 placement buys a factor of ~16 in the ratio, not the effect. The two arms converge as
 removed volume grows (factor 1.31 at 19% removed, 1.06 at 47%), which is what a
 volume-weighted metric predicts. What remains unmeasured is how often natural generator
-failures land in the regime where deletion is small enough to be invisible..
+failures land in the regime where deletion is small enough to be invisible.
+
+**Tests.** `tests/test_retractions.py::test_blindness_is_an_identity_on_both_grids_not_an_approximation`,
+`::test_the_identity_holds_because_fp_is_zero_not_because_of_a_coincidence`,
+`::test_blind_identity_rejects_a_prediction_that_adds_mass`. The last of these is the important
+one: it builds a prediction that *adds* a voxel and asserts the identity then **fails**, so the
+module cannot be asserting `all_identities_hold` vacuously.
 
 ---
 
@@ -152,10 +171,15 @@ is not inert: when a detached component is the largest part, descriptors do move
 (arm count 12→8, rotor radius 2.12→6.40).
 **Ablation (the load-bearing evidence).** `describe` is recompiled from its own source with the
 largest-component block deleted and every other line byte-identical, so a difference in output
-isolates the reduction. Over 24 arms / 3,005 samples: shipped code gives 11/11 post-reduction
-descriptors identical in 100% of samples; with the reduction removed, 10/11 move (rotor radius
+isolates the reduction. Over 24 arms / 3,005 samples: shipped code gives **11/11** post-reduction
+descriptors identical in 100% of samples; with the reduction removed, **11/11 move** (rotor radius
 1.04 mean / 15.95 max voxels, arm width 6.14 / 134.2, arm count 0.58 / 11, solidity 0.068 / 1.90,
-symmetry 0.023 / 0.75). Synthetic fragmentation at 32³ and 48³: 11/11 move at both.
+symmetry 0.023 / 0.75). Synthetic fragmentation at 32³ and 48³: 11/11 move at both. (An earlier
+draft said "10 of 11" — wrong; the weakest mover is `hub_fill` at 0.914, still moving.)
+**Behavioural guard.** The ablation asserts a *post-condition*, not a source pattern: on a fixed
+two-blob probe volume the shipped `describe` must be invariant under projection and the ablated
+one must not. Reviewer finding F16 showed the old text-only guard was defeated by a no-op line, an
+inverted unrelated descriptor, or re-widening `v` after the block; all three now raise.
 **Regenerate.** `python gd/topo_stats.py && python gd/desc_ablation.py`.
 **Displayed.** §6.5. **Seed scope.** Seed-free by construction (pure function of arrays and
 source); two resolutions; 24 arms.
@@ -165,6 +189,11 @@ source); two resolutions; 24 arms.
 *preserves* design structure. That inference was wrong — the invariance is manufactured by the
 reduction order, and it is evidence of blindness, not harmlessness. The paragraph now leads
 with the retraction. **Status: withdrawn interpretation, retained measurement.**
+
+**Tests.** `tests/test_retractions.py::test_the_ablation_is_behavioural_not_textual`,
+`::test_the_shipped_describe_is_invariant_under_projection_and_the_ablated_one_is_not`,
+`::test_the_probe_volume_is_actually_fragmented`. The last guards the guard: a
+single-component probe would make the behavioural test vacuous.
 
 ---
 
@@ -245,77 +274,115 @@ sample instead of distinct ones; treating an empty volume as connected).
 
 ---
 
-## C17 — The pair of statistics rejects constructed attackers, and neither alone does
+## C17 — The pair of statistics is necessary but NOT sufficient, and we say which attacker survives
 
-**Statement.** Four emitters were built explicitly: a repeater (1 distinct body x 128), a
-held-out memoriser (128 distinct held-out shapes), a train memoriser (128 distinct train
-shapes), and a novel-but-fragmented scatter matched to corpus occupancy. The pair
-(topology, novelty) rejects all four; yield alone rejects one, novelty alone rejects three.
-Neither rejects an honest arm: six real Gaussian arms span yield 0.477-0.586 with maximum
-nn-val IoU 0.430, so zero are rejected.
+**Statement.** Six emitters were built explicitly: a repeater (1 distinct body × 128), a held-out
+memoriser (128 distinct held-out shapes), a train memoriser (128 distinct train shapes), a
+novel-but-fragmented scatter matched to corpus occupancy, **128 distinct occupancy-matched solid
+ellipsoids**, and a **50/50 blend of memorised shapes and ellipsoids**. The pair (topology,
+novelty) rejects **five of the six**. Yield alone rejects 2, novelty alone rejects 4, and the pair
+rejects 5. **`ellipsoid_solid128` survives both arms**: distinct (1.000), connected (1.000), novel
+(max nn-val IoU 0.316, fraction above 0.95 = 0.00), and obviously not an aircraft. Neither
+statistic rejects an honest arm: the 18 learned arms span yield 0.117–0.586 with zero rejected.
 
-**Evidence.** `data/topo_gate.json` — per-emitter `topo_yield`, `frac_single`,
-`nn_train_iou_mean`, `nn_val_iou_mean`, `rejected_by_topo_yield`, `rejected_by_novelty`,
-`rejected_by_pair`; `summary` carries the counts and the honest band.
+**Evidence.** `data/topo_gate.json` — per-emitter `topo_yield`, `frac_single`, `distinct_frac`,
+`nn_val_frac_gt_095_ge`, `rejected_by_topo_yield`, `rejected_by_novelty`, `rejected_by_pair`,
+`bbox_fill_mean`; `summary` carries the counts, the honest band, the calibration population, and
+the structure-floor verdict.
 **Regenerate.** `python gd/topo_gate.py` (needs `data/cache32.npy`).
-**Displayed.** §6.5.
+**Displayed.** §6.5, abstract, Limitations, Conclusion.
 **Seed scope.** Deterministic given the corpus and split; one RNG seed for the attacker
 constructions, which are constructions and not measurements of a generator.
-**Status: verified.**
+**Status: verified-negative** — a negative result about our own proposed remedy, reported as
+primary content.
+
+**Correction recorded — the counterexample was constructed against us.** An earlier version of
+this claim said the pair "rejects every emitter we could construct", over four attackers. A
+reviewer then built the ellipsoid and the blend, and both pass. The paper now says "necessary but
+not sufficient", names the survivor, and states that we found it only because a reviewer
+constructed it after we had written the stronger sentence. **Status: withdrawn, corrected.**
+
+**The structure floor, computed and explicitly refused.** A third arm — mean bounding-box fill
+inside the corpus's 1st–99th percentile (0.0165–0.0778) — rejects the ellipsoid and the blend. It
+also rejects **18 of 18 honest arms**, because a learned sample is systematically denser than a
+real aircraft (honest fill 0.096–0.281). `structure_floor_is_usable: false` is recorded in the
+artefact with the note "A statistic that rejects the population it is meant to accept is not a
+defence." It is reported as a diagnostic and not shipped as a gate.
 
 **The free parameter, and why it is where it is.** The yield cut is the only tunable. It is
-placed at 0.1 by mechanism — a repeater scores exactly 1/n — rather than by quantile of the
-honest arms. We first placed it at 0.5, which rejected two of six real arms; that is a
-threshold fitted to noise and the paper reports the honest band instead of thresholding it.
-The 61x separation between the repeater (0.008) and the honest floor (0.477) is what makes the
-cut defensible; a cut inside 0.477-0.586 would not be.
+placed at 0.1 by mechanism — a repeater scores exactly 1/n, i.e. 0.008 at n = 128 — rather than
+by quantile of the honest arms. We first placed it at 0.5, which rejected two of six real arms;
+that is a threshold fitted to noise. **The margin is 15×, not 61×**: 0.117/0.1 = 1.17 to the
+honest floor, 0.1/0.0078 = 12.8 above the repeater. The retracted 61× figure divided the honest
+floor of *the six seed-0 Gaussian arms only* (0.477) by the repeater, which is the wrong
+population — reviewer finding F12.
 
-**Tests.** `tests/test_topo_gate.py`, 7 tests. Both mutations caught: IoU dividing by the sum
-instead of the union, and the cut moved back to 0.5. The second mutation initially SURVIVED,
-because the tests read the built JSON rather than the module — the test now pins
-`topo_gate.YIELD_REPEATER` against the artefact and against a hard upper bound, so a source
-change without a rebuild fails loudly instead of silently.
+**The novelty boundary is `>=`, not `>`, and that matters.** The test was `frac_gt_095 > 0.5`,
+which a 64-of-128 attacker satisfies at exactly 0.500 and passes. It is now
+`max(nn_val_frac_gt_095_ge, nn_train_frac_gt_095_ge) >= NOVELTY_FRAC_MAX`, and the 50/50 blend is
+retained as a standing attacker at exactly that boundary.
+
+**Tests.** `tests/test_topo_gate.py`, 8 tests. Mutations caught: IoU dividing by the sum instead of
+the union; the cut moved back to 0.5. The second initially SURVIVED because the tests read the
+built JSON rather than the module — the test now pins `topo_gate.YIELD_REPEATER` against the
+artefact and against a hard upper bound. The margin test asserts `== 1.171875` **and** `< 4.0`, so
+a future edit that makes the margin look large again fails loudly.
+
+**What this claim deliberately does not say.** That the pair is a validity gate. It is two
+necessary conditions with a named counterexample to sufficiency.
 
 ---
 
-## C18 — The descriptor blindness is fixable, and the fix is measurable
+## C18 — WITHDRAWN: the descriptor remedy's headline evidence was definitional
 
-**Statement.** A topology-aware descriptor suite that measures components before any reduction
-(class count, largest-component share, count and mass of pieces below a 2% floor, entropy of the
-component-size distribution, bounding-box fill per substantial label) responds to projection on
-100% of the 1,722 samples where projection removed something, against 0% for the shipped suite
-on all 3,072 samples. Only one of its entries is a severity measure: the entropy shift
-correlates 0.96 with the deleted mass fraction, while component count correlates 0.27 and
-bounding-box fill 0.35.
+**Status: withdrawn in full.** Recorded here rather than deleted, because the correction is the
+most instructive thing in the paper.
 
-**Evidence.** `data/desc_topo.json` — `per_arm` carries, for each of 24 arms, the shipped
-identity fraction, the counts of identity and removal samples, the response rates on each
-partition, and the three correlations; `pooled` carries the aggregate.
-**Regenerate.** `python gd/desc_topo.py` (needs `data/populations_s0.npz`).
-**Displayed.** §6.5, final paragraph.
-**Seed scope.** Seed-free; a pure function of the recorded arrays and the source.
-**Status: verified.**
+**What we claimed.** A topology-aware suite (component count, largest-component share, count and
+mass of pieces below a 2% floor, component-size entropy, per-label bounding-box fill) "responds to
+projection on 100% of the 1,722 samples where projection removed something, against 0% for the
+shipped suite", and that its entropy shift "correlates 0.96 with the deleted mass fraction". Both
+were presented as evidence that the blindness is fixable and that the fix is a measurement.
 
-**What this claim deliberately does not say.** That the suite is a better archive objective.
-It is more expensive than the shipped one (full-resolution labelling rather than planform), and
-it is blind to whether the largest surviving body is a plausible aircraft — the same limit the
-shipped suite has, and not one any descriptor in either suite can lift.
+**Why both are wrong.** `data/desc_topo_tautology.json`, produced by `gd/desc_topo_tautology.py`:
 
-**A vacuous claim caught by mutation testing, and corrected in place.** The first version of
-this paragraph reported "moves in 0% of identity cases and 100% of removal cases: exactly the
-partition it is supposed to respect", and offered both numbers as evidence of discrimination.
-The 0% figure is arithmetic, not measurement: when projection is the identity the input and the
-output are the same array, so every deterministic function agrees with itself. The mutation test
-that pinned it (add a constant offset) SURVIVED, which is how we found out. The paragraph now
-states that the identity figure is zero by construction and its only role is to certify the
-partition is real; the response rate and the correlations carry the argument. Recorded here
-because it is the fourth error of our own that only adversarial checking found, and the same
-class as the other three: a number that looks like evidence and is definitional.
+1. **The response rate is arithmetic.** Projection maps a multi-component volume to a
+   single-component one, and **8 of the 9 topology-aware names are constant on a
+   single-component volume**. So the response rate on the removal partition is 1.000 by
+   construction. The one-line detector `1[n_comp(x) > 1]` scores **bit-identically to the whole
+   nine-descriptor suite**: 0.0000 where projection was the identity, 1.0000 where it removed
+   something. Detecting fragmentation needs no descriptor suite at all.
+2. **The severity correlation is also arithmetic.** For two components with mass fractions p and
+   1−p, deleted fraction = min(p, 1−p) and entropy shift = H(min(p, 1−p)); both are monotone in
+   the same scalar, so their correlation is ≈0.95 *by arithmetic alone*. Measured on synthetic
+   volumes with no geometry: **0.9518**, against the 0.9589 we reported. A correlation between a
+   quantity and a monotone function of itself is not a finding.
+3. **One descriptor is non-definitional.** `label_fill` is the only name not pinned to a constant
+   by the projection, and it moves on **0.356** of removals — a poor detector, not a measurement
+   of severity.
 
-**Tests.** `tests/test_desc_topo.py`, 10 tests. Three mutations, all killed:
-`describe_topo` reduced to the largest component before measuring; the suite replaced by a
-constant vector; `n_comp3d` put back into the post-reduction list (a real defect in the first
-version of the comparison, which made the shipped suite look non-blind).
+**Evidence.** `data/desc_topo_tautology.json`.
+**Regenerate.** `python gd/desc_topo_tautology.py` (needs `data/populations_s0.npz`).
+**Displayed.** §6.5, as a retraction. **Seed scope.** Seed-free.
+**Tests.** `tests/test_retractions.py::test_the_descriptor_response_rate_is_definitional`,
+`::test_only_one_descriptor_in_the_suite_is_non_definitional`,
+`::test_desc_topo_tautology_uses_a_removal_predicate_that_is_not_a_component_count`,
+`::test_tautology_partition_matches_the_shipped_artefact`.
+
+**What survives from the remedy.** The *measurement* of how much projection deletes, at voxel
+level, is real and is now C19. What does not survive is the claim that the descriptor suite is a
+workable fix, and the claim that either of its two headline statistics measured anything.
+
+**What this claim deliberately does not say.** That the suite is a better archive objective. It is
+more expensive than the shipped one (full-resolution labelling rather than planform), and it is
+blind to whether the largest surviving body is a plausible aircraft — the same limit the shipped
+suite has, and not one any descriptor in either suite can lift.
+
+**The pattern.** This is the fourth instance in this programme of a statistic that looked like a
+result until it was traced to its algebra (the others: the blindness "ratio", the descriptor
+response rate as a discrimination test, and the n_comp correlation). All four were found by
+adversarial checking and none by the tests we had written at the time. The lesson is now enforced
+structurally: every statistical claim carries a one-line "what is this by construction?" test.
 
 ---
 
@@ -416,6 +483,77 @@ which annotates the sub-zero widths explicitly so a reader can check us.
 
 ---
 
+## C19 — Projection deletes part-like mass in a third of the samples it repairs
+
+**Statement.** The largest-component operator is not cosmetic. A component carrying ≥ 2% of the
+object's voxels is deleted in **3.4%** of samples at k = 2 rising to **33.6%** at k = 16, with a
+mean deleted mass of **6.2%** of the object and per-arm means from 1.4% to 12.1%. The deleted
+components are disc-like: median bounding-box fill 0.67–0.71 against 0.785 for a disc inscribed
+in its box, and roundness 0.50–0.83.
+
+**Evidence.** `data/topo_stats.json` (`projection_verdict`, including the retained
+`verdict_v1_circular` with its `why_wrong` note), computed by `gd/topo_stats.py`.
+**Regenerate.** `python gd/topo_stats.py`.
+**Displayed.** §6.5, the paragraph following the descriptor retraction.
+**Seed scope.** Seed 0, 32³, 24 arms (the recorded populations).
+**Status: verified**, with the "disc-like ⇒ rotors" reading held as **conjecture**.
+
+**Why this replaces a descriptor-based argument.** The claim that projection is harmless was
+originally supported by descriptor invariance. That support was void (C7, C18). The voxel-level
+census replaces it because it does not pass through the instrument that is blind: it counts
+components and their masses directly. It reaches the opposite conclusion to the one we first
+published, which is why it is the right instrument.
+
+**Two bugs fixed inside this measurement.** The first version reported "100% of samples lose a
+component", because `n_substantial` counted the *largest* component — the one projection keeps.
+The second divided bounding-box fill by the full 32² grid instead of the component's own box,
+which made every component look solid. Both are fixed and both are noted in the artefact.
+
+**`[conjecture]`.** That the deleted parts are rotors. Bounding-box fill and roundness are
+consistent with discs and nothing more; no correspondence between deleted voxels and a named part
+was established. Stated as conjecture in the paper.
+
+---
+
+## C20 — The junction between the two instruments is where the paper's argument sits
+
+**Statement.** Two facts, one measured and one proved, that together define the paper's
+contribution. (i) Proposition 1: no metric that factors through the confusion-matrix counts can
+distinguish two volumes with the same counts, and connectivity is not of that form — hence a
+whole *family* of metrics is arrangement-invariant, not merely badly thresholded. (ii) The
+constructive witnesses: two volumes whose counts are equal (one component vs two) score
+identically to twelve decimals, and — the strong form — two 644-voxel volumes against a real
+held-out aircraft, one a 506-component dust cloud and one a single slab, both disjoint from it,
+also score identically while differing by 505 components.
+
+**Evidence.** `data/arrangement_witness.json` — `rows` (the exchange witness: ncomp 1 vs 2,
+counts `{tp: 3840, fp: 1, fn: 0, tn: 28927}`, accuracy 0.999969, IoU 0.999740, Dice 0.999870),
+`permutation` (the strong form: 644 voxels, ncomp 506 vs 1, accuracy 0.960693, every metric
+bit-identical), and `checks` (five booleans, including two control checks).
+**Regenerate.** `python gd/arrangement_witness.py` (exits non-zero if any check fails).
+**Displayed.** §3, Proposition 1 and both witnesses.
+**Seed scope.** Deterministic given the split; the scattered cloud uses one RNG seed.
+**Status: verified.**
+
+**The control had to be fixed twice, and both fixes are recorded.** The first control added a
+detached debris voxel — exactly one false positive, which reproduces the witness's own confusion
+matrix, so it controlled nothing. The second removed one true positive, which changes the counts
+but leaves (TP+TN)/N untouched, so it printed the *same* accuracy as the witness rows and
+demonstrated nothing. It now adds five false positives and its accuracy (0.999847) measurably
+differs. A reviewer caught the second version; the first I caught myself, and neither was caught
+by the test as written.
+
+**The witness's second form was also wrong first.** I built the strong form by relocating a real
+shape's own voxels, which FAILED — correctly, because relocated voxels overlap the ground truth
+differently, so that is not an arrangement with equal counts. The strong form needs two
+*predictions* of equal size, both disjoint from the ground truth. Recorded because the failure is
+informative: "same counts" means same (TP, FP, FN, TN), not same number of occupied voxels.
+
+**Tests.** `tests/test_retractions.py` (10 tests) and `tests/test_objective_geometry.py`
+(13 tests). The witness script is itself a test: it exits non-zero on any failed check.
+
+---
+
 # Claims deliberately NOT made
 
 | Not claimed | Why |
@@ -430,8 +568,13 @@ which annotates the sub-zero widths explicitly so a reader can check us.
 | That the defect is purely architectural | One architecture family, three seeds. It is representational *here*. |
 | Generality to fixed-wing geometry | Corpus is multirotor UAVs; thin fixed wings would plausibly fail worse, which is a prediction. |
 | That connectivity alone is a validity gate | C9: a constant emitter passes it. |
+| That the pair of statistics is a validity gate | C17: 128 distinct novel connected solid ellipsoids pass both arms. Necessary, not sufficient. |
+| That the descriptor remedy's response rate measures anything | C18: withdrawn. 8 of 9 names are constant on a single-component volume, so the rate is 1.000 by construction. |
+| That the severity correlation measures severity | C18: reproduced at 0.9518 by arithmetic alone on random two-component mass fractions. |
 | That `topo_yield` is validated as an archive objective | C16 shows it is well-defined and separates the arm C9 fails on; it has not been run inside a search. |
 | That `topo_yield` resists memorisation | 128 distinct corpus shapes score 1.000; pair it with nearest-neighbour IoU. |
+| That "the corpus is 100% connected at n=200" | C12: that was a lucky draw. The exhaustive census gives 2307/2313 = 0.9974 at 96³, and only 64 of 100 random draws of size 200 contain no multi-component volume. |
+| That the blindness ratio is a measurement | C6: it is an algebraic identity, 1−accuracy = m/N exactly, because FP ≡ 0. The ratio *between* the two losses is measured; the identity is proved. |
 | That local topology matters for engineering validity | Prior art: `behandish2019topological` (2019) says exactly this. We cite and concede it. |
 | That deleted components are rotors | Disc-like bbox fill (0.67–0.71 vs 0.785 for an inscribed disc) is suggestive only. `[conjecture]` |
 
@@ -446,9 +589,11 @@ which annotates the sub-zero widths explicitly so a reader can check us.
   effect. What remains open is how often a *natural* generator failure removes little enough
   volume to be invisible.
 - **L2** Descriptor blindness is established by source-level ablation (C7), which is seed-free,
-  and the replacement suite is measured at 32³ over 24 arms (C18). It is demonstrated on one
+  and its *consequences* are measured at 32³ over 24 arms (C19). It is demonstrated on one
   descriptor suite shape (reduce-then-describe); a suite that measured before reducing would not
-  have the defect and this paper does not claim all suites do.
+  have the defect and this paper does not claim all suites do. **The remedy we proposed in its
+  place was withdrawn (C18)**: its two headline statistics were definitional. What replaces them
+  is a component census, which is a detector rather than a measurement.
 - **L3** Matched-occupancy thresholds selected on the same samples they are evaluated on.
   **Measured:** split-half re-selection gives optimism +0.004 mean / +0.029 max for
   reconstruction and -0.000 / +0.005 for the oracle (`data/thr_heldout.json`), i.e. within noise
@@ -466,8 +611,23 @@ which annotates the sub-zero widths explicitly so a reader can check us.
 - **L8** No physics of any kind. No CFD was run; no aerodynamic claim is made anywhere.
 - **L9** Novelty exposure: the thesis-as-observation is 2019 prior art (`behandish2019topological`
   and five others, all cited and conceded); the instrument findings are what we defend.
-- **L10** Our own proposed remedy is gameable. **Closed for the attacks we could construct**
-  (C16, C17): the joint scalar drops a repeater from 1.000 to 0.008 and the pair rejects all four
-  constructed attackers while rejecting none of six real arms. Not closed: the scalar has not
-  been validated inside an archive search, and a memoriser defeats the connectivity half alone,
-  which is why the pair is the recommendation.
+- **L10** Our own proposed remedy is gameable, and we now know by how much. The joint scalar drops
+  a repeater from 1.000 to 0.008 (C16). The pair rejects five of six constructed attackers (C17),
+  and the survivor is named: 128 distinct, connected, novel solid ellipsoids pass both arms. The
+  pair is therefore **necessary, not sufficient**, and the paper says so in the abstract, the
+  limitations, and the conclusion. Not closed: the scalar has not been validated inside an archive
+  search; the honest yield floor is only 1.17× above the cut (not the retracted 61×); and the
+  structure floor that would catch the ellipsoid rejects all 18 honest arms, so it is reported as
+  a diagnostic and refused as a gate.
+- **L11** Four statistics in this paper were first reported as findings and later traced to their
+  own algebra: the blindness "ratio" (C6), the descriptor response rate and the descriptor severity
+  correlation (C18), and the n_comp correlation. Each is now stated with its algebra and a test
+  that would fail if the algebra changed. The general lesson — a number that a construction forces
+  cannot be evidence of that construction — is the paper's own methodological contribution to
+  itself, and it is uncomfortable that all four were found by reviewers or self-checking rather
+  than by the tests that existed when they were written.
+- **L12** The mechanism section (Figure 5, §6.9) rests on a loss-level argument: the per-voxel BCE
+  has an exactly diagonal Hessian, so its minimiser is an independent-Bernoulli field, which is
+  not connected at any temperature. This explains *why* a factorised model cannot produce
+  connected geometry, but it is an argument about the objective and it was not tested by training
+  a non-factorised model, which would be the direct experiment.

@@ -1,0 +1,89 @@
+{
+  "purpose": "Independent check of the reviewer's F3 claim that the topology-aware response rate is definitional.",
+  "n_identity": 1350,
+  "n_removed": 1722,
+  "one_line_detector_rates": {
+    "moved_when_identity": 0.0,
+    "moved_when_removed": 1.0
+  },
+  "topo_name_is_constant_on_single_component_output": {
+    "n_comp": true,
+    "largest_frac": true,
+    "n_substantial": true,
+    "n_satellite": true,
+    "satellite_mass": true,
+    "satellite_frac": true,
+    "comp_entropy": true,
+    "second_frac": true,
+    "label_fill": false
+  },
+  "n_names_pinned_by_projection": 8,
+  "n_names_total": 9,
+  "severity_correlation_from_pure_arithmetic": 0.9517886398696188,
+  "severity_correlation_note": "Two components with mass fractions p and 1-p: the deleted fraction is min(p,1-p) and the entropy shift is H(min(p,1-p)). Both are increasing functions of the same scalar, so their correlation is a property of the functional forms, not of the geometry.",
+  "verdict": "RESPONSE_RATE_IS_DEFINITIONAL",
+  "per_descriptor_response": {
+    "n_comp": {
+      "n": 1722,
+      "frac_moved_on_removal": 1.0,
+      "corr_shift_vs_deleted_mass": 0.3382761420741826,
+      "pinned_by_projection": true
+    },
+    "largest_frac": {
+      "n": 1722,
+      "frac_moved_on_removal": 1.0,
+      "corr_shift_vs_deleted_mass": 1.0,
+      "pinned_by_projection": true
+    },
+    "n_substantial": {
+      "n": 1722,
+      "frac_moved_on_removal": 0.36875725900116146,
+      "corr_shift_vs_deleted_mass": 0.8541665056242235,
+      "pinned_by_projection": true
+    },
+    "n_satellite": {
+      "n": 1722,
+      "frac_moved_on_removal": 0.8826945412311266,
+      "corr_shift_vs_deleted_mass": 0.07342095450357648,
+      "pinned_by_projection": true
+    },
+    "satellite_mass": {
+      "n": 1722,
+      "frac_moved_on_removal": 1.0,
+      "corr_shift_vs_deleted_mass": 0.5907764061911491,
+      "pinned_by_projection": true
+    },
+    "satellite_frac": {
+      "n": 1722,
+      "frac_moved_on_removal": 1.0,
+      "corr_shift_vs_deleted_mass": 1.0,
+      "pinned_by_projection": true
+    },
+    "comp_entropy": {
+      "n": 1722,
+      "frac_moved_on_removal": 1.0,
+      "corr_shift_vs_deleted_mass": 0.9660837572744423,
+      "pinned_by_projection": true
+    },
+    "second_frac": {
+      "n": 1722,
+      "frac_moved_on_removal": 1.0,
+      "corr_shift_vs_deleted_mass": 0.888929427300734,
+      "pinned_by_projection": true
+    },
+    "label_fill": {
+      "n": 1722,
+      "frac_moved_on_removal": 0.35598141695702673,
+      "corr_shift_vs_deleted_mass": 0.417416636483466,
+      "pinned_by_projection": false
+    }
+  },
+  "non_definitional_descriptors": {
+    "label_fill": {
+      "n": 1722,
+      "frac_moved_on_removal": 0.35598141695702673,
+      "corr_shift_vs_deleted_mass": 0.417416636483466,
+      "pinned_by_projection": false
+    }
+  }
+}

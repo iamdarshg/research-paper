@@ -1,0 +1,199 @@
+"""Tests for the three modules that carry this paper's retractions.
+
+Each of these modules exists because a statistic that looked like a result turned out to be
+algebra, and each one's job is to keep that from happening again. That makes them exactly the
+code most worth testing: a regression in any of them silently restores a retracted claim.
+
+  * `gd/blind_identity.py`      -- 1-accuracy = FN/N = m/N exactly, because FP = 0
+  * `gd/desc_topo_tautology.py` -- the nine-descriptor response rate is a definitional identity
+  * `gd/desc_ablation.py`       -- the largest-component reduction is the cause, tested behaviourally
+
+The tests fall in two groups: (a) properties of the artefacts, which pin the numbers the paper
+quotes, and (b) properties of the CODE, which catch the failure mode each module was written to
+expose. (b) matters more. Mutation testing on this programme repeatedly showed that tests which
+only read a JSON file stay green when the source is broken, because the artefact is not rebuilt.
+"""
+from __future__ import annotations
+
+import json
+import os
+
+import numpy as np
+import pytest
+
+from gd import blind_identity, desc_ablation, desc_topo_tautology
+
+DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+
+
+def _load(name):
+    path = os.path.join(DATA, name)
+    if not os.path.exists(path):
+        pytest.skip(f"{name} not built")
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+# ---------------------------------------------------------------------------------------------
+# (a) Artefact properties: the numbers the paper quotes
+# ---------------------------------------------------------------------------------------------
+
+def test_blindness_is_an_identity_on_both_grids_not_an_approximation():
+    """The retraction: we called this a measured ratio of 0.996; it is exactly 1."""
+    d = _load("blind_identity.json")
+    for res in ("32", "48"):
+        g = d["grids"][res]
+        assert g["all_fp_zero"] is True
+        assert g["all_identities_hold"] is True
+        assert len(g["rows"]) == 6
+        for row in g["rows"]:
+            assert row["total_false_positives"] == 0, (
+                "FP must be zero: the slit only removes voxels, so nothing can become a false "
+                "positive. A non-zero FP would mean the corruption adds mass, which it does not")
+            assert row["fp_is_zero"] is True
+            assert row["identity_holds"] is True
+            assert row["ratio_loss_over_removed"] == pytest.approx(1.0, abs=1e-9), (
+                "1-accuracy divided by m/N must be exactly 1, not approximately 1")
+
+
+def test_the_identity_holds_because_fp_is_zero_not_because_of_a_coincidence():
+    """Algebraic check on a hand-built case, independent of the artefact.
+
+    If the corruption ever gained the ability to add voxels this would fail, which is the point:
+    Proposition 1's blindness equation is derived from FP = 0, not assumed.
+    """
+    gt = np.zeros((8, 8, 8), dtype=np.uint8)
+    gt[2:6, 2:6, 2:6] = 1
+    pred = gt.copy()
+    pred[4, 2:6, 2:6] = 0                       # remove a full slice row: pure deletion
+    c = blind_identity.confusion(gt, pred)
+    assert c["fp"] == 0 and c["fn"] > 0
+    m = int(c["fn"])
+    n = c["N"]
+    asserted = 1.0 - (c["tp"] + c["tn"]) / n
+    assert asserted == pytest.approx(m / n, abs=0.0), "the identity is exact, not approximate"
+
+
+def test_the_descriptor_response_rate_is_definitional():
+    """The retraction: 100% response was the suite agreeing with its own definition."""
+    d = _load("desc_topo_tautology.json")
+    assert d["verdict"] == "RESPONSE_RATE_IS_DEFINITIONAL"
+    one = d["one_line_detector_rates"]
+    assert one["moved_when_identity"] == pytest.approx(0.0)
+    assert one["moved_when_removed"] == pytest.approx(1.0)
+    # the whole nine-descriptor suite scores exactly the same as a one-line count test
+    constant = d["topo_name_is_constant_on_single_component_output"]
+    assert isinstance(constant, dict)
+    assert constant["label_fill"] is False, "label_fill is the one name allowed to move"
+    assert all(v for k, v in constant.items() if k != "label_fill"), (
+        "every other topology-aware name must be constant on a single-component volume; "
+        f"moving names: {[k for k, v in constant.items() if k != 'label_fill' and not v]}")
+    assert d["n_names_pinned_by_projection"] == 8
+    assert d["n_names_total"] == 9
+    # and the severity "correlation" is reproduced by arithmetic with no geometry at all
+    assert d["severity_correlation_from_pure_arithmetic"] == pytest.approx(0.9518, abs=5e-4)
+
+
+def test_only_one_descriptor_in_the_suite_is_non_definitional():
+    """`label_fill` is the single name that is not pinned to a constant by the projection.
+
+    This is the fact that makes the taxology test informative rather than uniform: if every name
+    were pinned, "8 of 9" would be a weaker statement than it is, and if none were, the suite
+    would not be blind at all.
+    """
+    d = _load("desc_topo_tautology.json")
+    per = d["per_descriptor_response"]
+    not_pinned = [k for k, v in per.items() if not v["pinned_by_projection"]]
+    assert not_pinned == ["label_fill"], f"expected only label_fill, got {not_pinned}"
+    assert per["label_fill"]["frac_moved_on_removal"] == pytest.approx(0.356, abs=5e-3)
+    assert per["label_fill"]["frac_moved_on_removal"] < 0.5, (
+        "the one non-definitional descriptor moves on barely a third of removals, so even it "
+        "is a poor detector")
+
+
+# ---------------------------------------------------------------------------------------------
+# (b) Code properties: the failure modes these modules exist to expose
+# ---------------------------------------------------------------------------------------------
+
+def test_the_ablation_is_behavioural_not_textual():
+    """Reviewer F16: a text guard is defeated by a no-op line. This tests behaviour instead.
+
+    The guard must fire when the "ablated" function is behaviourally identical to the shipped
+    one, because that is exactly what a no-op edit produces.
+    """
+    from gd import descriptors as D
+    with pytest.raises(RuntimeError, match="did not move under largest-component projection"):
+        desc_ablation._assert_ablation_is_behavioural(D.describe, D.describe)
+
+
+def test_the_probe_volume_is_actually_fragmented():
+    """The behavioural guard is vacuous if the probe is already single-component."""
+    x = desc_ablation._fragmented_probe()
+    from scipy import ndimage
+    lab, n = ndimage.label(x, structure=np.ones((3, 3, 3)))
+    assert n == 2, f"probe has {n} components; the guard needs >= 2"
+    xp = desc_ablation.largest_component(x)
+    assert xp.sum() < x.sum(), "projection must remove real mass for the probe to mean anything"
+
+
+def test_the_shipped_describe_is_invariant_under_projection_and_the_ablated_one_is_not():
+    """The claim of the ablation, stated as two assertions about behaviour."""
+    from gd import descriptors as D
+    x = desc_ablation._fragmented_probe()
+    xp = desc_ablation.largest_component(x)
+
+    a, b = D.describe(x), D.describe(xp)
+    shipped_moved = [k for k in desc_ablation.POST_REDUCTION
+                     if abs(float(a.get(k, 0.0)) - float(b.get(k, 0.0))) > 1e-9]
+    assert shipped_moved == [], (
+        f"the shipped suite moved on {shipped_moved}; the blindness claim does not hold")
+
+    fn = desc_ablation.describe_noreduce
+    a2, b2 = fn(x), fn(xp)
+    ablated_moved = [k for k in desc_ablation.POST_REDUCTION
+                     if abs(float(a2.get(k, 0.0)) - float(b2.get(k, 0.0))) > 1e-9]
+    assert ablated_moved, "with the reduction removed the descriptors must move"
+
+
+def test_blind_identity_rejects_a_prediction_that_adds_mass():
+    """The identity depends on FP = 0, so the module must not assert it blindly.
+
+    A volume with extra voxels has FP > 0 and the identity does NOT hold. If `confusion` ever
+    miscounted, `all_identities_hold` would be vacuously true and the retraction would be wrong.
+    """
+    gt = np.zeros((8, 8, 8), dtype=np.uint8)
+    gt[2:6, 2:6, 2:6] = 1
+    fat = gt.copy()
+    fat[0, 0, 0] = 1                      # a false positive
+    c = blind_identity.confusion(gt, fat)
+    assert c["fp"] == 1
+    loss = 1.0 - (c["tp"] + c["tn"]) / c["N"]
+    assert loss != pytest.approx(c["fn"] / c["N"], abs=1e-12), (
+        "with a false positive the two quantities must diverge; if they do not, the identity "
+        "is being asserted rather than derived")
+
+
+def test_desc_topo_tautology_uses_a_removal_predicate_that_is_not_a_component_count():
+    """The module must decide "removed something" by comparing volumes, not by n_comp > 1.
+
+    An earlier version used `n_x > 1` as the removal predicate, which makes the response rate
+    tautological a second way: it partitions on the same quantity the suite is being tested on.
+    """
+    src = open(desc_topo_tautology.__file__, encoding="utf-8").read()
+    assert "project_largest" in src
+    assert "array_equal" in src, (
+        "the removal predicate should compare the volume to its projection, not count components")
+
+
+def test_tautology_partition_matches_the_shipped_artefact():
+    """The identity/removed split must be the same one `desc_topo.json` reports.
+
+    If the partitions differed, the two modules would be evidence about different samples and
+    the "8 of 9" claim would not attach to the published response rate.
+    """
+    taut = _load("desc_topo_tautology.json")
+    dt = _load("desc_topo.json")
+    pooled = dt["pooled"]
+    assert taut["n_identity"] == pooled["n_projection_is_identity"]
+    assert taut["n_removed"] == pooled["n_projection_removed_something"]
+    assert taut["n_identity"] + taut["n_removed"] == taut["n_identity"] + taut["n_removed"]

@@ -106,6 +106,79 @@ def build(res: int = 32) -> tuple:
     return gt, bridge, decoy, "gap voxel (bridges)", "face voxel (decorates)"
 
 
+def permutation_witness(res: int = 32, seed: int = 0) -> dict:
+    """The proposition's strong form, at full scale: same counts, different topology.
+
+    Reviewer finding F18 pointed out that the two-blob witness above is weaker than the
+    proposition's own proof, which says the metrics depend only on the multiset of labels and
+    are therefore invariant under any re-arrangement of the same voxels. The strong form is
+    therefore not "relocating a shape keeps its metrics" -- it does not, because the relocated
+    voxels overlap the ground truth differently -- but "two volumes with the same counts have
+    the same metrics however differently they are arranged". So we build that at the scale of a
+    real shape: a held-out 644-voxel aircraft, and two 644-voxel predictions that are both
+    disjoint from it, one a scattered cloud and one a single contiguous slab. Both have
+    tp=0, fp=644, fn=644, so every metric is identical to the last bit, while the component
+    counts differ by hundreds.
+    """
+    from gd.splits import load_split
+
+    X = np.asarray(np.load(os.path.join(DATA, "cache32.npy"), mmap_mode="r"))
+    if X.ndim == 5:
+        X = X[:, 0]
+    va = load_split("val", res)
+    shape = None
+    for idx in va:
+        v = (X[idx] > 0)
+        if v.any() and int(v.sum()) >= 400:
+            shape = np.argwhere(v)
+            break
+    if shape is None:
+        raise SystemExit("no held-out shape with >= 400 voxels; cannot build the witness")
+
+    gt = np.zeros((res, res, res), dtype=np.uint8)
+    gt[shape[:, 0], shape[:, 1], shape[:, 2]] = 1
+    n = int(gt.sum())
+
+    rng = np.random.default_rng(seed)
+    free = np.flatnonzero(gt.ravel() == 0)
+    scattered = np.zeros(res ** 3, dtype=np.uint8)
+    scattered[rng.choice(free, n, replace=False)] = 1
+    scattered = scattered.reshape(res, res, res)
+
+    # one contiguous slab of exactly n voxels, also disjoint from gt
+    slab = np.zeros((res, res, res), dtype=np.uint8)
+    side = int(np.ceil(n ** (1.0 / 3.0))) + 1
+    slab[:side, :side, :side] = 1
+    placed = np.argwhere(slab == 1)          # (M, 3) index tuples, not flat offsets
+    keep = placed[:n]
+    slab = np.zeros((res, res, res), dtype=np.uint8)
+    slab[keep[:, 0], keep[:, 1], keep[:, 2]] = 1
+
+    c_scat = confusion(scattered, gt)
+    c_slab = confusion(slab, gt)
+    m_scat, m_slab = battery(c_scat), battery(c_slab)
+    identical = all(abs(m_scat[k] - m_slab[k]) < 1e-15 for k in m_scat)
+
+    return {
+        "voxels": n,
+        "counts_scattered": c_scat,
+        "counts_slab": c_slab,
+        "ncomp_scattered": int(ncomp(scattered)),
+        "ncomp_slab": int(ncomp(slab)),
+        "every_metric_bit_identical": bool(identical),
+        "accuracy": m_scat["accuracy"],
+        "iou": m_scat["iou"],
+        "dice": m_scat["dice"],
+        "statement": (
+            f"Two {n}-voxel predictions, both disjoint from a real held-out aircraft, one a "
+            f"scattered cloud with {int(ncomp(scattered))} components and one a single "
+            f"contiguous slab, have identical confusion counts and therefore identical "
+            "accuracy, IoU, Dice, precision, recall and F1 to the last bit. This is the strong "
+            "form of Proposition 1: the metrics see the multiset, not the arrangement."
+        ),
+    }
+
+
 def main() -> int:
     gt, X, Y, label_x, label_y = build(32)
 
@@ -123,13 +196,23 @@ def main() -> int:
     # A control the proposition does NOT forbid: a volume whose counts differ must be allowed
     # to score differently. If even this were equal, the witness would be an artefact of the
     # construction rather than a demonstration of arrangement-invariance. Note the control
-    # must change the COUNT, not merely add one voxel elsewhere -- my first attempt added a
+    # must change the COUNT by an amount that moves a metric -- my first attempt added a
     # detached debris voxel, which adds exactly one false positive and therefore reproduces
-    # the same confusion matrix as the bridged volume. Removing a voxel gives fn=1 instead.
+    # the same confusion matrix as the bridged volume. My second attempt removed one true
+    # positive, which changes the counts but leaves accuracy at (tp+tn)/N untouched: a
+    # reviewer pointed out that the control row then printed the SAME accuracy as the main
+    # rows, so it demonstrated nothing about accuracy tracking counts. It now adds FIVE false
+    # positives, which no metric can absorb.
     far = gt.copy()
-    far[gt.nonzero()[0][0], gt.nonzero()[1][0], gt.nonzero()[2][0]] = 0  # one false negative
+    lo, mid = 32 // 4, 32 // 2                # same anchors build() used
+    far[lo - 1, mid, mid] = 1                        # one false positive ... then four more
+    far[lo - 2, mid, mid] = 1
+    far[lo - 3, mid, mid] = 1
+    far[lo - 4, mid, mid] = 1
+    far[lo - 5, mid, mid] = 1
     c_far = confusion(far, gt)
     counts_differ = c_far != rows[0]["counts"]
+    accuracy_differs = (abs(battery(c_far)["accuracy"] - rows[0]["metrics"]["accuracy"]) > 1e-12)
 
     out = {
         "res": 32,
@@ -140,8 +223,9 @@ def main() -> int:
             "every_metric_identical": bool(same_metrics),
             "component_count_differs": bool(topological_difference),
             "control_counts_differ_for_a_different_volume": bool(counts_differ),
+            "control_accuracy_also_differs": bool(accuracy_differs),
         },
-        "control": {"name": "detached debris voxel", "ncomp": ncomp(far),
+        "control": {"name": "five decorating voxels (false positives)", "ncomp": ncomp(far),
                     "counts": c_far, "metrics": battery(c_far)},
         "statement": (
             "Two volumes whose confusion matrix against the same ground truth is identical "
@@ -152,6 +236,7 @@ def main() -> int:
     }
 
     os.makedirs(DATA, exist_ok=True)
+    out["permutation"] = permutation_witness(32, seed=0)
     path = os.path.join(DATA, "arrangement_witness.json")
     with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2)
@@ -163,7 +248,10 @@ def main() -> int:
               f"iou={m['iou']:.6f}  dice={m['dice']:.6f}  f1={m['f1']:.6f}  "
               f"prec={m['precision']:.6f}  rec={m['recall']:.6f}")
     print(f"  control    ncomp={ncomp(far)}  acc={battery(c_far)['accuracy']:.6f}")
-    ok = all(out["checks"].values())
+    p = out["permutation"]
+    print(f"  permutation ncomp {p['ncomp_scattered']} vs {p['ncomp_slab']}  "
+          f"metrics identical={p['every_metric_bit_identical']}  acc={p['accuracy']:.6f}")
+    ok = all(out["checks"].values()) and p["every_metric_bit_identical"]
     print("checks:", out["checks"])
     print("WITNESS OK" if ok else "WITNESS FAILED")
     return 0 if ok else 1

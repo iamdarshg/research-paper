@@ -38,6 +38,7 @@ sys.path.insert(0, HERE)
 
 from gd.model import VAE, LatentDiffusion  # noqa: E402
 from gd import stage_a  # noqa: E402
+from gd.splits import load_split  # noqa: E402
 
 DATA = os.path.join(PROG, "data")
 CONN26 = np.ones((3, 3, 3), dtype=bool)
@@ -142,13 +143,11 @@ def main():
     if X.ndim == 5:
         X = X[:, 0]
     X = np.asarray(X, dtype=np.uint8)
-    # Prefer the resolution-scoped split; fall back to the legacy 32^3 names.
-    def _split(which):
-        scoped = os.path.join(DATA, f"split_{which}_{args.res}.npy")
-        legacy = os.path.join(DATA, f"split_{which}.npy")
-        return np.load(scoped if os.path.exists(scoped) else legacy)
-    tr = _split("train")
-    va = _split("val")
+    # Route through the single resolution-aware loader. An earlier version re-implemented the
+    # fallback here, which silently defeated the guard in gd/splits.py: any res != 32 would have
+    # been paired with the 32^3 split. Keeping the copy is what let the bug survive.
+    tr = load_split("train", args.res)
+    va = load_split("val", args.res)
     Xtr, Xva = X[tr], X[va]
 
     out = {"res": args.res, "nsamp": args.nsamp, "reference": {}, "rows": []}

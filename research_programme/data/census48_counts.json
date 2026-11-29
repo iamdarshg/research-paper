@@ -1,0 +1,360 @@
+{
+  "res": 48,
+  "producer": "gd/census48.py",
+  "split_file": "split_val_48.npy",
+  "nsamp": 128,
+  "posterior_seed": 20261128,
+  "corpus": {
+    "n": 347,
+    "frac_single": 1.0,
+    "empty_frac": 0.0,
+    "ncomp_mean": 1.0,
+    "occ_mean": 0.017770174995330346
+  },
+  "arms": [
+    {
+      "k": 16,
+      "seed": 0,
+      "vae": "D:\\CodeProjects\\research-paper\\research_programme\\runs\\res48_k16_s0\\vae.pt",
+      "meta_res": null,
+      "n_params": 267009,
+      "gauss": {
+        "n": 128,
+        "frac_single": 0.3125,
+        "empty_frac": 0.015625,
+        "ncomp_mean": 4.6171875,
+        "occ_mean": 0.01575222721806279
+      },
+      "recon": {
+        "n": 347,
+        "frac_single": 0.4495677233429395,
+        "empty_frac": 0.0,
+        "ncomp_mean": 2.919308357348703,
+        "occ_mean": 0.015123611402964565
+      }
+    },
+    {
+      "k": 16,
+      "seed": 1,
+      "vae": "D:\\CodeProjects\\research-paper\\research_programme\\runs\\res48_k16_s1\\vae.pt",
+      "meta_res": null,
+      "n_params": 267009,
+      "gauss": {
+        "n": 128,
+        "frac_single": 0.25,
+        "empty_frac": 0.0078125,
+        "ncomp_mean": 4.1484375,
+        "occ_mean": 0.015571382310655382
+      },
+      "recon": {
+        "n": 347,
+        "frac_single": 0.3976945244956772,
+        "empty_frac": 0.0,
+        "ncomp_mean": 2.9913544668587897,
+        "occ_mean": 0.015452597996050806
+      }
+    },
+    {
+      "k": 2,
+      "seed": 0,
+      "vae": "D:\\CodeProjects\\research-paper\\research_programme\\runs\\res48_k2_s0\\vae.pt",
+      "meta_res": null,
+      "n_params": 212549,
+      "gauss": {
+        "n": 128,
+        "frac_single": 0.3203125,
+        "empty_frac": 0.125,
+        "ncomp_mean": 5.171875,
+        "occ_mean": 0.011798646714952257
+      },
+      "recon": {
+        "n": 347,
+        "frac_single": 0.14121037463976946,
+        "empty_frac": 0.043227665706051875,
+        "ncomp_mean": 4.461095100864553,
+        "occ_mean": 0.009333551598022734
+      }
+    },
+    {
+      "k": 2,
+      "seed": 1,
+      "vae": "D:\\CodeProjects\\research-paper\\research_programme\\runs\\res48_k2_s1\\vae.pt",
+      "meta_res": null,
+      "n_params": 212549,
+      "gauss": {
+        "n": 128,
+        "frac_single": 0.46875,
+        "empty_frac": 0.1328125,
+        "ncomp_mean": 2.7890625,
+        "occ_mean": 0.009687141135886864
+      },
+      "recon": {
+        "n": 347,
+        "frac_single": 0.6368876080691642,
+        "empty_frac": 0.04899135446685879,
+        "ncomp_mean": 1.8876080691642652,
+        "occ_mean": 0.009280522867968833
+      }
+    },
+    {
+      "k": 32,
+      "seed": 0,
+      "vae": "D:\\CodeProjects\\research-paper\\research_programme\\runs\\res48_k32_s0\\vae.pt",
+      "meta_res": null,
+      "n_params": 329249,
+      "gauss": {
+        "n": 128,
+        "frac_single": 0.296875,
+        "empty_frac": 0.0,
+        "ncomp_mean": 5.4296875,
+        "occ_mean": 0.016743977864583332
+      },
+      "recon": {
+        "n": 347,
+        "frac_single": 0.5302593659942363,
+        "empty_frac": 0.0,
+        "ncomp_mean": 4.017291066282421,
+        "occ_mean": 0.01600029227038638
+      }
+    },
+    {
+      "k": 32,
+      "seed": 1,
+      "vae": "D:\\CodeProjects\\research-paper\\research_programme\\runs\\res48_k32_s1\\vae.pt",
+      "meta_res": null,
+      "n_params": 329249,
+      "gauss": {
+        "n": 128,
+        "frac_single": 0.4375,
+        "empty_frac": 0.015625,
+        "ncomp_mean": 3.5859375,
+        "occ_mean": 0.017466368498625578
+      },
+      "recon": {
+        "n": 347,
+        "frac_single": 0.38904899135446686,
+        "empty_frac": 0.0,
+        "ncomp_mean": 3.1095100864553316,
+        "occ_mean": 0.016065151488619384
+      }
+    },
+    {
+      "k": 4,
+      "seed": 0,
+      "vae": "D:\\CodeProjects\\research-paper\\research_programme\\runs\\res48_k4_s0\\vae.pt",
+      "meta_res": null,
+      "n_params": 220329,
+      "gauss": {
+        "n": 128,
+        "frac_single": 0.2890625,
+        "empty_frac": 0.1328125,
+        "ncomp_mean": 3.828125,
+        "occ_mean": 0.014619474057798032
+      },
+      "recon": {
+        "n": 347,
+        "frac_single": 0.5677233429394812,
+        "empty_frac": 0.037463976945244955,
+        "ncomp_mean": 4.484149855907781,
+        "occ_mean": 0.012708758605507525
+      }
+    },
+    {
+      "k": 4,
+      "seed": 1,
+      "vae": "D:\\CodeProjects\\research-paper\\research_programme\\runs\\res48_k4_s1\\vae.pt",
+      "meta_res": null,
+      "n_params": 220329,
+      "gauss": {
+        "n": 128,
+        "frac_single": 0.2109375,
+        "empty_frac": 0.0859375,
+        "ncomp_mean": 8.625,
+        "occ_mean": 0.012244259869610821
+      },
+      "recon": {
+        "n": 347,
+        "frac_single": 0.5072046109510087,
+        "empty_frac": 0.043227665706051875,
+        "ncomp_mean": 6.556195965417867,
+        "occ_mean": 0.013666350631070552
+      }
+    },
+    {
+      "k": 64,
+      "seed": 0,
+      "vae": "D:\\CodeProjects\\research-paper\\research_programme\\runs\\res48_k64_s0\\vae.pt",
+      "meta_res": null,
+      "n_params": 453729,
+      "gauss": {
+        "n": 128,
+        "frac_single": 0.28125,
+        "empty_frac": 0.0078125,
+        "ncomp_mean": 4.28125,
+        "occ_mean": 0.015517552693684896
+      },
+      "recon": {
+        "n": 347,
+        "frac_single": 0.49855907780979825,
+        "empty_frac": 0.0,
+        "ncomp_mean": 2.919308357348703,
+        "occ_mean": 0.016150466506897748
+      }
+    },
+    {
+      "k": 64,
+      "seed": 1,
+      "vae": "D:\\CodeProjects\\research-paper\\research_programme\\runs\\res48_k64_s1\\vae.pt",
+      "meta_res": null,
+      "n_params": 453729,
+      "gauss": {
+        "n": 128,
+        "frac_single": 0.2890625,
+        "empty_frac": 0.0,
+        "ncomp_mean": 4.203125,
+        "occ_mean": 0.017570213035300927
+      },
+      "recon": {
+        "n": 347,
+        "frac_single": 0.5129682997118156,
+        "empty_frac": 0.002881844380403458,
+        "ncomp_mean": 2.394812680115274,
+        "occ_mean": 0.016187156655259365
+      }
+    },
+    {
+      "k": 8,
+      "seed": 0,
+      "vae": "D:\\CodeProjects\\research-paper\\research_programme\\runs\\res48_k8_s0\\vae.pt",
+      "meta_res": null,
+      "n_params": 235889,
+      "gauss": {
+        "n": 128,
+        "frac_single": 0.3359375,
+        "empty_frac": 0.0390625,
+        "ncomp_mean": 5.0,
+        "occ_mean": 0.01469986527054398
+      },
+      "recon": {
+        "n": 347,
+        "frac_single": 0.6167146974063401,
+        "empty_frac": 0.01440922190201729,
+        "ncomp_mean": 3.553314121037464,
+        "occ_mean": 0.014725596256604226
+      }
+    },
+    {
+      "k": 8,
+      "seed": 1,
+      "vae": "D:\\CodeProjects\\research-paper\\research_programme\\runs\\res48_k8_s1\\vae.pt",
+      "meta_res": null,
+      "n_params": 235889,
+      "gauss": {
+        "n": 128,
+        "frac_single": 0.3125,
+        "empty_frac": 0.03125,
+        "ncomp_mean": 6.6484375,
+        "occ_mean": 0.015228200841833043
+      },
+      "recon": {
+        "n": 347,
+        "frac_single": 0.622478386167147,
+        "empty_frac": 0.008645533141210375,
+        "ncomp_mean": 5.273775216138328,
+        "occ_mean": 0.014216676798150817
+      }
+    }
+  ],
+  "recon": {
+    "k16_s0": {
+      "n": 347,
+      "frac_single": 0.4495677233429395,
+      "empty_frac": 0.0,
+      "ncomp_mean": 2.919308357348703,
+      "occ_mean": 0.015123611402964565
+    },
+    "k16_s1": {
+      "n": 347,
+      "frac_single": 0.3976945244956772,
+      "empty_frac": 0.0,
+      "ncomp_mean": 2.9913544668587897,
+      "occ_mean": 0.015452597996050806
+    },
+    "k2_s0": {
+      "n": 347,
+      "frac_single": 0.14121037463976946,
+      "empty_frac": 0.043227665706051875,
+      "ncomp_mean": 4.461095100864553,
+      "occ_mean": 0.009333551598022734
+    },
+    "k2_s1": {
+      "n": 347,
+      "frac_single": 0.6368876080691642,
+      "empty_frac": 0.04899135446685879,
+      "ncomp_mean": 1.8876080691642652,
+      "occ_mean": 0.009280522867968833
+    },
+    "k32_s0": {
+      "n": 347,
+      "frac_single": 0.5302593659942363,
+      "empty_frac": 0.0,
+      "ncomp_mean": 4.017291066282421,
+      "occ_mean": 0.01600029227038638
+    },
+    "k32_s1": {
+      "n": 347,
+      "frac_single": 0.38904899135446686,
+      "empty_frac": 0.0,
+      "ncomp_mean": 3.1095100864553316,
+      "occ_mean": 0.016065151488619384
+    },
+    "k4_s0": {
+      "n": 347,
+      "frac_single": 0.5677233429394812,
+      "empty_frac": 0.037463976945244955,
+      "ncomp_mean": 4.484149855907781,
+      "occ_mean": 0.012708758605507525
+    },
+    "k4_s1": {
+      "n": 347,
+      "frac_single": 0.5072046109510087,
+      "empty_frac": 0.043227665706051875,
+      "ncomp_mean": 6.556195965417867,
+      "occ_mean": 0.013666350631070552
+    },
+    "k64_s0": {
+      "n": 347,
+      "frac_single": 0.49855907780979825,
+      "empty_frac": 0.0,
+      "ncomp_mean": 2.919308357348703,
+      "occ_mean": 0.016150466506897748
+    },
+    "k64_s1": {
+      "n": 347,
+      "frac_single": 0.5129682997118156,
+      "empty_frac": 0.002881844380403458,
+      "ncomp_mean": 2.394812680115274,
+      "occ_mean": 0.016187156655259365
+    },
+    "k8_s0": {
+      "n": 347,
+      "frac_single": 0.6167146974063401,
+      "empty_frac": 0.01440922190201729,
+      "ncomp_mean": 3.553314121037464,
+      "occ_mean": 0.014725596256604226
+    },
+    "k8_s1": {
+      "n": 347,
+      "frac_single": 0.622478386167147,
+      "empty_frac": 0.008645533141210375,
+      "ncomp_mean": 5.273775216138328,
+      "occ_mean": 0.014216676798150817
+    }
+  },
+  "pooled": {
+    "gauss_mean": 0.3170572916666667,
+    "gauss_sd": 0.07194740156924563,
+    "recon_mean": 0.489193083573487,
+    "n_arms": 12
+  }
+}

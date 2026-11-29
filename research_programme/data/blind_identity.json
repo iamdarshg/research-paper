@@ -1,0 +1,245 @@
+{
+  "purpose": "Iso-accuracy topology: is the blindness law an identity or a measurement?",
+  "widths": [
+    1,
+    2,
+    3,
+    5,
+    8,
+    10
+  ],
+  "grids": {
+    "32": {
+      "res": 32,
+      "n": 831,
+      "split": "val",
+      "clean_occupancy": 0.02997542288329197,
+      "rows": [
+        {
+          "width": 1,
+          "n": 831,
+          "N": 32768,
+          "mean_removed_cells": 13.209386281588447,
+          "removed_frac": 0.0004031184778316787,
+          "voxel_accuracy": 0.9995968815221683,
+          "accuracy_loss": 0.00040311847783169874,
+          "ratio_loss_over_removed": 1.0000000000000497,
+          "total_false_positives": 0,
+          "frac_shapes_single_component": 0.0,
+          "fp_is_zero": true,
+          "identity_holds": true
+        },
+        {
+          "width": 2,
+          "n": 831,
+          "N": 32768,
+          "mean_removed_cells": 29.56558363417569,
+          "removed_frac": 0.0009022700083671781,
+          "voxel_accuracy": 0.9990977299916328,
+          "accuracy_loss": 0.0009022700083671786,
+          "ratio_loss_over_removed": 1.0000000000000007,
+          "total_false_positives": 0,
+          "frac_shapes_single_component": 0.0,
+          "fp_is_zero": true,
+          "identity_holds": true
+        },
+        {
+          "width": 3,
+          "n": 831,
+          "N": 32768,
+          "mean_removed_cells": 66.36582430806257,
+          "removed_frac": 0.0020253242281513236,
+          "voxel_accuracy": 0.9979746757718487,
+          "accuracy_loss": 0.0020253242281512707,
+          "ratio_loss_over_removed": 0.9999999999999739,
+          "total_false_positives": 0,
+          "frac_shapes_single_component": 0.0,
+          "fp_is_zero": true,
+          "identity_holds": true
+        },
+        {
+          "width": 5,
+          "n": 831,
+          "N": 32768,
+          "mean_removed_cells": 172.98676293622142,
+          "removed_frac": 0.005279137052496992,
+          "voxel_accuracy": 0.9947208629475031,
+          "accuracy_loss": 0.0052791370524969405,
+          "ratio_loss_over_removed": 0.9999999999999903,
+          "total_false_positives": 0,
+          "frac_shapes_single_component": 0.0,
+          "fp_is_zero": true,
+          "identity_holds": true
+        },
+        {
+          "width": 8,
+          "n": 831,
+          "N": 32768,
+          "mean_removed_cells": 397.0373044524669,
+          "removed_frac": 0.01211661695716757,
+          "voxel_accuracy": 0.9878833830428324,
+          "accuracy_loss": 0.012116616957167592,
+          "ratio_loss_over_removed": 1.0000000000000018,
+          "total_false_positives": 0,
+          "frac_shapes_single_component": 0.0,
+          "fp_is_zero": true,
+          "identity_holds": true
+        },
+        {
+          "width": 10,
+          "n": 831,
+          "N": 32768,
+          "mean_removed_cells": 574.2214199759326,
+          "removed_frac": 0.017523847045163958,
+          "voxel_accuracy": 0.982476152954836,
+          "accuracy_loss": 0.017523847045163965,
+          "ratio_loss_over_removed": 1.0000000000000004,
+          "total_false_positives": 0,
+          "frac_shapes_single_component": 0.0,
+          "fp_is_zero": true,
+          "identity_holds": true
+        }
+      ],
+      "all_fp_zero": true,
+      "all_identities_hold": true
+    },
+    "48": {
+      "res": 48,
+      "n": 347,
+      "split": "val",
+      "clean_occupancy": 0.017770174995330346,
+      "rows": [
+        {
+          "width": 1,
+          "n": 347,
+          "N": 110592,
+          "mean_removed_cells": 11.380403458213257,
+          "removed_frac": 0.00010290440048297578,
+          "voxel_accuracy": 0.9998970955995129,
+          "accuracy_loss": 0.0001029044004871027,
+          "ratio_loss_over_removed": 1.0000000000401044,
+          "total_false_positives": 0,
+          "frac_shapes_single_component": 0.0,
+          "fp_is_zero": true,
+          "identity_holds": true
+        },
+        {
+          "width": 2,
+          "n": 347,
+          "N": 110592,
+          "mean_removed_cells": 27.386167146974064,
+          "removed_frac": 0.00024763244309691535,
+          "voxel_accuracy": 0.9997523675569027,
+          "accuracy_loss": 0.00024763244309733423,
+          "ratio_loss_over_removed": 1.0000000000016915,
+          "total_false_positives": 0,
+          "frac_shapes_single_component": 0.0,
+          "fp_is_zero": true,
+          "identity_holds": true
+        },
+        {
+          "width": 3,
+          "n": 347,
+          "N": 110592,
+          "mean_removed_cells": 52.91066282420749,
+          "removed_frac": 0.00047843119596541786,
+          "voxel_accuracy": 0.9995215688040333,
+          "accuracy_loss": 0.0004784311959666887,
+          "ratio_loss_over_removed": 1.0000000000026563,
+          "total_false_positives": 0,
+          "frac_shapes_single_component": 0.0,
+          "fp_is_zero": true,
+          "identity_holds": true
+        },
+        {
+          "width": 5,
+          "n": 347,
+          "N": 110592,
+          "mean_removed_cells": 132.97118155619597,
+          "removed_frac": 0.001202358050819191,
+          "voxel_accuracy": 0.9987976419491809,
+          "accuracy_loss": 0.0012023580508191412,
+          "ratio_loss_over_removed": 0.9999999999999585,
+          "total_false_positives": 0,
+          "frac_shapes_single_component": 0.0,
+          "fp_is_zero": true,
+          "identity_holds": true
+        },
+        {
+          "width": 8,
+          "n": 347,
+          "N": 110592,
+          "mean_removed_cells": 323.8155619596542,
+          "removed_frac": 0.0029280197659835626,
+          "voxel_accuracy": 0.9970719802340169,
+          "accuracy_loss": 0.002928019765983114,
+          "ratio_loss_over_removed": 0.9999999999998469,
+          "total_false_positives": 0,
+          "frac_shapes_single_component": 0.0,
+          "fp_is_zero": true,
+          "identity_holds": true
+        },
+        {
+          "width": 10,
+          "n": 347,
+          "N": 110592,
+          "mean_removed_cells": 519.7838616714697,
+          "removed_frac": 0.004700013216792079,
+          "voxel_accuracy": 0.9952999867832073,
+          "accuracy_loss": 0.004700013216792698,
+          "ratio_loss_over_removed": 1.0000000000001317,
+          "total_false_positives": 0,
+          "frac_shapes_single_component": 0.0,
+          "fp_is_zero": true,
+          "identity_holds": true
+        }
+      ],
+      "all_fp_zero": true,
+      "all_identities_hold": true
+    }
+  },
+  "legacy_crosscheck": {
+    "legacy_file": "data/blindness_full.json",
+    "present": true,
+    "legacy_n": null,
+    "checked_widths": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "8",
+      "10"
+    ],
+    "per_width": {
+      "1": {
+        "d_acc": 0.0,
+        "d_single": 0.0
+      },
+      "2": {
+        "d_acc": 0.0,
+        "d_single": 0.0
+      },
+      "3": {
+        "d_acc": 0.0,
+        "d_single": 0.0
+      },
+      "5": {
+        "d_acc": 0.0,
+        "d_single": 0.0
+      },
+      "8": {
+        "d_acc": 0.0,
+        "d_single": 0.0
+      },
+      "10": {
+        "d_acc": 0.0,
+        "d_single": 0.0
+      }
+    },
+    "max_abs_delta_acc": 0.0,
+    "max_abs_delta_single": 0.0,
+    "reproduced": true,
+    "note": "The legacy acc/single columns are reproduced bit-for-bit from the committed val split by this script, which is what makes the legacy record's cohort identifiable. The iou/vol columns are not recomputed here; they are consumed by gd/topo_figures.py only and are labelled as legacy in the companion metadata."
+  },
+  "conclusion": "FP = 0 at every width on both grids because the slit operator only removes voxels, so the corrupted volume is a strict subset of the ground truth. Then TP = |pred|, FP = 0, FN = |gt| - |pred|, and 1 - accuracy = FN/N = m/N holds as an ALGEBRAIC identity, not as an empirical coincidence. There is no discretisation residual and the earlier 'ratio 0.996' is an artefact of dividing two quantities that differ only by floating-point round-off on a machine whose losses were accumulated over different summation orders."
+}

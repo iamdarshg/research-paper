@@ -424,6 +424,7 @@ def fit_marginals(grammars, res: int) -> dict:
 def main():
     import argparse
     from gd import stage_a
+    from gd.splits import load_split
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--res", type=int, default=32)
@@ -445,8 +446,10 @@ def main():
         assign = np.load(fam_path)
     else:
         tr, va, _n, assign = stage_a.family_split(X, seed=0)
-    tr_idx = np.load(os.path.join(PROG, "data", "split_train.npy"))
-    va_idx = np.load(os.path.join(PROG, "data", "split_val.npy"))
+    # Route through the resolution-aware loader: hard-coding the legacy names here would pair
+    # a 48^3 grammar run with the 32^3 split, which gd/splits.py exists to prevent.
+    tr_idx = load_split("train", args.res)
+    va_idx = load_split("val", args.res)
     Xtr, Xva = X[tr_idx], X[va_idx]
 
     print(f"extracting grammar for {len(Xtr)} training shapes at res={args.res}")

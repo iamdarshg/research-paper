@@ -1,0 +1,27 @@
+{
+ "_what": "Provenance for data/blindness_full.json, the legacy full-cohort blindness record consumed by gd/topo_figures.py (tab_blindness) and gd/verify_numbers.py (C6).",
+ "_why": "REVIEWER FINDING F8: the record had no committed producer and carried no res/n/split metadata, so a reader could not tell which cohort its numbers came from. The metadata is kept in a sidecar rather than inside blindness_full.json because that file is a bare width->record map and its consumers iterate its keys; adding metadata keys there would silently break the table generator.",
+ "producer": "gd/blind_identity.py",
+ "producer_writes": "data/blind_identity.json",
+ "res": 32,
+ "n": 831,
+ "split": "val",
+ "split_file": "data/split_val_32.npy",
+ "cache": "data/cache32.npy",
+ "corpus": "data/aircraftverse_2k/voxels/*.npy (2313 files, 96^3 binary), block-max pooled to 32^3",
+ "widths": [1, 2, 3, 5, 8, 10],
+ "corruption": "waist slit perpendicular to the longest axis, identical construction to gd/blindness.py::sever (gd/blind_identity.py::sever)",
+ "reproduction": {
+  "command": "python gd/blind_identity.py",
+  "checks": "the acc and single columns of every width are reproduced bit-for-bit; see data/blind_identity.json -> legacy_crosscheck",
+  "max_abs_delta_acc": 0.0,
+  "max_abs_delta_single": 0.0,
+  "reproduced": true
+ },
+ "columns_not_recomputed_here": {
+  "iou": "mean IoU of the corrupted volume against the clean one; consumed by tab_blindness only",
+  "vol": "mean volume ratio; consumed by tab_blindness only",
+  "note": "these two columns are quoted as legacy values and are not independently re-derived by gd/blind_identity.py; they are not load-bearing for any claim in the manuscript, which cites accuracy, removed fraction, false positives and component counts."
+ },
+ "superseded_by": "For the blindness LAW (the algebraic identity), the authoritative record is data/blind_identity.json, which carries per-grid res/n/split/occupancy/false-positive counts for both 32^3 and 48^3 and is what Table 3 (tab:blind_res) is generated from."
+}

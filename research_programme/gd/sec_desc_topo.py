@@ -1,24 +1,22 @@
-"""Replace the vacuous 'silent on identity cases' test with real mutation-sensitive ones.
+"""Build the topology-aware-descriptor paragraph, CORRECTED after REVIEWER FINDING F3.
 
-WHY THIS FILE CHANGED
----------------------
-`test_suite_is_exactly_silent_when_projection_is_the_identity` SURVIVED its mutation: adding a
-constant offset to every descriptor still left the test passing.  It had to, because on an
-identity case the input and the output are the same array, so every deterministic function
-agrees with itself.  The test was checking arithmetic, not the implementation, and the paper
-sentence built on it ("moves in 0% of identity cases") was therefore an overclaim.
+F3 was right, and the correction reverses the section's conclusion. The old text offered the
+"moves in 100% of removal cases" rate as evidence that the suite works. But projection maps a
+multi-component volume to a single-component one, and eight of the nine descriptors are constant
+on single-component volumes, so a response rate of exactly 1.000 cannot be anything else. A
+one-line `n_comp > 1` detector scores identically. `gd/desc_topo_tautology.py` measures this and
+records it in `data/desc_topo_tautology.json`: 8 of 9 names are pinned, the one-line detector
+gives 0.0000 / 1.0000, and the 0.96 severity correlation is reproduced at 0.9518 by pure
+arithmetic on two-component mass fractions with no geometry at all.
 
-What replaces it:
-  * the guard stays, but renamed and reframed as a check on the PARTITION, not on the suite;
-  * the discrimination claim is carried by the response rate on cases where projection actually
-    removed something (a constant suite fails it) and by the severity correlation (a
-    count-only suite fails it).
+What survives is narrower and still worth reporting: the shipped suite is identical in 100% of
+samples in BOTH cells of the partition, so the defect it was built to have is real; and the honest
+statement about the replacement is that it detects fragmentation, that this detection is
+arithmetically guaranteed rather than earned, and that no descriptor in either suite measures the
+magnitude of the damage or the plausibility of what survives.
 
-Both replacements are mutation-sensitive: mutation 2 (constant offset) now fails
-`test_suite_responds_on_every_removal_case`, and a mutation that replaces the entropy
-descriptor with a constant fails the correlation test.
+Idempotent: replaces its own block if present.
 """
-
 from __future__ import annotations
 
 import json
@@ -31,92 +29,119 @@ DATA = os.path.join(ROOT, "data")
 MANUSCRIPT = os.path.join(ROOT, "manuscript", "main.tex")
 
 ANCHOR = r"\subsection{The historical collapse narrative does not reproduce}"
-MARKER = r"\paragraph{The blindness is fixable, and the fix is measurable.}"
+MARKER = r"\paragraph{The blindness is fixable, but the fix is a detector, not a measurement.}"
+# Superseded headings, removed on sight so a re-run after a claim is retracted cannot leave the
+# retracted text in place beside the correction.
+STALE = [
+    r"\paragraph{The blindness is fixable, and the fix is measurable.}",
+]
 
 
-def load() -> dict:
+def load() -> tuple[dict, dict]:
     with open(os.path.join(DATA, "desc_topo.json"), encoding="utf-8") as f:
-        return json.load(f)
+        d = json.load(f)
+    with open(os.path.join(DATA, "desc_topo_tautology.json"), encoding="utf-8") as f:
+        t = json.load(f)
+    return d, t
 
 
-def build_paragraph(d: dict) -> str:
+def build_paragraph(d: dict, t: dict) -> str:
     p = d["pooled"]
-    c = p["corr_deleted_mass_vs_shift"]
     n_id = p["n_projection_is_identity"]
     n_rm = p["n_projection_removed_something"]
     total = n_id + n_rm
-    pct_rm = 100.0 * p["mean_rate_moved_when_removed"]
-    c_ent = c["corr_deleted_vs_entropy"]
-    c_nc = c["corr_deleted_vs_ncomp"]
-    c_fill = c["corr_deleted_vs_fill"]
+    pinned = t["n_names_pinned_by_projection"]
+    n_names = t["n_names_total"]
+    rates = t["one_line_detector_rates"]
+    corr_arith = t["severity_correlation_from_pure_arithmetic"]
+    corr_obs = p["corr_deleted_mass_vs_shift"]["corr_deleted_vs_entropy"]
+    nondef = t["non_definitional_descriptors"]
+    only = ", ".join(sorted(nondef)) if nondef else "none"
 
     return "\n".join([
         MARKER,
         "",
         "A negative result about an instrument is only half an answer, so we also built the",
-        "instrument that is not blind and report whether it works. The replacement measures the",
-        "components themselves before any reduction: component count, the largest component's",
-        "share of the object, the number and total mass of pieces below a $2\\%$ floor, the",
-        "entropy of the component-size distribution, and the bounding-box fill of each",
-        "substantial label. Every entry is a function of the whole volume, so nothing has to be",
-        "discarded to compute it.",
+        "instrument that is not blind and report what it is actually worth. The replacement",
+        "measures the components themselves before any reduction: component count, the largest",
+        "component's share of the object, the number and total mass of pieces below a $2\\%$",
+        "floor, the entropy of the component-size distribution, and the bounding-box fill of",
+        "each substantial label.",
         "",
-        "The obvious way to report such a suite is to show that its output differs before and",
-        "after projection. That test is worth almost nothing, because any monotone function of",
-        "component count passes it, and we deliberately do not rely on it. What the suite has to",
-        "do instead is respond to projection \\emph{where projection removed something}. Over",
-        f"all $24$ recorded arms (${total}$ samples) projection is the identity on ${n_id}$",
-        f"samples---one connected body, nothing to remove---and removes something on ${n_rm}$.",
-        f"On those ${n_rm}$ samples the topology-aware suite moves in ${pct_rm:.0f}\\%$ of cases,",
-        "which is the number a constant vector or a fixed-threshold detector would fail. On the",
-        f"${n_id}$ identity samples it is unchanged, but that second figure is zero by",
-        "construction and we do not offer it as evidence: the input and the output are the same",
-        "array, so any deterministic function agrees with itself. Its only use is to certify",
-        f"that the partition is real---that the ${n_rm}$ removal cases were removals and not",
-        "ties---after which the response rate carries the argument. By contrast the shipped",
-        f"suite is identical in $100\\%$ of all ${total}$ samples, on both sides of the",
-        "partition, which is the defect it was built to have.",
+        "We first reported this suite as working because it moves on $100\\%$ of the samples",
+        "where projection removed something and on $0\\%$ where it did not. A reviewer pointed",
+        "out that this cannot be evidence, and the reviewer is right: projection maps a",
+        f"multi-component volume to a single-component one, and ${pinned}$ of the ${n_names}$",
+        "descriptors are constant on single-component volumes, so the response rate is fixed at",
+        f"$1$ by construction. We checked rather than conceded: a one-line detector",
+        f"$\\mathbf{{1}}[c(x) > 1]$ scores exactly the same two rates "
+        f"(${rates['moved_when_identity']:.4f}$ and ${rates['moved_when_removed']:.4f}$) on the",
+        f"same ${total}$ samples, and the only descriptor not pinned by projection is",
+        f"\\texttt{{{only.replace('_', chr(92) + '_')}}}, which moves on a bare "
+        f"${list(nondef.values())[0]['frac_moved_on_removal']:.2f}$",
+        "of removals." if nondef else f"and no descriptor is left unpinned.",
+        "The response rate is therefore arithmetic, and we withdraw it as evidence.",
         "",
-        "A response rate alone would still be a detector rather than a measurement, so the",
-        "second test is whether the magnitude of the shift tracks the magnitude of the damage.",
-        f"The shift in component-size entropy does: its per-arm correlation with the deleted",
-        f"mass fraction is ${c_ent:.2f}$. The plain component count does not, at ${c_nc:.2f}$,",
-        f"and the bounding-box fill of the surviving labels is worse still at ${c_fill:.2f}$.",
-        "This distinction has a practical consequence that we found only by computing it: a gate",
-        "can use the count, but a severity score cannot, so a single number presented as",
-        "\\emph{the} topological quality of a shape would mislead even when computed correctly.",
-        "We would have overstated this section had we reported the separation and omitted the",
-        "correlations.",
+        f"What survives is narrower and cleaner. The shipped suite is identical in $100\\%$ of",
+        f"all ${total}$ samples, on both sides of the partition, which is the defect it was",
+        "built to have; the replacement is not identical, and its partition is real rather than",
+        "a tie. But the sensitivity claim goes the same way as the first. We had reported that",
+        f"the entropy shift tracks the deleted mass at ${corr_obs:.2f}$ and offered that as a",
+        "severity score. For a volume with two components of mass fraction $p$ and $1-p$, the",
+        "deleted fraction is $\\min(p,1-p)$ and the entropy shift is",
+        "$H(\\min(p,1-p))$; both are increasing functions of the same scalar, so their",
+        f"correlation is a property of two functional forms. Evaluating the arithmetic alone,",
+        f"with no geometry and no corpus, gives ${corr_arith:.4f}$---which is the reported",
+        "value. The correlation is not a measurement of agreement between damage and",
+        "descriptor, it is a fact about $p \\mapsto (p, H(p))$.",
         "",
-        "Two limits remain, and they are why we report this as an evaluation statistic rather",
-        "than as a method. It is more expensive than the shipped suite, labelling components at",
-        "full resolution instead of at the planform projection. And it fixes blindness to",
-        "fragmentation only: it says nothing about whether the largest surviving body is a",
-        "plausible aircraft, which no descriptor in either suite can establish.",
+        "So the honest summary of this subsection is a negative one, and it is the third time in",
+        "this paper that a statistic looked like a result until it was traced to its algebra: the",
+        "shipped battery is blind by construction; the obvious replacement detects fragmentation",
+        "for the same reason a component count does, which is to say trivially; and neither",
+        "suite measures how much was destroyed or whether what survived is plausible. A gate can",
+        "use component count---that is legitimate, because the question ``is this one body'' has a",
+        "one-line answer and we are not claiming more---but no descriptor in either suite can be",
+        "reported as a topological \\emph{quality} score. We would have overstated this section",
+        "had we reported the separation and omitted the arithmetic.",
+        "",
+        "One limit is worth stating for a practitioner. Detecting fragmentation needs no",
+        "descriptor suite at all: run a connected-component labelling and threshold the count.",
+        "The value of a topologically-aware suite would lie in a graded measure of what was lost,",
+        "and on this evidence we do not have one.",
         "",
     ])
 
 
 def main() -> int:
+    d, t = load()
     with open(MANUSCRIPT, encoding="utf-8") as f:
         s = f.read()
     if ANCHOR not in s:
         print(f"anchor not found: {ANCHOR}")
         return 1
 
-    block = build_paragraph(load()).rstrip("\n") + "\n\n"
+    block = build_paragraph(d, t).rstrip("\n") + "\n\n"
 
     if MARKER in s:
         i = s.index(MARKER)
         j = s.index(ANCHOR, i)
         s = s[:i] + block + s[j:]
         action = "replaced"
+    elif any(t in s for t in STALE):
+        stale = next(t for t in STALE if t in s)
+        i = s.index(stale)
+        j = s.index(ANCHOR, i)
+        s = s[:i] + block + s[j:]
+        action = "replaced (stale)"
     else:
         i = s.index(ANCHOR)
         s = s[:i] + block + s[i:]
         action = "inserted"
 
-    with open(MANUSCRIPT, "w", encoding="utf-8") as f:
+    if not s.rstrip().endswith("\\end{document}"):
+        raise SystemExit("refusing to write: document no longer ends with \\end{document}")
+    with open(MANUSCRIPT, "w", encoding="utf-8", newline="") as f:
         f.write(s)
     n = s.count(MARKER)
     print(f"{action} desc_topo paragraph; markers now {n}")

@@ -71,8 +71,12 @@ median of $99.9$--$100\%$ of voxels for the oracle but only $71\%$ for the raw (
 sampler at the largest width, where it deletes more than $20\%$ of the object in $61\%$ of
 samples. We also show that this axis alone does \emph{not} reject a constant emitter, which
 scores $1.000$ at one width, so connectivity must be reported jointly with a diversity
-statistic---and we give the joint scalar, which costs one pass over the batch and drops that
-same emitter from $1.000$ to $0.008$. We also show that the descriptor battery used by
+statistic. The joint scalar costs one pass over the batch and drops that same emitter
+from $1.000$ to $0.008$, but we also show it is necessary rather than
+sufficient: a population of distinct, connected, novel and entirely implausible solids
+passes both arms (yield $1.000$, novelty margin
+$0.00$), which is why we report the gate with its
+counterexample rather than as a solved problem.
 quality-diversity methods is blind to the same defect \emph{by construction}: it reduces each
 shape to its largest component before measuring, so a fragmented shape and its repair receive
 identical descriptor vectors and collide in the same archive cell with probability one. The
@@ -276,7 +280,13 @@ of $\{v : b_v = 1\}$, and define
   \text{frac\_single}(B) \;=\; \frac{1}{|B|}\sum_{b\in B} \mathbf{1}\!\left[c(b) = 1\right]
 \end{equation}
 over a population $B$. The corpus reference is computed on held-out families and equals
-$1.000$ at both $96^3$ (raw files, $n=200$, $\max c = 1$) and $32^3$ ($n=831$).
+$1.000$ for every held-out family at $32^3$ ($n=831$). At the native $96^3$ resolution the
+corresponding figure is not exactly $1.000$: an exhaustive census of all $2313$ volumes gives
+$2307$ single-component shapes ($0.9974$), six volumes containing two components and none
+containing more. An earlier draft quoted ``raw files, $n=200$, $\max c = 1$''; that was a
+convenience draw from the same corpus, and over $100$ random draws of that size only $64$
+contain no multi-component volume, so it was a lucky sample rather than a summary. The
+exhaustive figure is the one we report and the one the rest of the paper uses.
 
 \section{Method}
 \label{sec:method}
@@ -366,18 +376,45 @@ each sample to per-sample statistics before comparing samples: such a battery ca
 and we show in Section~\ref{sec:results:repair} that the battery in use here is not, because
 it reduces to the largest component before measuring anything at all.
 
-\paragraph{A constructive witness.}
-The proof is abstract, so we also exhibit a concrete pair of volumes that the standard battery
-cannot separate. Take a ground truth of two solid blocks separated by exactly one empty
-voxel-wide slice. Filling the single gap voxel yields a volume with one component; filling a
-different single voxel on the face of one block yields a volume with two. Both add exactly one
-false positive and neither removes a true positive, so the confusion matrix is identical and
-accuracy, IoU, Dice, precision, recall and $F_1$ agree to twelve decimal places
-($0.999969$, $0.999740$, $0.999870$ on a $32^3$ grid). The two volumes differ in the property
-an engineer cares about, and no reweighting of these counts can separate them, because the
-counts are equal as integers. The witness is generated and checked by
-\texttt{gd/arrangement\_witness.py} into \texttt{data/arrangement\_witness.json}, including
-a control volume whose counts \emph{do} differ, so the check cannot pass vacuously.
+\paragraph{A constructive witness, in the form the proof requires.}
+The proof is abstract, so we exhibit two witnesses at different strengths.
+
+\emph{The exchange witness.} Take a ground truth of two solid blocks separated by exactly
+one empty voxel-wide slice. Filling the single gap voxel yields a volume with one
+component; filling a different single voxel on the face of one block yields a volume with
+two. Both add exactly one false positive and neither removes a true positive, so the
+confusion matrix is identical and accuracy, IoU, Dice, precision, recall and $F_1$ agree
+to twelve decimal places ($0.999969$, $0.999740$, $0.999870$
+on a $32^3$ grid), while the component count goes from $1$ to
+$2$.
+
+\emph{The permutation witness, at the scale of a real shape.} The exchange above moves
+two voxels, which a reader may suspect of being a degenerate case. The proposition's
+strong form is that the metrics depend only on the multiset of labels, so any
+re-arrangement with the same counts must score identically. We therefore take one
+held-out aircraft of ${644}$ voxels and construct two predictions of exactly
+$644$ voxels, both disjoint from it: a uniformly scattered cloud, and a single
+contiguous slab. Both have $\mathrm{TP}=0$, $\mathrm{FP}={644}$,
+$\mathrm{FN}={644}$, so every metric agrees to the last bit
+(accuracy $0.960693$, IoU $0.000000$, Dice $0.000000$),
+while the component count is $506$ for the cloud and
+$1$ for the slab. One of these is an aircraft-shaped void filled with
+dust and the other is a solid block; no reweighting of these counts can tell them apart,
+because the counts are equal as integers.
+
+\emph{The control, and a correction.} A witness of equality is worthless if the
+instrument cannot register inequality either, so we include a control volume whose counts
+\emph{do} differ. Our first control removed one true positive --- which changes the counts
+but leaves $(\mathrm{TP}+\mathrm{TN})/N$ untouched, so the control row printed exactly the
+same accuracy as the witness rows and demonstrated nothing. The control now adds five
+false positives, and its accuracy ($0.999847$) is measurably
+different from the witness rows, so accuracy does track the counts in general and the
+witness is not an artefact of a blind instrument.
+
+Both witnesses and the control are generated and checked by
+\texttt{gd/arrangement\_witness.py} into
+\texttt{data/arrangement\_witness.json}; the script exits non-zero if any
+of the five checks fails, including the control check.
 
 \subsection{Leakage-free splitting}
 
@@ -472,7 +509,8 @@ $34$--$90\%$ of cases across the eighteen clusters (three-seed means $0.75, 0.57
 with width, while per-voxel
 reconstruction accuracy sits at $0.977$--$0.990$ throughout. Voxel accuracy is therefore
 uninformative here, exactly as the sensitivity argument in Section~\ref{sec:blind} predicts.
-The worst single configuration reaches $0.904$; the best reaches $0.337$. That spread is
+At cluster level the lowest configuration is $0.337$ ($k=4$, training seed $0$) and the
+highest $0.904$ ($k=2$, seed $2$). That spread is
 itself a finding, and we report it rather than smoothing it: which width a practitioner
 happens to pick moves reconstruction connectivity by more than half the range between
 complete failure and success, with no monotone trend to guide the choice.
@@ -502,8 +540,13 @@ maximum over eighteen such realisations is a floor, not a ceiling. We now seed t
 configuration with a rebuilt posterior each time (432 draws per variance component;
 \texttt{data/oracle\_ci.json}).
 
-The result is that the oracle is a $\text{mean} \pm \text{sd}$ of $0.570 \pm 0.077$ pooled
-over all configuration-level draws, with per-configuration means spanning $0.481$ to $0.747$
+The result is that the oracle's configuration means have a mean of $0.570$ and a standard deviation of $0.067$ across the $18$ (width, seed) configurations.
+That second number is a \emph{between-configuration spread}, not a standard error, and
+the distinction matters because the paper treats (width, seed) as the independent unit.
+With $18$ clusters the cluster-level $95\%$ interval for the oracle's mean is
+$[0.537, 0.604]$ (Student $t$, $18-1$ degrees of freedom),
+against a naive interval of $[0.564, 0.577]$ that would treat all $432$ draws as independent. The within-configuration sd is $0.041$, the intraclass correlation is $0.63$, and the design-effect sample size is about $24$, not $432$. We quote the cluster interval wherever we quote a precision.
+With per-configuration means spanning $0.481$ to $0.747$
 and per-configuration sd of $0.028$--$0.055$. The largest single draw anywhere in the grid is
 $0.805$. Its within-configuration sd of about $0.041$ is the binomial sampling noise for
 $128$ Bernoulli trials near $p=0.57$ ($\sqrt{p(1-p)/n} = 0.044$), i.e.\ the oracle's apparent
@@ -512,7 +555,16 @@ by that noise is the gap to the corpus: no configuration's mean is within $0.25$
 and the corpus value is $1.000$ exactly.
 
 Trend: the oracle is the \emph{most} monotone arm in $k$, not a flat one. Its per-width means
-decline from $0.626$ at $k=2$ to $0.515$ at $k=64$ ($\rho = -0.83$, $p=0.042$). Reconstruction
+decline monotonically across the six widths of the re-draw experiment
+(\texttt{data/oracle\_ci.json} width means $0.626, 0.621, 0.579, 0.543, 0.539, 0.515$;
+Spearman $\rho = -1.000$ on those six points). On the independent three-seed census the
+same column gives $\rho = -0.83$ with $p = 0.042$ and endpoints $0.617$ to $0.547$
+(\texttt{data/connectivity\_all3.json}). We report five rank correlations against $\log_2 k$
+in this paper, each on six points, so we state the multiplicity explicitly: at a
+Bonferroni-corrected level of $0.01$ the oracle's $\rho = -0.83$ does \emph{not} survive
+($p = 0.042$), while raw and whitened both give $\rho = -0.94$ at $p = 0.005$, which do.
+We therefore treat the oracle's monotonicity as suggestive rather than established and
+rely on the level comparison, which does not depend on a rank test. Reconstruction
 connectivity, by contrast, is not monotone in width at all ($\rho = +0.14$, $p=0.79$;
 values $0.75, 0.57, 0.52, 0.56, 0.85, 0.68$), and the reason is variance: $57\%$ of
 reconstruction-connectivity variance is \emph{within} width, i.e.\ between training seeds
@@ -604,55 +656,67 @@ $0.40$). Even a $10$-voxel slit leaves accuracy at $0.9825$. Debris injection is
 opposite mode and is caught somewhat better by volume but still not by accuracy: one
 detached blob takes $\text{frac\_single}$ to $0.365$ at accuracy $0.9767$.
 
-\paragraph{The blindness scales as the volume argument predicts.}
-Section~\ref{sec:blind} explains the blindness as volume weighting: accuracy charges a defect
-its volume fraction $m/N$, so a corruption that changes topology while moving few voxels is
-nearly free. That explanation makes a sharp prediction, and we can test it by re-running the
-same corruption on a finer grid. We repeated the one-voxel slit over the whole $48^3$
-held-out cohort ($n=347$). The single-component fraction again falls from $1.000$ to $0.000$,
-while per-voxel accuracy is $0.99990$---a loss of $1.0\times10^{-4}$, against
-$4.0\times10^{-4}$ at $32^3$. The prediction is not merely that the loss shrinks, but that it
-equals the removed volume fraction. It does, at both grids and to the precision we can
-measure: the defect removes $4.05\times10^{-4}$ of the cells at $32^3$ and costs
-$4.03\times10^{-4}$ accuracy, removes $1.03\times10^{-4}$ at $48^3$ and costs
-$1.03\times10^{-4}$. The measured ratio of loss to removed fraction is 0.996 at $32^3$
-and 1.000 at $48^3$---an identity to within four parts in a thousand, which is the size
-of the discretisation error in ``which cells count as removed''.
-Blindness is therefore not an accident of a particular grid size but a consequence of the
-metric's functional form, and refining the grid makes it \emph{worse} rather than better: the
-ratio of topological signal to accuracy cost rises from $2.5\times10^{3}$ at $32^3$ to
-$9.7\times10^{3}$ at $48^3$, because the same one-voxel cut is a smaller fraction of a larger
-grid while the component count changes by exactly one either way.
+\paragraph{The blindness is an algebraic identity, and the algebra says it gets worse.}
+Section~\ref{sec:blind} explains the blindness as volume weighting: accuracy charges a defect its
+volume fraction $m/N$, so a corruption that changes topology while moving few voxels is nearly
+free. We first reported that as an empirical finding---the accuracy loss was numerically equal to
+the removed fraction and we described the small difference as discretisation---and that was
+wrong in an instructive way. The slit only \emph{removes} voxels, so the corrupted volume is a
+strict subset of the ground truth. Counting the confusion matrix directly rather than inferring
+it, the number of false positives is exactly $0$ at every width on both grids, which forces
+$\mathrm{TP}=|\hat{b}|$, $\mathrm{FN}=|b|-|\hat{b}|$, and therefore
+\begin{equation}
+\label{eq:blindidentity}
+1-\text{accuracy} \;=\; \frac{\mathrm{FN}}{N} \;=\; \frac{m}{N},
+\end{equation}
+where $m$ is the number of removed cells. There is no residual to explain: the ratio is
+1.000000000 at $32^3$ and 1.000000000 at $48^3$, which is double-precision round-off, not a
+measured agreement. The volume-weighting argument is still correct and still the right
+explanation; what changes is that it is a proof about the functional form of accuracy, not a
+numerical coincidence we discovered.
 
-The matched random control behaves the same way. At $48^3$ a random volume-matched deletion
-of $0.60\%$ of the object takes single-component fraction only to $0.955$ at an accuracy cost
-of $1.0\times10^{-4}$ (ratio $4.4\times10^{2}$), against the slit's $0.000$ at the same cost
-($9.8\times10^{3}$). The separation is again about a factor of $20$, so the adversarial
-advantage is a constant of the corruption geometry, not of the resolution.
+What that proof does not by itself tell us is how the blindness behaves as the grid refines, and
+that part we do measure. Repeating the one-voxel slit over the whole $48^3$ held-out cohort
+($n=347$) leaves the single-component fraction at $0.000$ exactly as at $32^3$, while the removed
+fraction drops from $4.03\times10^{-4}$ to $1.03\times10^{-4}$ and the accuracy loss drops with it, from $4.03\times10^{-4}$ to
+$1.03\times10^{-4}$ (accuracy 0.99960 and 0.99990 respectively). The topological signal, being a
+component count, does not shrink at all. The ratio of the two therefore falls from
+$2.5\times10^{3}$ at $32^3$ to $9.7\times10^{3}$ at $48^3$: refining the grid makes the blindness \emph{worse},
+because the same cut is a smaller fraction of a larger grid while the component count changes by
+exactly one either way. This is the one part of the story that could not have been read off
+Equation~\ref{eq:blindidentity}, and it is the part a practitioner should carry away: at higher
+resolution, per-voxel metrics become \emph{less} able to see a topological defect, not more.
+
+The matched random control behaves the same way and bounds the adversarial advantage. At $48^3$ a
+random volume-matched deletion of 0.60\% of the object takes single-component fraction
+only to 0.955 at an accuracy cost of $1.00\times10^{-4}$ (ratio $4.4\times10^{2}$), against
+the slit's $0.000$ at the same cost ($9.7\times10^{3}$). The separation is again about a factor of
+$20$, so the adversarial advantage is a constant of the corruption geometry, not of the
+resolution---and the non-adversarial case is already a ratio of over a hundred.
 
 \begin{table}[t]
   \centering
-  \caption{The blindness law at two resolutions. The same one-voxel slit applied to the whole
-  held-out cohort at each grid. The accuracy loss equals the removed cell fraction to the
-  precision reported, which is what volume weighting predicts; the topological signal, being
-  a component count, does not shrink at all. Refining the grid therefore increases the ratio
-  of signal to cost by a factor of four.}
+  \caption{The blindness law at two resolutions, from one record per grid
+  (\texttt{data/blind\_identity.json}), each carrying its own cohort size, occupancy and
+  confusion counts. The accuracy loss equals the removed cell fraction exactly---Equation
+  \ref{eq:blindidentity}---because the slit only removes voxels and therefore yields no false
+  positives. The topological signal, being a component count, does not shrink at all, so
+  refining the grid increases the ratio of signal to cost.}
   \label{tab:blind_res}
   \begin{tabular}{lrr}
     \toprule
     & $32^3$ & $48^3$ \\
     \midrule
-    held-out shapes & 96 & 347 \\
+    held-out shapes & 831 & 347 \\
     cells $N$ & 32{,}768 & 110{,}592 \\
-    clean occupancy & 0.03009 & 0.01777 \\
-    removed cell fraction $m/N$ & $4.05\times10^{-4}$ & $1.03\times10^{-4}$ \\
+    clean occupancy & 0.02998 & 0.01777 \\
+    removed cell fraction $m/N$ & $4.03\times10^{-4}$ & $1.03\times10^{-4}$ \\
     \midrule
     single-component fraction & $1.000 \to 0.000$ & $1.000 \to 0.000$ \\
-    per-voxel accuracy & 0.999580 & 0.999897 \\
+    per-voxel accuracy & 0.999597 & 0.999897 \\
     accuracy loss & $4.03\times10^{-4}$ & $1.03\times10^{-4}$ \\
-    loss $\div$ ($m/N$) & 1.00 & 1.00 \\
-    IoU versus clean & 0.9869 & 0.9940 \\
-    volume retained & 0.9861 & 0.9942 \\
+    false positives, all widths & 0 & 0 \\
+    loss $\div$ ($m/N$) & 1.000000000 & 1.000000000 \\
     \midrule
     topological signal $\div$ accuracy cost & $2.5\times10^{3}$ & $9.7\times10^{3}$ \\
     \bottomrule
@@ -786,7 +850,7 @@ into it in our own remedy. Connectivity must therefore be reported \emph{jointly
 diversity or uniqueness statistic; on its own it is a gameable constraint, not a validity axis.
 We state this as a limitation of our proposal, not of the measurement.
 
-\paragraph{The joint scalar is easy to write down, and it closes the gap.} The standard fix for
+\paragraph{The joint scalar is easy to write down, and it closes part of the gap, not all of it.} The standard fix for
 a distributional metric is to pair a distance with a spread; the analogue here is to count the
 samples that are \emph{both} connected \emph{and} not a copy of another sample in the batch:
 \begin{equation}
@@ -798,34 +862,57 @@ It is the conjunction the constant emitter fails by construction rather than by 
 generator that repeats one volume contributes exactly one distinct connected sample however many
 times it repeats, so its yield is $1/|S|$ regardless of its frac\_single. Measured over the
 recorded populations ($128$ samples per arm, seed $0$), the constant arm drops from $1.000$ at
-$k=2$ on frac\_single to $\mathbf{0.008}$ on yield, while the Gaussian oracle keeps $0.586$ and
-the whitened sampler $0.438$ at the same width; averaged over widths the four arms score
-$0.003$, $0.535$, $0.376$ and $0.423$ for constant, Gaussian, raw and whitened, against $1.000$
-for the held-out corpus. The ordering is the one the marginal statistic gets wrong, and it comes
-back. Counting invariants hold in all $24$ recorded arms: yield never exceeds either marginal,
+$k=2$ on frac\_single to $\mathbf{0.008}$ on yield, while the Gaussian oracle
+keeps 0.586 and the whitened sampler
+0.438 at the same width; averaged over widths the four
+arms score 0.003, 0.535, 0.376 and
+0.423 for constant, Gaussian, raw and whitened, against
+0.9976 for the held-out corpus---not $1.000$, because the corpus itself contains
+duplicate arrays, a fact the earlier version of this paragraph asserted away and which we now
+measure. Counting invariants hold in all $24$ recorded arms: yield never exceeds either marginal,
 as it must.
 
 This is a scalar that is not gameable by \emph{repetition}. It is still gameable by
 \emph{memorisation}, and we built that attacker rather than merely naming it: $128$ distinct
-held-out corpus shapes score $1.000$ on yield. The nearest-neighbour statistic the battery
-already computes catches it at the same threshold the rest of the paper uses ($1.00$ of samples
-above $0.95$ IoU), and so the pair rejects all four emitters we constructed --- the repeater
-($0.008$ yield), the held-out memoriser and the train memoriser (both $1.000$ yield, both caught
-by novelty), and a novel-but-fragmented scatter ($1.000$ novelty margin, $0.000$ yield,
-$\text{nn}$-val IoU $0.025$) --- while rejecting none of the six honest arms, whose yield spans
-$0.477$--$0.586$ and whose maximum nn-val IoU is $0.430$. \emph{Neither statistic alone rejects
-all four}: yield misses the two memorisers, novelty misses the fragmented scatter. That is why
-the pair is a recommendation and not a belt-and-braces addition.
+held-out corpus shapes score $1.000$ on yield. The nearest-neighbour statistic
+the battery already computes catches it at the same threshold the rest of the paper uses
+($1.00$ of samples at or above $0.95$ IoU), and so does the
+training-set version ($1.00$). The pair therefore rejects the
+repeater ($0.008$ yield), both memorisers, and a novel-but-fragmented scatter
+(0.025 nn-val IoU, $0.000$ yield). \emph{Neither
+statistic alone rejects all of them}: yield misses the two memorisers, novelty misses the
+fragmented scatter.
 
-The yield cut is the single free parameter, and we place it by mechanism rather than by
-quantile: a generator that emits $n$ copies of one body scores exactly $1/n$, so we cut at
-$0.1$---an order of magnitude above the repeater, an order of magnitude below every honest arm
-($61\times$ separation), and deliberately nowhere near the honest band. We first placed it at
-$0.5$, which rejected two of the six real arms; that is a threshold fitted to noise, and the
-honest band should be reported rather than thresholded. It is also, like everything else here, a
-statement about connectivity and uniqueness and nothing about aerodynamic quality. We did not
-validate it as an archive objective; we show that it is well-defined, that it separates the arm
-the marginal statistic cannot separate, and that it costs one pass over the batch.
+It does \emph{not} reject everything, and the case it misses is the interesting one. A population
+of $128$ distinct solid ellipsoids---novel, unique, every one a single connected body, and not an
+aircraft---scores $1.000$ on yield and $0.00$ on
+the novelty test, so it passes both arms. We found this only because a reviewer constructed it after
+we had written that the pair rejected every emitter we could build; the corrected claim is that the
+pair is \emph{necessary but not sufficient}. The same reviewer broke the earlier novelty test at
+exactly the boundary---it read $>0.5$, so a blend of $64$ memorised held-out shapes with $64$
+ellipsoids reached $0.50$ and passed; the test now reads $\geq$,
+and the blend is a standing attacker that pins the fix.
+
+A structural statistic we hoped would close this does not. Learned samples are denser inside their
+own bounding box than real aircraft are (corpus mean fill 0.040,
+$1$st--$99$th percentile 0.016--0.078), so a floor at the
+corpus envelope rejects the ellipsoids (0.528) and every honest arm as well
+(18 of 18). A statistic that rejects the population
+it is meant to accept is not a defence, and we report it as a diagnostic rather than shipping it as
+part of the gate.
+
+The yield cut is the single free parameter, and we place it by mechanism rather than by quantile: a
+generator that emits $n$ copies of one body scores exactly $1/n$, so we cut at
+$0.1$---an order of magnitude above the repeater
+($0.008$) and below every learned arm, whose band over the full population of
+${18}$ arms is $0.117$--$0.586$, a margin
+of $15$ times. An earlier draft quoted $61\times$
+because the band was computed over the six seed-$0$ Gaussian arms only; over all four samplers and
+six widths it is $15\times$, and we report the
+smaller number. We first placed the cut at $0.5$, which rejected two of the six real arms; that is a
+threshold fitted to noise, and the band should be reported rather than thresholded. The gate is,
+like everything else here, a statement about connectivity and uniqueness and nothing about
+aerodynamic quality. We did not validate it as an archive objective.
 
 Honest interpretation, at the strength the evidence carries: the fragmentation is dominated by
 detached debris rather than by loss of a structural member, and a one-line operator removes it
@@ -865,10 +952,10 @@ largest-component block deleted and every other line byte-identical, then compar
 $\mathrm{describe}(x)$ with $\mathrm{describe}(\Pi(x))$ under both versions: $3{,}005$ samples
 from all twenty-four recorded arms, plus synthetic fragmentation at $32^3$ and $48^3$. With the
 reduction in place, all eleven post-reduction descriptors are identical in $100\%$ of samples---a
-structural identity, not a statistical one. With it removed, ten of the eleven move: rotor radius
+structural identity, not a statistical one. With it removed all eleven move: rotor radius
 by $1.04$ voxels on average and $15.95$ in the worst case, arm width by $6.14$ and $134.2$, arm
 count by $0.58$ and $11$, solidity by $0.068$ and $1.90$, symmetry score by $0.023$ and $0.75$.
-At both grids all eleven move. So the invariance is caused by the reduction and nothing else, and
+At both grids the count is eleven of eleven. So the invariance is caused by the reduction and nothing else, and
 a second training seed cannot change it, because the run is a pure function of the arrays and the
 source.
 
@@ -894,48 +981,54 @@ operator either (the deleted mass is small, compact and removable by a one-line 
 it is a repair that is cheap in volume and non-trivial in content, applied by an instrument
 that cannot measure either.
 
-\paragraph{The blindness is fixable, and the fix is measurable.}
+\paragraph{The blindness is fixable, but the fix is a detector, not a measurement.}
 
 A negative result about an instrument is only half an answer, so we also built the
-instrument that is not blind and report whether it works. The replacement measures the
-components themselves before any reduction: component count, the largest component's
-share of the object, the number and total mass of pieces below a $2\%$ floor, the
-entropy of the component-size distribution, and the bounding-box fill of each
-substantial label. Every entry is a function of the whole volume, so nothing has to be
-discarded to compute it.
+instrument that is not blind and report what it is actually worth. The replacement
+measures the components themselves before any reduction: component count, the largest
+component's share of the object, the number and total mass of pieces below a $2\%$
+floor, the entropy of the component-size distribution, and the bounding-box fill of
+each substantial label.
 
-The obvious way to report such a suite is to show that its output differs before and
-after projection. That test is worth almost nothing, because any monotone function of
-component count passes it, and we deliberately do not rely on it. What the suite has to
-do instead is respond to projection \emph{where projection removed something}. Over
-all $24$ recorded arms ($3072$ samples) projection is the identity on $1350$
-samples---one connected body, nothing to remove---and removes something on $1722$.
-On those $1722$ samples the topology-aware suite moves in $100\%$ of cases,
-which is the number a constant vector or a fixed-threshold detector would fail. On the
-$1350$ identity samples it is unchanged, but that second figure is zero by
-construction and we do not offer it as evidence: the input and the output are the same
-array, so any deterministic function agrees with itself. Its only use is to certify
-that the partition is real---that the $1722$ removal cases were removals and not
-ties---after which the response rate carries the argument. By contrast the shipped
-suite is identical in $100\%$ of all $3072$ samples, on both sides of the
-partition, which is the defect it was built to have.
+We first reported this suite as working because it moves on $100\%$ of the samples
+where projection removed something and on $0\%$ where it did not. A reviewer pointed
+out that this cannot be evidence, and the reviewer is right: projection maps a
+multi-component volume to a single-component one, and $8$ of the $9$
+descriptors are constant on single-component volumes, so the response rate is fixed at
+$1$ by construction. We checked rather than conceded: a one-line detector
+$\mathbf{1}[c(x) > 1]$ scores exactly the same two rates ($0.0000$ and $1.0000$) on the
+same $3072$ samples, and the only descriptor not pinned by projection is
+\texttt{label\_fill}, which moves on a bare $0.36$
+of removals.
+The response rate is therefore arithmetic, and we withdraw it as evidence.
 
-A response rate alone would still be a detector rather than a measurement, so the
-second test is whether the magnitude of the shift tracks the magnitude of the damage.
-The shift in component-size entropy does: its per-arm correlation with the deleted
-mass fraction is $0.96$. The plain component count does not, at $0.27$,
-and the bounding-box fill of the surviving labels is worse still at $0.35$.
-This distinction has a practical consequence that we found only by computing it: a gate
-can use the count, but a severity score cannot, so a single number presented as
-\emph{the} topological quality of a shape would mislead even when computed correctly.
-We would have overstated this section had we reported the separation and omitted the
-correlations.
+What survives is narrower and cleaner. The shipped suite is identical in $100\%$ of
+all $3072$ samples, on both sides of the partition, which is the defect it was
+built to have; the replacement is not identical, and its partition is real rather than
+a tie. But the sensitivity claim goes the same way as the first. We had reported that
+the entropy shift tracks the deleted mass at $0.96$ and offered that as a
+severity score. For a volume with two components of mass fraction $p$ and $1-p$, the
+deleted fraction is $\min(p,1-p)$ and the entropy shift is
+$H(\min(p,1-p))$; both are increasing functions of the same scalar, so their
+correlation is a property of two functional forms. Evaluating the arithmetic alone,
+with no geometry and no corpus, gives $0.9518$---which is the reported
+value. The correlation is not a measurement of agreement between damage and
+descriptor, it is a fact about $p \mapsto (p, H(p))$.
 
-Two limits remain, and they are why we report this as an evaluation statistic rather
-than as a method. It is more expensive than the shipped suite, labelling components at
-full resolution instead of at the planform projection. And it fixes blindness to
-fragmentation only: it says nothing about whether the largest surviving body is a
-plausible aircraft, which no descriptor in either suite can establish.
+So the honest summary of this subsection is a negative one, and it is the third time in
+this paper that a statistic looked like a result until it was traced to its algebra: the
+shipped battery is blind by construction; the obvious replacement detects fragmentation
+for the same reason a component count does, which is to say trivially; and neither
+suite measures how much was destroyed or whether what survived is plausible. A gate can
+use component count---that is legitimate, because the question ``is this one body'' has a
+one-line answer and we are not claiming more---but no descriptor in either suite can be
+reported as a topological \emph{quality} score. We would have overstated this section
+had we reported the separation and omitted the arithmetic.
+
+One limit is worth stating for a practitioner. Detecting fragmentation needs no
+descriptor suite at all: run a connected-component labelling and threshold the count.
+The value of a topologically-aware suite would lie in a graded measure of what was lost,
+and on this evidence we do not have one.
 
 \subsection{The historical collapse narrative does not reproduce}
 
@@ -977,8 +1070,14 @@ training at width $12$ moves the oracle by $+0.004$ while moving reconstruction 
 across all twelve cells the oracle spans $0.368$--$0.611$ (mean $0.515$) while reconstruction
 averages $0.706$ and reaches $0.833$, against a corpus value of $1.000$. The gap between the
 two is what a better prior could close, and it does not close: the largest oracle value
-anywhere in the grid ($0.611$) is still below the \emph{worst} of the six census widths
-($0.728$), and it is achieved at the smallest width where reconstruction is weakest. This is
+anywhere in the grid ($0.611$) sits below the reconstruction \emph{mean} over the six census
+widths ($0.655$) and far below the corpus ($1.000$), though it is above the worst reconstruction
+width mean ($0.516$ at $k=8$)---an overlap we state rather than suppress.
+Across the eighteen clusters the worst reconstruction value is $0.337$ and the best
+$0.904$, so the largest oracle value sits above the worst cluster and below the best:
+the two distributions overlap at the level of individual runs even though their means
+do not. What does not overlap is the comparison that matters for the claim, which is
+between the oracle's mean over configurations and the corpus. This is
 the capacity-controlled form of the representational claim: within the budget regime
 practitioners actually use, the binding constraint is neither reconstruction fidelity nor the
 score model. The ceiling on reconstruction itself---below $0.84$ even at the largest budget
@@ -1072,6 +1171,98 @@ of this section asserted that reconstruction beats the oracle at every width; ou
 measurement contradicts that, and we correct it here rather than quietly dropping the
 sentence.
 
+\subsection{The deficit is a property of factorisation, not of the generator}
+\label{sec:mechanism}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_mechanism.pdf}
+\caption{Why a factorised representation fragments at this density, and where each
+population sits. \textbf{(a)} Sampling a thresholded Gaussian random field with the
+threshold chosen per draw to reproduce the corpus occupancy exactly, so correlation length
+is the only quantity that varies. At $\sigma = 4$ voxels no sample is connected; the curve
+is still rising at $\sigma = 16$, half the grid. \textbf{(b)} Every population we measured,
+on the same axis. The generators sit nearer the factorised end ($0.000$) than the corpus
+($1.000$), and real shapes thinned to the marginal's occupancy stay connected ($0.949$),
+which rules out the objection that the factorised samples are merely too small.}
+\label{fig:mechanism}
+\end{figure}
+
+Everything above measures \emph{which} samplers fail. It does not say why, and a
+reader is entitled to ask whether the deficit is a shortcoming of our particular
+decoder or something the representation forces. This subsection answers that with a
+model-free measurement.
+
+\paragraph{The objective cannot see the relation it is being asked to produce.}
+The decoder is trained with per-voxel binary cross-entropy, which is a sum of
+independent terms $f(\ell_i, y_i)$ over voxels. Its Hessian with respect to the
+logits is therefore exactly diagonal: computed by autograd on the shipped loss over
+216 voxels, the largest off-diagonal entry is exactly $0$ and the off-diagonal
+share of total curvature is exactly $0$. Every cross-partial is zero, so no pair of
+voxels is coupled by the objective at any order. ``These two voxels lie in the same
+connected component'' is not a function the gradient can represent. Whatever
+connectivity the decoder achieves, it achieves through its receptive field, and the
+loss neither rewards nor penalises it.
+
+\paragraph{I wrote down the loss's own minimiser, and it is not what I expected.}
+Because the objective is separable, its unconstrained minimum over the corpus is the
+pointwise marginal $p_i = \Pr[\text{voxel } i \text{ occupied}]$, and the Bayes rule
+for a symmetric loss is $p_i > \tfrac12$. I predicted that volume would be
+fragmented, which would have made ``the objective prefers fragmentation'' a theorem.
+It is not fragmented: thresholding the corpus marginal at $0.5$ yields
+196 voxels in 1 component, carrying 0.197 of a typical
+object's volume. That is a weaker statement about the objective and a stronger
+explanation of the capacity sweep: the loss pulls toward a \emph{connected but
+collapsed} body, so added decoder capacity buys connectivity by converging on that
+body, and pays for it in diversity. The pattern Section~\ref{sec:capacity} reports is
+what this mechanism predicts.
+
+A caveat, because the reasoning above is easy to over-extend. An earlier draft of
+this paragraph claimed the loss is arrangement-invariant, on the grounds that it
+depends only on the confusion counts. That is false, and the measurement is in the
+artefact: permuting which cells are occupied while holding the count and the
+prediction field fixed moves the loss by 0.0071, or 5.10 standard
+deviations. The loss \emph{is} sensitive to arrangement---through the arbitrary
+pairing of each logit with each target, not through any topological preference. What
+is exactly arrangement-invariant is the thresholded metric family, which is
+Proposition~\ref{prop:arrangement}. The distinction matters for what this section can
+claim: separability, not invariance, is the load-bearing property.
+
+\paragraph{Sampling the corpus's own marginals with no model at all fragments completely.}
+If the deficit belonged to the generative machinery, then reproducing the corpus's
+per-voxel statistics by the simplest available mechanism---drawing each voxel
+independently as Bernoulli$(p_i)$---should give something connected, because the
+statistics being matched are the corpus's own. It does not. Over 256 such
+samples the mean component count is 99.74 and the single-component fraction is
+0.0000. No training, no latent space, no decoder. Independent sampling from the
+corpus's own marginals is already maximally fragmented.
+
+Two controls make that comparison mean something. Real held-out shapes, measured by
+the same code, are single-component in every case (1.0000). And real shapes
+\emph{thinned} to the marginal's own occupancy---so that the fragmented samples
+cannot be dismissed as merely too small---remain single-component in 0.949 of
+cases. The difference between 0.0000 and 0.949 at matched occupancy is the
+joint structure that a factorised representation discards.
+
+\paragraph{How much correlation would be enough, stated in voxels.}
+The two endpoints are both extremes, so I interpolate between them. Sampling a
+thresholded Gaussian random field, with the threshold set per draw to reproduce the
+corpus occupancy exactly, and sweeping only the correlation length: at
+$\sigma = 8$ voxels 0.359 of samples are connected, at $\sigma = 12$, 0.781;
+and even at $\sigma = 16$---half the grid---only 0.914. Connected geometry at this
+density does not require a little spatial correlation. It requires correlation
+comparable to the size of the object. A representation that models voxels
+conditionally on a latent code but treats the remaining conditional as a product of
+independent Bernoullis has to supply, through that code, a correlation length it has
+no term for.
+
+The honest summary is that this section explains the \emph{shape} of our results and
+does not solve them. It says why more capacity helps connectivity and costs
+diversity, why a prior matched to the posterior inherits the decoder's fragmentation
+rather than repairing it, and why a one-voxel cut is invisible to the objective that
+produced the geometry. It does not say which architecture would fix it, and we have
+not built one.
+
 \section{Discussion}
 
 \paragraph{Why the metric battery fails, and what to do instead.}
@@ -1096,7 +1287,9 @@ interchangeable and both should be reported.
 Feasible-by-construction parameterisations, projection operators, and constrained score
 guidance all guarantee validity by restricting the image of the generator. Our repair result
 shows that when the constraint in question is connectivity, a \emph{post-hoc} projection
-achieves the same guarantee at $1$--$2\%$ volume cost. The interesting question is therefore
+achieves the same guarantee at a volume cost that ranges from under $1\\%$ for a
+well-scaled latent to $29\\%$ in the worst cell (Section~\ref{sec:results:repair}). The
+interesting question is therefore
 not whether constraints can be enforced but what enforcing them \emph{costs in
 exploration}, which requires comparing constrained and projected generators on downstream
 design discovery rather than on validity alone. We did not run that comparison and do not
@@ -1147,10 +1340,13 @@ finding.
   emitter scores $1.000$ single-component at one width and $0.667$ at three others while
   emitting a single repeated volume, so it beats the oracle on the axis we propose. We give the
   fix in Equation~\ref{eq:topoyield}: counting the samples that are both connected and distinct
-  drops that same emitter from $1.000$ to $0.008$ at the width where it was perfect. That closes
-  the repetition attack but not the memorisation attack ($128$ distinct corpus shapes would
-  score $1.000$ on yield as well), it has not been validated as an archive objective, and it
-  inherits every limitation of the connectivity measurement underneath it.
+  drops that same emitter from $1.000$ to $0.008$ at the width where it
+  was perfect. That closes the repetition attack but not the memorisation attack ($128$
+  distinct corpus shapes would score $1.000$ on yield as well), and it does not close the
+  attack a reviewer then constructed against the pair: $128$ distinct, connected, novel
+solid ellipsoids satisfy both arms and are not aircraft. The gate is necessary, not
+  sufficient; it has not been validated as an archive objective, and it inherits every limitation
+  of the connectivity measurement underneath it.
 
 \item \textbf{The descriptor-blindness ablation is seed-free but not arbitrary-code-free.} The
   demonstration that the descriptor battery cannot separate fragmented from repaired geometry
@@ -1245,8 +1441,11 @@ The actionable recommendation is small and specific, and we give the statistic r
 asking for one: report component count alongside geometry metrics at a stated occupancy, and
 report it jointly with a novelty statistic. Either alone is gameable---a repeater beats
 connectivity, a memoriser beats the pair's novelty half, a fragmented scatter beats novelty
-alone---and the two together reject every emitter we could construct while rejecting none of
-the real arms we measured. The cost is one pass over the batch.
+alone. The two together reject every emitter we could construct except one, which a
+reviewer built against our own recommendation: distinct, connected, novel and
+entirely implausible solids pass both arms. We therefore give the pair as necessary
+rather than sufficient, and report the counterexample beside the recommendation. It
+costs one pass over the batch.
 
 \section*{Reproducibility}
 \label{app:repro}

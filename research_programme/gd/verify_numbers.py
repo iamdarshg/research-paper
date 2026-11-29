@@ -53,6 +53,8 @@ def sci(x, digits=1):
 def build_checks():
     with open(os.path.join(PROG, "data", "desc_topo.json"), encoding="utf-8") as f:
         dt = json.load(f)
+    with open(os.path.join(PROG, "data", "desc_topo_tautology.json"), encoding="utf-8") as f:
+        taut = json.load(f)
 
     conn = load("connectivity_all3.json")
     oci = load("oracle_ci.json")
@@ -169,6 +171,35 @@ def build_checks():
                        f"${sm['honest_yield_min']:.3f}$--$${sm['honest_yield_max']:.3f}$"))
         checks.append(("C17 honest nn iou", f"${sm['honest_novelty_iou_max']:.3f}$"))
 
+    # --- C19: the mechanism (separability, marginal minimiser, factorised null) ----
+    og = load("objective_geometry.json")
+    if og:
+        h = og["S1_hessian_is_pair_diagonal"]
+        a = og["S1b_arrangement_sensitivity_of_the_loss"]
+        m = og["S3_marginal_minimiser"]["bayes_0p5"]
+        nu = og["S4_factorised_null_model"]
+        lad = og["S5_correlation_ladder"]
+        by = {r["sigma_voxels"]: r for r in lad["rows"]}
+        # The Hessian's off-diagonal is exactly zero and the prose says so literally. If it
+        # ever stops being zero the check must fail, because the sentence would then be false.
+        assert h["max_abs_offdiagonal"] == 0.0, "Hessian is no longer exactly diagonal"
+        assert h["offdiagonal_share_of_total_curvature"] == 0.0
+        checks.append(("C19 offdiagonal is exactly zero", "exactly $0$"))
+        checks.append(("C19 bayes voxels", f"{m['n_voxels']:,}".replace(",", "{,}")))
+        checks.append(("C19 bayes components", f"${m['n_comp']}$"))
+        checks.append(("C19 bayes share of object", f"${m['share_of_typical_object']:.3f}$"))
+        checks.append(("C19 arrangement range", f"${a['range']:.4f}$"))
+        checks.append(("C19 arrangement range over sd", f"${a['range_over_sd']:.2f}$"))
+        checks.append(("C19 null samples", f"${nu['n']}$"))
+        checks.append(("C19 null ncomp", f"${nu['independent_bernoulli']['ncomp_mean']:.2f}$"))
+        checks.append(("C19 null frac single",
+                       f"${nu['independent_bernoulli']['frac_single']:.4f}$"))
+        checks.append(("C19 thinned control",
+                       f"${nu['thinned_corpus_control']['frac_single']:.3f}$"))
+        for s_ in (8.0, 12.0, 16.0):
+            checks.append((f"C19 ladder sigma {s_:.0f}",
+                           f"${by[s_]['frac_single']:.3f}$"))
+
     # --- C16: the joint topology/novelty scalar --------------------------------
     ty = load("topo_yield.json")
     if ty:
@@ -197,22 +228,30 @@ def build_checks():
             checks.append((f"C15 {arm} held-out mean", f"${sm['held_out']['mean']:.3f}$"))
 
     # --- C18: topology-aware descriptor suite --------------------------------
+    # After reviewer finding F3 the section no longer offers the response rate or the severity
+    # correlation as evidence, because both are arithmetic. What it now asserts is the tautology
+    # itself, so those are the values to pin.
     pt = dt["pooled"]
-    cc = pt["corr_deleted_mass_vs_shift"]
+    tt = taut
     checks.append(("C18 arms", f"${pt['n_arms']}$"))
     checks.append(("C18 samples", f"${pt['n_projection_is_identity'] + pt['n_projection_removed_something']}$"))
-    checks.append(("C18 identity cases", f"${pt['n_projection_is_identity']}$"))
-    checks.append(("C18 removal cases", f"${pt['n_projection_removed_something']}$"))
-    # The identity rate is zero by construction and the paper says so; verifying the
-    # number while the prose calls it arithmetic would certify the wrong thing.  Check
-    # that the disclaimer is present instead.
-    checks.append(("C18 identity rate is labelled arithmetic",
-                   "zero by construction"))
-    checks.append(("C18 rate moved | removal",
-                   f"${100.0 * pt['mean_rate_moved_when_removed']:.0f}\\%$"))
-    checks.append(("C18 corr deleted vs entropy", f"${cc['corr_deleted_vs_entropy']:.2f}$"))
-    checks.append(("C18 corr deleted vs ncomp", f"${cc['corr_deleted_vs_ncomp']:.2f}$"))
-    checks.append(("C18 corr deleted vs fill", f"${cc['corr_deleted_vs_fill']:.2f}$"))
+    checks.append(("C18 names pinned by projection", f"${tt['n_names_pinned_by_projection']}$"))
+    checks.append(("C18 names total", f"${tt['n_names_total']}$"))
+    checks.append(("C18 one-line detector identity rate",
+                   f"${tt['one_line_detector_rates']['moved_when_identity']:.4f}$"))
+    checks.append(("C18 one-line detector removal rate",
+                   f"${tt['one_line_detector_rates']['moved_when_removed']:.4f}$"))
+    # label_fill is the only descriptor not pinned by projection; the paragraph quotes it at 2 dp
+    lf = tt["non_definitional_descriptors"]["label_fill"]
+    checks.append(("C18 label_fill removal rate",
+                   f"${lf['frac_moved_on_removal']:.2f}$"))
+    checks.append(("C18 severity correlation from arithmetic",
+                   f"${tt['severity_correlation_from_pure_arithmetic']:.4f}$"))
+    checks.append(("C18 observed entropy correlation",
+                   f"${pt['corr_deleted_mass_vs_shift']['corr_deleted_vs_entropy']:.2f}$"))
+    # the shipped suite must still be identical everywhere, or the blindness claim itself moved
+    assert pt["shipped_suite_identical_everywhere"], \
+        "the shipped descriptor suite is no longer identical before/after projection"
 
     # --- C12: corpus census --------------------------------------------------
     checks.append(("C12 corpus single-component pct",
@@ -231,6 +270,166 @@ def build_checks():
                    f"${f3(o48['per_cell_mean_max']['A_max_of_any_draw'])}$"))
 
     return checks
+
+
+# --- semantic predicates -----------------------------------------------------
+# REVIEWER FINDING F5 escaped the presence checks entirely: the prose said the largest oracle
+# value (0.611) was "below the worst of the six census widths (0.728)" and BOTH numbers were
+# individually present in the manuscript, so every string check passed while the comparison was
+# false (the real worst width mean is 0.516, and 0.728 was a single seed of one width). F5 was a
+# defect of the *relation*, not of the values. These predicates test the relation, so a stale or
+# inverted comparison fails even when both endpoints are still real numbers elsewhere.
+#
+# Each predicate returns (ok, message). `flat` is the comment-stripped, whitespace-collapsed
+# manuscript text. Every predicate must hold for the build to pass.
+
+
+def semantic_predicates(flat):
+    """Assert the comparisons the prose makes, not just that their numbers appear."""
+    out = []
+
+    def add(name, fn):
+        try:
+            ok, msg = fn()
+        except Exception as exc:                                  # noqa: BLE001
+            out.append((name, False, f"raised {type(exc).__name__}: {exc}"))
+            return
+        out.append((name, bool(ok), msg))
+
+    cap = load("capacity_all3.json")
+    oci = load("oracle_ci.json")
+    o48 = load("oracle_ci_48.json")
+    c48 = load("census48.json")
+
+    # --- P1 (F5): the oracle/reconstruction overlap is stated in the right direction ------
+    # The manuscript's truthful sentence is that the largest oracle value sits ABOVE the worst
+    # reconstruction width mean and BELOW the reconstruction mean. Both halves are checked.
+    def p1():
+        cells = cap["cells"]
+        width_means = {}
+        for c in cells:
+            width_means.setdefault(int(c["base"]), []).append(c["recon_single_mean"])
+        means = {k: S.mean(v) for k, v in width_means.items()}
+        worst_k = min(means, key=means.get)
+        worst, grand = means[worst_k], S.mean(means.values())
+        o_mean = oci["pooled_A"]["mean"]
+        o_max_cell = oci["per_cell_mean_max"]["A_max_of_cell_means"]
+        # the two relations the prose asserts
+        above_worst = o_max_cell > worst
+        below_mean = o_max_cell < grand
+        # and the aggregate relations it also asserts
+        recon_beats_oracle = grand > o_mean
+        return (above_worst and below_mean and recon_beats_oracle,
+                f"oracle max cell mean {o_max_cell:.3f}; worst recon width {worst:.3f} "
+                f"(k={worst_k}); recon mean {grand:.3f}; oracle pooled mean {o_mean:.3f} -> "
+                f"above_worst={above_worst} below_mean={below_mean} "
+                f"recon>oracle={recon_beats_oracle}")
+
+    add("P1 oracle overlap direction (F5)", p1)
+
+    # --- P2 (F13): the min/max cluster pair the prose names --------------------------------
+    def p2():
+        cells = cap["cells"]
+        vals = sorted(cells, key=lambda c: c["recon_single_mean"])
+        lo, hi = vals[0], vals[-1]
+        lo_s = f"{lo['recon_single_mean']:.3f}"
+        hi_s = f"{hi['recon_single_mean']:.3f}"
+        # prose must carry the LOW value as the minimum and the HIGH as the maximum, in that
+        # textual order ("the worst ... is X and the best Y")
+        pat = re.compile(r"worst[^.]{0,80}?" + re.escape(lo_s) + r"[^.]{0,80}?best[^.]{0,40}?"
+                         + re.escape(hi_s))
+        ok = bool(pat.search(flat))
+        return ok, (f"min cluster {lo_s} (k={lo['base']}, seed {lo['seed']}), "
+                    f"max cluster {hi_s} (k={hi['base']}, seed {hi['seed']}); "
+                    f"prose states min-then-max: {ok}")
+
+    add("P2 worst/best cluster order (F13)", p2)
+
+    # --- P3 (F17): 48^3 oracle mean must be below the 48^3 reconstruction mean ------------
+    def p3():
+        o48m = o48["pooled_A"]["mean"]
+        r48 = S.mean([c["recon_single_mean"] for c in c48_pooled_rows()])
+        return o48m < r48, (f"48^3 oracle pooled {o48m:.3f} < 48^3 recon pooled {r48:.3f}: "
+                            f"{o48m < r48}")
+
+    def c48_pooled_rows():
+        # census48 stores recon per width per seed; flatten to one row per (width, seed)
+        rows = []
+        for k, v in c48["recon_per_width"].items():
+            per = v.get("per_seed") or v.get("seeds") or []
+            if isinstance(per, list) and per:
+                for s in per:
+                    rows.append({"recon_single_mean": s.get("recon_single_mean", 0.0)})
+            elif "recon_single_mean" in v:
+                rows.append({"recon_single_mean": v["recon_single_mean"]})
+        return rows or [{"recon_single_mean": c48["pooled"]["mean"]["mean"]}]
+
+    add("P3 48^3 oracle below reconstruction (F17)", p3)
+
+    # --- P4 (F1/F2): Table 3's two cohorts must be the ones the artefact records ----------
+    def p4():
+        d = load("blind_identity.json")
+        g32, g48 = d["grids"]["32"], d["grids"]["48"]
+        w = 0  # width 1 is the row Table 3 quotes
+        r32 = next(r for r in g32["rows"] if r["width"] == w + 1)
+        r48 = next(r for r in g48["rows"] if r["width"] == w + 1)
+        # accuracy printed to 6 dp in the table
+        a32 = f"{r32['voxel_accuracy']:.6f}"
+        a48 = f"{r48['voxel_accuracy']:.6f}"
+        ok_pair = (a32 in flat) and (a48 in flat)
+        # and the cohort sizes must be the file's, not another cohort's
+        n32 = f"{g32['n']}"
+        n48 = f"{g48['n']}"
+        ok_n = (n32 in flat) and (n48 in flat)
+        # FP must be reported as zero at every width, which the artefact asserts
+        ok_fp = g32["all_fp_zero"] and g48["all_fp_zero"]
+        return (ok_pair and ok_n and ok_fp,
+                f"acc {a32}/{a48} present={ok_pair}; n {n32}/{n48} present={ok_n}; "
+                f"fp_zero={ok_fp}")
+
+    add("P4 Table 3 one-cohort accuracy (F1/F2)", p4)
+
+    # --- P5 (F12): the honest yield band's minimum is below the repeater's score ----------
+    def p5():
+        tg = load("topo_gate.json")
+        sm = tg["summary"]
+        # the cut must sit below every honest arm and above the repeater
+        ycut = tg["definition"]["yield_cut"]
+        lo, hi = sm["honest_yield_min"], sm["honest_yield_max"]
+        rep = sm["repeater_yield"]
+        ok = rep < ycut < lo
+        # the reported separation must be the one implied by the FULL census, not six arms
+        sep = lo / ycut if ycut else None
+        msg = (f"cut {ycut} between repeater {rep:.4f} and honest min {lo:.4f} "
+               f"(sep {sep:.2f}x, full-census band {lo:.3f}--{hi:.3f}): {ok}")
+        return ok and abs(sep - 1.171875) < 1e-6, msg
+
+    add("P5 yield cut placement (F12)", p5)
+
+    # --- P6 (F7): the multiplicity statement must accompany the n=6 rank tests ------------
+    def p6():
+        has_multi = "Bonferroni" in flat or "multiplicity" in flat
+        has_alpha = "0.01" in flat
+        # and it must say the oracle correlation does NOT survive
+        survives = re.search(r"does\s+\*?not\*?\s+survive|not\s+survive", flat)
+        return (has_multi and has_alpha and bool(survives),
+                f"multiplicity={has_multi} alpha_0.01={has_alpha} "
+                f"states_non_survival={bool(survives)}")
+
+    add("P6 multiplicity stated (F7)", p6)
+
+    # --- P7 (F6): the pooled spread must be called a spread, not a standard error ---------
+    def p7():
+        # "between-configuration spread" is the corrected label; "standard error" must not
+        # be attached to the 0.570 figure
+        labelled = "between-configuration spread" in flat
+        bad = re.search(r"0\.570[^.]{0,40}standard error|standard error[^.]{0,40}0\.570", flat)
+        return labelled and not bad, (f"labelled_spread={labelled} "
+                                      f"misattributed_sem={bool(bad)}")
+
+    add("P7 spread not standard error (F6)", p7)
+
+    return out
 
 
 def strip_comment(line):

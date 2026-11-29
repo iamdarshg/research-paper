@@ -43,6 +43,7 @@ PRE_REDUCTION = ["occ", "n_vox", "ext_x", "ext_y", "ext_z", "aspect_xy", "flatne
 
 
 _NORED_SRC = None
+_ABLATION_PROBE = None
 
 
 def _build_noreduce():
@@ -68,7 +69,65 @@ def _build_noreduce():
     src = src.replace(block, "    # [ABLATION] largest-component reduction removed\n")
     ns = dict(D.__dict__)
     exec(compile(src, "<describe-no-reduction>", "exec"), ns)
-    return ns["describe"]
+    fn = ns["describe"]
+    _assert_ablation_is_behavioural(D.describe, fn)
+    return fn
+
+
+def _fragmented_probe() -> np.ndarray:
+    """Two well-separated blobs with different sizes, so `largest_component` removes real mass.
+
+    Deliberately asymmetric: if the two blobs were equal the largest-component choice would be
+    a tie, which is a different (and weaker) situation than the one the suite faces.
+    """
+    v = np.zeros((32, 32, 32), dtype=np.uint8)
+    v[4:10, 4:10, 4:10] = 1          # 216 voxels: the largest body
+    v[20:23, 20:23, 20:23] = 1       # 27 voxels: detached debris
+    return v
+
+
+def _assert_ablation_is_behavioural(shipped, ablated):
+    """Post-condition: the ablation must change BEHAVIOUR, not just text.
+
+    Reviewer finding F16 (REVIEWER_FINDINGS_2.md) observed that the previous guard only checked
+    that the reduction block's source text was present. Three edits pass that guard and destroy
+    the experiment: appending a no-op line, inverting an unrelated descriptor, and silently
+    re-widening `v` after the block (which restores the reduction's effect outside the deleted
+    lines). The experiment's whole claim is a claim about behaviour -- the shipped function is
+    blind to fragmentation and the ablated one is not -- so we test exactly that on a fixed
+    synthetic volume:
+
+      (a) the SHIPPED describe must be invariant under largest-component projection, and
+      (b) the ABLATED describe must NOT be, on at least one post-reduction design descriptor.
+
+    If (b) fails, the ablation removed text without removing the behaviour and the reported
+    "the reduction is the cause" conclusion would be unsupported, so this raises rather than
+    warning.
+    """
+    x = _fragmented_probe()
+    xp = largest_component(x)
+
+    a_ship, b_ship = shipped(x), shipped(xp)
+    shipped_moved = [k for k in POST_REDUCTION
+                     if abs(float(a_ship.get(k, 0.0)) - float(b_ship.get(k, 0.0))) > 1e-9]
+
+    a_abl, b_abl = ablated(x), ablated(xp)
+    ablated_moved = [k for k in POST_REDUCTION
+                     if abs(float(a_abl.get(k, 0.0)) - float(b_abl.get(k, 0.0))) > 1e-9]
+
+    if shipped_moved:
+        raise RuntimeError(
+            "the SHIPPED describe moved under largest-component projection on the probe volume "
+            f"({shipped_moved}); the blindness claim this ablation is built on does not hold")
+    if not ablated_moved:
+        raise RuntimeError(
+            "the ABLATED describe did not move under largest-component projection on the probe "
+            "volume, so the ablation removed source text without removing behaviour -- the "
+            "text guard is defeated (see REVIEWER_FINDINGS_2.md F16). A no-op line, an inverted "
+            "unrelated descriptor, or a silent re-widening of `v` all land here.")
+    global _ABLATION_PROBE
+    _ABLATION_PROBE = {"probe_voxels": int(x.sum()), "projected_voxels": int(xp.sum()),
+                       "shipped_moved": shipped_moved, "ablated_moved": ablated_moved}
 
 
 def describe_noreduce(v: np.ndarray) -> dict:

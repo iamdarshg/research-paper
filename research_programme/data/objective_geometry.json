@@ -1,0 +1,196 @@
+{
+ "what": "why a per-voxel additive objective cannot see topology, and what its own minimiser and its factorised null model look like",
+ "S1_hessian_is_pair_diagonal": {
+  "res": 6,
+  "n_voxels": 216,
+  "max_abs_offdiagonal": 0.0,
+  "max_abs_diagonal": 0.0011573359858958062,
+  "offdiagonal_share_of_total_curvature": 0.0,
+  "hessian_is_exactly_diagonal": true,
+  "dtype": "float64",
+  "method": "torch.autograd.functional.hessian on the shipped unreduced BCE, vectorised, exact rather than finite-difference"
+ },
+ "S1b_arrangement_sensitivity_of_the_loss": {
+  "res": 32,
+  "draws": 200,
+  "occupied_cells": 983,
+  "mean_loss_over_arrangements": 0.9207843073218192,
+  "sd_loss_over_arrangements": 0.0013988271266296836,
+  "min": 0.9171315983867621,
+  "max": 0.9242686059704942,
+  "range": 0.007137007583732147,
+  "range_over_sd": 5.102136960217495,
+  "note": "Each draw permutes which cells are occupied while holding the count and the prediction field fixed. Every thresholded metric is exactly invariant under this permutation; the loss is not. Its spread is the spread of an alignment artefact, not of a topological preference, and the mean over arrangements is the quantity the optimiser actually descends."
+ },
+ "S3_marginal_minimiser": {
+  "res": 32,
+  "n_train": 1482,
+  "corpus_occupancy": 0.030438710159940114,
+  "typical_object_voxels": 997.4156545209177,
+  "bayes_0p5": {
+   "threshold": 0.5,
+   "n_voxels": 196,
+   "n_comp": 1,
+   "frac_single": 1.0,
+   "share_of_typical_object": 0.19650784415865563
+  },
+  "bayes_0p1": {
+   "threshold": 0.1,
+   "n_voxels": 3122,
+   "n_comp": 1,
+   "frac_single": 1.0,
+   "share_of_typical_object": 3.130089231955729
+  },
+  "bayes_0p05": {
+   "threshold": 0.05,
+   "n_voxels": 4456,
+   "n_comp": 1,
+   "frac_single": 1.0,
+   "share_of_typical_object": 4.4675456814845385
+  },
+  "marginal_stats": {
+   "min": 0.0,
+   "max": 0.7807017543859649,
+   "mean": 0.030438710159940114,
+   "n_above_half": 196
+  }
+ },
+ "S4_factorised_null_model": {
+  "res": 32,
+  "n": 256,
+  "seed": 0,
+  "resample": 1,
+  "corpus_occupancy": 0.030438710159940114,
+  "source": "per-voxel marginal of the 1482 training shapes, sampled i.i.d. Bernoulli per voxel",
+  "independent_bernoulli": {
+   "n": 256,
+   "frac_single": 0.0,
+   "ncomp_mean": 99.7421875,
+   "occ_mean": 0.03043496608734131
+  },
+  "by_temperature": {
+   "0.5": {
+    "frac_single": 0.0,
+    "ncomp_mean": 46.6484375,
+    "occ_mean": 0.013858795166015625
+   },
+   "0.75": {
+    "frac_single": 0.0,
+    "ncomp_mean": 69.15625,
+    "occ_mean": 0.021594643592834473
+   },
+   "1.0": {
+    "frac_single": 0.0,
+    "ncomp_mean": 99.796875,
+    "occ_mean": 0.03045666217803955
+   },
+   "1.5": {
+    "frac_single": 0.0,
+    "ncomp_mean": 151.20703125,
+    "occ_mean": 0.04988908767700195
+   },
+   "2.0": {
+    "frac_single": 0.0,
+    "ncomp_mean": 166.796875,
+    "occ_mean": 0.06928503513336182
+   }
+  },
+  "corpus_holdout": {
+   "n": 256,
+   "frac_single": 1.0,
+   "ncomp_mean": 1.0,
+   "occ_mean": 0.031357645988464355
+  },
+  "thinned_corpus_control": {
+   "n": 256,
+   "frac_single": 0.94921875,
+   "ncomp_mean": 1.19921875,
+   "occ_mean": 0.02622377872467041
+  }
+ },
+ "S5_correlation_ladder": {
+  "res": 32,
+  "n": 128,
+  "seed": 0,
+  "occupancy_target": 0.030438710159940114,
+  "rows": [
+   {
+    "sigma_voxels": 0.0,
+    "frac_single": 0.0,
+    "ncomp_mean": 666.1796875,
+    "occ_mean": 0.03045654296875
+   },
+   {
+    "sigma_voxels": 0.5,
+    "frac_single": 0.0,
+    "ncomp_mean": 551.8984375,
+    "occ_mean": 0.03045654296875
+   },
+   {
+    "sigma_voxels": 1.0,
+    "frac_single": 0.0,
+    "ncomp_mean": 136.875,
+    "occ_mean": 0.03045654296875
+   },
+   {
+    "sigma_voxels": 1.5,
+    "frac_single": 0.0,
+    "ncomp_mean": 51.8046875,
+    "occ_mean": 0.03045654296875
+   },
+   {
+    "sigma_voxels": 2.0,
+    "frac_single": 0.0,
+    "ncomp_mean": 26.359375,
+    "occ_mean": 0.03045654296875
+   },
+   {
+    "sigma_voxels": 2.5,
+    "frac_single": 0.0,
+    "ncomp_mean": 15.40625,
+    "occ_mean": 0.03045654296875
+   },
+   {
+    "sigma_voxels": 3.0,
+    "frac_single": 0.0,
+    "ncomp_mean": 10.1796875,
+    "occ_mean": 0.03045654296875
+   },
+   {
+    "sigma_voxels": 4.0,
+    "frac_single": 0.0,
+    "ncomp_mean": 5.8125,
+    "occ_mean": 0.03045654296875
+   },
+   {
+    "sigma_voxels": 6.0,
+    "frac_single": 0.078125,
+    "ncomp_mean": 2.7734375,
+    "occ_mean": 0.03045654296875
+   },
+   {
+    "sigma_voxels": 8.0,
+    "frac_single": 0.359375,
+    "ncomp_mean": 1.84375,
+    "occ_mean": 0.03045654296875
+   },
+   {
+    "sigma_voxels": 12.0,
+    "frac_single": 0.78125,
+    "ncomp_mean": 1.234375,
+    "occ_mean": 0.03045654296875
+   },
+   {
+    "sigma_voxels": 16.0,
+    "frac_single": 0.9140625,
+    "ncomp_mean": 1.0859375,
+    "occ_mean": 0.03045654296875
+   }
+  ],
+  "sigma_at_which_majority_is_connected": 12.0,
+  "note": "Thresholded Gaussian random field, quantile chosen per draw to reproduce the corpus occupancy exactly, so the only varying quantity is correlation length. Reflect boundary, so a blob crossing the grid edge is not split in two by a non-periodic labeller and counted as fragmentation; not a generative model of aircraft, a statement about the correlation a representation must carry at this density."
+ },
+ "verdict": "FACTORISATION_ALONE_FRAGMENTS",
+ "correction_recorded": "Two claims drafted before measurement were wrong and are kept here. (1) I first stated the loss was arrangement-invariant because it depends only on confusion counts; it is not, because it pairs each logit with each target. What is arrangement-invariant is the thresholded metric family. (2) I then predicted the loss's own minimiser would be fragmented, which would have made 'the objective prefers fragmentation' a theorem; it is a single compact component. The measured version is a weaker statement about the objective and a stronger explanation of the capacity sweep.",
+ "mechanism": "The objective is separable, so it cannot represent any relation between voxels; connectivity enters only through the architecture. Its unconstrained minimiser is the corpus marginal at p>1/2, which is one compact component carrying about a fifth of a typical object's volume. More decoder capacity therefore buys connectivity by moving toward that collapsed component, and costs diversity by doing so -- which is the pattern the capacity sweep reports, and which the posterior-matched prior cannot inherit because it samples the posterior rather than the marginal's mode. Whether independent sampling from the marginal is already fragmented is the S4 measurement, reported as its own verdict."
+}

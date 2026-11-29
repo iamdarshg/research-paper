@@ -46,4 +46,5 @@ tmp_*.png
 # part of the deliverable and were swept into a commit once by an over-broad `git add -A`.
 research_programme/tmp_*.py
 research_programme/tmp_rev2/
+research_programme/tmp_rev3/
 research_programme/tmp_pr2/
