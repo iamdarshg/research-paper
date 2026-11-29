@@ -143,12 +143,21 @@ archive collides them with probability 1.0.
 
 **Evidence.** `data/topo_stats.json` (`descriptor_invariance_audit`,
 `qd_cell_collision_rate` = 1.0, `instrument_verdict` = `BLIND_BY_CONSTRUCTION`,
-`peek_before_measuring_verified` = true); `gd/descriptors.py` lines 124–128.
+`peek_before_measuring_verified` = true); `gd/descriptors.py` lines 124–128;
+`data/descriptor_ablation.json` (`gd/desc_ablation.py`).
 Verified over every sample of all six white arms: the number of structural descriptors
 differing between describe(x) and describe(Π(x)) is exactly 0. Control showing the instrument
 is not inert: when a detached component is the largest part, descriptors do move
 (arm count 12→8, rotor radius 2.12→6.40).
-**Regenerate.** `python gd/topo_stats.py`. **Displayed.** §6.5. **Seed scope.** s0, 32³.
+**Ablation (the load-bearing evidence).** `describe` is recompiled from its own source with the
+largest-component block deleted and every other line byte-identical, so a difference in output
+isolates the reduction. Over 24 arms / 3,005 samples: shipped code gives 11/11 post-reduction
+descriptors identical in 100% of samples; with the reduction removed, 10/11 move (rotor radius
+1.04 mean / 15.95 max voxels, arm width 6.14 / 134.2, arm count 0.58 / 11, solidity 0.068 / 1.90,
+symmetry 0.023 / 0.75). Synthetic fragmentation at 32³ and 48³: 11/11 move at both.
+**Regenerate.** `python gd/topo_stats.py && python gd/desc_ablation.py`.
+**Displayed.** §6.5. **Seed scope.** Seed-free by construction (pure function of arrays and
+source); two resolutions; 24 arms.
 **Status: verified.**
 
 **Correction recorded.** We first measured this invariance and concluded that projection

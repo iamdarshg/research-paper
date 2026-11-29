@@ -107,13 +107,16 @@ separated variance components. The limitations constrain *generality*, not the c
    above. Two caveats remain and are stated in the paper: the control measures corruption on
    clean corpus shapes rather than on natural generator failures, and how often a *natural*
    failure removes little enough volume to be invisible is still unmeasured.
-2. **Seed scope is now closed on the two findings that carried it.** The capacity grid is three
-   independent training seeds per cell (36 runs), and the width census is three seeds over 18
-   clusters; blindness is measured on the full 831-shape held-out cohort at both 32³ and 48³
-   with a matched random-deletion control. The one remaining single-seed result is the
-   descriptor-blindness measurement, which is a *structural* fact — `descriptors.py` reduces to
-   the largest 26-connected component before measuring, so `describe(x) == describe(Π(x))` holds
-   by construction on every sample of every arm, and a second seed could not change it.
+2. **Seed scope is now closed on every result that carried it.** The capacity grid is three
+   independent training seeds per cell (36 runs), the width census is three seeds over 18
+   clusters, and blindness is measured on the full 831-shape held-out cohort at both 32³ and 48³
+   with a matched random-deletion control. The descriptor-blindness result is no longer
+   seed-limited either: it is settled by a source-level ablation (recompile `describe` with the
+   largest-component block removed, every other line byte-identical) over all 24 arms / 3,005
+   samples plus synthetic fragmentation at both grids — shipped code gives 11/11 post-reduction
+   descriptors identical in 100% of samples, and with the reduction removed 10/11 move at 32³
+   and 11/11 at both grids. That is a pure function of the arrays and the source, so no seed
+   applies to it.
 3. **96³-vs-32³ representation gap.** The oracle ladder is now at two resolutions (32³ and
    48³), which closes the single-resolution objection: refining the grid leaves the held-out
    corpus at 1.000 while lowering every generator (oracle 0.345 ± 0.069 at 48³ against
