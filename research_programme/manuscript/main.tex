@@ -674,6 +674,8 @@ advantage is a constant of the corruption geometry, not of the resolution.
 
 
 
+
+
 \begin{table}[t]
   \centering
   \caption{Corruption calibration: what standard metrics report as topology fails. A
@@ -1212,7 +1214,10 @@ Capacity and budget control: \texttt{gd/capacity.py} (seed $0$) and
 \texttt{--res 48}; splits are resolution-scoped through \texttt{gd/splits.py}, which refuses
 to pair a model with a split from a different grid. The descriptor ablation:
 \texttt{gd/desc\_ablation.py}, which recompiles \texttt{describe()} from its own source with
-the largest-component block removed. Figures and tables: \texttt{gd/topo\_figures.py},
+the largest-component block removed, and \texttt{gd/thr\_heldout.py}, which re-derives the
+logits from the committed checkpoints to select the matching threshold on one half of the
+held-out set and read connectivity on the other. The joint topology/novelty scalar of
+Equation~\ref{eq:topoyield} is \texttt{gd/topo\_yield.py}. Figures and tables: \texttt{gd/topo\_figures.py},
 \texttt{gd/fig\_res48.py}, \texttt{gd/fig\_repair\_all.py},
 \texttt{gd/fig\_blindness2.py}, each reading only recorded JSON and refusing to draw a panel
 whose data are absent; the sections that quote many numbers are substituted from the same
