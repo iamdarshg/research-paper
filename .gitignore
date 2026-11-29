@@ -41,3 +41,9 @@ research_programme/data/*.err
 
 # scratch renders from page-by-page visual checks
 tmp_*.png
+
+# Agent scratch files: per-session probes, patches and one-off recomputations. They are not
+# part of the deliverable and were swept into a commit once by an over-broad `git add -A`.
+research_programme/tmp_*.py
+research_programme/tmp_rev2/
+research_programme/tmp_pr2/
