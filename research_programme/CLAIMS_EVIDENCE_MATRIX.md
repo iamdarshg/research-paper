@@ -317,16 +317,26 @@ honest floor, 0.1/0.0078 = 12.8 above the repeater. The retracted 61× figure di
 floor of *the six seed-0 Gaussian arms only* (0.477) by the repeater, which is the wrong
 population — reviewer finding F12.
 
-**The novelty boundary is `>=`, not `>`, and that matters.** The test was `frac_gt_095 > 0.5`,
-which a 64-of-128 attacker satisfies at exactly 0.500 and passes. It is now
-`max(nn_val_frac_gt_095_ge, nn_train_frac_gt_095_ge) >= NOVELTY_FRAC_MAX`, and the 50/50 blend is
-retained as a standing attacker at exactly that boundary.
+**The novelty boundary is `>= 0.1`, not `> 0.5` — because a threshold on a fraction licenses that
+fraction of copies.** The test was `frac_gt_095 > 0.5`, which a 64-of-128 attacker satisfies at
+exactly 0.500 and passes. It became
+`max(nn_val_frac_gt_095_ge, nn_train_frac_gt_095_ge) >= NOVELTY_FRAC_MAX`. That fixed the
+exact-boundary case and nothing more: reviewer 3 swept the blend ratio and showed 62/128 (0.484)
+and 63/128 (0.492) memorised shapes still passed. Both blends are now built in `gd/topo_gate.py`
+and recorded in the artefact's `summary.blend_sweep`, so the cut is pinned by a committed
+artefact. The cut then moved to **0.1**, by mechanism — any verbatim copy is plagiarism — and the
+tightening costs nothing because **all 18 honest arms score exactly 0.000 on both columns**: no
+learned sample in this study is within 0.95 IoU of any corpus shape. What remains true and is
+stated in the paper: the arm is still a threshold on a fraction, so at 0.1 a population could carry
+12 verbatim held-out shapes of 128 and pass.
 
-**Tests.** `tests/test_topo_gate.py`, 8 tests. Mutations caught: IoU dividing by the sum instead of
+**Tests.** `tests/test_topo_gate.py`, 9 tests. Mutations caught: IoU dividing by the sum instead of
 the union; the cut moved back to 0.5. The second initially SURVIVED because the tests read the
 built JSON rather than the module — the test now pins `topo_gate.YIELD_REPEATER` against the
 artefact and against a hard upper bound. The margin test asserts `== 1.171875` **and** `< 4.0`, so
-a future edit that makes the margin look large again fails loudly.
+a future edit that makes the margin look large again fails loudly. A dedicated test pins the blend
+sweep (three blends, all rejected, honest max exactly 0.000) so loosening the novelty cut fails
+rather than passing silently.
 
 **What this claim deliberately does not say.** That the pair is a validity gate. It is two
 necessary conditions with a named counterexample to sufficiency.
@@ -554,6 +564,66 @@ informative: "same counts" means same (TP, FP, FN, TN), not same number of occup
 
 ---
 
+## C21 — The validity screen, made fair, is one check and it is the topological one
+
+**Statement.** The geometric-validity screen shipped with this codebase (`CLI/aircraft_validity.py`, twelve checks, seventeen numeric bounds) passes only **36.3%** of held-out real aircraft (109 of 300), so its verdicts on generated samples could not distinguish a bad generator from a mis-drawn bound. Required to BOTH accept at least 95% of real aircraft AND reject the best generated arm, **exactly one of the seventeen bounds is admitted: `{'direction': 'min', 'shipped': 0.7, 'calibrated': 1.0, 'corpus_accept_shipped': 1.0, 'corpus_accept_calibrated': 1.0, 'arm_accept_best': 0.46875, 'arm_accept_best_name': 'res32_k4_s0_white', 'discrimination': 0.53125, 'arm_accept_mean': 0.2907986111111111}`**, which accepts 100.0% of held-out real aircraft and leaves a discrimination margin of 53.1 points.
+
+**Evidence.** `data/gate_g1.json` (shipped screen, all 24 arms), `data/gate_g1_calibrated.json` (per-bound 95% quantiles on the training split), `data/gate_g1_joint.json` (iterative joint fit), `data/gate_g1_discriminative.json` (per-check accept rate and discrimination).
+
+**Regenerate.** `python gd/gate_g1.py && python gd/gate_g1_calibrate.py && python gd/gate_g1_joint.py && python gd/gate_g1_discrim.py`. Displayed in Section 7.1 and Table 6. Seed scope: seed 0, $32^3$, 300 held-out aircraft, 128 samples per arm.
+
+**Calibration chain, in order.**
+1. Shipped bounds: 36.3% of real aircraft accepted. Two checks account for most rejections: `planform_sparsity` fails 148 of 300, `grounded_occupancy_envelope` fails 73.
+2. Per-bound 95% quantiles on TRAINING, evaluated once on held-out: 81.0%. Not 95%, because seventeen independent 95% bounds conjoined do not accept 95% of anything. Six thresholds account for the gap; the worst is `planform_fill_ratio`, shipped at 0.750 and admitting only 61.7%.
+3. Joint greedy fit to 95% on TRAINING succeeds -- 95.0% train, 97.3% held-out, 13 iterations -- but only by driving fourteen of seventeen bounds to a non-binding quantile of zero. The check set is individually plausible and collectively contradictory.
+4. Scored on both criteria simultaneously, one check is admitted. 10 of the other sixteen have NEGATIVE discrimination: generated samples pass them MORE often than real aircraft. The worst are `tail_fraction` (-5.0), `thickness_fraction_z` (-4.8), `occupancy_ratio` (-4.2) and `occupied_bbox_fill_ratio` (-4.2). Two are exactly flat (`center_low_end_fraction`, `center_high_end_fraction`: both accept 100% of both populations). Beyond the admitted check only 4 checks have any positive margin at all, and all are under 0.15: `symmetry_score` 14.5, the two wing fractions 5.9 and 1.2, and `span_fraction_y` 0.8.
+
+**The admitted gate.** `largest_component_fraction` at the 5% training quantile (bound 1.0): held-out corpus 100.0%, best arm `res32_k4_s0_white` 46.9%, next two 45.3% and 43.8%, worst `res32_k16_s0_mean` 0.0%, and all six constant emitters exactly 0.0%.
+
+**Why this is the strongest external evidence in the paper.** The battery was built by others, for this purpose, with thresholds we did not choose, and we did not know which check would survive. It contributes one usable statistic and that statistic is the component count. The paper's thesis arrived here from a direction it did not construct.
+
+**Status.** `verified`. **Not claimed:** that the other sixteen checks are useless in general -- only that on this corpus, at this resolution, they do not separate real from generated geometry. A check that fails to discriminate here could discriminate on a corpus with different design conventions.
+
+## C22 — The external-CFD gate is unevaluable, and the defect is a Mach bias
+
+**Statement.** The 5% `sonicFoam` agreement gate cannot be scored on the shipped comparison, because **the reference is not grid-converged**: `sonicFoam` disagrees with itself by 27% to 38% between the two grids it was run on, against a 5% tolerance. The count of passing rows (2 of 8 on matched grids) is a statement about which grid was picked, not about solver agreement. What the data does support is a smooth, monotone, nearly grid-independent multiplicative bias in Mach.
+
+**Evidence.** `data/gate_g7_sonicfoam.json` (recomputed gate counts), `data/gate_g7_reference.json` (reference and LBM self-convergence), `data/gate_g7_bias.json` (ratio model), plus the four refutations.
+
+**Regenerate.** `python gd/gate_g7_sonicfoam.py && python gd/gate_g7_reference.py && python gd/gate_g7_bias.py`. Displayed in Section 7.2, Tables 7 and 8. Seed scope: deterministic (a fixed shipped artefact), not seed-dependent.
+
+**Four numerical explanations tested and refuted.** Each is a committed artefact, not a deleted dead end:
+1. **Transit under-convergence** -- `gate_g7_convergence.json`, `gate_g7_convergence_reopened.json`. At M=0.10 Cd is within 0.15% of converged by two transits; the shipped 1000-step budget is 0.90 transits at M=0.05 but the run is converged there to 1.3%, and at M=0.10 to 0.2%.
+2. **Reynolds mismatch** -- `gate_g7_equal_re.json`. Holding the ACHIEVED lattice Reynolds number fixed across (M,N) = (0.05,64), (0.10,32), (0.20,16) leaves a 47.1% Cd spread against 52.3% at fixed grid.
+3. **LBM grid non-convergence** -- `gate_g7_grid.json`. At fixed Mach, Cd moves by 0.6% and 0.8% over N=32 -> 48 -> 64.
+4. **training_drag substitution** -- `CLI/solver_grid_speed_study.py:104` reads `coeffs["drag_coefficient"]` (the raw value), so the substituted `training_drag_coefficient` never enters the comparison.
+
+**Reference self-convergence (the decisive table).**
+
+| Mach | Cd at 32^3 | Cd at 64^3 | relative change |
+|---|---|---|---|
+| 0.05 | 0.44714 | 0.29301 | -34.5% |
+| 0.10 | 0.42188 | 0.26063 | -38.2% |
+| 0.20 | 0.51806 | 0.35973 | -30.6% |
+| 0.30 | 0.35865 | 0.26103 | -27.2% |
+
+The internal solver is comparably grid-sensitive over the same refinement (24.2% to 27.0%), so both sides are under-resolved relative to the gate.
+
+**What survives: the ratio.**
+
+| Mach | LBM/sonicFoam at 32^3 | at 64^3 | change |
+|---|---|---|---|
+| 0.05 | 4.044 | 4.679 | +15.7% |
+| 0.10 | 2.613 | 3.087 | +18.1% |
+| 0.20 | 1.438 | 1.531 | +6.5% |
+| 0.30 | 0.984 | 0.997 | +1.4% |
+
+The ratio is smooth and monotone in Mach, and changes by 10.4% on average across refinement while each solver individually changes by 29.2%. The two codes track each other through refinement far better than either tracks its own converged value: the signature of a shared geometric scale and a Mach-dependent multiplier, not independent numerical error. Fitted as ln r = 1.5831 -5.5809 M, R^2 = 0.9751 over four points.
+
+**Correction recorded.** The `R^2` is a model of a four-point series, and its fitted endpoints (3.68, 0.91) differ from the observed ones (4.04, 0.98) by enough that the observations are the numbers to quote. An earlier draft of the verdict sentence quoted the model as if it were the measurement; that was caught by re-reading the generated string against the artefact and is fixed in `gd/gate_g7_bias.py`.
+
+**Status.** `verified-negative`. The gate is closed as *unevaluable on this data*, with the reason measured and four alternative explanations refuted. **Not claimed:** that the solvers would agree at a converged reference -- that experiment requires a grid-converged `sonicFoam` solution, which is not available on this host (OpenFOAM has no runnable WSL distribution here).
+
 # Claims deliberately NOT made
 
 | Not claimed | Why |
@@ -612,13 +682,15 @@ informative: "same counts" means same (TP, FP, FN, TN), not same number of occup
 - **L9** Novelty exposure: the thesis-as-observation is 2019 prior art (`behandish2019topological`
   and five others, all cited and conceded); the instrument findings are what we defend.
 - **L10** Our own proposed remedy is gameable, and we now know by how much. The joint scalar drops
-  a repeater from 1.000 to 0.008 (C16). The pair rejects five of six constructed attackers (C17),
+  a repeater from 1.000 to 0.008 (C16). The pair rejects seven of eight constructed attackers (C17),
   and the survivor is named: 128 distinct, connected, novel solid ellipsoids pass both arms. The
   pair is therefore **necessary, not sufficient**, and the paper says so in the abstract, the
   limitations, and the conclusion. Not closed: the scalar has not been validated inside an archive
-  search; the honest yield floor is only 1.17× above the cut (not the retracted 61×); and the
-  structure floor that would catch the ellipsoid rejects all 18 honest arms, so it is reported as
-  a diagnostic and refused as a gate.
+  search; the honest yield floor is only 1.17× above the cut (not the retracted 61×); the novelty
+  arm remains a threshold on a fraction, so at the shipped 0.1 up to 12 of 128 samples could be
+  verbatim held-out geometry and still pass (reviewer 3's blend sweep is what moved the cut from
+  0.5, where 48% blends passed); and the structure floor that would catch the ellipsoid rejects all
+  18 honest arms, so it is reported as a diagnostic and refused as a gate.
 - **L11** Four statistics in this paper were first reported as findings and later traced to their
   own algebra: the blindness "ratio" (C6), the descriptor response rate and the descriptor severity
   correlation (C18), and the n_comp correlation. Each is now stated with its algebra and a test
