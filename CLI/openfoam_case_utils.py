@@ -99,21 +99,125 @@ def copy_wsl_dir_to_windows(wsl_src: str, dst: Path, *, distro: str = "Ubuntu-24
     extract_tar_bytes(proc.stdout, dst)
 
 
+_ENV_CACHE: dict[str, tuple[str, str]] = {}
+
+
+def wsl_env(distro: str | None = None) -> tuple[str, str]:
+    """Return ``(distro, bashrc)`` for an OpenFOAM installation that actually runs.
+
+    Detected rather than assumed. Two hard-coded defaults were wrong on this host:
+    the registered distribution is ``Ubuntu2404`` (not ``Ubuntu-24.04``), and this
+    build installs to ``/usr/lib/openfoam/openfoam2406`` (not ``/usr/share/openfoam``).
+    Both are discovered by asking WSL, so a machine with the packaged layout keeps
+    working unchanged.
+
+    Raises RuntimeError with the probed evidence if no runnable environment is
+    found, because a silent fallback here turns "OpenFOAM is unavailable" into
+    "OpenFOAM ran and produced nothing", which is the failure mode this helper
+    exists to prevent.
+    """
+    key = distro or ""
+    if key in _ENV_CACHE:
+        return _ENV_CACHE[key]
+
+    listing = subprocess.run(
+        ["wsl.exe", "-l", "-q"], text=True, capture_output=True, timeout=120
+    )
+    names = [n.strip().replace("\x00", "") for n in listing.stdout.splitlines()]
+    names = [n for n in names if n and "docker-desktop" not in n.lower()]
+    probes = [distro] if distro else names
+    errors: list[str] = []
+    # NOTE: a `for c in /usr/lib/openfoam/*/etc/bashrc` loop returns an empty match
+    # under this WSL invocation (the glob is not expanded on the way in), which made
+    # the first version of this probe report "no bashrc" on a machine that has one.
+    # `find` is used instead because it expands on the Linux side, not the caller's.
+    find_cmd = (
+        "find /usr/lib/openfoam /usr/share/openfoam -maxdepth 3 -path '*/etc/bashrc' "
+        "-type f 2>/dev/null | head -1"
+    )
+    for name in probes:
+        try:
+            found = subprocess.run(
+                ["wsl.exe", "-d", name, "--", "bash", "-lc", find_cmd],
+                text=True, capture_output=True, timeout=180,
+            )
+        except subprocess.TimeoutExpired:
+            errors.append(f"{name}: probe timed out")
+            continue
+        hits = [
+            line.strip().replace("\x00", "")
+            for line in (found.stdout or "").splitlines()
+            if line.strip().replace("\x00", "")
+        ]
+        if hits:
+            result = (name, hits[0])
+            _ENV_CACHE[key] = result
+            return result
+        errors.append(
+            f"{name}: no bashrc under /usr/lib/openfoam or /usr/share/openfoam "
+            f"(rc={found.returncode}, err={(found.stderr or '').strip()[:200]})"
+        )
+
+    raise RuntimeError(
+        "No runnable OpenFOAM environment found. Probed: " + "; ".join(errors)
+    )
+
+
 def run_openfoam_wsl(
     wsl_case: str,
     command: str,
     *,
-    distro: str = "Ubuntu-24.04",
-    bashrc: str = "/usr/share/openfoam/etc/bashrc",
+    distro: str | None = None,
+    bashrc: str | None = None,
     timeout: int = 1200,
 ) -> subprocess.CompletedProcess[str]:
-    shell = f"cd {wsl_quote(wsl_case)} && source {wsl_quote(bashrc)} >/dev/null 2>&1 && {command}"
-    return subprocess.run(
-        ["wsl", "-d", distro, "--", "bash", "-lc", shell],
-        text=True,
-        capture_output=True,
-        timeout=timeout,
+    """Run ``command`` inside ``wsl_case`` with the OpenFOAM environment sourced.
+
+    The command is written to a script file inside WSL and executed, rather than
+    passed as ``bash -lc "... source ... && ..."``. Two reasons, both measured:
+
+    1. Inline ``source`` under a ``bash -c`` invocation from Windows did not leave
+       the environment in scope for the command that followed it, even though the
+       install's own script sources cleanly when run as a file. Passing a file
+       removes the difference.
+    2. A long command containing quotes, brackets and ``$`` signs is repeatedly
+       mangled on the way from Windows through ``wsl.exe``. A file has no quoting
+       to get wrong.
+
+    This is the same lesson as everywhere else in this repository: write the
+    script to a file instead of trying to quote it on a command line.
+    """
+    env_distro, env_bashrc = wsl_env(distro)
+    env_bashrc = bashrc or env_bashrc
+
+    runner = (
+        "set -e\n"
+        f'cd {wsl_quote(wsl_case)}\n'
+        f'. {wsl_quote(env_bashrc)} >/dev/null 2>&1 || {{ echo "ENV SOURCE FAILED" >&2; exit 97; }}\n'
+        f"{command}\n"
     )
+
+    # Stage the runner script through a Windows temp file, which WSL can read at
+    # /mnt/<drive>/..., rather than heredoc'ing it in (no heredocs on this host).
+    import tempfile
+
+    fd, local = tempfile.mkstemp(suffix=".sh", prefix="foamrun_")
+    try:
+        with os.fdopen(fd, "w", newline="\n") as fh:
+            fh.write(runner)
+        wsl_script = windows_path_to_wsl(Path(local))
+        shell = f"bash {wsl_quote(wsl_script)}; rc=$?; rm -f {wsl_quote(wsl_script)}; exit $rc"
+        return subprocess.run(
+            ["wsl.exe", "-d", env_distro, "--", "bash", "-c", shell],
+            text=True,
+            capture_output=True,
+            timeout=timeout,
+        )
+    finally:
+        try:
+            os.unlink(local)
+        except OSError:
+            pass
 
 
 def numeric_time_dirs(case: Path) -> list[Path]:
