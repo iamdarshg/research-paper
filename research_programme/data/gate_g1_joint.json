@@ -1,0 +1,276 @@
+{
+ "purpose": "Fit the G1 validity bounds so the gate admits ACCEPT_TARGET of the training split JOINTLY, then report held-out corpus acceptance and generated pass rates against that boundary.",
+ "accept_target": 0.95,
+ "train_joint_pass_frac": 0.95,
+ "val_heldout_pass_frac": 0.9733333333333334,
+ "shipped_val_pass_frac": 0.363,
+ "iterations": 13,
+ "bounds": {
+  "occupancy_ratio": {
+   "direction": "max",
+   "shipped": 0.04,
+   "calibrated": 0.145751953125,
+   "quantile_admits": 0.0,
+   "shipped_admits_frac": 0.7566666666666667,
+   "calibrated_admits_frac": 1.0
+  },
+  "largest_component_fraction": {
+   "direction": "min",
+   "shipped": 0.7,
+   "calibrated": 1.0,
+   "quantile_admits": 0.05,
+   "shipped_admits_frac": 1.0,
+   "calibrated_admits_frac": 1.0
+  },
+  "symmetry_score": {
+   "direction": "min",
+   "shipped": 0.55,
+   "calibrated": 0.0,
+   "quantile_admits": 0.0,
+   "shipped_admits_frac": 0.9866666666666667,
+   "calibrated_admits_frac": 1.0
+  },
+  "span_fraction_y": {
+   "direction": "min",
+   "shipped": 0.35,
+   "calibrated": 0.34375,
+   "quantile_admits": 0.0,
+   "shipped_admits_frac": 0.9983333333333333,
+   "calibrated_admits_frac": 1.0
+  },
+  "length_fraction_x": {
+   "direction": "min",
+   "shipped": 0.35,
+   "calibrated": 0.1875,
+   "quantile_admits": 0.0,
+   "shipped_admits_frac": 0.9866666666666667,
+   "calibrated_admits_frac": 1.0
+  },
+  "thickness_fraction_z": {
+   "direction": "max",
+   "shipped": 0.35,
+   "calibrated": 0.8125,
+   "quantile_admits": 0.0,
+   "shipped_admits_frac": 0.69,
+   "calibrated_admits_frac": 1.0
+  },
+  "center_body_fraction": {
+   "direction": "min",
+   "shipped": 0.1,
+   "calibrated": 0.01557632398753894,
+   "quantile_admits": 0.0,
+   "shipped_admits_frac": 0.9983333333333333,
+   "calibrated_admits_frac": 1.0
+  },
+  "left_wing_fraction": {
+   "direction": "min",
+   "shipped": 0.05,
+   "calibrated": 0.027196652719665274,
+   "quantile_admits": 0.0,
+   "shipped_admits_frac": 0.995,
+   "calibrated_admits_frac": 1.0
+  },
+  "right_wing_fraction": {
+   "direction": "min",
+   "shipped": 0.05,
+   "calibrated": 0.14360005515212795,
+   "quantile_admits": 0.05,
+   "shipped_admits_frac": 0.9983333333333333,
+   "calibrated_admits_frac": 0.95
+  },
+  "center_body_density_ratio": {
+   "direction": "min",
+   "shipped": 1.15,
+   "calibrated": 0.05429864440844245,
+   "quantile_admits": 0.0,
+   "shipped_admits_frac": 0.9966666666666667,
+   "calibrated_admits_frac": 1.0
+  },
+  "longitudinal_profile_cv": {
+   "direction": "min",
+   "shipped": 0.18,
+   "calibrated": 0.23164436183951873,
+   "quantile_admits": 0.0,
+   "shipped_admits_frac": 1.0,
+   "calibrated_admits_frac": 1.0
+  },
+  "planform_fill_ratio": {
+   "direction": "max",
+   "shipped": 0.75,
+   "calibrated": 0.9265734553337097,
+   "quantile_admits": 0.0,
+   "shipped_admits_frac": 0.6166666666666667,
+   "calibrated_admits_frac": 1.0
+  },
+  "occupied_bbox_fill_ratio": {
+   "direction": "max",
+   "shipped": 0.65,
+   "calibrated": 0.36738461538461537,
+   "quantile_admits": 0.0,
+   "shipped_admits_frac": 1.0,
+   "calibrated_admits_frac": 1.0
+  },
+  "center_low_end_fraction": {
+   "direction": "min",
+   "shipped": 0.015,
+   "calibrated": 0.0,
+   "quantile_admits": 0.05,
+   "shipped_admits_frac": 0.75,
+   "calibrated_admits_frac": 1.0
+  },
+  "center_high_end_fraction": {
+   "direction": "min",
+   "shipped": 0.015,
+   "calibrated": 0.0,
+   "quantile_admits": 0.05,
+   "shipped_admits_frac": 0.825,
+   "calibrated_admits_frac": 1.0
+  },
+  "center_spine_coverage": {
+   "direction": "min",
+   "shipped": 0.7,
+   "calibrated": 0.08333333333333333,
+   "quantile_admits": 0.0,
+   "shipped_admits_frac": 0.8716666666666667,
+   "calibrated_admits_frac": 1.0
+  },
+  "tail_fraction": {
+   "direction": "max",
+   "shipped": 0.2,
+   "calibrated": 0.29906542056074764,
+   "quantile_admits": 0.0,
+   "shipped_admits_frac": 0.9866666666666667,
+   "calibrated_admits_frac": 1.0
+  }
+ },
+ "arms": {
+  "res32_k16_s0_gauss": {
+   "n": 128,
+   "pass": 36,
+   "pass_frac": 0.28125
+  },
+  "res32_k16_s0_mean": {
+   "n": 128,
+   "pass": 0,
+   "pass_frac": 0.0
+  },
+  "res32_k16_s0_raw": {
+   "n": 128,
+   "pass": 18,
+   "pass_frac": 0.140625
+  },
+  "res32_k16_s0_white": {
+   "n": 128,
+   "pass": 25,
+   "pass_frac": 0.1953125
+  },
+  "res32_k2_s0_gauss": {
+   "n": 128,
+   "pass": 36,
+   "pass_frac": 0.28125
+  },
+  "res32_k2_s0_mean": {
+   "n": 128,
+   "pass": 0,
+   "pass_frac": 0.0
+  },
+  "res32_k2_s0_raw": {
+   "n": 128,
+   "pass": 14,
+   "pass_frac": 0.109375
+  },
+  "res32_k2_s0_white": {
+   "n": 128,
+   "pass": 16,
+   "pass_frac": 0.125
+  },
+  "res32_k32_s0_gauss": {
+   "n": 128,
+   "pass": 38,
+   "pass_frac": 0.296875
+  },
+  "res32_k32_s0_mean": {
+   "n": 128,
+   "pass": 0,
+   "pass_frac": 0.0
+  },
+  "res32_k32_s0_raw": {
+   "n": 128,
+   "pass": 22,
+   "pass_frac": 0.171875
+  },
+  "res32_k32_s0_white": {
+   "n": 128,
+   "pass": 23,
+   "pass_frac": 0.1796875
+  },
+  "res32_k4_s0_gauss": {
+   "n": 128,
+   "pass": 47,
+   "pass_frac": 0.3671875
+  },
+  "res32_k4_s0_mean": {
+   "n": 128,
+   "pass": 0,
+   "pass_frac": 0.0
+  },
+  "res32_k4_s0_raw": {
+   "n": 128,
+   "pass": 56,
+   "pass_frac": 0.4375
+  },
+  "res32_k4_s0_white": {
+   "n": 128,
+   "pass": 48,
+   "pass_frac": 0.375
+  },
+  "res32_k64_s0_gauss": {
+   "n": 128,
+   "pass": 32,
+   "pass_frac": 0.25
+  },
+  "res32_k64_s0_mean": {
+   "n": 128,
+   "pass": 0,
+   "pass_frac": 0.0
+  },
+  "res32_k64_s0_raw": {
+   "n": 128,
+   "pass": 8,
+   "pass_frac": 0.0625
+  },
+  "res32_k64_s0_white": {
+   "n": 128,
+   "pass": 31,
+   "pass_frac": 0.2421875
+  },
+  "res32_k8_s0_gauss": {
+   "n": 128,
+   "pass": 37,
+   "pass_frac": 0.2890625
+  },
+  "res32_k8_s0_mean": {
+   "n": 128,
+   "pass": 0,
+   "pass_frac": 0.0
+  },
+  "res32_k8_s0_raw": {
+   "n": 128,
+   "pass": 25,
+   "pass_frac": 0.1953125
+  },
+  "res32_k8_s0_white": {
+   "n": 128,
+   "pass": 31,
+   "pass_frac": 0.2421875
+  }
+ },
+ "summary": {
+  "best_honest_arm": "res32_k4_s0_raw",
+  "best_honest_pass_frac": 0.4375,
+  "worst_honest_arm": "res32_k64_s0_raw",
+  "worst_honest_pass_frac": 0.0625,
+  "constant_arm_pass_frac": 0.0
+ },
+ "threshold_fitting_disclosure": "The bounds are fitted to the training split, so the training rate is an in-sample quantity. The held-out rate is the honest one and is reported beside it. Fitting the gate to the corpus is the correct direction: the corpus is the population the gate must accept, and no generated sample was used to choose a threshold."
+}
