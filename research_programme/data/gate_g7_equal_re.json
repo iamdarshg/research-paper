@@ -1,0 +1,54 @@
+{
+ "purpose": "Hold the achieved lattice Reynolds number fixed while varying Mach and grid, to test whether the Cd Mach dependence is a Reynolds-number artifact.",
+ "design": "equal Re_lat pairs: (M,N) = (0.05,64), (0.10,32), (0.20,16)",
+ "requested_re": 100000.0,
+ "transits": 5.0,
+ "rows": [
+  {
+   "mach": 0.05,
+   "grid": 64,
+   "steps": 11100,
+   "cd": 0.34559937007412384,
+   "cl": 0.000620506918056776,
+   "u_lattice": 0.028867513459481294,
+   "tau_actual": 0.52,
+   "re_turbulent": 277.1122539869514,
+   "re_clamped": true,
+   "transits": 5.006709365628787
+  },
+  {
+   "mach": 0.1,
+   "grid": 32,
+   "steps": 2800,
+   "cd": 0.41192260249886276,
+   "cl": 0.0011983148299048885,
+   "u_lattice": 0.05773502691896259,
+   "tau_actual": 0.52,
+   "re_turbulent": 276.985889127584,
+   "re_clamped": true,
+   "transits": 5.051814855409226
+  },
+  {
+   "mach": 0.2,
+   "grid": 16,
+   "steps": 700,
+   "cd": 0.551058236256302,
+   "cl": 0.005081865445633272,
+   "u_lattice": 0.11547005383792518,
+   "tau_actual": 0.52,
+   "re_turbulent": 275.4508316115527,
+   "re_clamped": true,
+   "transits": 5.051814855409226
+  }
+ ],
+ "cd_mean": 0.4361934029430962,
+ "cd_spread": 0.20545886618217818,
+ "cd_relative_spread": 0.47102699122889163,
+ "fixed_grid_relative_spread": 0.5231,
+ "comparison": {
+  "spread_at_equal_relat": 0.47102699122889163,
+  "spread_at_equal_grid": 0.5231,
+  "ratio": 0.9004530514794334
+ },
+ "verdict": "NOT CONFIRMED: holding Re_lat fixed leaves a 47.1% Cd spread, close to the 52.3% seen at fixed grid, so the Mach dependence is not primarily Reynolds mismatch and the explanation is incomplete."
+}
