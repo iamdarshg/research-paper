@@ -138,7 +138,7 @@ was rebuilt and N2/N3/N6 were addressed. Every finding now has a disposition.
 | N7 | minor | Two operators both called "the slit"; the control's provenance is not the paper's | **Fixed.** Three copies existed and one had diverged. Both others delegate to `blindness.sever`, equality is asserted at every width, and every control number in the paper was regenerated (0.941/3.95e-04 against 0.000/4.03e-04 at 32^3) |
 | N8 | minor | The paper's own ellipsoid attacker is 4.25x corpus occupancy | **Fixed.** Radii are now solved for the target volume rather than retried until close: 992.20 against a 991.96 target. It still passes both arms, so the attack never depended on the volume error |
 | N9 | minor | The "at matched occupancy" claim holds at one occupancy and is read as scale-free | **Fixed.** The sweep ships: 0.920 at the corpus occupancy down to 0.000 at 0.6%, with the null flat at 0.0000 throughout. The paragraph states that the separation stops being decisive near one percent, where a thinned aircraft is no longer a body |
-| N10 | minor | Suite is 105, documents say 104 | **Fixed.** README, acceptance and claims matrix all read 129 tests at this commit |
+| N10 | minor | Suite is 105, documents say 104 | **Fixed.** README, acceptance and claims matrix all read 131 tests at this commit |
 
 ## Completion checklist
 
@@ -157,7 +157,7 @@ was rebuilt and N2/N3/N6 were addressed. Every finding now has a disposition.
   correction rather than by argument.
 - **Statistical design matches** — 18 clusters at 32³, 12 at 48³, cluster-level intervals,
   variance decomposition, binomial reference for the oracle.
-- **Tests green** — 129 passed, runnable from the repository root.
+- **Tests green** — 131 passed, runnable from the repository root.
 - **Citations accurate** — 72/72 cited keys resolve, zero missing.
 - **Manuscript compiles** — 38 pages, clean, only hbox warnings.
 - **Artefacts organised** — `gd/`, `data/`, `figs/`, `tables/`, `manuscript/`, `tests/`,

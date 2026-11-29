@@ -69,7 +69,7 @@ def main():
     sweep_zero = _sweep[-1]["thinned_frac_single"]
     sweep_pct = _sweep[-1]["occupancy"] * 100.0
     nullfrac = og["S4_factorised_null_model"]["independent_bernoulli"]["frac_single"]
-    ntests = 129
+    ntests = 131
     try:
         import sys as _sys
         _sys.path.insert(0, os.path.dirname(HERE))
@@ -266,7 +266,7 @@ was rebuilt and N2/N3/N6 were addressed. Every finding now has a disposition.
   correction rather than by argument.
 - **Statistical design matches** — 18 clusters at 32³, 12 at 48³, cluster-level intervals,
   variance decomposition, binomial reference for the oracle.
-- **Tests green** — 129 passed, runnable from the repository root.
+- **Tests green** — {ntests} passed, runnable from the repository root.
 - **Citations accurate** — 72/72 cited keys resolve, zero missing.
 - **Manuscript compiles** — 38 pages, clean, only hbox warnings.
 - **Artefacts organised** — `gd/`, `data/`, `figs/`, `tables/`, `manuscript/`, `tests/`,
