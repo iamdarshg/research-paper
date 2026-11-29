@@ -85,10 +85,11 @@ separated variance components. The limitations constrain *generality*, not the c
   bootstrap intervals, variance decomposition, and binomial-noise reference for the oracle.
 - **Figures and tables match recorded evidence** — verified: Table 4 was found inconsistent
   with `data/repair_all.json` during final check and corrected to the artefact values.
-- **Test suite green after the last implementation change** — verified: **64 passed**
-  (`python -m pytest tests/ -q`, 23.7 s), up from 34 before the review fixes. Beside the 17
+- **Test suite green after the last implementation change** — verified: **71 passed**
+  (`python -m pytest tests/ -q`, 35.6 s), up from 34 before the review fixes. Beside the 17
   review-fix tests there are now 6 for the split-scoping guards, 6 for the resolution-scoped
-  loader, and 6 for `topo_yield` (both of its mutations caught). The 17 review-fix
+  loader, 6 for `topo_yield` and 7 for the attacker gate (mutations caught in both). The 17
+  review-fix
   tests in `tests/test_review_fixes.py` pin the three defects an adversarial review found
   (`occ_mean` units, `frac_single` on empty volumes, unseeded `aggregate_posterior`), and
   each was **mutation-verified**: the defect was reintroduced and the test was required to
@@ -97,8 +98,8 @@ separated variance components. The limitations constrain *generality*, not the c
   `== 1`, so it passed against the reintroduced bug and was vacuous; the defect was in
   `gd/stage_a.population_metrics` and now has its own tests there.
 - **Citations accurate** — verified: 72/72 cited keys resolve; zero missing.
-- **Manuscript compiles** — yes: 29 pages, 282,358 bytes, no errors. `gd/verify_numbers.py`
-  pins 70 reported values to their sanctioned artefacts and `gd/build_paper.py` aborts if any
+- **Manuscript compiles** — yes: 29 pages, 284,047 bytes, no errors. `gd/verify_numbers.py`
+  pins 75 reported values to their sanctioned artefacts and `gd/build_paper.py` aborts if any
   disagrees, so a stale number cannot reach the PDF silently.
 - **Critical findings resolved or claims removed** — yes, table above.
 - **Artefacts organised** — yes: `research_programme/` with `gd/`, `data/`, `figs/`,
@@ -128,6 +129,12 @@ separated variance components. The limitations constrain *generality*, not the c
    width where it scored perfectly, preserves the oracle's 0.586, holds its counting invariants
    in all 24 recorded arms, and costs one pass over the batch. It does not close the
    memorisation attack and has not been validated inside an archive search; both are stated.
+   Since then the memorisation attack was also built rather than asserted (C17): of four
+   constructed emitters, the topology statistic alone rejects one and novelty alone rejects
+   three, while the pair rejects all four and rejects none of six real arms (honest yield band
+   0.477-0.586, max nn-val IoU 0.430). So the pair is a demonstrated requirement, not a
+   precaution, and the only free parameter is placed by mechanism (a repeater scores 1/n) with
+   61x separation from the honest floor.
 4. **96³-vs-32³ representation gap.** The oracle ladder is now at two resolutions (32³ and
    48³), which closes the single-resolution objection: refining the grid leaves the held-out
    corpus at 1.000 while lowering every generator (oracle 0.345 ± 0.069 at 48³ against
