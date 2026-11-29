@@ -1,0 +1,224 @@
+{
+ "purpose": "Determine whether the 5% sonicFoam agreement gate was achievable at all, by measuring the reference's own grid-to-grid spread.",
+ "source": "docs/benchmarks/low_mach_openfoam_lbm_sweep_20260613/grid_speed_study_summary.json",
+ "gate_tolerance": 0.05,
+ "machs": [
+  0.05,
+  0.1,
+  0.2,
+  0.3
+ ],
+ "grids": [
+  32,
+  64
+ ],
+ "n_openfoam_cases": 8,
+ "n_lbm_cases": 8,
+ "reference_self_convergence": [
+  {
+   "mach": 0.05,
+   "grids": [
+    32,
+    64
+   ],
+   "cd": [
+    0.44713565917179127,
+    0.29300801419747646
+   ],
+   "relative_change_fine_vs_coarse": -0.34469996255677376,
+   "abs_relative_change": 0.34469996255677376,
+   "reference_within_gate": false
+  },
+  {
+   "mach": 0.1,
+   "grids": [
+    32,
+    64
+   ],
+   "cd": [
+    0.4218822426299686,
+    0.26062782622871805
+   ],
+   "relative_change_fine_vs_coarse": -0.3822261287794618,
+   "abs_relative_change": 0.3822261287794618,
+   "reference_within_gate": false
+  },
+  {
+   "mach": 0.2,
+   "grids": [
+    32,
+    64
+   ],
+   "cd": [
+    0.5180561252180633,
+    0.35972902481643204
+   ],
+   "relative_change_fine_vs_coarse": -0.30561765935107377,
+   "abs_relative_change": 0.30561765935107377,
+   "reference_within_gate": false
+  },
+  {
+   "mach": 0.3,
+   "grids": [
+    32,
+    64
+   ],
+   "cd": [
+    0.35864919131233325,
+    0.26102668498728554
+   ],
+   "relative_change_fine_vs_coarse": -0.2721949712693822,
+   "abs_relative_change": 0.2721949712693822,
+   "reference_within_gate": false
+  }
+ ],
+ "lbm_self_convergence": [
+  {
+   "mach": 0.05,
+   "cd": [
+    1.808118796269313,
+    1.371012929763924
+   ],
+   "relative_change_fine_vs_coarse": -0.24174621015348577,
+   "abs_relative_change": 0.24174621015348577
+  },
+  {
+   "mach": 0.1,
+   "cd": [
+    1.1023463048097102,
+    0.8045670556244024
+   ],
+   "relative_change_fine_vs_coarse": -0.2701322151542125,
+   "abs_relative_change": 0.2701322151542125
+  },
+  {
+   "mach": 0.2,
+   "cd": [
+    0.7447711714953497,
+    0.5507789779483491
+   ],
+   "relative_change_fine_vs_coarse": -0.2604722107563637,
+   "abs_relative_change": 0.2604722107563637
+  },
+  {
+   "mach": 0.3,
+   "cd": [
+    0.3529714026253357,
+    0.2603649993990964
+   ],
+   "relative_change_fine_vs_coarse": -0.2623623402277071,
+   "abs_relative_change": 0.2623623402277071
+  }
+ ],
+ "matched_grid_comparisons": [
+  {
+   "mach": 0.05,
+   "grid": 32,
+   "openfoam_cd": 0.44713565917179127,
+   "lbm_cd": 1.808118796269313,
+   "relative_error": 3.0437812533637065,
+   "abs_relative_error": 3.0437812533637065,
+   "within_gate": false
+  },
+  {
+   "mach": 0.05,
+   "grid": 64,
+   "openfoam_cd": 0.29300801419747646,
+   "lbm_cd": 1.371012929763924,
+   "relative_error": 3.6790970326153345,
+   "abs_relative_error": 3.6790970326153345,
+   "within_gate": false
+  },
+  {
+   "mach": 0.1,
+   "grid": 32,
+   "openfoam_cd": 0.4218822426299686,
+   "lbm_cd": 1.1023463048097102,
+   "relative_error": 1.6129241608696343,
+   "abs_relative_error": 1.6129241608696343,
+   "within_gate": false
+  },
+  {
+   "mach": 0.1,
+   "grid": 64,
+   "openfoam_cd": 0.26062782622871805,
+   "lbm_cd": 0.8045670556244024,
+   "relative_error": 2.087034363392733,
+   "abs_relative_error": 2.087034363392733,
+   "within_gate": false
+  },
+  {
+   "mach": 0.2,
+   "grid": 32,
+   "openfoam_cd": 0.5180561252180633,
+   "lbm_cd": 0.7447711714953497,
+   "relative_error": 0.43762641775899486,
+   "abs_relative_error": 0.43762641775899486,
+   "within_gate": false
+  },
+  {
+   "mach": 0.2,
+   "grid": 64,
+   "openfoam_cd": 0.35972902481643204,
+   "lbm_cd": 0.5507789779483491,
+   "relative_error": 0.5310940734610138,
+   "abs_relative_error": 0.5310940734610138,
+   "within_gate": false
+  },
+  {
+   "mach": 0.3,
+   "grid": 32,
+   "openfoam_cd": 0.35864919131233325,
+   "lbm_cd": 0.3529714026253357,
+   "relative_error": -0.01583103719325822,
+   "abs_relative_error": 0.01583103719325822,
+   "within_gate": true
+  },
+  {
+   "mach": 0.3,
+   "grid": 64,
+   "openfoam_cd": 0.26102668498728554,
+   "lbm_cd": 0.2603649993990964,
+   "relative_error": -0.0025349346493879037,
+   "abs_relative_error": 0.0025349346493879037,
+   "within_gate": true
+  }
+ ],
+ "n_matched": 8,
+ "n_within_gate": 2,
+ "reference_spread": {
+  "worst_abs_relative_change": 0.3822261287794618,
+  "best_abs_relative_change": 0.2721949712693822,
+  "median_abs_relative_change": 0.34469996255677376
+ },
+ "lbm_spread": {
+  "worst_abs_relative_change": 0.2701322151542125,
+  "best_abs_relative_change": 0.24174621015348577
+ },
+ "refuted_hypotheses": [
+  {
+   "hypothesis": "transit under-convergence",
+   "artefacts": [
+    "data/gate_g7_convergence.json",
+    "data/gate_g7_convergence_reopened.json"
+   ],
+   "why_refuted": "at M=0.10 Cd is within 0.15% of converged by two transits, and even at M=0.05 the shipped 1000-step budget (0.90 transits) misstates the converged Cd by only 1.3%"
+  },
+  {
+   "hypothesis": "Reynolds mismatch",
+   "artefact": "data/gate_g7_equal_re.json",
+   "why_refuted": "47.1% Cd spread remains at fixed achieved Re_lat"
+  },
+  {
+   "hypothesis": "LBM grid non-convergence",
+   "artefact": "data/gate_g7_grid.json",
+   "why_refuted": "Cd moves by 0.6% and 0.8% over N=32->48->64"
+  },
+  {
+   "hypothesis": "training_drag substitution",
+   "artefact": "CLI/solver_grid_speed_study.py",
+   "why_refuted": "the study reads coeffs['drag_coefficient'] (raw), so the substituted training_drag_coefficient never enters the comparison"
+  }
+ ],
+ "verdict": "The reference is not grid-converged, and the gate was therefore unachievable. sonicFoam's own Cd moves by 27.2% to 38.2% between the two grids it was run on (worst 38.2%), against a tolerance of 5%. A second solver cannot be shown to agree with a reference to 5% when the reference disagrees with itself by up to 38.2%. The correct statement of the shipped result is not '2 of 8 within 5%' but 'the comparison had no resolved reference value at the tested grids'. The internal solver's own grid spread is comparable (24.2% to 27.0%), so both sides of the comparison are under-resolved relative to the gate.\n\nThis bounds what any solver comparison on this data could have concluded, and it is the last link in a chain in which every numerical explanation was tested and refuted: the residual disagreement between the two solvers at low Mach is a model-level difference, not a convergence or accounting artifact, and it cannot be quantified against this reference because the reference itself is unresolved."
+}

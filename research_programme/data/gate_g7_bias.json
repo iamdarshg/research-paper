@@ -1,0 +1,64 @@
+{
+ "purpose": "Characterise the sonicFoam/internal-LBM disagreement where the pointwise 5% gate is unevaluable because the reference is not grid-converged.",
+ "source": "docs/benchmarks/low_mach_openfoam_lbm_sweep_20260613/grid_speed_study_summary.json",
+ "grids": [
+  32,
+  64
+ ],
+ "machs": [
+  0.05,
+  0.1,
+  0.2,
+  0.3
+ ],
+ "rows": [
+  {
+   "mach": 0.05,
+   "ratio": {
+    "32": 4.043781253363706,
+    "64": 4.679097032615335
+   },
+   "ratio_change_between_grids": 0.15710933392432125
+  },
+  {
+   "mach": 0.1,
+   "ratio": {
+    "32": 2.6129241608696345,
+    "64": 3.087034363392733
+   },
+   "ratio_change_between_grids": 0.18144812988575404
+  },
+  {
+   "mach": 0.2,
+   "ratio": {
+    "32": 1.4376264177589948,
+    "64": 1.531094073461014
+   },
+   "ratio_change_between_grids": 0.06501526025635966
+  },
+  {
+   "mach": 0.3,
+   "ratio": {
+    "32": 0.9841689628067418,
+    "64": 0.9974650653506121
+   },
+   "ratio_change_between_grids": 0.01350997953232668
+  }
+ ],
+ "ratio_model": {
+  "form": "Cd_LBM / Cd_sonicFoam = exp(intercept + slope * Mach)",
+  "grid_used": 32,
+  "slope_per_mach": -5.580856250092846,
+  "intercept": 1.5830606197637713,
+  "r2_log_linear": 0.9751271198092764,
+  "ratio_at_mach_0p05": 3.6840688504259633,
+  "ratio_at_mach_0p30": 0.912838543949105
+ },
+ "grid_independence": {
+  "mean_abs_ratio_change_between_grids": 0.10427067589969041,
+  "mean_abs_solver_change_between_grids": 0.2924314622810576,
+  "ratio": 0.35656449236462545,
+  "note": "The ratio of the two solvers changes far less under grid refinement than either solver changes on its own, so the two share a geometric scale and differ by a Mach-dependent multiplier rather than by independent numerical error."
+ },
+ "verdict": "The internal LBM carries a smooth, monotone, multiplicative bias against sonicFoam in Mach: the OBSERVED Cd_LBM/Cd_sonicFoam falls from 4.04 at M=0.05 to 0.98 at M=0.30 on the coarse grid, and a log-linear model of the ratio against Mach fits the four points with R^2=0.9751 (a model, not a measurement: its fitted endpoints are 3.68 and 0.91, and the observations above are the numbers to quote). The bias is nearly grid-independent (mean change 10.4% across refinement) while each solver individually changes by 29.2% on average, so the discrepancy is a calibration difference and not independent numerical error in the two codes. The pointwise 5% gate remains unevaluable on this data, because the reference itself moves 27-38% between grids; the correct characterisation is a Mach-dependent scale bias whose magnitude is known and whose grid sensitivity is small, not a pass/fail count."
+}
