@@ -68,10 +68,13 @@ is a smooth monotone multiplicative bias in Mach (ratio 4.04 at M=0.05 falling t
 That conclusion was first inferred from the shipped artefacts. It has since been **measured on this
 host**: `sonicFoam` now runs here (2406 is installed; an earlier claim that it could not run was
 wrong, and came from `which` on an unsourced `PATH` plus a stale distribution name), and running it
-on one fixed whole-aircraft geometry at grids 16, 24 and 32 gives
-$C_d$ = 0.4366, 0.3932, 0.3334 — monotone, with the last refinement still
-moving it by 15.2%, three times the tolerance the gate applies. The reference is
+on one fixed whole-aircraft geometry at grids 16, 24, 32, 48 gives
+$C_d$ = 0.4366, 0.3932, 0.3334, 0.2642 — monotone, with the last refinement still
+moving it by 20.8% (4.2 times the tolerance the gate applies). The reference is
 unevaluable at 5% because it has not converged, not because two codes disagree.
+Disclosed with it: `checkMesh` failed on all 4 grids (concave cells from
+`snappyHexMesh` with snapping disabled), so this is a resolution study on a mesh we would not
+submit. The trend is the finding; the magnitudes are an indication, not values.
 
 Both gates are therefore **not met, and not passed** — they are audited, and in each case the
 audit explains why the gate could not have been met by any generator evaluated against that

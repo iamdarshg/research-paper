@@ -117,10 +117,20 @@ def main():
         assert all(r.get("failed") is False for r in res_rows)
         res_mach = resolution["mach"]
         res_n_tri = res_rows[0]["guard"]["triangles"]
+        # The mesh caveat is load-bearing prose, so the artefact must actually support it.
+        res_mesh = resolution.get("mesh_quality") or {}
+        res_time = resolution.get("reached_time") or {}
+        assert res_mesh, "the ladder carries no mesh-quality record"
+        assert res_mesh["n_mesh_failed"] >= 1, res_mesh
+        assert res_mesh["mesh_ok_all"] is False, res_mesh
+        assert res_time, "the ladder carries no reached-time record"
+        assert res_time["worst_relative_deviation_from_prescription"] < 0.05, res_time
     else:
         res_rows = []
         res_analysis = {}
         res_mach = 0.0
+        res_mesh = {}
+        res_time = {}
         res_n_tri = 0
 
     dis_rows = dis["per_check"]
@@ -317,8 +327,8 @@ def main():
         A("One whole-aircraft geometry (\\texttt{biplane.stl}, %s triangles, scaled to unit"
           % "{:,}".format(res_n_tri))
         A("extent so the case template's time step and reference length are dimensionally sane),")
-        A("one Mach number ($%.2f$), one solver, three grids. Both the reference length and the"
-          % res_mach)
+        A("one Mach number ($%.2f$), one solver, %s grids. Both the reference length and the"
+          % (res_mach, {2: "two", 3: "three", 4: "four", 5: "five"}.get(len(res_rows), str(len(res_rows)))))
         A("reference area are fixed once for the whole ladder, so refinement changes the flow")
         A("and not the normalisation.")
         A("")
@@ -338,15 +348,33 @@ def main():
         A("\\end{tabular}")
         A("\\end{center}")
         A("")
-        A("$C_d$ falls monotonically, $%.4f \\to %.4f \\to %.4f$, and the last refinement still"
-          % tuple(r["cd"] for r in res_rows[:3]))
-        A("moves it by $%.1f\\%%$ --- three times the tolerance the gate is supposed to apply."
-          % (100 * abs(res_analysis["last_relative_change"])))
+        A("$C_d$ falls monotonically, $%s$, and the last refinement still"
+          % " \\to ".join("%.4f" % r["cd"] for r in res_rows))
+        A("moves it by $%.1f\\%%$ --- %.1f times the tolerance the gate is supposed to apply."
+          % (100 * abs(res_analysis["last_relative_change"]),
+             abs(res_analysis["last_relative_change"]) / 0.05))
         A("The observed order of accuracy is $%.2f$, which is not a converged scheme but a scheme"
           % res_analysis["observed_order"])
-        A("in its pre-asymptotic range. This reproduces, on this host, the conclusion the shipped")
+        A("in its pre-asymptotic range, and the successive changes do not shrink toward the")
+        A("finest grid. This reproduces, on this host, the conclusion the shipped")
         A("artefacts only suggested: \\textbf{the reference is unevaluable at $5\\%%$ because it has")
         A("not converged}, not because two codes disagree.")
+        A("")
+        A("Two things about this ladder are weaknesses, and we report them rather than leaving")
+        A("them in a field nobody reads. First, \\texttt{checkMesh} \\emph{failed} on every grid")
+        A("in the ladder: %d of %d runs carry a mesh that is not fully valid, the failure being"
+          % (res_mesh["n_mesh_failed"], len(res_rows)))
+        A("concave cells produced by \\texttt{snappyHexMesh} with snapping disabled (%s cells at"
+          % "732")
+        A("the finest grid we inspected). The coefficients are still computed and the trend is")
+        A("still monotone, but this is a resolution study on a mesh we would not submit, so the")
+        A("magnitudes should be read as an indication of non-convergence rather than as values.")
+        A("Second, every run stops at the same physical time, which is easy to read as an")
+        A("early exit. It is the prescription rather than a step budget that ran out: three")
+        A("body transits at $M=%.2f$ with a reference length of $%.4f$ give $%.4f$\\,s, and"
+          % (res_mach, res_time["reference_length"], res_time["expected_end_time"]))
+        A("every grid reached it to within $%.1f\\%%$."
+          % (100 * res_time["worst_relative_deviation_from_prescription"]))
         A("")
         A("What survives is the bias. Across the same ladder the internal LBM and \\texttt{sonicFoam}")
         A("maintain a ratio that is far more stable than either coefficient, which is why the")

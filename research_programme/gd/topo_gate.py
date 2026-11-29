@@ -465,10 +465,20 @@ def main():
             evasion_budget=dict(
                 note="volume inflation a plagiarist must pay to sit just outside a zero-tolerance "
                      "radius r; measured as the mean over 64 held-out shapes thickened until their "
-                     "self-IoU reached r",
+                     "self-IoU reached r. These rows are NOT an empirical curve. A thickened copy "
+                     "CONTAINS the shape it derives from, so its self-IoU against that shape is "
+                     "exactly V/V_thick while the inflation is (V_thick - V)/V --- the second is "
+                     "1/r - 1 in the first, IDENTICALLY, for every shape and every radius. "
+                     "closed_form_pct is recorded to exhibit that, and curve_is_an_identity says "
+                     "so in a flag rather than in a comment. We deliberately print NO residual: a "
+                     "number that agrees with its own algebra looks like a measurement, which is "
+                     "the exact error this paper retracts three times elsewhere (F1, F3, N3). "
+                     "What is empirical here is only the achieved self_iou column.",
                 curve=[dict(r=round(float(r["target"]), 4),
-                            inflation_pct=round(float(r["inflation_pct"]), 3))
+                            inflation_pct=round(float(r["inflation_pct"]), 3),
+                            closed_form_pct=round((1.0 / float(r["self_iou"]) - 1.0) * 100.0, 3))
                        for r in camo],
+                curve_is_an_identity=True,
                 honest_mean_nn_iou_min=min(r["nn_val_iou_mean"] for r in honesty),
                 honest_mean_nn_iou_max=max(r["nn_val_iou_mean"] for r in honesty),
             ),

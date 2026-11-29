@@ -105,6 +105,8 @@ def main():
     assert gres["analysis"]["converged_by_5pct"] is False
     assert abs(gres["analysis"]["last_relative_change"]) > 0.05
     assert gres_ok[0]["cd"] > gres_ok[-1]["cd"]
+    gres_mesh = gres.get("mesh_quality") or {}
+    assert gres_mesh.get("n_mesh_failed", 0) >= 1, "the mesh caveat lost its evidence"
     gcorpus = [r for r in gg1["rows"] if r["tag"].startswith("corpus")][0]
     assert gcorpus["n"] == 300 and gcorpus["pass_frac"] < 0.5
     assert gdis["admitted_checks"] == ["largest_component_fraction"]
@@ -184,10 +186,13 @@ is a smooth monotone multiplicative bias in Mach (ratio {gbias["rows"][0]["ratio
 That conclusion was first inferred from the shipped artefacts. It has since been **measured on this
 host**: `sonicFoam` now runs here (2406 is installed; an earlier claim that it could not run was
 wrong, and came from `which` on an unsourced `PATH` plus a stale distribution name), and running it
-on one fixed whole-aircraft geometry at grids {gres_ok[0]["grid"]}, {gres_ok[1]["grid"]} and {gres_ok[2]["grid"]} gives
-$C_d$ = {gres_ok[0]["cd"]:.4f}, {gres_ok[1]["cd"]:.4f}, {gres_ok[2]["cd"]:.4f} — monotone, with the last refinement still
-moving it by {100*abs(gres["analysis"]["last_relative_change"]):.1f}%, three times the tolerance the gate applies. The reference is
+on one fixed whole-aircraft geometry at grids {", ".join(str(r["grid"]) for r in gres_ok)} gives
+$C_d$ = {", ".join(f"{r["cd"]:.4f}" for r in gres_ok)} — monotone, with the last refinement still
+moving it by {100*abs(gres["analysis"]["last_relative_change"]):.1f}% ({abs(gres["analysis"]["last_relative_change"])/0.05:.1f} times the tolerance the gate applies). The reference is
 unevaluable at 5% because it has not converged, not because two codes disagree.
+Disclosed with it: `checkMesh` failed on all {gres_mesh["n_mesh_failed"]} grids (concave cells from
+`snappyHexMesh` with snapping disabled), so this is a resolution study on a mesh we would not
+submit. The trend is the finding; the magnitudes are an indication, not values.
 
 Both gates are therefore **not met, and not passed** — they are audited, and in each case the
 audit explains why the gate could not have been met by any generator evaluated against that

@@ -1,27 +1,30 @@
 {
   "analysis": {
-    "cd": [
-      0.4366043705298424,
-      0.3931695790883173,
-      0.33340094724486197
-    ],
-    "converged_by_5pct": false,
+    "n_points": 4,
     "grids": [
       16,
       24,
-      32
+      32,
+      48
     ],
-    "last_relative_change": -0.15201743731559036,
-    "monotone": true,
-    "n_points": 3,
-    "observed_order": -1.474,
-    "spread_over_range": 0.2661768842243178,
+    "cd": [
+      0.4366043705298424,
+      0.3931695790883173,
+      0.33340094724486197,
+      0.2641550516908752
+    ],
     "successive_relative_change": [
       -0.09948318059394301,
-      -0.15201743731559036
+      -0.15201743731559036,
+      -0.20769555733484465
     ],
-    "verdict": "REFERENCE_NOT_CONVERGED (last -15.2%)",
-    "worst_relative_change": 0.15201743731559036
+    "last_relative_change": -0.20769555733484465,
+    "worst_relative_change": 0.20769555733484465,
+    "monotone": true,
+    "observed_order": -0.77,
+    "converged_by_5pct": false,
+    "spread_over_range": 0.48327807880353013,
+    "verdict": "REFERENCE_NOT_CONVERGED (last -20.8%)"
   },
   "body_transits": 3.0,
   "domain_scale": 2.0,
@@ -167,7 +170,82 @@
         "surfaceCheck": 0,
         "surfaceFeatureExtract": 0
       }
+    },
+    {
+      "cd": 0.2641550516908752,
+      "cd_method": null,
+      "cd_source": "manual_pressure_integration_forces_dat",
+      "cl": 0.036593089405405,
+      "failed": false,
+      "fatal_tail": "",
+      "grid": 48,
+      "guard": {
+        "allowed": true,
+        "estimated_cells": 442368,
+        "grid": 48,
+        "label": "biplane.stl g48",
+        "limits": {
+          "max_estimated_cells": 4000000,
+          "max_grid": 48,
+          "max_triangles": 250000,
+          "min_free_gb_to_start": 4.0
+        },
+        "memory": {
+          "free_gb": 7.71,
+          "total_gb": 23.21,
+          "vmmem_mb": 0
+        },
+        "reasons": [],
+        "triangles": 37298
+      },
+      "latest_time": "0.079",
+      "mesh_ok": false,
+      "reference_area": 0.11971282958984375,
+      "reference_length": 0.9036041801674917,
+      "seconds": 1137.4,
+      "solver": "sonicFoam",
+      "stage_returncodes": {
+        "blockMesh": 0,
+        "checkMesh": 0,
+        "forces": 0,
+        "snappyHexMesh": 0,
+        "sonicFoam": 0,
+        "surfaceCheck": 0,
+        "surfaceFeatureExtract": 0
+      }
     }
   ],
-  "solver_forced": "sonicFoam"
+  "solver_forced": "sonicFoam",
+  "mesh_quality": {
+    "mesh_ok_all": false,
+    "n_mesh_failed": 4,
+    "per_grid": {
+      "16": false,
+      "24": false,
+      "32": false,
+      "48": false
+    },
+    "failed_check": "concave cells (checkMesh 'Failed 1 mesh checks')",
+    "why": "snappyHexMesh with snapping disabled produces stair-stepped surface cells; 732 concave cells at grid 32. The coefficients are computed regardless, so this ladder measures resolution sensitivity on a mesh that is not fully valid, and that is a limitation of the study rather than of the solver."
+  },
+  "reached_time": {
+    "reference_length": 0.9036041801674917,
+    "body_transits_requested": 3.0,
+    "freestream_speed": 34.0,
+    "expected_end_time": 0.07972978060301397,
+    "latest_time_per_grid": {
+      "16": "0.079",
+      "24": "0.079",
+      "32": "0.079",
+      "48": "0.079"
+    },
+    "note": "latest_time is the PRESCRIBED physical time, not an early stop: 3 transits x 0.9036 / 34 = 0.0797 s. All grids agree because the prescription is in body transits, not in steps.",
+    "worst_relative_deviation_from_prescription": 0.009153174604200329
+  },
+  "grids_requested": [
+    16,
+    24,
+    32,
+    48
+  ]
 }

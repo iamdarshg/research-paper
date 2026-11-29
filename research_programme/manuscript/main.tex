@@ -928,8 +928,16 @@ against the original falls below the radius keeps connectivity and distinctness-
 never fires---stays $90$--$95\%$ corpus-derived, and scores $\text{frac}_{>0.95} = 0.000$ on both
 columns. We measured this at four radii: at self-IoU $0.949$ the population is $5.3\%$ inflated and
 $1.000$ single-component; at $0.920$ it is $8.8\%$ inflated; at $0.850$, $17.7\%$. Every one of the
-four passes both arms. Lowering the radius does not close the gap; it prices it, and the price at a
-radius that still admits real generative variation is under a fifth of the object's volume. This is
+four passes both arms. Those rows are one quantity in two notations, not an empirical curve: a
+thickened copy \emph{contains} the shape it is derived from, so its self-IoU against that shape is
+exactly $V/V_{\text{thick}}$ while the inflation is $(V_{\text{thick}} - V)/V$ --- the second is
+$1/r - 1$ in the first, identically, for every shape and every radius. We report them because the
+identity is the point: the price of evading a radius $r$ is fixed by $r$ alone and cannot be
+negotiated, which is why lowering the radius does not close the gap but prices it hyperbolically.
+The price at a radius that still admits real generative variation is under a fifth of the object's
+volume, and it diverges as $r \to 0$. Any cut that forces the plagiarist to look different also
+forces him to carry more material that is not his.
+This is
 not a defect in the cut that a better cut would fix. A statistic that is a continuous function of a
 deformation the adversary controls cannot certify the relational property ``this geometry was not
 derived from that one'', which is the same argument that makes the confusion-matrix metrics blind:
@@ -1457,7 +1465,7 @@ resolves. So the claim is now measured rather than inferred.
 
 One whole-aircraft geometry (\texttt{biplane.stl}, 37,298 triangles, scaled to unit
 extent so the case template's time step and reference length are dimensionally sane),
-one Mach number ($0.10$), one solver, three grids. Both the reference length and the
+one Mach number ($0.10$), one solver, four grids. Both the reference length and the
 reference area are fixed once for the whole ladder, so refinement changes the flow
 and not the normalisation.
 
@@ -1469,16 +1477,30 @@ grid & $C_d$ & $C_l$ & relative change \\
 16 & 0.4366 & 0.0191 & --- \\
 24 & 0.3932 & 0.0436 & $-9.9\%$ \\
 32 & 0.3334 & 0.0228 & $-15.2\%$ \\
+48 & 0.2642 & 0.0366 & $-20.8\%$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-$C_d$ falls monotonically, $0.4366 \to 0.3932 \to 0.3334$, and the last refinement still
-moves it by $15.2\%$ --- three times the tolerance the gate is supposed to apply.
-The observed order of accuracy is $-1.47$, which is not a converged scheme but a scheme
-in its pre-asymptotic range. This reproduces, on this host, the conclusion the shipped
+$C_d$ falls monotonically, $0.4366 \to 0.3932 \to 0.3334 \to 0.2642$, and the last refinement still
+moves it by $20.8\%$ --- 4.2 times the tolerance the gate is supposed to apply.
+The observed order of accuracy is $-0.77$, which is not a converged scheme but a scheme
+in its pre-asymptotic range, and the successive changes do not shrink toward the
+finest grid. This reproduces, on this host, the conclusion the shipped
 artefacts only suggested: \textbf{the reference is unevaluable at $5\%$ because it has
 not converged}, not because two codes disagree.
+
+Two things about this ladder are weaknesses, and we report them rather than leaving
+them in a field nobody reads. First, \texttt{checkMesh} \emph{failed} on every grid
+in the ladder: 4 of 4 runs carry a mesh that is not fully valid, the failure being
+concave cells produced by \texttt{snappyHexMesh} with snapping disabled (732 cells at
+the finest grid we inspected). The coefficients are still computed and the trend is
+still monotone, but this is a resolution study on a mesh we would not submit, so the
+magnitudes should be read as an indication of non-convergence rather than as values.
+Second, every run stops at the same physical time, which is easy to read as an
+early exit. It is the prescription rather than a step budget that ran out: three
+body transits at $M=0.10$ with a reference length of $0.9036$ give $0.0797$\,s, and
+every grid reached it to within $0.9\%$.
 
 What survives is the bias. Across the same ladder the internal LBM and \texttt{sonicFoam}
 maintain a ratio that is far more stable than either coefficient, which is why the

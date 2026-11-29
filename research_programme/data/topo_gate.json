@@ -773,25 +773,30 @@
    "note": "each population is at least `target` corpus-derived, passes the yield arm, and scores frac(nn>=0.95)=0 on both columns; the arm is necessary and not sufficient, and this is the measurement of what it misses"
   },
   "evasion_budget": {
-   "note": "volume inflation a plagiarist must pay to sit just outside a zero-tolerance radius r; measured as the mean over 64 held-out shapes thickened until their self-IoU reached r",
+   "note": "volume inflation a plagiarist must pay to sit just outside a zero-tolerance radius r; measured as the mean over 64 held-out shapes thickened until their self-IoU reached r. These rows are NOT an empirical curve. A thickened copy CONTAINS the shape it derives from, so its self-IoU against that shape is exactly V/V_thick while the inflation is (V_thick - V)/V --- the second is 1/r - 1 in the first, IDENTICALLY, for every shape and every radius. closed_form_pct is recorded to exhibit that, and curve_is_an_identity says so in a flag rather than in a comment. We deliberately print NO residual: a number that agrees with its own algebra looks like a measurement, which is the exact error this paper retracts three times elsewhere (F1, F3, N3). What is empirical here is only the achieved self_iou column.",
    "curve": [
     {
      "r": 0.95,
-     "inflation_pct": 5.321
+     "inflation_pct": 5.321,
+     "closed_form_pct": 5.321
     },
     {
      "r": 0.92,
-     "inflation_pct": 8.752
+     "inflation_pct": 8.752,
+     "closed_form_pct": 8.752
     },
     {
      "r": 0.9,
-     "inflation_pct": 11.157
+     "inflation_pct": 11.157,
+     "closed_form_pct": 11.157
     },
     {
      "r": 0.85,
-     "inflation_pct": 17.705
+     "inflation_pct": 17.705,
+     "closed_form_pct": 17.705
     }
    ],
+   "curve_is_an_identity": true,
    "honest_mean_nn_iou_min": 0.2916441559791565,
    "honest_mean_nn_iou_max": 0.4572627544403076
   },
