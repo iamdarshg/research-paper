@@ -563,7 +563,7 @@ differently, so that is not an arrangement with equal counts. The strong form ne
 *predictions* of equal size, both disjoint from the ground truth. Recorded because the failure is
 informative: "same counts" means same (TP, FP, FN, TN), not same number of occupied voxels.
 
-**Tests.** `tests/test_retractions.py` (12 tests) and `tests/test_objective_geometry.py`
+**Tests.** `tests/test_retractions.py` (14 tests) and `tests/test_objective_geometry.py`
 (12 tests). The witness script is itself a test: it exits non-zero on any failed check.
 
 ---

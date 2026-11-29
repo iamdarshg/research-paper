@@ -69,7 +69,7 @@ def main():
     sweep_zero = _sweep[-1]["thinned_frac_single"]
     sweep_pct = _sweep[-1]["occupancy"] * 100.0
     nullfrac = og["S4_factorised_null_model"]["independent_bernoulli"]["frac_single"]
-    ntests = 132
+    ntests = 147
     try:
         import sys as _sys
         _sys.path.insert(0, os.path.dirname(HERE))
