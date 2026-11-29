@@ -1,0 +1,134 @@
+{
+ "res": 48,
+ "n": 347,
+ "seed": 0,
+ "clean": {
+  "frac_single": 1.0,
+  "ncomp_mean": 1.0,
+  "occ_mean": 0.017770174995330346
+ },
+ "slit": [
+  {
+   "width": 1,
+   "frac_single": 0.0,
+   "voxel_accuracy": 0.999897095599517,
+   "iou_vs_clean": 0.9940074772574666,
+   "volume_ratio": 0.9942091509785347,
+   "occ_mean": 0.017667270594847368,
+   "mean_pair_iou": 0.6116402745246887,
+   "distinct_frac": 0.40384615384615385
+  },
+  {
+   "width": 2,
+   "frac_single": 0.0,
+   "voxel_accuracy": 0.9997523675569031,
+   "iou_vs_clean": 0.9855510062456915,
+   "volume_ratio": 0.9860647155606521,
+   "occ_mean": 0.017522542552233428,
+   "mean_pair_iou": 0.6113584637641907,
+   "distinct_frac": 0.4173076923076923
+  },
+  {
+   "width": 3,
+   "frac_single": 0.0,
+   "voxel_accuracy": 0.9995215688040345,
+   "iou_vs_clean": 0.9724987274919906,
+   "volume_ratio": 0.9730767313157501,
+   "occ_mean": 0.017291743799364927,
+   "mean_pair_iou": 0.6088528037071228,
+   "distinct_frac": 0.6038461538461538
+  },
+  {
+   "width": 4,
+   "frac_single": 0.0,
+   "voxel_accuracy": 0.9992842815235083,
+   "iou_vs_clean": 0.9592206213839204,
+   "volume_ratio": 0.9597236112373853,
+   "occ_mean": 0.017054456518838725,
+   "mean_pair_iou": 0.6078235507011414,
+   "distinct_frac": 0.6076923076923076
+  },
+  {
+   "width": 5,
+   "frac_single": 0.0,
+   "voxel_accuracy": 0.9987976419491809,
+   "iou_vs_clean": 0.930677308082841,
+   "volume_ratio": 0.9323384237276703,
+   "occ_mean": 0.016567816944511152,
+   "mean_pair_iou": 0.5978184342384338,
+   "distinct_frac": 0.6134615384615385
+  },
+  {
+   "width": 6,
+   "frac_single": 0.0,
+   "voxel_accuracy": 0.9983997049778524,
+   "iou_vs_clean": 0.9096810765238249,
+   "volume_ratio": 0.9099448923509176,
+   "occ_mean": 0.016169879973182838,
+   "mean_pair_iou": 0.5946051478385925,
+   "distinct_frac": 0.6442307692307693
+  },
+  {
+   "width": 8,
+   "frac_single": 0.0,
+   "voxel_accuracy": 0.9970719802340164,
+   "iou_vs_clean": 0.8382424824679816,
+   "volume_ratio": 0.8352284225252149,
+   "occ_mean": 0.014842155229346782,
+   "mean_pair_iou": 0.5647246241569519,
+   "distinct_frac": 0.6596153846153846
+  },
+  {
+   "width": 10,
+   "frac_single": 0.0,
+   "voxel_accuracy": 0.995299986783208,
+   "iou_vs_clean": 0.7403585759996884,
+   "volume_ratio": 0.7355111461745789,
+   "occ_mean": 0.013070161778538264,
+   "mean_pair_iou": 0.5408097505569458,
+   "distinct_frac": 0.676923076923077
+  }
+ ],
+ "debris": [
+  {
+   "blobs": 1,
+   "frac_single": 0.2910662824207493,
+   "voxel_accuracy": 0.9661798655306064,
+   "iou_vs_clean": 0.45158547836625634,
+   "volume_ratio": 2.903196478272218,
+   "occ_mean": 0.05159030946472409
+  },
+  {
+   "blobs": 2,
+   "frac_single": 0.1844380403458213,
+   "voxel_accuracy": 0.9303803653087974,
+   "iou_vs_clean": 0.2782645276841077,
+   "volume_ratio": 4.917779915476187,
+   "occ_mean": 0.08738980968653272
+  },
+  {
+   "blobs": 3,
+   "frac_single": 0.15561959654178675,
+   "voxel_accuracy": 0.8985081441706025,
+   "iou_vs_clean": 0.19713052820008847,
+   "volume_ratio": 6.7113593904431195,
+   "occ_mean": 0.11926203082472783
+  },
+  {
+   "blobs": 5,
+   "frac_single": 0.1585014409221902,
+   "voxel_accuracy": 0.8436233564481268,
+   "iou_vs_clean": 0.1313851004829614,
+   "volume_ratio": 9.799949555531441,
+   "occ_mean": 0.17414681854720354
+  },
+  {
+   "blobs": 8,
+   "frac_single": 0.19596541786743515,
+   "voxel_accuracy": 0.7679540426706425,
+   "iou_vs_clean": 0.08857262845894409,
+   "volume_ratio": 14.058169511011265,
+   "occ_mean": 0.2498161323246878
+  }
+ ]
+}

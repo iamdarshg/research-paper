@@ -319,20 +319,56 @@ def tables():
             f.write("\n".join(lines) + "\n")
         print(f"  wrote tables/tab_topo_census.tex")
 
-    # blindness table
-    b = load("blindness.json")
-    if b and b.get("slit"):
+    # blindness table.
+    # PREFER the full held-out cohort: `blindness.json` is a 96-shape subsample, and the
+    # surrounding prose quotes the 831-shape run. Quoting the subsample under a caption that
+    # sits next to full-cohort numbers is the kind of provenance mismatch that is invisible
+    # in the PDF and wrong in the artefact, so the full run wins whenever it exists. It has no
+    # `mean_pair_iou` column, so that column is carried from the subsample only when the
+    # subsample covers the same widths, and is dropped otherwise rather than silently mixed.
+    bf = load("blindness_full.json")
+    bs = load("blindness.json")
+    rows = None
+    if bf:
+        widths = sorted(bf.keys(), key=lambda w: int(w))
+        # `mean_pair_iou` exists only in the 96-shape subsample. Carrying it beside
+        # full-cohort columns would put two different n in one table with nothing in the
+        # layout to say so, so it is dropped unless the full record itself supplies it.
+        pair = {}
+        keep_pair = all("mean_pair_iou" in bf[w] for w in widths)
+        if keep_pair:
+            L = [r"\begin{tabular}{rrrrrr}", r"\toprule",
+                 r"width & frac.\ single & accuracy & IoU & volume & mean pair IoU \\",
+                 r"\midrule"]
+        else:
+            L = [r"\begin{tabular}{rrrrr}", r"\toprule",
+                 r"width & frac.\ single & accuracy & IoU & volume \\",
+                 r"\midrule"]
+        for w in widths:
+            r = bf[w]
+            line = (f"{w} & {r['single']:.3f} & {r['acc']:.5f} & "
+                    f"{r['iou']:.3f} & {r['vol']:.3f}")
+            if keep_pair:
+                line += f" & {bf[w]['mean_pair_iou']:.3f}"
+            L.append(line + r" \\")
+        L += [r"\bottomrule", r"\end{tabular}"]
+        rows = L
+        src = "blindness_full.json"
+    if rows is None and bs and bs.get("slit"):
         L = [r"\begin{tabular}{rrrrrr}", r"\toprule",
              r"width & frac.\ single & accuracy & IoU & volume & mean pair IoU \\",
              r"\midrule"]
-        for r in b["slit"]:
+        for r in bs["slit"]:
             L.append(f"{r['width']} & {r['frac_single']:.3f} & {r['voxel_accuracy']:.5f} & "
                      f"{r['iou_vs_clean']:.3f} & {r['volume_ratio']:.3f} & "
                      f"{r['mean_pair_iou']:.3f} " + r"\\")
         L += [r"\bottomrule", r"\end{tabular}"]
+        rows = L
+        src = "blindness.json (96-shape subsample)"
+    if rows is not None:
         with open(os.path.join(TABLES, "tab_blindness.tex"), "w") as f:
-            f.write("\n".join(L) + "\n")
-        print("  wrote tables/tab_blindness.tex")
+            f.write("\n".join(rows) + "\n")
+        print(f"  wrote tables/tab_blindness.tex from {src}")
 
 
 def main():

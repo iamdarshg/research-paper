@@ -107,7 +107,13 @@ separated variance components. The limitations constrain *generality*, not the c
    above. Two caveats remain and are stated in the paper: the control measures corruption on
    clean corpus shapes rather than on natural generator failures, and how often a *natural*
    failure removes little enough volume to be invisible is still unmeasured.
-2. **Single-seed scope** on capacity, blindness and descriptor findings. Disclosed.
+2. **Seed scope is now closed on the two findings that carried it.** The capacity grid is three
+   independent training seeds per cell (36 runs), and the width census is three seeds over 18
+   clusters; blindness is measured on the full 831-shape held-out cohort at both 32³ and 48³
+   with a matched random-deletion control. The one remaining single-seed result is the
+   descriptor-blindness measurement, which is a *structural* fact — `descriptors.py` reduces to
+   the largest 26-connected component before measuring, so `describe(x) == describe(Π(x))` holds
+   by construction on every sample of every arm, and a second seed could not change it.
 3. **96³-vs-32³ representation gap.** The oracle ladder is now at two resolutions (32³ and
    48³), which closes the single-resolution objection: refining the grid leaves the held-out
    corpus at 1.000 while lowering every generator (oracle 0.345 ± 0.069 at 48³ against

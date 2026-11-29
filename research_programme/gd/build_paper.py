@@ -41,7 +41,7 @@ def main():
             print(r.stderr[-2000:])
 
     # 2b. Regenerate prose sections whose numbers must track the artefacts.
-    for g in ["sec_res48.py"]:
+    for g in ["sec_res48.py", "sec_blind_res.py"]:
         p = ROOT / "gd" / g
         if not p.exists():
             continue
@@ -57,6 +57,13 @@ def main():
         (ms / sub).mkdir(exist_ok=True)
         for f in (ROOT / sub).glob(pat):
             shutil.copy2(f, ms / sub / f.name)
+
+    # 3b. Cross-check every number the prose reports against the artefact it rests on.
+    r = run([sys.executable, str(ROOT / "gd" / "verify_numbers.py")])
+    print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-800:])
+    if r.returncode != 0:
+        print("NUMBER CHECK FAILED - fix the paper or the artefact before compiling")
+        return 1
 
     # 4. Compile.
     if not TECTONIC.exists():

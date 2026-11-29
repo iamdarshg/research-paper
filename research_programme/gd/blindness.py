@@ -37,11 +37,15 @@ import sys
 import numpy as np
 import torch
 from scipy import ndimage
-from gd.splits import load_split
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROG = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+sys.path.insert(0, PROG)
+
+# Imported after sys.path is set: a bare top-level import of `gd.*` fails when this script
+# is launched as `python gd/blindness.py`, because sys.path[0] is then the gd/ directory.
+from gd.splits import load_split  # noqa: E402
 
 DATA = os.path.join(PROG, "data")
 CONN26 = np.ones((3, 3, 3), dtype=bool)

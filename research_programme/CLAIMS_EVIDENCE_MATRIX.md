@@ -220,13 +220,22 @@ this one; we say so rather than inherit it.
 **Statement.** At fixed k = 16, more training lifts reconstruction connectivity and IoU
 without moving the oracle toward the corpus.
 
-**Evidence.** `data/capacity.json` (complete 12-cell grid), `tables/tab_capacity.tex`.
-Recon connectivity 0.490–0.865 (mean 0.710), oracle 0.344–0.635 (mean 0.523), corpus 1.000.
-**Regenerate.** `python gd/capacity.py && python gd/tab_capacity.py`.
-**Displayed.** Table 5, §6.7. **Seed scope.** s0, single run per cell.
-**Status: verified**, disclosed as single-seed. Reconstruction connectivity is non-monotone
-across the grid (0.594 at width 20/75 epochs against 0.865 at width 12/75), which we do not
-have an explanation for beyond run-to-run variance.
+**Evidence.** `data/capacity.json` + `data/capacity_s1.json` + `data/capacity_s2.json`,
+pooled into `data/capacity_all3.json`; `tables/tab_capacity.tex` is generated from the pooled
+file. Over 12 cells × 3 seeds: recon connectivity 0.521–0.833 (mean 0.706), oracle 0.368–0.611
+(mean 0.515), corpus 1.000.
+**Regenerate.** `python gd/capacity.py --seed 0`, then `gd/capacity_seeds12.py`,
+then pool (the aggregation is reproduced in this file's prose) and
+`python gd/tab_capacity.py`.
+**Displayed.** Table 6, §6.7. **Seed scope.** Three independent training seeds per cell
+(36 runs total), 32³ only.
+**Status: verified.** The dissociation is reproducible across seeds while the cell ordering is
+not: per-seed grand means are 0.710/0.523, 0.695/0.523, 0.714/0.499 (recon/oracle), and the seed
+spread is 0.180 mean / 0.302 max for recon against 0.080 / 0.146 for the oracle. The largest
+oracle value anywhere in the grid (0.611) stays below the worst census width (0.728).
+Reconstruction connectivity is non-monotone across the grid (0.521 at width 20/75 epochs
+against 0.781 at width 12/75), which we do not have an explanation for beyond run-to-run
+variance.
 
 ---
 

@@ -57,9 +57,9 @@ re-draw distribution it reaches __O48MEAN__ $\pm$ __O48SD__ against __O32MEAN__ 
 __O32SD__. The largest configuration mean anywhere in the $48^3$ grid is __O48CELL__, and the
 largest single draw __O48DRAW__; both are below the corresponding $32^3$ values
 (__O32CELL__ and __O32DRAW__) and far below $1.000$. The learned samplers fall further still:
-the raw arm averages __RAW48__ against __RAW32__, and at the largest width it emits
-single-component geometry in __RAW48K64__ of samples while the white arm manages
-__WH48K64__.
+the raw arm averages __RAW48__ against __RAW32__ and the white arm __WH48__ against
+__WH32__, and at the largest width the two emit single-component geometry in __RAW48K64__
+and __WH48K64__ of samples.
 
 That direction of change is the informative part. Refining the grid leaves the corpus value
 exactly where it was and moves every generator down. A defect that grew with resolution would
@@ -96,9 +96,11 @@ def main():
 
     g32 = []
     raw32 = []
+    white32 = []
     for row in c32["rows"]:
         g32.append(row["gen"]["gauss"]["frac_single_component"])
         raw32.append(row["gen"]["raw"]["frac_single_component"])
+        white32.append(row["gen"]["white"]["frac_single_component"])
 
     sub = {
         "__GAUSS48__": f'{c48["pooled"]["gauss"]["mean"]:.3f}',
@@ -115,6 +117,8 @@ def main():
         "__RAW32__": f'{S.mean(raw32):.3f}',
         "__RAW48K64__": f'{c48["by_width"]["64"]["raw"]["frac_single_mean"]:.3f}',
         "__WH48K64__": f'{c48["by_width"]["64"]["white"]["frac_single_mean"]:.3f}',
+        "__WH48__": f'{c48["pooled"]["white"]["mean"]:.3f}',
+        "__WH32__": f'{S.mean(white32):.3f}',
         "__REC48K2__": f'{c48["recon_per_width"]["2"]["mean"]:.3f}',
         "__G48K2__": f'{c48["by_width"]["2"]["gauss"]["frac_single_mean"]:.3f}',
     }
