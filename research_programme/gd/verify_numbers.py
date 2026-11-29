@@ -139,6 +139,17 @@ def build_checks():
         checks.append(("C11 oracle seed spread mean", f"${f3(S.mean(so))}$"))
         checks.append(("C11 oracle seed spread max", f"${f3(max(so))}$"))
 
+    # --- C14: descriptor-blindness ablation ----------------------------------
+    abl = load("descriptor_ablation.json")
+    if abl:
+        a = abl["arms"]
+        for k in ("rotor_r", "arm_width", "n_arms", "solidity", "sym_score"):
+            checks.append((f"C14 {k} ablated mean|d|",
+                           f"${a['no_reduction'][k]['mean_abs_delta']:.2f}$"))
+        checks.append(("C14 samples", f"{a['n_samples']:,}".replace(",", "{,}")))
+        checks.append(("C14 arms", f"{a['n_arrays']}"))
+        checks.append(("C14 rotor max", f"${a['no_reduction']['rotor_r']['max_abs_delta']:.2f}$"))
+
     # --- C12: corpus census --------------------------------------------------
     checks.append(("C12 corpus single-component pct",
                    f"{cor['frac_single'] * 100:.2f}\\%"))

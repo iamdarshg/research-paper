@@ -658,6 +658,8 @@ advantage is a constant of the corruption geometry, not of the resolution.
 
 
 
+
+
 \begin{table}[t]
   \centering
   \caption{Corruption calibration: what standard metrics report as topology fails. A
@@ -811,14 +813,24 @@ The invariance does not show that projection preserves design structure. It show
 descriptor battery cannot see the difference. \texttt{descriptors.py} reduces its input to its
 largest 26-connected component \emph{before} computing any structural descriptor, so
 $\mathrm{describe}(x)$ and $\mathrm{describe}(\Pi(x))$ agree \emph{by construction}, for every
-shape, whether or not the projection deleted a rotor. We verified this on every sample of all
-six white arms: the number of structural descriptors differing between $\mathrm{describe}(x)$
-and $\mathrm{describe}(\Pi(x))$ is exactly $0$, and a direct check confirms the reduction order
-(\texttt{peek\_before\_measuring\_verified}). A control shows the instrument is not inert:
-when a detached component is itself the largest part, the descriptors do move (arm count
+shape, whether or not the projection deleted a rotor. A control shows the instrument is not
+inert: when a detached component is itself the largest part, the descriptors do move (arm count
 $12\to8$, rotor radius $2.12\to6.40$). The blindness is specific to the
 measure-then-reduce ordering, and it is not incidental to our pipeline---it is the natural
 implementation, and it is the one the surrounding codebase uses.
+
+Because the explanation is a claim about a code path rather than about data, we settled it by
+ablation rather than by more seeds. We compiled \texttt{describe} from its own source with the
+largest-component block deleted and every other line byte-identical, then compared
+$\mathrm{describe}(x)$ with $\mathrm{describe}(\Pi(x))$ under both versions: $3{,}005$ samples
+from all twenty-four recorded arms, plus synthetic fragmentation at $32^3$ and $48^3$. With the
+reduction in place, all eleven post-reduction descriptors are identical in $100\%$ of samples---a
+structural identity, not a statistical one. With it removed, ten of the eleven move: rotor radius
+by $1.04$ voxels on average and $15.95$ in the worst case, arm width by $6.14$ and $134.2$, arm
+count by $0.58$ and $11$, solidity by $0.068$ and $1.90$, symmetry score by $0.023$ and $0.75$.
+At both grids all eleven move. So the invariance is caused by the reduction and nothing else, and
+a second training seed cannot change it, because the run is a pure function of the arrays and the
+source.
 
 The consequence is a second, independent blindness. Because the descriptor vector of a
 fragmented shape equals that of its repaired counterpart, a MAP-Elites-style archive indexed
@@ -1049,13 +1061,16 @@ finding.
   not offer a single scalar that is jointly ungameable, and we have not validated such a
   pairing over an archive search.
 
-\item \textbf{The descriptor-blindness result is seed $0$ and $32^3$.} The demonstration
-  that the descriptor battery cannot separate fragmented from repaired geometry is measured
-  on twelve arms from one seed at one resolution. Because the blindness is a property of the
-  code path's reduction order rather than of the data, we expect it to hold for any input; but
-  we have measured it at one resolution, and at $96^3$ debris is larger in absolute terms and
-  could plausibly carry a rotor, which would matter for how much is deleted, not for whether
-  the descriptors can see it.
+\item \textbf{The descriptor-blindness ablation is seed-free but not arbitrary-code-free.} The
+  demonstration that the descriptor battery cannot separate fragmented from repaired geometry
+  is a source-level ablation run over all twenty-four recorded arms ($3{,}005$ samples) and
+  synthetic fragmentation at $32^3$ and $48^3$, so it does not depend on a training seed: it is
+  a pure function of the arrays and the code. It does depend on the \emph{shape} of
+  \texttt{descriptors.py}, however---an implementation that measured before reducing would not
+  be blind, and other descriptor suites may not reduce at all. Our claim is therefore about this
+  widely-used pattern (reduce to the largest body, then describe), not about descriptor suites in
+  general. At $96^3$ debris is larger in absolute terms and could plausibly carry a rotor, which
+  would matter for how much is deleted, not for whether the descriptors can see it.
 
 \item \textbf{Threshold selection is optimistic.} The matched-occupancy thresholds in
   Table~\ref{tab:matched} are selected on the same samples they are evaluated on. We did not
