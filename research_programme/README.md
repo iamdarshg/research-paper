@@ -50,7 +50,8 @@ data/          every committed measurement the paper cites, as JSON/JSONL
 tables/        generated LaTeX tables (7)          figs/    generated figures (4 + PDF/PNG)
 manuscript/    main.tex, refs.bib, staged figs/tables, main.pdf
 tests/         71 tests; the review-driven ones are mutation-verified
-runs/          36 VAE/DDPM checkpoints (18 at 32³, 18 at 48³)
+runs/          30 run directories, 60 checkpoints (18 at 32³ = 6 widths × 3 seeds;
+               12 at 48³ = 6 widths × 2 seeds), each holding vae.pt and diff_white.pt
 literature/    135 verified bibliography entries and the novelty audit
 ```
 
