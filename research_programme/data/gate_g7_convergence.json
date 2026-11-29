@@ -1,0 +1,82 @@
+{
+ "purpose": "Test whether the LBM Cd estimate converges with step count at fixed geometry and Mach, which is the prediction the transit-under-convergence explanation makes.",
+ "geometry": "wing-like slab, span 1.0 chord 0.25 thickness 0.04",
+ "grid": 32,
+ "mach": 0.1,
+ "reynolds": 100000.0,
+ "transit_steps": 554.2562584220408,
+ "rows": [
+  {
+   "steps": 150,
+   "cd": 0.5053346550466239,
+   "cl": 0.0008310808343600986,
+   "solve_seconds": 16.043932500000665,
+   "transits": 0.27063293868263705,
+   "dcd_vs_prev": null,
+   "rel_dcd_vs_prev": null
+  },
+  {
+   "steps": 300,
+   "cd": 0.446114261911518,
+   "cl": 0.001192087956402666,
+   "solve_seconds": 22.12565749999976,
+   "transits": 0.5412658773652741,
+   "dcd_vs_prev": -0.05922039313510591,
+   "rel_dcd_vs_prev": -0.11719044507177533
+  },
+  {
+   "steps": 550,
+   "cd": 0.42196701520348856,
+   "cl": 0.0013894898457820336,
+   "solve_seconds": 34.81827969999995,
+   "transits": 0.9923207751696692,
+   "dcd_vs_prev": -0.024147246708029424,
+   "rel_dcd_vs_prev": -0.054127941582864644
+  },
+  {
+   "steps": 1100,
+   "cd": 0.4125292425356843,
+   "cl": 0.0012665458564620647,
+   "solve_seconds": 69.74437570000009,
+   "transits": 1.9846415503393384,
+   "dcd_vs_prev": -0.009437772667804267,
+   "rel_dcd_vs_prev": -0.022366138413100877
+  },
+  {
+   "steps": 2200,
+   "cd": 0.41192260249886276,
+   "cl": 0.0011983148299048885,
+   "solve_seconds": 71.74286620000021,
+   "transits": 3.969283100678677,
+   "dcd_vs_prev": -0.0006066400368215374,
+   "rel_dcd_vs_prev": -0.0014705382655850448
+  },
+  {
+   "steps": 4450,
+   "cd": 0.41192260249886276,
+   "cl": 0.0011983148299048885,
+   "solve_seconds": 69.3067744,
+   "transits": 8.028777180918233,
+   "dcd_vs_prev": 0.0,
+   "rel_dcd_vs_prev": 0.0
+  },
+  {
+   "steps": 8850,
+   "cd": 0.41192260249886276,
+   "cl": 0.0011983148299048885,
+   "solve_seconds": 69.49625219999962,
+   "transits": 15.967343382275587,
+   "dcd_vs_prev": 0.0,
+   "rel_dcd_vs_prev": 0.0
+  }
+ ],
+ "convergence": {
+  "first_doubling_rel_change": 0.11719044507177533,
+  "last_doubling_rel_change": 0.0,
+  "ratio_last_to_first": 0.0,
+  "last_two_span": 0.0,
+  "monotone_fall": true,
+  "converged_by_5pct": true
+ },
+ "caveat": "The original comparison STL is not in the repository, so this is a substitute geometry at the same grid and Reynolds number. It tests the convergence MECHANISM the diagnosis relies on, not the specific numbers in the shipped sweep."
+}
