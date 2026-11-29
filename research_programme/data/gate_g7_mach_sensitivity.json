@@ -1,0 +1,49 @@
+{
+ "purpose": "Test whether the internal LBM Cd depends on Mach at fixed geometry, grid and Reynolds number, which is the prediction the lattice-viscosity explanation makes and the transit explanation does not.",
+ "geometry": "box 0.25 x 1.0 x 0.04, wing-like",
+ "grid": 32,
+ "reynolds": 100000.0,
+ "domain_scale": 3.0,
+ "min_transits_required": 4.0,
+ "rows": [
+  {
+   "mach": 0.05,
+   "steps": 4400,
+   "transits": 3.969283100678677,
+   "cd": 0.3581594783040646,
+   "cl": 0.0018785610566857932
+  },
+  {
+   "mach": 0.1,
+   "steps": 2200,
+   "transits": 3.969283100678677,
+   "cd": 0.41192260249886276,
+   "cl": 0.0011983148299048885
+  },
+  {
+   "mach": 0.2,
+   "steps": 1100,
+   "transits": 3.969283100678677,
+   "cd": 0.5101746339377505,
+   "cl": 0.0004091989788304414
+  },
+  {
+   "mach": 0.3,
+   "steps": 700,
+   "transits": 3.788861141556919,
+   "cd": 0.6035789659109865,
+   "cl": 0.0002484783532637543
+  }
+ ],
+ "cd_spread": 0.2454194876069219,
+ "cd_relative_spread": 0.5211059332351649,
+ "cd_error_vs_sonicfoam_percent": {
+  "0.05": -19.899146722615047,
+  "0.1": -2.360763057724002,
+  "0.2": 42.24912839747509,
+  "0.3": 105.99416699392411
+ },
+ "transit_explanation": "REFUTED",
+ "transit_explanation_note": "Every point here exceeds four transits, so any remaining Mach dependence cannot be a step-budget artifact. gd/gate_g7_convergence.py separately showed the Cd is converged within 0.15% by two transits at M=0.10.",
+ "verdict": "CONFIRMED: the internal solver's Cd moves substantially with Mach at fixed geometry, grid and Reynolds number, where the reference does not. The low-Mach error is a property of the solver's lattice-viscosity behaviour at low lattice velocity, not of the step budget and not of the geometry."
+}

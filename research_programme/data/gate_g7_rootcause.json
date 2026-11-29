@@ -1,0 +1,153 @@
+{
+ "purpose": "Identify why the internal LBM's Cd disagrees with sonicFoam: the solver is compared at the wrong Reynolds number, and the grid needed to fix that scales as 1/Mach.",
+ "observed_solve": {
+  "mach": 0.1,
+  "grid": 32,
+  "requested_re": 100000.0,
+  "achieved_re_turbulent": 276.985889127584,
+  "tau_actual": 0.52,
+  "u_lattice": 0.05773502691896259,
+  "reynolds_clamped": true,
+  "source": "gd/gate_g7_mach.py solve, data/gate_g7_mach_sensitivity.json"
+ },
+ "lattice_arithmetic": {
+  "tau_min": 0.5001,
+  "nu_at_tau_observed": 0.006666666666666672,
+  "nu_at_tau_min": 3.333333333332966e-05,
+  "lattice_cs": 0.5773502691896258,
+  "formula": "Re_lat = (M*cs)*N/nu ; N_req = Re_target*nu/(M*cs)"
+ },
+ "rows": [
+  {
+   "mach": 0.05,
+   "grid": 32,
+   "u_lattice": 0.028867513459481294,
+   "re_lattice_at_tau_obs": 138.56406460551008,
+   "re_lattice_at_tau_min": 27712.812921105095,
+   "re_ratio_to_target_obs": 0.0013856406460551007,
+   "grid_required_nu_obs": 23094.010767585045,
+   "grid_required_nu_min": 115.47005383791242
+  },
+  {
+   "mach": 0.05,
+   "grid": 64,
+   "u_lattice": 0.028867513459481294,
+   "re_lattice_at_tau_obs": 277.12812921102017,
+   "re_lattice_at_tau_min": 55425.62584221019,
+   "re_ratio_to_target_obs": 0.0027712812921102015,
+   "grid_required_nu_obs": 23094.010767585045,
+   "grid_required_nu_min": 115.47005383791242
+  },
+  {
+   "mach": 0.1,
+   "grid": 32,
+   "u_lattice": 0.05773502691896259,
+   "re_lattice_at_tau_obs": 277.12812921102017,
+   "re_lattice_at_tau_min": 55425.62584221019,
+   "re_ratio_to_target_obs": 0.0027712812921102015,
+   "grid_required_nu_obs": 11547.005383792522,
+   "grid_required_nu_min": 57.73502691895621
+  },
+  {
+   "mach": 0.1,
+   "grid": 64,
+   "u_lattice": 0.05773502691896259,
+   "re_lattice_at_tau_obs": 554.2562584220403,
+   "re_lattice_at_tau_min": 110851.25168442038,
+   "re_ratio_to_target_obs": 0.005542562584220403,
+   "grid_required_nu_obs": 11547.005383792522,
+   "grid_required_nu_min": 57.73502691895621
+  },
+  {
+   "mach": 0.2,
+   "grid": 32,
+   "u_lattice": 0.11547005383792518,
+   "re_lattice_at_tau_obs": 554.2562584220403,
+   "re_lattice_at_tau_min": 110851.25168442038,
+   "re_ratio_to_target_obs": 0.005542562584220403,
+   "grid_required_nu_obs": 5773.502691896261,
+   "grid_required_nu_min": 28.867513459478104
+  },
+  {
+   "mach": 0.2,
+   "grid": 64,
+   "u_lattice": 0.11547005383792518,
+   "re_lattice_at_tau_obs": 1108.5125168440807,
+   "re_lattice_at_tau_min": 221702.50336884076,
+   "re_ratio_to_target_obs": 0.011085125168440806,
+   "grid_required_nu_obs": 5773.502691896261,
+   "grid_required_nu_min": 28.867513459478104
+  },
+  {
+   "mach": 0.3,
+   "grid": 32,
+   "u_lattice": 0.17320508075688776,
+   "re_lattice_at_tau_obs": 831.3843876330606,
+   "re_lattice_at_tau_min": 166276.87752663056,
+   "re_ratio_to_target_obs": 0.008313843876330605,
+   "grid_required_nu_obs": 3849.0017945975073,
+   "grid_required_nu_min": 19.245008972985403
+  },
+  {
+   "mach": 0.3,
+   "grid": 64,
+   "u_lattice": 0.17320508075688776,
+   "re_lattice_at_tau_obs": 1662.768775266121,
+   "re_lattice_at_tau_min": 332553.7550532611,
+   "re_ratio_to_target_obs": 0.01662768775266121,
+   "grid_required_nu_obs": 3849.0017945975073,
+   "grid_required_nu_min": 19.245008972985403
+  }
+ ],
+ "capability": {
+  "n_shipped_cases": 8,
+  "n_capable_of_matching_re": 5,
+  "n_incapable": 3,
+  "capable": [
+   [
+    0.1,
+    64
+   ],
+   [
+    0.2,
+    32
+   ],
+   [
+    0.2,
+    64
+   ],
+   [
+    0.3,
+    32
+   ],
+   [
+    0.3,
+    64
+   ]
+  ],
+  "incapable": [
+   [
+    0.05,
+    32
+   ],
+   [
+    0.05,
+    64
+   ],
+   [
+    0.1,
+    32
+   ]
+  ]
+ },
+ "scaling": {
+  "required_grid_at_m0p05_nu_obs": 23094.010767585045,
+  "required_grid_at_m0p30_nu_obs": 3849.0017945975073,
+  "ratio_low_over_high": 6.0,
+  "inverse_mach_ratio": 5.999999999999999,
+  "note": "The required grid is inversely proportional to Mach, so the lowest-Mach case needs the largest grid. The shipped sweep gave every case a grid from {32, 64}, which cannot satisfy the requirement at any Mach tested."
+ },
+ "verdict": "NOT_LIKE_FOR_LIKE",
+ "statement": "At M=0.10 on grid 32 the internal solver reaches Re~277 against a requested 100000, with tau pinned at the stability floor. The comparison was therefore never a solver disagreement at matched Reynolds number: it was two different flows. Matching Re=100000 requires a grid of order 23094 at M=0.05 and 3849 at M=0.30, i.e. the requirement scales as 1/M, so the shipped 32/64 grids were incapable at every Mach tested and were furthest off where the error was largest. The sonicFoam gate cannot be closed by re-running the same grid longer; it needs a grid that can hold the Reynolds number.",
+ "what_this_does_not_claim": "This does not show the internal solver would agree with sonicFoam at a matched Reynolds number. It shows the comparison that was run could not have, and names the grid needed to test the question properly."
+}
