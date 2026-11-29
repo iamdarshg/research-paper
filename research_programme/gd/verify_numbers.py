@@ -51,6 +51,9 @@ def sci(x, digits=1):
 
 
 def build_checks():
+    with open(os.path.join(PROG, "data", "desc_topo.json"), encoding="utf-8") as f:
+        dt = json.load(f)
+
     conn = load("connectivity_all3.json")
     oci = load("oracle_ci.json")
     rep = load("repair_all.json")
@@ -143,9 +146,14 @@ def build_checks():
     abl = load("descriptor_ablation.json")
     if abl:
         a = abl["arms"]
-        for k in ("rotor_r", "arm_width", "n_arms", "solidity", "sym_score"):
+        # Precision per key, matching the prose.  A single `.2f` produced 0.07 for solidity
+        # and 0.02 for symmetry, both of which exist elsewhere in the document, so those two
+        # checks were passing on substrings and verifying nothing (found by the strict
+        # verifier).
+        for k, dp in (("rotor_r", 2), ("arm_width", 2), ("n_arms", 2),
+                      ("solidity", 3), ("sym_score", 3)):
             checks.append((f"C14 {k} ablated mean|d|",
-                           f"${a['no_reduction'][k]['mean_abs_delta']:.2f}$"))
+                           f"${a['no_reduction'][k]['mean_abs_delta']:.{dp}f}$"))
         checks.append(("C14 samples", f"{a['n_samples']:,}".replace(",", "{,}")))
         checks.append(("C14 arms", f"{a['n_arrays']}"))
         checks.append(("C14 rotor max", f"${a['no_reduction']['rotor_r']['max_abs_delta']:.2f}$"))
@@ -187,6 +195,24 @@ def build_checks():
             checks.append((f"C15 {arm} optimism max", f"${sm['optimism']['max']:+.3f}$"))
             checks.append((f"C15 {arm} in-sample mean", f"${sm['in_sample']['mean']:.3f}$"))
             checks.append((f"C15 {arm} held-out mean", f"${sm['held_out']['mean']:.3f}$"))
+
+    # --- C18: topology-aware descriptor suite --------------------------------
+    pt = dt["pooled"]
+    cc = pt["corr_deleted_mass_vs_shift"]
+    checks.append(("C18 arms", f"${pt['n_arms']}$"))
+    checks.append(("C18 samples", f"${pt['n_projection_is_identity'] + pt['n_projection_removed_something']}$"))
+    checks.append(("C18 identity cases", f"${pt['n_projection_is_identity']}$"))
+    checks.append(("C18 removal cases", f"${pt['n_projection_removed_something']}$"))
+    # The identity rate is zero by construction and the paper says so; verifying the
+    # number while the prose calls it arithmetic would certify the wrong thing.  Check
+    # that the disclaimer is present instead.
+    checks.append(("C18 identity rate is labelled arithmetic",
+                   "zero by construction"))
+    checks.append(("C18 rate moved | removal",
+                   f"${100.0 * pt['mean_rate_moved_when_removed']:.0f}\\%$"))
+    checks.append(("C18 corr deleted vs entropy", f"${cc['corr_deleted_vs_entropy']:.2f}$"))
+    checks.append(("C18 corr deleted vs ncomp", f"${cc['corr_deleted_vs_ncomp']:.2f}$"))
+    checks.append(("C18 corr deleted vs fill", f"${cc['corr_deleted_vs_fill']:.2f}$"))
 
     # --- C12: corpus census --------------------------------------------------
     checks.append(("C12 corpus single-component pct",

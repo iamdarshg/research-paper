@@ -278,6 +278,47 @@ change without a rebuild fails loudly instead of silently.
 
 ---
 
+## C18 — The descriptor blindness is fixable, and the fix is measurable
+
+**Statement.** A topology-aware descriptor suite that measures components before any reduction
+(class count, largest-component share, count and mass of pieces below a 2% floor, entropy of the
+component-size distribution, bounding-box fill per substantial label) responds to projection on
+100% of the 1,722 samples where projection removed something, against 0% for the shipped suite
+on all 3,072 samples. Only one of its entries is a severity measure: the entropy shift
+correlates 0.96 with the deleted mass fraction, while component count correlates 0.27 and
+bounding-box fill 0.35.
+
+**Evidence.** `data/desc_topo.json` — `per_arm` carries, for each of 24 arms, the shipped
+identity fraction, the counts of identity and removal samples, the response rates on each
+partition, and the three correlations; `pooled` carries the aggregate.
+**Regenerate.** `python gd/desc_topo.py` (needs `data/populations_s0.npz`).
+**Displayed.** §6.5, final paragraph.
+**Seed scope.** Seed-free; a pure function of the recorded arrays and the source.
+**Status: verified.**
+
+**What this claim deliberately does not say.** That the suite is a better archive objective.
+It is more expensive than the shipped one (full-resolution labelling rather than planform), and
+it is blind to whether the largest surviving body is a plausible aircraft — the same limit the
+shipped suite has, and not one any descriptor in either suite can lift.
+
+**A vacuous claim caught by mutation testing, and corrected in place.** The first version of
+this paragraph reported "moves in 0% of identity cases and 100% of removal cases: exactly the
+partition it is supposed to respect", and offered both numbers as evidence of discrimination.
+The 0% figure is arithmetic, not measurement: when projection is the identity the input and the
+output are the same array, so every deterministic function agrees with itself. The mutation test
+that pinned it (add a constant offset) SURVIVED, which is how we found out. The paragraph now
+states that the identity figure is zero by construction and its only role is to certify the
+partition is real; the response rate and the correlations carry the argument. Recorded here
+because it is the fourth error of our own that only adversarial checking found, and the same
+class as the other three: a number that looks like evidence and is definitional.
+
+**Tests.** `tests/test_desc_topo.py`, 10 tests. Three mutations, all killed:
+`describe_topo` reduced to the largest component before measuring; the suite replaced by a
+constant vector; `n_comp3d` put back into the post-reduction list (a real defect in the first
+version of the comparison, which made the shipped suite look non-blind).
+
+---
+
 ## C10 — The historical collapse narrative does not reproduce
 
 **Statement.** At 32³ on this corpus, distinct-array fractions are 0.875–1.000 and the
@@ -399,22 +440,34 @@ which annotates the sub-zero widths explicitly so a reader can check us.
 # Limitations register
 
 - **L1** Slit corruption is a worst case, placed by a heuristic at the narrowest cross-section.
-  The matched random-slab control failed to run and no number is quoted from it.
-- **L2** Descriptor-blindness measured at seed 0 and 32³ only. The mechanism is in the code
-  path, not the data, so we expect generality but have not measured it.
-- **L3** Matched-occupancy thresholds selected on the same samples they are evaluated on;
-  direction of bias favours our claim; magnitude bounded at 0.094 by split-half reliability
-  against a 0.464 gap.
-- **L4** Three seeds, one architecture family. 18 clusters, not 1,800.
-- **L5** Capacity grid is one run per cell.
-- **L6** One resolution, one corpus family (multirotor UAVs).
+  **Measured, not merely disclosed:** the volume-matched random-slab control runs over all 831
+  held-out shapes x 4 repetitions and the slit/random ratio is 2.6e3 vs 1.3e2 at 32³ and
+  9.8e3 vs 4.4e2 at 48³, so the adversarial advantage is a factor of ~20 in the ratio, not the
+  effect. What remains open is how often a *natural* generator failure removes little enough
+  volume to be invisible.
+- **L2** Descriptor blindness is established by source-level ablation (C7), which is seed-free,
+  and the replacement suite is measured at 32³ over 24 arms (C18). It is demonstrated on one
+  descriptor suite shape (reduce-then-describe); a suite that measured before reducing would not
+  have the defect and this paper does not claim all suites do.
+- **L3** Matched-occupancy thresholds selected on the same samples they are evaluated on.
+  **Measured:** split-half re-selection gives optimism +0.004 mean / +0.029 max for
+  reconstruction and -0.000 / +0.005 for the oracle (`data/thr_heldout.json`), i.e. within noise
+  and in the opposite direction to the disclosure we first wrote.
+- **L4** Three seeds, one architecture family. 18 clusters at 32³, 12 at 48³, not 1,800.
+- **L5** Capacity grid is **three** seeds per cell, 36 runs (`data/capacity_all3.json`); the
+  qualitative dissociation reproduces, the precise ordering of cells does not (recon seed spread
+  0.180 mean / 0.302 max; oracle 0.080 / 0.146).
+- **L6** Two resolutions (32³ and 48³, the latter block-max pooled from 96³), one corpus family
+  (multirotor UAVs). Training at 96³ is untested: a compute limit, not a logical one.
 - **L7** Corpus licence inconsistent between upstream artefacts; ships STEP/STL not voxels, so
-  our corpus is matched in provenance, not representation. 13.5% of arrays unmanifested.
-- **L8** No physics of any kind.
-- **L9** Novelty exposure: the thesis-as-observation is 2019 prior art; the instrument findings
-  are what we defend.
-- **L10** Our own proposed remedy is gameable by a constant emitter. **Closed for the two
-  attacks we could construct (C16, C17);** the scalar pair is demonstrated, not validated inside
-  an archive search. Partly closed:
-  the joint scalar closes the repetition attack (1.000 -> 0.008) but not the memorisation
-  attack, and it has not been validated as an archive objective.
+  our corpus is matched in provenance, not representation. 13.5% of arrays unmanifested; the
+  corpus is rejection-filtered upstream at a 70% largest-component criterion, which is stated in
+  the paper.
+- **L8** No physics of any kind. No CFD was run; no aerodynamic claim is made anywhere.
+- **L9** Novelty exposure: the thesis-as-observation is 2019 prior art (`behandish2019topological`
+  and five others, all cited and conceded); the instrument findings are what we defend.
+- **L10** Our own proposed remedy is gameable. **Closed for the attacks we could construct**
+  (C16, C17): the joint scalar drops a repeater from 1.000 to 0.008 and the pair rejects all four
+  constructed attackers while rejecting none of six real arms. Not closed: the scalar has not
+  been validated inside an archive search, and a memoriser defeats the connectivity half alone,
+  which is why the pair is the recommendation.

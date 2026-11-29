@@ -29,6 +29,17 @@ def run(cmd, **kw):
 
 
 def main():
+    # 0. Recompute the descriptor-suite comparison.  It is a pure function of the
+    #    recorded populations and the source, so it is cheap and must precede the prose
+    #    regenerator that quotes it.
+    p = ROOT / "gd" / "desc_topo.py"
+    if p.exists():
+        r = run([sys.executable, str(p)])
+        print(f"desc_topo: rc={r.returncode} {r.stdout.strip().splitlines()[-1] if r.stdout.strip() else ""}")
+        if r.returncode != 0:
+            print(r.stderr[-2000:])
+            return 1
+
     # 1. Regenerate every table that has a generator.
     gens = ["tab_capacity.py", "tab_res48.py"]
     for g in gens:
@@ -52,7 +63,7 @@ def main():
             print(r.stderr[-2000:])
 
     # 2b. Regenerate prose sections whose numbers must track the artefacts.
-    for g in ["sec_res48.py", "sec_blind_res.py"]:
+    for g in ["sec_res48.py", "sec_blind_res.py", "sec_desc_topo.py"]:
         p = ROOT / "gd" / g
         if not p.exists():
             continue
@@ -70,7 +81,7 @@ def main():
             shutil.copy2(f, ms / sub / f.name)
 
     # 3b. Cross-check every number the prose reports against the artefact it rests on.
-    r = run([sys.executable, str(ROOT / "gd" / "verify_numbers.py")])
+    r = run([sys.executable, str(ROOT / "gd" / "verify_numbers_strict.py")])
     print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-800:])
     if r.returncode != 0:
         print("NUMBER CHECK FAILED - fix the paper or the artefact before compiling")

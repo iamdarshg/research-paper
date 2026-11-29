@@ -894,6 +894,49 @@ operator either (the deleted mass is small, compact and removable by a one-line 
 it is a repair that is cheap in volume and non-trivial in content, applied by an instrument
 that cannot measure either.
 
+\paragraph{The blindness is fixable, and the fix is measurable.}
+
+A negative result about an instrument is only half an answer, so we also built the
+instrument that is not blind and report whether it works. The replacement measures the
+components themselves before any reduction: component count, the largest component's
+share of the object, the number and total mass of pieces below a $2\%$ floor, the
+entropy of the component-size distribution, and the bounding-box fill of each
+substantial label. Every entry is a function of the whole volume, so nothing has to be
+discarded to compute it.
+
+The obvious way to report such a suite is to show that its output differs before and
+after projection. That test is worth almost nothing, because any monotone function of
+component count passes it, and we deliberately do not rely on it. What the suite has to
+do instead is respond to projection \emph{where projection removed something}. Over
+all $24$ recorded arms ($3072$ samples) projection is the identity on $1350$
+samples---one connected body, nothing to remove---and removes something on $1722$.
+On those $1722$ samples the topology-aware suite moves in $100\%$ of cases,
+which is the number a constant vector or a fixed-threshold detector would fail. On the
+$1350$ identity samples it is unchanged, but that second figure is zero by
+construction and we do not offer it as evidence: the input and the output are the same
+array, so any deterministic function agrees with itself. Its only use is to certify
+that the partition is real---that the $1722$ removal cases were removals and not
+ties---after which the response rate carries the argument. By contrast the shipped
+suite is identical in $100\%$ of all $3072$ samples, on both sides of the
+partition, which is the defect it was built to have.
+
+A response rate alone would still be a detector rather than a measurement, so the
+second test is whether the magnitude of the shift tracks the magnitude of the damage.
+The shift in component-size entropy does: its per-arm correlation with the deleted
+mass fraction is $0.96$. The plain component count does not, at $0.27$,
+and the bounding-box fill of the surviving labels is worse still at $0.35$.
+This distinction has a practical consequence that we found only by computing it: a gate
+can use the count, but a severity score cannot, so a single number presented as
+\emph{the} topological quality of a shape would mislead even when computed correctly.
+We would have overstated this section had we reported the separation and omitted the
+correlations.
+
+Two limits remain, and they are why we report this as an evaluation statistic rather
+than as a method. It is more expensive than the shipped suite, labelling components at
+full resolution instead of at the planform projection. And it fixes blindness to
+fragmentation only: it says nothing about whether the largest surviving body is a
+plausible aircraft, which no descriptor in either suite can establish.
+
 \subsection{The historical collapse narrative does not reproduce}
 
 Across $k \in \{2,\dots,64\}$ and three seeds, distinct-array fractions for legitimate
