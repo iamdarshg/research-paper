@@ -33,17 +33,18 @@ DATA = os.path.join(PROG, "data")
 
 
 def rebuild_stats(model, Xtr, device):
-    mu, lv, Z = stage_a.aggregate_posterior(model, Xtr, device)
-    m = Z.mean(0)
-    Zc = Z - m
-    C = (Zc.T @ Zc) / max(len(Zc) - 1, 1)
-    lam, U = torch.linalg.eigh(C.double())
-    lam = lam.flip(0).clamp(min=0)
-    U = U.flip(1).float()
-    sigma = lam.sqrt().float()
-    eps_reg = 1e-4 * float(sigma[0]) if float(sigma[0]) > 0 else 1e-6
-    L = U @ torch.diag(torch.clamp(sigma, min=eps_reg))
-    return m, U, sigma, (m, L)
+    """Delegates to connectivity.rebuild so this archive shares the census's posterior draw.
+
+    This function used to duplicate rebuild() with an UNSEEDED aggregate_posterior call, which
+    made populations_s0.npz a different draw of q(z|x) from data/connectivity_all3.json. The
+    consequence was invisible until topo_yield.py cross-checked the archive against the census
+    and found only 6 of 24 arms agreeing: the two disagreed by up to 0.13 in frac_single purely
+    because of RNG. There is exactly one place that owns this computation now.
+    """
+    from gd.connectivity import rebuild
+
+    m, U, sigma, gs, Z = rebuild(model, Xtr, device)
+    return m, U, sigma, gs
 
 
 def decode(model, z, device, bs=64):

@@ -71,7 +71,8 @@ median of $99.9$--$100\%$ of voxels for the oracle but only $71\%$ for the raw (
 sampler at the largest width, where it deletes more than $20\%$ of the object in $61\%$ of
 samples. We also show that this axis alone does \emph{not} reject a constant emitter, which
 scores $1.000$ at one width, so connectivity must be reported jointly with a diversity
-statistic. We also show that the descriptor battery used by
+statistic---and we give the joint scalar, which costs one pass over the batch and drops that
+same emitter from $1.000$ to $0.008$. We also show that the descriptor battery used by
 quality-diversity methods is blind to the same defect \emph{by construction}: it reduces each
 shape to its largest component before measuring, so a fragmented shape and its repair receive
 identical descriptor vectors and collide in the same archive cell with probability one. The
@@ -669,6 +670,10 @@ advantage is a constant of the corruption geometry, not of the resolution.
 
 
 
+
+
+
+
 \begin{table}[t]
   \centering
   \caption{Corruption calibration: what standard metrics report as topology fails. A
@@ -795,6 +800,33 @@ paper---a marginal statistic that ranks a degenerate emitter above a real one---
 into it in our own remedy. Connectivity must therefore be reported \emph{jointly} with a
 diversity or uniqueness statistic; on its own it is a gameable constraint, not a validity axis.
 We state this as a limitation of our proposal, not of the measurement.
+
+\paragraph{The joint scalar is easy to write down, and it closes the gap.} The standard fix for
+a distributional metric is to pair a distance with a spread; the analogue here is to count the
+samples that are \emph{both} connected \emph{and} not a copy of another sample in the batch:
+\begin{equation}
+\label{eq:topoyield}
+\mathrm{topo\_yield}(S) \;=\;
+\frac{\bigl|\{\,\text{distinct } x \in S : x \text{ is a single 26-connected body}\,\}\bigr|}{|S|}.
+\end{equation}
+It is the conjunction the constant emitter fails by construction rather than by threshold: a
+generator that repeats one volume contributes exactly one distinct connected sample however many
+times it repeats, so its yield is $1/|S|$ regardless of its frac\_single. Measured over the
+recorded populations ($128$ samples per arm, seed $0$), the constant arm drops from $1.000$ at
+$k=2$ on frac\_single to $\mathbf{0.008}$ on yield, while the Gaussian oracle keeps $0.586$ and
+the whitened sampler $0.438$ at the same width; averaged over widths the four arms score
+$0.003$, $0.535$, $0.376$ and $0.423$ for constant, Gaussian, raw and whitened, against $1.000$
+for the held-out corpus. The ordering is the one the marginal statistic gets wrong, and it comes
+back. Counting invariants hold in all $24$ recorded arms: yield never exceeds either marginal,
+as it must.
+
+This is a scalar that is not gameable by \emph{repetition}. It is still gameable by
+\emph{memorisation}---$128$ distinct corpus shapes would score $1.000$---which is a different
+defect that the same battery already measures through nearest-neighbour IoU, so the two must be
+reported together and neither is sufficient alone. It is also, like everything else here, a
+statement about connectivity and uniqueness and nothing about aerodynamic quality. We did not
+validate it as an archive objective; we show that it is well-defined, that it separates the arm
+the marginal statistic cannot separate, and that it costs one pass over the batch.
 
 Honest interpretation, at the strength the evidence carries: the fragmentation is dominated by
 detached debris rather than by loss of a structural member, and a one-line operator removes it
@@ -1064,11 +1096,12 @@ finding.
 
 \item \textbf{Our own proposed remedy is gameable, and we only partly fix it.} A constant
   emitter scores $1.000$ single-component at one width and $0.667$ at three others while
-  emitting a single repeated volume, so it beats the oracle on the axis we propose. Pairing
-  connectivity with a diversity statistic---which we recommend and which the evaluation
-  battery does for distributional distance---is necessary and we show the failure, but we do
-  not offer a single scalar that is jointly ungameable, and we have not validated such a
-  pairing over an archive search.
+  emitting a single repeated volume, so it beats the oracle on the axis we propose. We give the
+  fix in Equation~\ref{eq:topoyield}: counting the samples that are both connected and distinct
+  drops that same emitter from $1.000$ to $0.008$ at the width where it was perfect. That closes
+  the repetition attack but not the memorisation attack ($128$ distinct corpus shapes would
+  score $1.000$ on yield as well), it has not been validated as an archive objective, and it
+  inherits every limitation of the connectivity measurement underneath it.
 
 \item \textbf{The descriptor-blindness ablation is seed-free but not arbitrary-code-free.} The
   demonstration that the descriptor battery cannot separate fragmented from repaired geometry

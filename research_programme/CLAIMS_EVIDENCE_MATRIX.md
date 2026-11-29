@@ -207,7 +207,41 @@ repeated volume with distinct-array fraction 0.008 (1/128 distinct at every widt
 
 This is the same trap we criticise elsewhere in the paper (a marginal statistic ranking a
 degenerate emitter above a real generator), and we walked into it. Connectivity must be
-reported jointly with a diversity or uniqueness statistic.
+reported jointly with a diversity or uniqueness statistic. **We then supplied that statistic
+— see C16 — so this claim stands as the diagnosis, not as the final state of the proposal.**
+
+---
+
+## C16 — The joint topology/novelty scalar rejects the emitter the marginal cannot
+
+**Statement.** `topo_yield = #distinct single-26-connected samples / n_samples` drops the
+constant arm from 1.000 at k = 2 on frac_single to 0.008, while the Gaussian oracle holds 0.586
+and the whitened sampler 0.438 at the same width. Mean over widths: constant 0.003, Gaussian
+0.535, raw 0.376, whitened 0.423, held-out corpus 1.000. Counting invariants (yield never
+exceeds either marginal) hold in all 24 recorded arms.
+
+**Evidence.** `data/topo_yield.json` — `joint` (per arm, direct count), `summary` (per-arm
+across widths), `invariants` (24/24), `record_vs_archive` (mean |Δ frac_single| 0.054, max
+0.242 — the posterior-draw disagreement documented below).
+**Regenerate.** `python gd/topo_yield.py`.
+**Displayed.** §6.5, Equation 4, abstract, Limitations.
+**Seed scope.** Seed 0 recorded populations (`data/populations_s0.npz`, 128 samples/arm),
+24 arms. The scalar itself is a pure counting function, so it carries no training-seed
+variance beyond the populations it is applied to.
+**Status: verified.**
+
+**Provenance note.** `record_vs_archive` does NOT show agreement, and that is correct rather
+than a bug: `data/populations_s0.npz` was written before `aggregate_posterior` took a seed, so
+it is a different draw of q(z|x) from the census. `gd/stage_a_pop.py` now delegates to
+`connectivity.rebuild` and therefore inherits `POSTERIOR_SEED`; a regeneration will reproduce
+the census. The disagreement is reported as a quantity (0.054 mean) rather than asserted away.
+
+**What it is gameable by.** Repetition is closed by construction. Memorisation is not: 128
+distinct corpus shapes would score 1.000. That is a different defect, measured by nearest-
+neighbour IoU in the same battery, and neither statistic is sufficient alone.
+
+**Tests.** `tests/test_topo_yield.py`, 6 tests, both mutations caught (counting every single
+sample instead of distinct ones; treating an empty volume as connected).
 
 ---
 
@@ -322,6 +356,8 @@ which annotates the sub-zero widths explicitly so a reader can check us.
 | That the defect is purely architectural | One architecture family, three seeds. It is representational *here*. |
 | Generality to fixed-wing geometry | Corpus is multirotor UAVs; thin fixed wings would plausibly fail worse, which is a prediction. |
 | That connectivity alone is a validity gate | C9: a constant emitter passes it. |
+| That `topo_yield` is validated as an archive objective | C16 shows it is well-defined and separates the arm C9 fails on; it has not been run inside a search. |
+| That `topo_yield` resists memorisation | 128 distinct corpus shapes score 1.000; pair it with nearest-neighbour IoU. |
 | That local topology matters for engineering validity | Prior art: `behandish2019topological` (2019) says exactly this. We cite and concede it. |
 | That deleted components are rotors | Disc-like bbox fill (0.67–0.71 vs 0.785 for an inscribed disc) is suggestive only. `[conjecture]` |
 
@@ -344,5 +380,6 @@ which annotates the sub-zero widths explicitly so a reader can check us.
 - **L8** No physics of any kind.
 - **L9** Novelty exposure: the thesis-as-observation is 2019 prior art; the instrument findings
   are what we defend.
-- **L10** Our own proposed remedy is gameable by a constant emitter and we do not offer a
-  jointly ungameable scalar.
+- **L10** Our own proposed remedy is gameable by a constant emitter. **Partly closed by C16:**
+  the joint scalar closes the repetition attack (1.000 -> 0.008) but not the memorisation
+  attack, and it has not been validated as an archive objective.

@@ -150,6 +150,23 @@ def build_checks():
         checks.append(("C14 arms", f"{a['n_arrays']}"))
         checks.append(("C14 rotor max", f"${a['no_reduction']['rotor_r']['max_abs_delta']:.2f}$"))
 
+    # --- C16: the joint topology/novelty scalar --------------------------------
+    ty = load("topo_yield.json")
+    if ty:
+        sm = ty["summary"]
+        checks.append(("C16 constant yield k2",
+                       f"${sm['mean']['topo_yield'][0]:.3f}$"))
+        checks.append(("C16 gauss yield k2",
+                       f"${sm['gauss']['topo_yield'][0]:.3f}$"))
+        checks.append(("C16 white yield k2",
+                       f"${sm['white']['topo_yield'][0]:.3f}$"))
+        for arm, key in (("constant", "mean"), ("Gaussian", "gauss"),
+                         ("raw", "raw"), ("whitened", "white")):
+            checks.append((f"C16 {arm} yield mean",
+                           f"${sm[key]['topo_yield_mean']:.3f}$"))
+        checks.append(("C16 invariant count",
+                       f"${ty['invariants']['n_ok']}$ recorded arms"))
+
     # --- C15: held-out threshold re-selection ---------------------------------
     th = load("thr_heldout.json")
     if th:
