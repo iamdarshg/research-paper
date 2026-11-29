@@ -2,7 +2,7 @@
 
 **Date.** 2026-11-29, ~01:45 +05:30. **Deadline.** 2026-11-29T02:05 +05:30.
 **Branch.** `research/identifiability-gap`. **Tip.** see `git log -1`.
-**Manuscript.** `research_programme/manuscript/main.pdf`, 24 pages, compiles clean.
+**Manuscript.** `research_programme/manuscript/main.pdf`, 29 pages, compiles clean.
 
 **Classification: B.** A submission candidate with a narrower but scientifically validated
 original contribution.
@@ -86,7 +86,7 @@ separated variance components. The limitations constrain *generality*, not the c
 - **Figures and tables match recorded evidence** — verified: Table 4 was found inconsistent
   with `data/repair_all.json` during final check and corrected to the artefact values.
 - **Test suite green after the last implementation change** — verified: **71 passed**
-  (`python -m pytest tests/ -q`, 35.6 s), up from 34 before the review fixes. Beside the 17
+  (`python -m pytest tests/ -q`, 23.6 s), up from 34 before the review fixes. Beside the 17
   review-fix tests there are now 6 for the split-scoping guards, 6 for the resolution-scoped
   loader, 6 for `topo_yield` and 7 for the attacker gate (mutations caught in both). The 17
   review-fix
@@ -98,7 +98,7 @@ separated variance components. The limitations constrain *generality*, not the c
   `== 1`, so it passed against the reintroduced bug and was vacuous; the defect was in
   `gd/stage_a.population_metrics` and now has its own tests there.
 - **Citations accurate** — verified: 72/72 cited keys resolve; zero missing.
-- **Manuscript compiles** — yes: 29 pages, 284,047 bytes, no errors. `gd/verify_numbers.py`
+- **Manuscript compiles** — yes: 29 pages, 285,761 bytes, no errors. `gd/verify_numbers.py`
   pins 75 reported values to their sanctioned artefacts and `gd/build_paper.py` aborts if any
   disagrees, so a stale number cannot reach the PDF silently.
 - **Critical findings resolved or claims removed** — yes, table above.
