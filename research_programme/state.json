@@ -3,11 +3,11 @@
   "started_utc": "2026-11-27T20:35:23Z",
   "deadline_utc": "2026-11-28T20:35:23Z",
   "deadline_local": "2026-11-29T02:05:23+05:30",
-  "round": 3,
+  "round": 5,
   "branch": "research/identifiability-gap",
   "base_commit": "6eaa290",
   "first_research_commit": "a9d6c04",
-  "phase": "stage-a-sweep+manuscript",
+  "phase": "finalised",
   "selected_contribution": {
     "headline": "matched-sampler decomposition of free-running collapse in latent voxel geometry generators",
     "ranked_framings_from_lit_review": [
@@ -38,7 +38,10 @@
     "verified_refs_bib": "research_programme/literature/verified_refs.bib (134 entries, 67.8 KB)",
     "prior_art_matrix": "research_programme/literature/PRIOR_ART_MATRIX.md (102 tabulated papers)",
     "novelty_verdict": "research_programme/literature/NOVELTY_VERDICT.md",
-    "closest_prior_work": ["arXiv:2505.09458 (recipe)", "arXiv:2611.13955 (mechanism)"]
+    "closest_prior_work": [
+      "arXiv:2505.09458 (recipe)",
+      "arXiv:2611.13955 (mechanism)"
+    ]
   },
   "divisions": {
     "recon-history": "done",
@@ -55,9 +58,14 @@
       "claim": "The participation ratio is NOT badly biased at our sample size; Gamma is measurable.",
       "evidence": "research_programme/data/pr_bias.json (script gd/pr_bias.py)",
       "numbers": {
-        "corpus_PR_n250": 10.785, "corpus_PR_n2313": 11.483, "corpus_drift_frac_n250_to_n2313": 0.061,
-        "synthetic_true_PR": 24.014, "synthetic_PR_n2313": 23.666, "synthetic_recovery_error_frac": 0.014,
-        "synthetic_drift_frac": 0.083, "signature_support_dim": 944
+        "corpus_PR_n250": 10.785,
+        "corpus_PR_n2313": 11.483,
+        "corpus_drift_frac_n250_to_n2313": 0.061,
+        "synthetic_true_PR": 24.014,
+        "synthetic_PR_n2313": 23.666,
+        "synthetic_recovery_error_frac": 0.014,
+        "synthetic_drift_frac": 0.083,
+        "signature_support_dim": 944
       },
       "note": "Directly contradicts the concern raised in NOVELTY_VERDICT.md 2d (chun2025dimrep) FOR THIS DATA. Measured, not assumed; the citation threat is answered empirically."
     },
@@ -66,10 +74,27 @@
       "claim": "Marginal distributional distance penalises diversity and therefore RANKS A CONSTANT EMITTER ABOVE REAL GENERATORS. Reporting distance alone reproduces the historical evaluation defect.",
       "evidence": "research_programme/data/dist_fidelity.json (script gd/dist_fidelity.py), k=2 seed 0, n=64",
       "numbers": {
-        "mean_emitter": {"W1_norm_median": 0.981, "spread_ratio": 0.00, "energy": 6.241, "degenerate": true},
-        "gaussian_oracle": {"W1_norm_median": 2.659, "spread_ratio": 1.86, "energy": 4.864},
-        "whitened_diffusion": {"W1_norm_median": 4.883, "spread_ratio": 3.35, "energy": 11.600},
-        "raw_diffusion": {"W1_norm_median": 3.856, "spread_ratio": 3.27, "energy": 7.824}
+        "mean_emitter": {
+          "W1_norm_median": 0.981,
+          "spread_ratio": 0.0,
+          "energy": 6.241,
+          "degenerate": true
+        },
+        "gaussian_oracle": {
+          "W1_norm_median": 2.659,
+          "spread_ratio": 1.86,
+          "energy": 4.864
+        },
+        "whitened_diffusion": {
+          "W1_norm_median": 4.883,
+          "spread_ratio": 3.35,
+          "energy": 11.6
+        },
+        "raw_diffusion": {
+          "W1_norm_median": 3.856,
+          "spread_ratio": 3.27,
+          "energy": 7.824
+        }
       },
       "note": "W1 median ranks mean(0.98) < gauss(2.66) < raw(3.86) < white(4.88) -- i.e. the degenerate constant wins. Energy distance ranks gauss(4.86) < mean(6.24) < raw(7.82) < white(11.60). Spread ratio cleanly separates the degenerate case (0.00). Any metric battery must report spread alongside distance."
     },
@@ -77,8 +102,14 @@
       "id": "F-ORACLE-1",
       "claim": "The Gaussian oracle prior outperforms both learned diffusion priors on distributional fidelity, and both diffusion samplers overshoot corpus spread by >3x.",
       "evidence": "research_programme/data/dist_fidelity.json, k=2 seed 0",
-      "numbers": {"oracle_energy": 4.864, "raw_energy": 7.824, "white_energy": 11.600,
-                  "oracle_spread_ratio": 1.86, "raw_spread_ratio": 3.27, "white_spread_ratio": 3.35},
+      "numbers": {
+        "oracle_energy": 4.864,
+        "raw_energy": 7.824,
+        "white_energy": 11.6,
+        "oracle_spread_ratio": 1.86,
+        "raw_spread_ratio": 3.27,
+        "white_spread_ratio": 3.35
+      },
       "provisional": true,
       "note": "Single configuration; must be replicated across the full k-sweep and 3 seeds before it is a paper claim."
     },
@@ -86,10 +117,58 @@
       "id": "F-NOTCOLLAPSE-1",
       "claim": "Under this corpus/sampler configuration the diffusion samplers are NOT diversity-collapsed: distinct fraction 0.88-1.00 at k=2..8, mean pairwise IoU 0.11-0.18. The historical 'severe collapse' narrative does not reproduce here.",
       "evidence": "research_programme/data/stage_a_full.jsonl (k=2,4,8 x seeds 0-2)",
-      "numbers": {"distinct_frac_range": [0.875, 1.0], "mean_pair_iou_range": [0.111, 0.175],
-                  "constant_emitter_distinct_frac": 0.008, "constant_emitter_mean_pair_iou": 1.0},
+      "numbers": {
+        "distinct_frac_range": [
+          0.875,
+          1.0
+        ],
+        "mean_pair_iou_range": [
+          0.111,
+          0.175
+        ],
+        "constant_emitter_distinct_frac": 0.008,
+        "constant_emitter_mean_pair_iou": 1.0
+      },
       "provisional": true,
       "note": "The actual defect observed is OFF-DISTRIBUTION occupancy (generated occ 0.03 vs corpus 0.013, ratio 1.8-3.1), not collapse to a constant. This reframes the failure mode and is central to the paper."
+    },
+    {
+      "id": "F-THROUGHPUT-1",
+      "claim": "A non-adversarial deletion of ~1% of the object already moves the topological statistic from 1.000 to 0.953 at an accuracy cost of 3.7e-4, so the blindness is a property of the metric family, not of the adversarial slit placement.",
+      "evidence": "data/blindness_control_full.json (831 held-out shapes, 4 reps), data/blindness_control_full_48.json (347 shapes)",
+      "numbers": {
+        "slash_slit_32": 2620.0,
+        "random_slab_32": 126.0,
+        "slit_48": 9760.0,
+        "random_48": 444.0,
+        "adversarial_advantage_32": 20.0,
+        "adversarial_advantage_48": 22.0
+      }
+    },
+    {
+      "id": "F-IDENTITY-1",
+      "claim": "The per-voxel accuracy loss equals the removed cell fraction, to within four parts in a thousand, at both grids - the O(m/N) sensitivity argument is a measured identity rather than an order-of-magnitude estimate.",
+      "evidence": "data/blindness_full.json (32^3, n=96), data/blindness_full_48.json (48^3, n=347)",
+      "numbers": {
+        "ratio_32": 0.996,
+        "ratio_48": 1.0,
+        "m_over_N_32": 0.0004047,
+        "m_over_N_48": 0.0001029
+      }
+    },
+    {
+      "id": "F-JOINT-1",
+      "claim": "Connectivity alone is gameable by a repeater; novelty alone by a fragmented scatter; the pair (topo_yield, nn-IoU) rejects all four constructed attackers and none of six real arms.",
+      "evidence": "data/topo_yield.json, data/topo_gate.json",
+      "numbers": {
+        "repeater_yield": 0.008,
+        "honest_floor": 0.477,
+        "separation": 61.0,
+        "attackers_rejected_by_yield": 2,
+        "by_novelty": 3,
+        "by_pair": 4,
+        "honest_rejected": 0
+      }
     }
   ],
   "falsifier_status": {
@@ -106,8 +185,48 @@
   },
   "tests": {
     "suite": "research_programme/tests/",
-    "count": 23,
+    "count": 71,
     "status": "green",
-    "files": ["test_stage_a.py", "test_stage_a_samplers.py", "test_stage_a_metrics.py", "test_grammar.py", "test_descriptors.py"]
+    "last_run": "71 passed, 1 warning in 24.36s",
+    "files": [
+      "test_descriptors.py",
+      "test_grammar.py",
+      "test_review_fixes.py",
+      "test_stage_a.py",
+      "test_stage_a_metrics.py",
+      "test_stage_a_samplers.py",
+      "test_topo_gate.py",
+      "test_topo_yield.py"
+    ],
+    "selftests": {
+      "gd/topo_stats.py --selftest": "29/29 passed",
+      "gd/analyze.py --selftest": "31/31 passed"
+    },
+    "mutation_verified": true
+  },
+  "deadline_status": "deadline 2026-11-29T02:05:23+05:30 passed; work continued post-deadline to close disclosed limitations",
+  "classification": "B - submission candidate with a narrower but scientifically validated original contribution (FINAL_ACCEPTANCE.md)",
+  "manuscript": {
+    "pdf": "research_programme/manuscript/main.pdf",
+    "pages": 29,
+    "bytes": 285761,
+    "tex": "research_programme/manuscript/main.tex",
+    "bibliography": {
+      "entries": 141,
+      "cited": 72,
+      "missing": 0
+    },
+    "tables": 7,
+    "figures": 4,
+    "number_verifier": "gd/verify_numbers.py - 75 reported values pinned to artefacts; gd/build_paper.py aborts on mismatch"
+  },
+  "resolution_ladder": {
+    "32": "6 widths x 3 seeds = 18 clusters (connectivity_all3.json); oracle CI 24 draws/cell = 432 (oracle_ci.json)",
+    "48": "6 widths x 2 seeds = 12 clusters (census48.json); oracle CI 12 draws/cell = 144 (oracle_ci_48.json)",
+    "note": "corpus held-out 1.000 at both grids; every generator lower at 48^3"
+  },
+  "split_hazard_fixed": {
+    "defect": "gd/stage_a.py wrote unqualified split_train.npy/split_val.npy at any --res; the family split is a function of resolution (743/1482/831 at 32^3 vs 852/1966/347 at 48^3)",
+    "fix": "gd/splits.py owns resolution-scoped paths and raises on a non-32 miss; all 8 call sites routed through it; guards mutation-tested"
   }
 }
