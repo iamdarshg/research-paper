@@ -242,3 +242,50 @@ def test_the_gate_section_prose_is_reconstructed_from_its_artefacts():
                             "driving fourteen of the seventeen bounds"))
     assert bad, "a hand count slipped through the gate-prose arm"
     assert "fourteen" in bad[0] or "14" in bad[0], bad
+
+def test_the_retraction_allowance_is_directional_not_a_proximity_window():
+    """Probe 9 caught a real mistake in the guard itself. The allowance that lets a document quote
+    its own withdrawn claim was written as a symmetric +/-220 character window, so a FALSE sentence
+    appended next to the existing correction passed: the words "was not" appeared just *after* it,
+    in the paragraph explaining what 0.728 was not. Text after a claim cannot withdraw it.
+    """
+    from gd.verify_numbers import _in_retraction
+
+    quote = "We first reported that 0.728 was the worst width mean. That was wrong."
+    assert _in_retraction(quote, quote.index("0.728"), quote.index("0.728") + 5), \
+        "a claim preceded by its correction must be treated as a quotation"
+
+    assertion = ("The largest oracle value (0.611) stays below the worst census width (0.728). "
+                 "It was not a width mean.")
+    i = assertion.index("0.728")
+    assert not _in_retraction(assertion, i, i + 5), \
+        "a claim FOLLOWED by an explanation must not be excused by it"
+
+
+def test_no_reader_facing_document_asserts_a_withdrawn_claim():
+    """The absence arm used to read only the manuscript, and three withdrawn claims survived in
+    README.md and CLAIMS_EVIDENCE_MATRIX.md long after the .tex was correct. Those are the
+    documents a referee is handed, so they are now covered by the same test.
+    """
+    from gd.verify_numbers import (false_relation_prose_checks, label_required_checks,
+                                   prose_sources)
+
+    names = {n for n, _ in prose_sources()}
+    assert {"README.md", "CLAIMS_EVIDENCE_MATRIX.md", "FINAL_ACCEPTANCE.md"} <= names, names
+
+    assert label_required_checks() == [], "a quoted number is missing its label"
+    assert false_relation_prose_checks() == [], "a withdrawn relation is asserted in prose"
+
+    # ...and the label arm has teeth on the exact string that survived in README.md: the
+    # withdrawn "ratio 0.996" phrasing is unlabelled, so appending it must be reported.
+    import gd.verify_numbers as V
+    import tempfile
+    original = V.prose_sources
+    try:
+        V.prose_sources = lambda: [
+            ("SYNTHETIC.md", "Per-voxel accuracy loses exactly the removed cell fraction "
+                             "(ratio 0.996 at 32-cubed).")]
+        assert V.label_required_checks() != [], "the label arm does not catch the README defect"
+    finally:
+        V.prose_sources = original
+

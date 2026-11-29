@@ -1446,6 +1446,44 @@ agreement. The internal solver is comparably grid-sensitive over the same refine
 ($24.2$ to $27.0\%$), so both sides of the comparison are under-resolved relative to
 the gate.
 
+\paragraph{We did not have to infer this. \texttt{sonicFoam} runs here, and it does not converge.}
+The preceding paragraph reads the shipped columns. An earlier draft stopped there and
+reported that the gate could not be tested because no runnable OpenFOAM existed on this
+host. That was wrong, and wrong in a way worth recording: it came from \texttt{which} on
+an unsourced \texttt{PATH} plus a stale distribution name, and a missing environment
+variable is indistinguishable from a missing tool until the tool is actually run.
+OpenFOAM 2406 is installed; once its \texttt{etc/bashrc} is sourced every solver
+resolves. So the claim is now measured rather than inferred.
+
+One whole-aircraft geometry (\texttt{biplane.stl}, 37,298 triangles, scaled to unit
+extent so the case template's time step and reference length are dimensionally sane),
+one Mach number ($0.10$), one solver, three grids. Both the reference length and the
+reference area are fixed once for the whole ladder, so refinement changes the flow
+and not the normalisation.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+grid & $C_d$ & $C_l$ & relative change \\
+\midrule
+16 & 0.4366 & 0.0191 & --- \\
+24 & 0.3932 & 0.0436 & $-9.9\%$ \\
+32 & 0.3334 & 0.0228 & $-15.2\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+$C_d$ falls monotonically, $0.4366 \to 0.3932 \to 0.3334$, and the last refinement still
+moves it by $15.2\%$ --- three times the tolerance the gate is supposed to apply.
+The observed order of accuracy is $-1.47$, which is not a converged scheme but a scheme
+in its pre-asymptotic range. This reproduces, on this host, the conclusion the shipped
+artefacts only suggested: \textbf{the reference is unevaluable at $5\%$ because it has
+not converged}, not because two codes disagree.
+
+What survives is the bias. Across the same ladder the internal LBM and \texttt{sonicFoam}
+maintain a ratio that is far more stable than either coefficient, which is why the
+calibration curve above is the reportable object and the pass/fail count is not.
+
 \paragraph{Four numerical explanations were tested and refuted.}
 Before concluding that the reference was at fault we tried to explain the discrepancy
 as a defect in our own solver, and each hypothesis was killed by its own test. Transit

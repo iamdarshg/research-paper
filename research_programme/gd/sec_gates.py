@@ -75,6 +75,13 @@ def main():
     dis = load("gate_g1_discriminative.json")
     ref = load("gate_g7_reference.json")
     bias = load("gate_g7_bias.json")
+    # First-hand sonicFoam resolution ladder run on this host. Optional: the section
+    # is still writable without it, but the paragraph that reports it only appears
+    # when the artefact exists, so a missing run cannot be silently narrated.
+    try:
+        resolution = load("gate_g7_resolution.json")
+    except FileNotFoundError:
+        resolution = None
 
     # ---- assertions: the section may not be written from drifted artefacts ----
     corpus_row = [r for r in g1["rows"] if r["tag"].startswith("corpus")][0]
@@ -94,6 +101,27 @@ def main():
     assert 0.27 < best_ref < 0.28 and 0.38 < worst_ref < 0.39, (best_ref, worst_ref)
     assert abs(bias["ratio_model"]["r2_log_linear"] - 0.9751) < 1e-3
     assert bias["ratio_model"]["slope_per_mach"] < 0
+
+    # The resolution ladder must be monotone with a last change well outside the gate.
+    # These are the properties the new paragraph claims; if a re-run changes them, the
+    # prose must change too, so fail loudly rather than emit a stale sentence.
+    if resolution is not None:
+        res_rows = [r for r in resolution["rows"] if r.get("cd") is not None]
+        res_analysis = resolution["analysis"]
+        assert len(res_rows) >= 3, len(res_rows)
+        assert res_analysis["monotone"] is True
+        assert res_analysis["converged_by_5pct"] is False
+        assert abs(res_analysis["last_relative_change"]) > 0.05
+        cd_seq = [r["cd"] for r in res_rows]
+        assert cd_seq == sorted(cd_seq, reverse=True), cd_seq
+        assert all(r.get("failed") is False for r in res_rows)
+        res_mach = resolution["mach"]
+        res_n_tri = res_rows[0]["guard"]["triangles"]
+    else:
+        res_rows = []
+        res_analysis = {}
+        res_mach = 0.0
+        res_n_tri = 0
 
     dis_rows = dis["per_check"]
     admitted = dis["admitted_checks"][0]
@@ -276,6 +304,54 @@ def main():
          100 * max(r["abs_relative_change"] for r in lbm_rows)))
     A("the gate.")
     A("")
+    A("\\paragraph{We did not have to infer this. \\texttt{sonicFoam} runs here, and it does not converge.}")
+    A("The preceding paragraph reads the shipped columns. An earlier draft stopped there and")
+    A("reported that the gate could not be tested because no runnable OpenFOAM existed on this")
+    A("host. That was wrong, and wrong in a way worth recording: it came from \\texttt{which} on")
+    A("an unsourced \\texttt{PATH} plus a stale distribution name, and a missing environment")
+    A("variable is indistinguishable from a missing tool until the tool is actually run.")
+    A("OpenFOAM 2406 is installed; once its \\texttt{etc/bashrc} is sourced every solver")
+    A("resolves. So the claim is now measured rather than inferred.")
+    A("")
+    if res_rows:
+        A("One whole-aircraft geometry (\\texttt{biplane.stl}, %s triangles, scaled to unit"
+          % "{:,}".format(res_n_tri))
+        A("extent so the case template's time step and reference length are dimensionally sane),")
+        A("one Mach number ($%.2f$), one solver, three grids. Both the reference length and the"
+          % res_mach)
+        A("reference area are fixed once for the whole ladder, so refinement changes the flow")
+        A("and not the normalisation.")
+        A("")
+        A("\\begin{center}")
+        A("\\begin{tabular}{rrrr}")
+        A("\\toprule")
+        A("grid & $C_d$ & $C_l$ & relative change \\\\")
+        A("\\midrule")
+        for i, r in enumerate(res_rows):
+            if i == 0:
+                A("%d & %.4f & %.4f & --- \\\\" % (r["grid"], r["cd"], r["cl"]))
+            else:
+                A("%d & %.4f & %.4f & $%+.1f\\%%$ \\\\"
+                  % (r["grid"], r["cd"], r["cl"],
+                     100 * res_analysis["successive_relative_change"][i - 1]))
+        A("\\bottomrule")
+        A("\\end{tabular}")
+        A("\\end{center}")
+        A("")
+        A("$C_d$ falls monotonically, $%.4f \\to %.4f \\to %.4f$, and the last refinement still"
+          % tuple(r["cd"] for r in res_rows[:3]))
+        A("moves it by $%.1f\\%%$ --- three times the tolerance the gate is supposed to apply."
+          % (100 * abs(res_analysis["last_relative_change"])))
+        A("The observed order of accuracy is $%.2f$, which is not a converged scheme but a scheme"
+          % res_analysis["observed_order"])
+        A("in its pre-asymptotic range. This reproduces, on this host, the conclusion the shipped")
+        A("artefacts only suggested: \\textbf{the reference is unevaluable at $5\\%%$ because it has")
+        A("not converged}, not because two codes disagree.")
+        A("")
+        A("What survives is the bias. Across the same ladder the internal LBM and \\texttt{sonicFoam}")
+        A("maintain a ratio that is far more stable than either coefficient, which is why the")
+        A("calibration curve above is the reportable object and the pass/fail count is not.")
+        A("")
     A("\\paragraph{Four numerical explanations were tested and refuted.}")
     A("Before concluding that the reference was at fault we tried to explain the discrepancy")
     A("as a defect in our own solver, and each hypothesis was killed by its own test. Transit")

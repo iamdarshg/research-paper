@@ -1,0 +1,38 @@
+{
+ "purpose": "Reopen the transit-convergence hypothesis, which was refuted at M=0.10 only. The shipped step budget is fixed, so transit count scales as 1/M and the budget is most likely under-converged at the lowest Mach.",
+ "correction_of": "data/gate_g7_convergence.json",
+ "why_reopened": "The earlier test ran at M=0.10, where 1000 shipped steps are 1.80 transits and Cd is already converged. At M=0.05 the same budget is 0.90 transits, below the ~2 transits needed. The refutation was drawn at the one Mach where it does not apply and then applied to all Mach numbers.",
+ "geometry_caveat": "The shipped comparison STL is absent from this repository, so a box is substituted. Absolute Cd is NOT comparable to the shipped lbm_cd column and is not compared to it; only the solver's convergence behaviour at a fixed budget is at issue.",
+ "grid": 32,
+ "shipped_steps": 1000,
+ "rows": [
+  {
+   "mach": 0.05,
+   "grid": 32,
+   "steps_per_transit": 1108.5125168440813,
+   "shipped_steps": 1000,
+   "shipped_transits": 0.9021097956087903,
+   "cd_at_shipped_steps": 0.36266013520690304,
+   "converged_steps": 6700,
+   "converged_transits": 6.044135630578896,
+   "cd_converged": 0.3581594783040646,
+   "relative_error_of_shipped": 0.012566069517829613,
+   "shipped_run_under_converged": false
+  },
+  {
+   "mach": 0.1,
+   "grid": 32,
+   "steps_per_transit": 554.2562584220407,
+   "shipped_steps": 1000,
+   "shipped_transits": 1.8042195912175807,
+   "cd_at_shipped_steps": 0.4128835950041644,
+   "converged_steps": 3400,
+   "converged_transits": 6.134346610139774,
+   "cd_converged": 0.41192260249886276,
+   "relative_error_of_shipped": 0.002332944343116692,
+   "shipped_run_under_converged": false
+  }
+ ],
+ "n_under_converged": 0,
+ "verdict": "HYPOTHESIS 1 REMAINS REFUTED: even at the lowest Mach tested the shipped step budget is converged to within 5%, so the fixed budget is not the cause."
+}

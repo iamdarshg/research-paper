@@ -104,6 +104,23 @@ results["gate count reverted to a hand count"] = probe(
     lambda d: rep1(d, "driving thirteen of the seventeen bounds",
                    "driving fourteen of the seventeen bounds"))
 
+# (9) the withdrawal living on in a prose document. The absence arm used to read only the
+# manuscript, so a retracted comparison could sit in the claims matrix -- the document a referee
+# is actually handed -- while the .tex was already correct. This is a real regression that
+# happened, not a hypothetical.
+CM = os.path.join(PROG, "CLAIMS_EVIDENCE_MATRIX.md")
+results["retracted comparison reinserted in the claims matrix"] = probe(
+    "retracted comparison reinserted in the claims matrix", CM,
+    lambda d: d + "\n\nThe largest oracle value anywhere in the grid (0.611) stays below the "
+                 "worst census width (0.728).\n")
+
+# (10) the same failure mode in README.md, which is the first thing anyone reads.
+RD = os.path.join(PROG, "README.md")
+results["retracted ratio reinserted in the README"] = probe(
+    "retracted ratio reinserted in the README", RD,
+    lambda d: d + "\nPer-voxel accuracy loses exactly the removed cell fraction (ratio 0.996 "
+                 "at 32-cubed, 1.000 at 48-cubed).\n")
+
 print()
 print(f"caught {sum(results.values())}/{len(results)}; all files restored")
 sys.exit(0 if all(results.values()) else 1)

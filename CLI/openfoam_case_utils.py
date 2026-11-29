@@ -43,21 +43,22 @@ def extract_tar_bytes(data: bytes, target: Path) -> None:
         tar.extractall(target)
 
 
-def copy_windows_dir_to_wsl(src: Path, wsl_dst: str, *, distro: str = "Ubuntu-24.04") -> None:
+def copy_windows_dir_to_wsl(src: Path, wsl_dst: str, *, distro: str | None = None) -> None:
     """Copy a Windows directory into a WSL path via tar over stdin.
 
     This avoids path-space issues like ``/mnt/c/Users/Darsh Gupta`` being
     accidentally collapsed by shell quoting.
     """
     src = Path(src).resolve()
+    distro, _ = wsl_env(distro)
     subprocess.run(
-        ["wsl", "-d", distro, "--", "bash", "-lc", f"rm -rf {wsl_quote(wsl_dst)} && mkdir -p {wsl_quote(wsl_dst)}"],
+        ["wsl.exe", "-d", distro, "--", "bash", "-lc", f"rm -rf {wsl_quote(wsl_dst)} && mkdir -p {wsl_quote(wsl_dst)}"],
         check=True,
         text=True,
         capture_output=True,
     )
     proc = subprocess.run(
-        ["wsl", "-d", distro, "--", "bash", "-lc", f"tar -C {wsl_quote(wsl_dst)} -xf -"],
+        ["wsl.exe", "-d", distro, "--", "bash", "-lc", f"tar -C {wsl_quote(wsl_dst)} -xf -"],
         input=tar_directory_bytes(src),
         capture_output=True,
     )
@@ -65,7 +66,7 @@ def copy_windows_dir_to_wsl(src: Path, wsl_dst: str, *, distro: str = "Ubuntu-24
         fallback_src = windows_path_to_wsl(src)
         fallback = subprocess.run(
             [
-                "wsl",
+                "wsl.exe",
                 "-d",
                 distro,
                 "--",
@@ -86,9 +87,10 @@ def copy_windows_dir_to_wsl(src: Path, wsl_dst: str, *, distro: str = "Ubuntu-24
             )
 
 
-def copy_wsl_dir_to_windows(wsl_src: str, dst: Path, *, distro: str = "Ubuntu-24.04") -> None:
+def copy_wsl_dir_to_windows(wsl_src: str, dst: Path, *, distro: str | None = None) -> None:
+    distro, _ = wsl_env(distro)
     proc = subprocess.run(
-        ["wsl", "-d", distro, "--", "bash", "-lc", f"tar -C {wsl_quote(wsl_src)} -cf - ."],
+        ["wsl.exe", "-d", distro, "--", "bash", "-lc", f"tar -C {wsl_quote(wsl_src)} -cf - ."],
         capture_output=True,
     )
     if proc.returncode != 0:

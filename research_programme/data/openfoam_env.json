@@ -1,0 +1,44 @@
+{
+  "bashrc": "/usr/lib/openfoam/openfoam2406/etc/bashrc",
+  "checks": {
+    "blockMesh": {
+      "found": true,
+      "path": "/usr/lib/openfoam/openfoam2406/platforms/linux64GccDPInt32Opt/bin/blockMesh",
+      "rc": 0
+    },
+    "checkMesh": {
+      "found": true,
+      "path": "/usr/lib/openfoam/openfoam2406/platforms/linux64GccDPInt32Opt/bin/checkMesh",
+      "rc": 0
+    },
+    "project_version": {
+      "out": "v2406",
+      "rc": 0
+    },
+    "shell": {
+      "out": "/mnt/d/CodeProjects/research-paper/research_programme",
+      "rc": 0
+    },
+    "simpleFoam": {
+      "found": true,
+      "path": "/usr/lib/openfoam/openfoam2406/platforms/linux64GccDPInt32Opt/bin/simpleFoam",
+      "rc": 0
+    },
+    "snappyHexMesh": {
+      "found": true,
+      "path": "/usr/lib/openfoam/openfoam2406/platforms/linux64GccDPInt32Opt/bin/snappyHexMesh",
+      "rc": 0
+    },
+    "sonicFoam": {
+      "found": true,
+      "path": "/usr/lib/openfoam/openfoam2406/platforms/linux64GccDPInt32Opt/bin/sonicFoam",
+      "rc": 0
+    },
+    "tutorial_solve": {
+      "converged_marker": false,
+      "rc": 0,
+      "tail": ""
+    }
+  },
+  "distro": "Ubuntu2404"
+}

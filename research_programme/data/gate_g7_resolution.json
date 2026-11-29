@@ -1,0 +1,173 @@
+{
+  "analysis": {
+    "cd": [
+      0.4366043705298424,
+      0.3931695790883173,
+      0.33340094724486197
+    ],
+    "converged_by_5pct": false,
+    "grids": [
+      16,
+      24,
+      32
+    ],
+    "last_relative_change": -0.15201743731559036,
+    "monotone": true,
+    "n_points": 3,
+    "observed_order": -1.474,
+    "spread_over_range": 0.2661768842243178,
+    "successive_relative_change": [
+      -0.09948318059394301,
+      -0.15201743731559036
+    ],
+    "verdict": "REFERENCE_NOT_CONVERGED (last -15.2%)",
+    "worst_relative_change": 0.15201743731559036
+  },
+  "body_transits": 3.0,
+  "domain_scale": 2.0,
+  "fixes_recorded": [
+    "geometry scaled to unit size AND the scaled file written to disk; scaling in memory only left a 171-unit body inside a +/-1 domain",
+    "reference_length derived from the streamwise extent, not hard-coded 1.0",
+    "reference_area computed once per geometry, not per grid",
+    "cd read from cd_total, the key the parser actually returns",
+    "surface refinement set to a level, because at (0 0) the body patch was too coarse to integrate and cd came out negative"
+  ],
+  "geometry": "D:\\CodeProjects\\research-paper\\biplane.stl",
+  "mach": 0.1,
+  "note_on_geometry": "The STL named in the shipped summary (build/solver_diagnostics/.../implicit_snappy_g32_snap0_lvl00.stl) was never committed -- build/ is gitignored and git history contains no copy. This study therefore uses a whole-aircraft geometry that is present in the repository. It tests the resolution behaviour of the reference solver, not the exact numbers of the shipped column.",
+  "purpose": "Test whether sonicFoam converges under grid refinement on one fixed geometry, which decides whether the 5% external-CFD gate can be evaluated at all.",
+  "refinement": "1 1",
+  "reynolds": 100000.0,
+  "rows": [
+    {
+      "cd": 0.4366043705298424,
+      "cd_method": null,
+      "cd_source": "manual_pressure_integration_forces_dat",
+      "cl": 0.019057356413947305,
+      "failed": false,
+      "fatal_tail": "",
+      "grid": 16,
+      "guard": {
+        "allowed": true,
+        "estimated_cells": 16384,
+        "grid": 16,
+        "label": "biplane.stl g16",
+        "limits": {
+          "max_estimated_cells": 4000000,
+          "max_grid": 48,
+          "max_triangles": 250000,
+          "min_free_gb_to_start": 4.0
+        },
+        "memory": {
+          "free_gb": 7.77,
+          "total_gb": 23.21,
+          "vmmem_mb": 0
+        },
+        "reasons": [],
+        "triangles": 37298
+      },
+      "latest_time": "0.079",
+      "mesh_ok": false,
+      "reference_area": 0.11971282958984375,
+      "reference_length": 0.9036041801674917,
+      "seconds": 85.9,
+      "solver": "sonicFoam",
+      "stage_returncodes": {
+        "blockMesh": 0,
+        "checkMesh": 0,
+        "forces": 0,
+        "snappyHexMesh": 0,
+        "sonicFoam": 0,
+        "surfaceCheck": 0,
+        "surfaceFeatureExtract": 0
+      }
+    },
+    {
+      "cd": 0.3931695790883173,
+      "cd_method": null,
+      "cd_source": "manual_pressure_integration_forces_dat",
+      "cl": 0.04355096111197862,
+      "failed": false,
+      "fatal_tail": "",
+      "grid": 24,
+      "guard": {
+        "allowed": true,
+        "estimated_cells": 55296,
+        "grid": 24,
+        "label": "biplane.stl g24",
+        "limits": {
+          "max_estimated_cells": 4000000,
+          "max_grid": 48,
+          "max_triangles": 250000,
+          "min_free_gb_to_start": 4.0
+        },
+        "memory": {
+          "free_gb": 6.44,
+          "total_gb": 23.21,
+          "vmmem_mb": 1123
+        },
+        "reasons": [],
+        "triangles": 37298
+      },
+      "latest_time": "0.079",
+      "mesh_ok": false,
+      "reference_area": 0.11971282958984375,
+      "reference_length": 0.9036041801674917,
+      "seconds": 153.6,
+      "solver": "sonicFoam",
+      "stage_returncodes": {
+        "blockMesh": 0,
+        "checkMesh": 0,
+        "forces": 0,
+        "snappyHexMesh": 0,
+        "sonicFoam": 0,
+        "surfaceCheck": 0,
+        "surfaceFeatureExtract": 0
+      }
+    },
+    {
+      "cd": 0.33340094724486197,
+      "cd_method": null,
+      "cd_source": "manual_pressure_integration_forces_dat",
+      "cl": 0.022834549269690804,
+      "failed": false,
+      "fatal_tail": "",
+      "grid": 32,
+      "guard": {
+        "allowed": true,
+        "estimated_cells": 131072,
+        "grid": 32,
+        "label": "biplane.stl g32",
+        "limits": {
+          "max_estimated_cells": 4000000,
+          "max_grid": 48,
+          "max_triangles": 250000,
+          "min_free_gb_to_start": 4.0
+        },
+        "memory": {
+          "free_gb": 4.07,
+          "total_gb": 23.21,
+          "vmmem_mb": 1148
+        },
+        "reasons": [],
+        "triangles": 37298
+      },
+      "latest_time": "0.079",
+      "mesh_ok": false,
+      "reference_area": 0.11971282958984375,
+      "reference_length": 0.9036041801674917,
+      "seconds": 475.1,
+      "solver": "sonicFoam",
+      "stage_returncodes": {
+        "blockMesh": 0,
+        "checkMesh": 0,
+        "forces": 0,
+        "snappyHexMesh": 0,
+        "sonicFoam": 0,
+        "surfaceCheck": 0,
+        "surfaceFeatureExtract": 0
+      }
+    }
+  ],
+  "solver_forced": "sonicFoam"
+}

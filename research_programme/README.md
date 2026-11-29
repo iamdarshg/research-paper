@@ -61,22 +61,27 @@ literature/    141 verified bibliography entries and the novelty audit
    topology change: those four counts are inner products of indicator vectors, so they depend
    only on the multiset of voxel labels, while component count is not of that form
    (Proposition 1). This is a statement about the metric family, not about a threshold.
-2. **Measured.** Per-voxel accuracy loses exactly the removed cell fraction (ratio 0.996 at
-   32³, 1.000 at 48³), so a one-voxel slit is a complete topological failure and a
-   `4e-4` accuracy event. The topological signal ÷ accuracy cost *rises* from `2.5e3` to
+2. **An algebraic identity, and the algebra says it gets worse.** The slit only removes
+   voxels, so false positives are zero and `1 - accuracy = FN/N = m/N` holds exactly: the
+   ratio is 1.000000000 at 32³ and 1.000000000 at 48³, which is round-off, not agreement. A
+   one-voxel slit is a complete topological failure and a `4e-4` accuracy event. The topological signal ÷ accuracy cost *rises* from `2.5e3` to
    `9.7e3` when the grid is refined.
 3. **Localised.** A Gaussian oracle drawing from the exact first two latent moments still
-   emits fragmented geometry — `0.570 ± 0.077` single-component over 432 re-draws across 18
-   (width, seed) configurations, no configuration above 0.75, corpus at 1.000. At 48³ the
+   emits fragmented geometry — `0.570 ± 0.067` single-component (mean and
+   between-configuration spread) over 432 re-draws across 18 (width, seed) configurations,
+   no configuration mean above 0.747, corpus at 1.000. At 48³ the
    corpus stays at 1.000 and every generator *falls* (oracle `0.345 ± 0.069`), so the defect
    is not a discretisation artefact.
 4. **Blind by construction.** The descriptor battery that quality-diversity archives index on
    reduces each shape to its largest connected component *before* measuring, so a fragmented
    shape and its repair are the same point: cell collision rate 1.0. Proved by source-level
-   ablation, not by seeds — with the reduction removed, 10 of 11 descriptors move.
-5. **Repairable, and cheaply.** Largest-component projection reaches `0.96–1.00` at 1–2%
-   volume cost for the oracle, but only 71% of voxels for the raw sampler at the largest
-   width, where it deletes >20% of the object in 61% of samples.
+   ablation, not by seeds — with the reduction removed, all 11 descriptors move. Note that
+   the *response rate* to projection is itself definitional (8 of the 9 remedy-suite
+   descriptors are pinned by projection), which the paper states rather than banks.
+5. **Repairable, and cheaply for a well-scaled latent.** Largest-component projection
+   reaches `0.96–1.00` at a volume cost of 0–2% for the oracle but up to 29% in the worst
+   cell, and keeps only 71% of voxels for the raw sampler at the largest width, where it
+   deletes >20% of the object in 61% of samples.
 
 ## What this paper does not claim
 

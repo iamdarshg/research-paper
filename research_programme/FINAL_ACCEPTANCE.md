@@ -118,7 +118,7 @@ What survives is real and verifiable:
 | F17 | minor | §6.8 mixes three aggregations | **Fixed.** Single-draw pooled vs 144-draw means separated |
 | F18 | minor | Witness weaker than the proposition | **Fixed.** Permutation witness added; both proofs now have witnesses |
 | F19 | minor | "1–2% volume cost" contradicts "up to 29%" | **Fixed.** One range, cross-referenced |
-| F20 | minor | Suite is 81 tests, not 71; fails to collect from repo root | **Fixed.** 129 tests; `research_programme/conftest.py` makes the root invocation work |
+| F20 | minor | Suite is 81 tests, not 71; fails to collect from repo root | **Fixed.** 132 tests, and `tests/test_documented_counts.py` now compares the documented count against the collected one; `research_programme/conftest.py` makes the root invocation work |
 
 
 ## Reviewer 3 findings: disposition

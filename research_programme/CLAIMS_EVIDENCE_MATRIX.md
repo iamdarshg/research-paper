@@ -41,8 +41,9 @@ Note on the trend: reconstruction connectivity is **not** monotone in width
 ## C2 — The failure survives a Gaussian oracle matched to the aggregate posterior
 
 **Statement.** A sampler drawing from the exactly correct first two latent moments emits
-single-component geometry at 0.570 ± 0.077, with no configuration averaging above 0.747 and
-no configuration within 0.25 of the corpus's 1.000.
+single-component geometry at 0.570 ± 0.077 pooled (mean and pooled spread over all 432 draws;
+the between-configuration spread over the eighteen configuration means is 0.067), with no
+configuration mean above 0.747 and no configuration within 0.25 of the corpus's 1.000.
 
 **Evidence.** `data/oracle_ci.json` — 24 draws per configuration × 18 configurations = 432
 draws, in two separately attributable components: `A_posterior` (rebuild the aggregate
@@ -428,7 +429,10 @@ then pool (the aggregation is reproduced in this file's prose) and
 **Status: verified.** The dissociation is reproducible across seeds while the cell ordering is
 not: per-seed grand means are 0.710/0.523, 0.695/0.523, 0.714/0.499 (recon/oracle), and the seed
 spread is 0.180 mean / 0.302 max for recon against 0.080 / 0.146 for the oracle. The largest
-oracle value anywhere in the grid (0.611) stays below the worst census width (0.728).
+oracle value anywhere in the grid (0.611) sits below the reconstruction grand mean (0.655) and far
+below the corpus (1.000), but above the worst reconstruction width mean (0.516 at k = 8) and above
+the worst single cluster (0.337 at k = 4, s0) -- an overlap we state rather than suppress. (The withdrawn
+form of this sentence compared 0.611 against 0.728, which is k = 64 seed 0, not a width mean.)
 Reconstruction connectivity is non-monotone across the grid (0.521 at width 20/75 epochs
 against 0.781 at width 12/75), which we do not have an explanation for beyond run-to-run
 variance.

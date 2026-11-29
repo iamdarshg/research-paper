@@ -548,6 +548,119 @@ def tex_sources():
     return out
 
 
+def prose_sources():
+    """Every reader-facing prose file, not only the manuscript.
+
+    REVIEWER 3's absence arm was written against `manuscript/` alone, and two withdrawn
+    numbers survived in `README.md` (the measured 0.996 "ratio", the pooled 0.57 +- 0.077)
+    and one in `CLAIMS_EVIDENCE_MATRIX.md` (the false 0.728 comparison) long after the .tex
+    was corrected. The claims matrix is the document a referee is handed, so it has to be
+    covered by the same absence test.
+    """
+    names = ["README.md", "CLAIMS_EVIDENCE_MATRIX.md", "FINAL_ACCEPTANCE.md"]
+    out = []
+    for name in names:
+        path = os.path.join(PROG, name)
+        if os.path.exists(path):
+            out.append((name, open(path, encoding="utf-8").read()))
+    return out
+
+
+# A document may legitimately QUOTE its own withdrawn claim while recording the correction --
+# the claims matrix does exactly that. Occurrences inside this window are not defects. Shared by
+# the absence arm and the label arm so there is one definition of "this is a retraction".
+RETRACT_CTX = (r"first reported|we had reported|had reported|we had written|"
+               r"earlier (?:draft|version)|used to say|"
+               r"withdrawn|retract|correction recorded|no residual|is not|was not|"
+               r"never a|instead of")
+
+
+def _in_retraction(text, start, end, pad=220):
+    """True when the claim is being QUOTED, not asserted.
+
+    The marker must come BEFORE the claim: a correction reads "we first reported <claim>", so the
+    retraction verb precedes the withdrawn sentence. A symmetric window was wrong and shipped for
+    one round -- probe 9 (a false 0.728 sentence appended to the claims matrix) passed because the
+    words "was not" appeared within +220 characters, in the *following* paragraph explaining what
+    0.728 was not. Direction matters: text after a claim cannot withdraw it.
+    """
+    window = text[max(0, start - pad): start]
+    return re.search(RETRACT_CTX, window, re.I) is not None
+
+
+def label_required_checks():
+    """Numbers that may legitimately appear but must carry their qualifier.
+
+    Two withdrawn claims cannot be caught by an absence test, because the same strings are
+    correct elsewhere in the same documents:
+
+      * `0.996` as the accuracy-loss *ratio* was an algebraic artefact (F1), but 0.996 is
+        also a per-width volume median in the repair table, where it is right.
+      * `0.570 +- 0.077` is the *pooled* spread; unlabelled it reads as the
+        between-configuration spread of 0.067 (N6), which is a different quantity. Section
+        6.8 quotes it correctly and labels it.
+
+    So the test is not "the string is absent" but "where the string appears, the nearby text
+    says which quantity it is". Found by writing the prose-document arm, discovering it
+    caught neither of the two sentences that had actually survived in README.md.
+    """
+    bad = []
+    docs = [("manuscript", re.sub(r"\s+", " ", read_tex_tree().replace("$", "")))]
+    docs += [(n, re.sub(r"\s+", " ", t.replace("$", ""))) for n, t in prose_sources()]
+
+    # (a) 0.996 described as a ratio / accuracy loss / identity rather than as a volume median.
+    for doc_name, text in docs:
+        for m in re.finditer(r"0\.996", text):
+            if _in_retraction(text, m.start(), m.end(), pad=260):
+                continue  # quoting the withdrawn claim while recording its correction
+            window = text[max(0, m.start() - 160): m.start() + 160].lower()
+            if re.search(r"ratio|accuracy|identity|voxel accuracy|parts in a thousand", window):
+                if re.search(r"volume|median|\bvol\b", window):
+                    continue  # the repair table's volume median, which is correct
+                bad.append(f"{doc_name}: 0.996 is quoted as an accuracy ratio/identity near "
+                           f"...{window[120:260]}...")
+                break
+
+    # (b) the pooled 0.077 spread must be labelled as pooled wherever it is quoted.
+    for doc_name, text in docs:
+        for m in re.finditer(r"0\.570\s*\\?[±+-]+\s*0\.07[0-9]", text):
+            window = text[max(0, m.start() - 300): m.start() + 300].lower()
+            if re.search(r"pooled|between-configuration", window):
+                continue
+            bad.append(f"{doc_name}: the 0.077 spread is quoted without its 'pooled' label "
+                       f"(it is not the between-configuration spread of 0.067)")
+            break
+    return bad
+
+
+def false_relation_prose_checks():
+    """A withdrawn RELATION, checked in the prose documents by semantics rather than absence.
+
+    `0.728` cannot be banned from the claims matrix -- the document legitimately names it while
+    recording that it was one cluster (k=64, seed 0) and not a width mean. So the absence arm is
+    the wrong instrument, and probe 9 proved it: a false sentence appended next to the correction
+    sits inside any proximity window we would accept for a genuine quotation.
+
+    What is checkable is the RELATION. "0.728" may appear only where it is described as a single
+    cluster; calling it a width mean, or putting it below 0.611 as "the worst census width", is
+    the F5 defect and is false whichever document it is printed in. This is the same predicate
+    the manuscript already carries, extended to the files a referee is handed.
+    """
+    bad = []
+    docs = [("manuscript", re.sub(r"\s+", " ", read_tex_tree().replace("$", "")))]
+    docs += [(n, re.sub(r"\s+", " ", t.replace("$", ""))) for n, t in prose_sources()]
+    for doc_name, text in docs:
+        for m in re.finditer(r"0\.728", text):
+            window = text[max(0, m.start() - 180): m.end() + 180].lower()
+            if re.search(r"cluster|seed 0|k\s*=\s*64|single draw", window):
+                continue  # correctly described as one cluster
+            bad.append(f"{doc_name}: 0.728 is quoted without saying it was a single cluster "
+                       f"(k=64, seed 0), which is the withdrawn F5 comparison: "
+                       f"...{window[120:260]}...")
+            break
+    return bad
+
+
 def absence_checks():
     """REVIEWER 3 (N4): presence checks are one-sided, so a RETRACTED phrasing can be reinserted and
     the verifier will not notice -- it only ever asks whether certain strings exist.
@@ -820,6 +933,18 @@ def main():
         m = re.search(pat, flat)
         if m:
             abs_fail.append((label, f"retracted phrasing is present: {m.group(0)!r} -- {why}"))
+    # ...and in the prose documents a referee actually reads. The manuscript arm alone let a
+    # retracted comparison live on in the claims matrix while the .tex was already correct.
+    for doc_name, doc_text in prose_sources():
+        doc_flat = re.sub(r"\s+", " ", doc_text.replace("$", ""))
+        for label, pat, why in absence_checks():
+            for m in re.finditer(pat, doc_flat):
+                window = doc_flat[max(0, m.start() - 220): m.start() + 220]
+                if _in_retraction(doc_flat, m.start(), m.end()):
+                    continue
+                abs_fail.append((label, f"retracted phrasing is asserted in {doc_name}: "
+                                        f"{m.group(0)!r} -- {why}"))
+                break
     if not quiet and not abs_fail:
         print(f"  ok   {'absent: retracted phrasings':38s} "
               f"{len(absence_checks())} withdrawn claims do not appear")
@@ -856,6 +981,18 @@ def main():
         print(f"  ok   {'gate section prose from artefacts':38s} "
               f"the non-binding, damaging-threshold and planform counts recompute")
 
+    relp_bad = false_relation_prose_checks()
+    relp_fail = [("false relation in prose", q) for q in relp_bad]
+    if not quiet and not relp_fail:
+        print(f"  ok   {'prose relations, not just absence':38s} "
+              f"0.728 is described as one cluster everywhere it appears")
+
+    lab_bad = label_required_checks()
+    lab_fail = [("number label", q) for q in lab_bad]
+    if not quiet and not lab_fail:
+        print(f"  ok   {'quoted numbers carry their label':38s} "
+              f"0.996 is never an accuracy ratio and the 0.077 spread is always 'pooled'")
+
     esc_bad = latex_escape_checks()
     esc_fail = [("latex escape", f"{n}:{i} {why} -- {txt}") for n, i, why, txt in esc_bad]
     if not quiet and not esc_fail:
@@ -871,10 +1008,11 @@ def main():
         print(f"FAIL {len(bad_pred)} of {len(preds)} semantic predicates do not hold:")
         for label, n in bad_pred:
             print(f"  FALSE    {label:34s} {n[:120]}")
-    for label, msg in abs_fail + id_fail + coh_fail + dup_fail + rel_fail + esc_fail + gate_fail:
+    for label, msg in (abs_fail + id_fail + coh_fail + dup_fail + rel_fail + esc_fail
+                       + gate_fail + lab_fail + relp_fail):
         print(f"FAIL {label:34s} {msg[:140]}")
     if (bad or bad_pred or abs_fail or id_fail or coh_fail or dup_fail or rel_fail
-            or esc_fail or gate_fail):
+            or esc_fail or gate_fail or lab_fail or relp_fail):
         return 1
     print(f"OK all {len(checks)} reported values in main.tex match their artefacts, "
           f"all {len(preds)} semantic predicates hold, "

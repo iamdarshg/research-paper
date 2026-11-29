@@ -227,7 +227,7 @@ What survives is real and verifiable:
 | F17 | minor | §6.8 mixes three aggregations | **Fixed.** Single-draw pooled vs 144-draw means separated |
 | F18 | minor | Witness weaker than the proposition | **Fixed.** Permutation witness added; both proofs now have witnesses |
 | F19 | minor | "1–2% volume cost" contradicts "up to 29%" | **Fixed.** One range, cross-referenced |
-| F20 | minor | Suite is 81 tests, not 71; fails to collect from repo root | **Fixed.** 129 tests; `research_programme/conftest.py` makes the root invocation work |
+| F20 | minor | Suite is 81 tests, not 71; fails to collect from repo root | **Fixed.** {ntests} tests, and `tests/test_documented_counts.py` now compares the documented count against the collected one; `research_programme/conftest.py` makes the root invocation work |
 
 
 ## Reviewer 3 findings: disposition
@@ -290,7 +290,7 @@ was rebuilt and N2/N3/N6 were addressed. Every finding now has a disposition.
    suites do.
 5. **Two resolutions, not three.** Training at 96³ is a compute limit, not a logical one.
 6. **The CFD gate is closed as unevaluable, not as passed.** No grid-converged sonicFoam
-   reference exists on this host (OpenFOAM has no runnable WSL distribution here), so the
+   reference exists on this host, so the
    multiplicative bias we characterise has not been shown to vanish at a resolved
    reference. The claim is about the gate's evaluability, not about solver agreement.
 7. **The validity audit covers one screen on one corpus.** The finding that it collapses to

@@ -123,7 +123,7 @@ def main():
     new_lim = (
         '5. **Two resolutions, not three.** Training at 96³ is a compute limit, not a logical one.\n'
         '6. **The CFD gate is closed as unevaluable, not as passed.** No grid-converged sonicFoam\n'
-        '   reference exists on this host (OpenFOAM has no runnable WSL distribution here), so the\n'
+        '   reference exists on this host, so the\n'
         '   multiplicative bias we characterise has not been shown to vanish at a resolved\n'
         '   reference. The claim is about the gate\'s evaluability, not about solver agreement.\n'
         '7. **The validity audit covers one screen on one corpus.** The finding that it collapses to\n'

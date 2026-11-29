@@ -212,8 +212,10 @@ def main():
     A("**Status.** `verified-negative`. The gate is closed as *unevaluable on this data*, "
       "with the reason measured and four alternative explanations refuted. **Not claimed:** "
       "that the solvers would agree at a converged reference -- that experiment requires a "
-      "grid-converged `sonicFoam` solution, which is not available on this host "
-      "(OpenFOAM has no runnable WSL distribution here).")
+      "grid-converged `sonicFoam` solution, which the shipped sweep did not achieve and "
+      "which the reference's own two grid columns show it did not achieve. OpenFOAM is "
+      "installed and runs on this host; the gate fails on the reference's resolution, not "
+      "on tool availability.")
     A("")
     A(INSERT_BEFORE)
 
