@@ -556,8 +556,9 @@ $k=4$), so it is confidently ``off'' almost everywhere. The question is whether 
 is \emph{only} a threshold artifact. Table~\ref{tab:matched} answers it by matching volume:
 at the threshold where each arm's occupancy equals the corpus's, the corpus remains at
 $1.000$ while reconstruction reaches at best $0.820$ and the oracle at best $0.664$. The
-deficit is not a volume confound. (Residual optimism remains because the threshold is
-selected on the same samples it is evaluated on; see Section~\ref{sec:limits}.)
+deficit is not a volume confound. (The threshold is selected on the same samples it is
+evaluated on; we quantify that optimism in Section~\ref{sec:limits} and it is $+0.004$ for
+reconstruction and $-0.000$ for the oracle, so it does not account for the deficit.)
 
 \subsection{A one-voxel slit is invisible to every standard metric}
 \label{sec:results:blind}
@@ -643,6 +644,10 @@ advantage is a constant of the corruption geometry, not of the resolution.
     \bottomrule
   \end{tabular}
 \end{table}
+
+
+
+
 
 
 
@@ -1076,10 +1081,18 @@ finding.
   general. At $96^3$ debris is larger in absolute terms and could plausibly carry a rotor, which
   would matter for how much is deleted, not for whether the descriptors can see it.
 
-\item \textbf{Threshold selection is optimistic.} The matched-occupancy thresholds in
-  Table~\ref{tab:matched} are selected on the same samples they are evaluated on. We did not
-  implement held-out threshold selection; the direction of the bias is favourable to our
-  claim, so the true deficit is likely larger, but we have not quantified it.
+\item \textbf{Threshold selection is optimistic, by a measured amount.} The matched-occupancy
+  thresholds in Table~\ref{tab:matched} are selected on the same samples they are evaluated on,
+  so the bias is favourable to our claim. We first disclosed this without quantifying it; it is
+  in fact measurable by re-deriving the logits from the committed checkpoints, selecting the
+  threshold on one half of the held-out set and reading connectivity on the other. Doing that in
+  both directions over all six widths gives a mean optimism of $+0.004$ for reconstruction
+  ($+0.029$ worst) and $-0.000$ for the oracle ($+0.005$ worst), so held-out connectivity is
+  $0.711$ for reconstruction and $0.681$ for the oracle against in-sample $0.715$ and $0.680$.
+  The deficit does not come from tuning. It also runs in the \emph{opposite} direction to the
+  disclosure we first wrote: in-sample selection is not systematically kinder, it is within
+  noise of held-out selection, which is what one expects when a threshold is fitted to a single
+  scalar (occupancy) on $831$ shapes rather than to the connectivity outcome.
 
 \item \textbf{Three seeds, one architecture family.} The headline census is now three
   independent training seeds at every width, so the eighteen $(\text{width},\text{seed})$

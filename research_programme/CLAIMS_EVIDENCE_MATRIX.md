@@ -117,7 +117,8 @@ fraction from 1.000 to 0.000 while accuracy stays at 0.99958 and IoU at 0.9869; 
 registered by topology exceeds that registered by accuracy by a factor of ~2.4×10³.
 
 **Evidence.** `data/blindness.json`, `data/topo_stats.json` (`blindness`).
-**Regenerate.** `python gd/blindness.py`. **Displayed.** Table 3, Fig. 3, §6.4.
+**Regenerate.** `python gd/blindness.py && python gd/blindness_control.py`.
+**Displayed.** Table 3, Table 4, Fig. 2, §6.4.
 **Seed scope.** s0, n = 96 held-out shapes. **Status: verified**, with the worst-case caveat
 below.
 
@@ -180,7 +181,8 @@ raw 0.376→0.979, vol 0.949/0.194, IoU 0.864/0.194, lose>20% **0.61**; white 0.
 vol 0.998/0.236, IoU 0.922/0.236, lose>20% 0.23. Per-width raw vol medians
 1.000/1.000/0.996/0.994/0.992/**0.710**.
 **Regenerate.** `python gd/repair_all.py && python gd/fig_repair_all.py`.
-**Displayed.** Table 4, Fig. 4, §6.5. **Seed scope.** s0.
+**Displayed.** Table 5, Fig. 3, §6.5. **Seed scope.** s0 (a deterministic function of the
+recorded populations, so the repair arithmetic itself has no seed).
 **Status: verified.**
 
 **Correction recorded.** We first measured this on the oracle only and described the result as
@@ -200,7 +202,7 @@ value — and 0.667 at k = 4, 32, 64, beating the oracle at four of six widths w
 repeated volume with distinct-array fraction 0.008 (1/128 distinct at every width).
 
 **Evidence.** `data/connectivity_all3.json` (`gen.mean`), `data/repair_all.json`.
-**Regenerate.** as C1, C8. **Displayed.** §6.5, Table 4, Limitations.
+**Regenerate.** as C1, C8. **Displayed.** §6.5, Table 5, Limitations.
 **Status: verified-negative** — a negative result about our own proposed remedy.
 
 This is the same trap we criticise elsewhere in the paper (a marginal statistic ranking a
@@ -286,7 +288,7 @@ and the white sampler to 0.240, against 32³ values of 0.570 ± 0.077 / 0.747 / 
 `python gd/oracle_ci.py --res 48 --draws 12 --seeds 0 1 --out oracle_ci_48.json`, then
 `python gd/sec_res48.py`.
 
-**Displayed.** Table 6, Fig. 4, §6.8 (`sec:res48`).
+**Displayed.** Table 7, Fig. 4, §6.8 (`sec:res48`).
 **Seed scope.** 12 clusters at 48³.
 **Status: verified.**
 

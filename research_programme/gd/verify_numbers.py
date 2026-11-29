@@ -150,6 +150,16 @@ def build_checks():
         checks.append(("C14 arms", f"{a['n_arrays']}"))
         checks.append(("C14 rotor max", f"${a['no_reduction']['rotor_r']['max_abs_delta']:.2f}$"))
 
+    # --- C15: held-out threshold re-selection ---------------------------------
+    th = load("thr_heldout.json")
+    if th:
+        for arm in ("recon", "gauss"):
+            sm = th["summary"][arm]
+            checks.append((f"C15 {arm} optimism mean", f"${sm['optimism']['mean']:+.3f}$"))
+            checks.append((f"C15 {arm} optimism max", f"${sm['optimism']['max']:+.3f}$"))
+            checks.append((f"C15 {arm} in-sample mean", f"${sm['in_sample']['mean']:.3f}$"))
+            checks.append((f"C15 {arm} held-out mean", f"${sm['held_out']['mean']:.3f}$"))
+
     # --- C12: corpus census --------------------------------------------------
     checks.append(("C12 corpus single-component pct",
                    f"{cor['frac_single'] * 100:.2f}\\%"))
