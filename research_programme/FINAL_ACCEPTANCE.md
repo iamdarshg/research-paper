@@ -65,6 +65,14 @@ is a smooth monotone multiplicative bias in Mach (ratio 4.04 at M=0.05 falling t
 10.4% across refinement while each solver changes
 29.2% on its own.
 
+That conclusion was first inferred from the shipped artefacts. It has since been **measured on this
+host**: `sonicFoam` now runs here (2406 is installed; an earlier claim that it could not run was
+wrong, and came from `which` on an unsourced `PATH` plus a stale distribution name), and running it
+on one fixed whole-aircraft geometry at grids 16, 24 and 32 gives
+$C_d$ = 0.4366, 0.3932, 0.3334 — monotone, with the last refinement still
+moving it by 15.2%, three times the tolerance the gate applies. The reference is
+unevaluable at 5% because it has not converged, not because two codes disagree.
+
 Both gates are therefore **not met, and not passed** — they are audited, and in each case the
 audit explains why the gate could not have been met by any generator evaluated against that
 reference. That is a negative result about the instruments, which is the same kind of result this
@@ -157,7 +165,12 @@ was rebuilt and N2/N3/N6 were addressed. Every finding now has a disposition.
   correction rather than by argument.
 - **Statistical design matches** — 18 clusters at 32³, 12 at 48³, cluster-level intervals,
   variance decomposition, binomial reference for the oracle.
-- **Tests green** — 147 passed, runnable from the repository root.
+- **Tests green** — 147 collected, of which 146 pass and 1 is skipped on this host
+  (`tests/test_g7_resolution.py:66`, "per-axis cap is the binding constraint on this host").
+  The suite runs from the repository root. We state the collected count rather than the
+  passed count in the documents, because that is the number `tests/test_documented_counts.py`
+  checks; the two differ by exactly that one host-dependent skip and we do not let the
+  documents imply otherwise.
 - **Citations accurate** — 72/72 cited keys resolve, zero missing.
 - **Manuscript compiles** — 38 pages, clean, only hbox warnings.
 - **Artefacts organised** — `gd/`, `data/`, `figs/`, `tables/`, `manuscript/`, `tests/`,

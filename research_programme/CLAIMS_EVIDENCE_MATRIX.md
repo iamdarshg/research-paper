@@ -628,6 +628,39 @@ The ratio is smooth and monotone in Mach, and changes by 10.4% on average across
 
 **Status.** `verified-negative`. The gate is closed as *unevaluable on this data*, with the reason measured and four alternative explanations refuted. **Not claimed:** that the solvers would agree at a converged reference -- that experiment requires a grid-converged `sonicFoam` solution, which is not available on this host (OpenFOAM has no runnable WSL distribution here).
 
+## C23 — The sonicFoam reference is not grid-converged, measured first-hand
+
+**Statement.** Running `sonicFoam` on one fixed whole-aircraft geometry at three grid resolutions makes the drag coefficient fall monotonically, and the last refinement still moves it by more than the five per cent the gate applies. The reference therefore cannot adjudicate a five per cent agreement claim, and the reason is its own resolution rather than a disagreement between codes.
+
+**Evidence (measured on this host, not inferred).**
+
+| grid | $C_d$ | $C_l$ | relative change |
+|---|---|---|---|
+| 16 | 0.4366 | 0.0191 | --- |
+| 24 | 0.3932 | 0.0436 | -9.9% |
+| 32 | 0.3334 | 0.0228 | -15.2% |
+
+- Grids [16, 24, 32]; $C_d$ 0.4366 -> 0.3932 -> 0.3334; last relative change **15.2%** against a 5% tolerance.
+- Observed order of accuracy **-1.47**, i.e. pre-asymptotic, not a converged scheme.
+- Reference length and reference area are **identical across every grid** ([0.903604], [0.119713]), so refinement changes the flow and not the normalisation.
+- Every point carries its `resource_guard` evidence (triangles, grid, free GB at launch), so the run can be shown to have been bounded.
+
+**Raw artefact.** `data/gate_g7_resolution.json`.
+
+**Regenerate.** `python gd/gate_g7_resolution.py --grids 16,24,32` (bounded; ~12 min at these grids).
+
+**Displayed in.** Section 7.2, paragraph \emph{We did not have to infer this}; `gd/sec_gates.py` asserts monotonicity, non-convergence and a fixed normalisation before writing it.
+
+**Seed scope.** Deterministic: no sampling, no seed. Fixed geometry, fixed Mach, fixed transition model, three grids.
+
+**Correction recorded — a published claim retracted.** An earlier version of Section 7 said the gate could not be tested because no runnable OpenFOAM existed on this host. That was false. It was inferred from `which` on an unsourced `PATH` plus a stale distribution name (`Ubuntu-24.04` versus the registered `Ubuntu2404`). OpenFOAM 2406 is installed and every solver resolves once `etc/bashrc` is sourced; `CLI/openfoam_case_utils.py` now detects the environment instead of assuming it, and `gd/probe_openfoam_env.py` proves it by performing a real solve rather than a lookup. **A missing environment variable is indistinguishable from a missing tool until the tool is run.**
+
+**Correction recorded — three defects produced impossible numbers first.** (1) The STL spans 171 units while the case template assumes a unit-scale body, so the prescribed end time implied ~151,000 steps; it timed out at 0.088 s of simulated time. (2) Scaling the mesh in memory only left the original file on disk, so OpenFOAM received a 171-unit body inside a +/-1 domain, the surface fell outside the mesh, no body patch was created, and the force lookup failed on a patch that did not exist -- surfacing as `None`, then as a **negative** drag coefficient. (3) Surface refinement `(0 0)` with snapping off cut 4,087 cells and the body patch was too coarse to integrate. Each was caught only because the number was checked for sign and magnitude rather than for presence.
+
+**Status.** `verified`. **Not claimed:** that the two solvers would agree at a converged reference. That experiment needs a converged `sonicFoam` solution, and this artefact is the measurement showing it is not converged at the resolutions available.
+
+**Not claimed either:** that this reproduces the shipped column's exact values. The STL the shipped sweep used (`build/solver_diagnostics/.../implicit_snappy_g32_snap0_lvl00.stl`) was never committed -- `build/` is gitignored and git history holds no copy -- so this study tests the reference solver's resolution behaviour on a geometry that does exist in the repository.
+
 # Claims deliberately NOT made
 
 | Not claimed | Why |
