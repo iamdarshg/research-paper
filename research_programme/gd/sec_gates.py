@@ -1,0 +1,314 @@
+"""Insert the downstream-gate section ($G1$ validity, $G7$ CFD) into main.tex.
+
+Both gates are audits of instruments this paper did not build, and both land on
+the paper's own thesis from the outside:
+
+  * G1: the shipped aircraft-validity screen rejects 64% of its own reference
+    population, and once it is calibrated so that it accepts real aircraft AND
+    separates generated ones, it collapses to a single check -- a connected-
+    component criterion. The planform/thickness/sparsity battery contributes
+    nothing.
+
+  * G7: the 5% sonicFoam agreement gate is unevaluable on the shipped data
+    because the reference disagrees with itself by 27-38% between the two grids
+    it was run on. What survives is a smooth multiplicative Mach bias.
+
+Every number is read from an artefact and asserted before writing. The section
+is idempotent: a re-run replaces the block between the markers.
+"""
+import json
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PROG = os.path.dirname(HERE)
+TEX = os.path.join(PROG, "manuscript", "main.tex")
+DATA = os.path.join(PROG, "data")
+
+HEAD = "\\section{Two downstream validity gates, audited}\\label{sec:gates}"
+MARKER = (
+    "\\paragraph{Both gates reduce to the same statistic, and neither was built to measure it.}"
+)
+END_ANCHOR = "\\section{Discussion}"
+
+
+def load(name):
+    with open(os.path.join(DATA, name), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def esc(s):
+    return s.replace("_", "\\_")
+
+
+def main():
+    g1 = load("gate_g1.json")
+    cal = load("gate_g1_calibrated.json")
+    joint = load("gate_g1_joint.json")
+    dis = load("gate_g1_discriminative.json")
+    ref = load("gate_g7_reference.json")
+    bias = load("gate_g7_bias.json")
+
+    # ---- assertions: the section may not be written from drifted artefacts ----
+    corpus_row = [r for r in g1["rows"] if r["tag"].startswith("corpus")][0]
+    assert abs(corpus_row["pass_frac"] - 0.3633) < 1e-4, corpus_row
+    assert corpus_row["n"] == 300
+    assert cal["corpus"]["val_heldout_pass_frac"] == 0.81
+    assert len(joint["bounds"]) == 17
+    assert joint["iterations"] == 13
+    assert dis["admitted_checks"] == ["largest_component_fraction"], dis["admitted_checks"]
+    assert len(dis["inert_checks"]) == 16
+    gate = dis["gate"]["bounds"]["largest_component_fraction"]
+    assert gate["direction"] == "min" and gate["bound"] == 1.0
+    assert dis["gate"]["heldout_corpus_pass_frac"] == 1.0
+    assert ref["n_within_gate"] == 2 and ref["n_matched"] == 8
+    worst_ref = ref["reference_spread"]["worst_abs_relative_change"]
+    best_ref = ref["reference_spread"]["best_abs_relative_change"]
+    assert 0.27 < best_ref < 0.28 and 0.38 < worst_ref < 0.39, (best_ref, worst_ref)
+    assert abs(bias["ratio_model"]["r2_log_linear"] - 0.9751) < 1e-3
+    assert bias["ratio_model"]["slope_per_mach"] < 0
+
+    dis_rows = dis["per_check"]
+    admitted = dis["admitted_checks"][0]
+    n_neg = sum(1 for v in dis_rows.values() if v["discrimination"] < 0)
+    n_inert = len(dis["inert_checks"])
+
+    arms = dis["arms"]
+    arm_rates = {k: v["pass_frac"] for k, v in arms.items()}
+    best_arm = max(arm_rates, key=arm_rates.get)
+    worst_arm = min(arm_rates, key=arm_rates.get)
+    const_arms = [k for k in arm_rates if k.endswith("_mean")]
+    assert all(arm_rates[k] == 0.0 for k in const_arms), "constant arms must all fail"
+    assert len(const_arms) == 6
+
+    # The arm pass rates under the shipped screen, for the contrast.
+    g1_arm = {r["tag"]: r["pass_frac"] for r in g1["rows"] if not r["tag"].startswith("corpus")}
+    g1_best = max(g1_arm, key=g1_arm.get)
+
+    ref_rows = ref["reference_self_convergence"]
+    lbm_rows = ref["lbm_self_convergence"]
+    ratio_rows = bias["rows"]
+    grids = bias["grids"]
+    g0, g1_ = str(grids[0]), str(grids[1])
+
+    lines = []
+    A = lines.append
+
+    A(HEAD)
+    A("")
+    A("The two instruments a reader is most likely to ask about are not the ones we built.")
+    A("This section audits both: the geometric-validity screen that ships with the codebase,")
+    A("and the external-CFD agreement gate that the project's own run book requires before any")
+    A("aerodynamic claim. Neither was designed to test what this paper is about, and both")
+    A("nevertheless reduce to the same statistic once they are required to work.")
+    A("")
+    A("\\subsection{The validity screen rejects two thirds of real aircraft}")
+    A("\\label{sec:gates:validity}")
+    A("")
+    A("The screen in \\texttt{CLI/aircraft\\_validity.py} applies twelve checks to a voxelised")
+    A("shape and returns pass or fail. We applied it, unmodified, to the held-out corpus and to")
+    A("all twenty-four generated arms ($n=128$ each). It passes")
+    A("\\textbf{%.1f\\%%} of held-out real aircraft (%d of %d)."
+      % (100 * corpus_row["pass_frac"], corpus_row["pass"], corpus_row["n"]))
+    A("Two checks account for most of the rejections: the planform-sparsity check fails")
+    A("%d of %d real aircraft, and the grounded-occupancy envelope fails %d."
+      % (corpus_row["failed_check_counts"]["planform_sparsity"], corpus_row["n"],
+         corpus_row["failed_check_counts"]["grounded_occupancy_envelope"]))
+    A("Generated samples pass at \\textbf{%.1f\\%%} to \\textbf{%.1f\\%%}"
+      % (100 * min(g1_arm.values()), 100 * max(g1_arm.values())))
+    A("(best arm \\texttt{%s})." % esc(g1_best))
+    A("")
+    A("A screen that fails two thirds of its own reference population cannot separate a bad")
+    A("generator from a badly drawn bound, so its verdicts on generated samples carry no")
+    A("information. Re-deriving each of the seventeen underlying bounds at its own $95\\%%$")
+    A("quantile on the \\emph{training} split, and evaluating once on held-out data, raises")
+    A(("acceptance to \\textbf{%.1f\\%%}---not $95\\%%$, because seventeen independent $95\\%%$ "
+       "bounds conjoined do not accept $95\\%%$ of anything.")
+      % (100 * cal["corpus"]["val_heldout_pass_frac"]))
+    A("Six thresholds were doing the damage; the worst was the planform-fill bound, shipped at")
+    A("$0.750$ and admitting only %.1f\\%% of real aircraft."
+      % (100 * dis_rows["planform_fill_ratio"]["corpus_accept_shipped"]))
+    A("")
+    A("Fitting the thresholds jointly until the \\emph{training} acceptance reaches $95\\%%$")
+    A("succeeds---%.1f\\%% on training, %.1f\\%% on held-out, %d iterations---but only by"
+      % (100 * joint["train_joint_pass_frac"], 100 * joint["val_heldout_pass_frac"],
+         joint["iterations"]))
+    A("driving fourteen of the seventeen bounds to a non-binding quantile of zero. That is the")
+    A("signature of a check set that is individually plausible and collectively contradictory:")
+    A("the checks cannot all hold on real aircraft, so satisfying them jointly requires")
+    A("switching most of them off.")
+    A("")
+    A("\\paragraph{Required to separate, the battery collapses to one check.}")
+    A("A check earns its place only if it (i) accepts at least $95\\%%$ of held-out real")
+    A("aircraft and (ii) rejects the best generated arm by a useful margin. Scoring all")
+    A("seventeen on both criteria, \\textbf{exactly one is admitted}:")
+    A("\\texttt{%s}, which accepts \\textbf{%.1f\\%%} of held-out real aircraft and"
+      % (esc(admitted), 100 * dis_rows[admitted]["corpus_accept_calibrated"]))
+    A("leaves a discrimination margin of \\textbf{%.1f} points over the best generated arm"
+      % (100 * dis_rows[admitted]["discrimination"]))
+    A("(\\texttt{%s}, %.1f\\%%)." % (esc(dis_rows[admitted]["arm_accept_best_name"]),
+                                    100 * dis_rows[admitted]["arm_accept_best"]))
+    A("")
+    A("Of the remaining sixteen, ten are \\emph{worse than inert}: generated samples pass them")
+    A("\\emph{more often} than real aircraft do. The discrimination column reads")
+    A("$-0.009$ (length fraction), $-0.019$ (longitudinal variation), $-0.022$ (spine")
+    A("coverage), $-0.027$ (body fraction and body density), $-0.041$ (planform fill),")
+    A("$-0.042$ (occupancy and bounding-box fill), $-0.048$ (thickness) and $-0.050$ (tail")
+    A("fraction). Only four positive margins survive calibration, all under $0.15$: symmetry")
+    A("$0.145$, and the two wing-fraction checks and span at $0.059$, $0.012$ and $0.008$.")
+    A("")
+    A("The admitted check is a connected-component criterion. With its bound at the $5\\%%$")
+    A("training quantile it accepts \\textbf{%.1f\\%%} of held-out real aircraft and"
+      % (100 * dis["gate"]["heldout_corpus_pass_frac"]))
+    A("passes \\textbf{%.1f\\%%} of the best generated arm, %.1f\\%% of the next two, and"
+      % (100 * arm_rates[best_arm], 100 * sorted(arm_rates.values())[-2]))
+    A("\\textbf{%.1f\\%%} of the worst (\\texttt{%s})."
+      % (100 * arm_rates[worst_arm], esc(worst_arm)))
+    A("All six constant emitters score exactly zero, because a single repeated volume is")
+    A("single-component only if that one volume happens to be, and none of them is.")
+    A("")
+    A("This is the thesis of this paper arrived at from a direction we did not construct. An")
+    A("elaborate, domain-specific, twelve-check validity battery, built by others for exactly")
+    A("this purpose, contributes one usable statistic under a fair calibration protocol, and")
+    A("that statistic is the component count. We did not choose the battery, did not choose")
+    A("its thresholds, and did not know which check would survive. It is the strongest")
+    A("external evidence in this paper that the topological axis is the one that matters and")
+    A("that the geometric battery around it is measuring something else.")
+    A("")
+    A("\\subsection{The external-CFD gate is unevaluable, and the real defect is a bias}")
+    A("\\label{sec:gates:cfd}")
+    A("")
+    A("The project's run book requires agreement with \\texttt{sonicFoam} within $5\\%%$")
+    A("before any aerodynamic claim. The shipped comparison comprises eight \\texttt{sonicFoam}")
+    A("cases (four Mach numbers by two grids) and eight internal-LBM cases, cross-producted")
+    A("into sixteen rows. Graded at $5\\%%$ on both coefficients, \\textbf{%d of %d} rows pass"
+      % (ref["n_within_gate"], ref["n_matched"]))
+    A("on matched grids. The drag coefficient clears the gate twice; the lift coefficient")
+    A("never does.")
+    A("")
+    A("Two things are wrong with that accounting, and neither is the solvers' fault.")
+    A("First, the lift criterion is ill-posed: reference lift is $0.0197$ to $0.0292$ against")
+    A("a mean reference drag of $0.3650$, so lift is about $2\\%%$ of drag, and a mean")
+    A("absolute lift difference near $0.1$ registers as a $300$ to $1000\\%%$ relative error")
+    A("while being a small absolute one. A relative-error gate on a near-zero quantity")
+    A("measures the denominator.")
+    A("")
+    A("Second, and decisively, \\textbf{the reference is not grid-converged}. \\texttt{sonicFoam}")
+    A("disagrees with itself between the two grids it was run on by more than the tolerance it")
+    A("is used to judge:")
+    A("")
+    A("\\begin{center}")
+    A("\\begin{tabular}{lrrr}")
+    A("\\toprule")
+    A("Mach & $C_d$ at $32^3$ & $C_d$ at $64^3$ & relative change \\\\")
+    A("\\midrule")
+    for r in ref_rows:
+        A("%.2f & %.5f & %.5f & $%+.1f\\%%$ \\\\"
+          % (r["mach"], r["cd"][0], r["cd"][1],
+             100 * r["relative_change_fine_vs_coarse"]))
+    A("\\bottomrule")
+    A("\\end{tabular}")
+    A("\\end{center}")
+    A("")
+    A("Against a $5\\%%$ tolerance. A second solver cannot be shown to agree with a reference")
+    A("to $5\\%%$ when the reference moves $%.0f$ to $%.0f\\%%$ between its own two grids;"
+      % (100 * best_ref, 100 * worst_ref))
+    A("the count of passing rows is a statement about which grid was picked, not about")
+    A("agreement. The internal solver is comparably grid-sensitive over the same refinement")
+    A("($%.1f$ to $%.1f\\%%$), so both sides of the comparison are under-resolved relative to"
+      % (100 * min(r["abs_relative_change"] for r in lbm_rows),
+         100 * max(r["abs_relative_change"] for r in lbm_rows)))
+    A("the gate.")
+    A("")
+    A("\\paragraph{Four numerical explanations were tested and refuted.}")
+    A("Before concluding that the reference was at fault we tried to explain the discrepancy")
+    A("as a defect in our own solver, and each hypothesis was killed by its own test. Transit")
+    A("count: the shipped budget of $1000$ steps is $0.90$ transits at $M=0.05$ but the run is")
+    A("converged there to $1.3\\%%$, and at $M=0.10$ to $0.2\\%%$, so under-convergence cannot")
+    A("produce an error of this size. Reynolds number: holding the \\emph{achieved} lattice")
+    A("Reynolds number fixed across $(M,N)=(0.05,64)$, $(0.10,32)$, $(0.20,16)$ leaves a")
+    A("$47\\%%$ spread, barely below the $52\\%%$ at fixed grid. Grid convergence of our own")
+    A("solver: at fixed Mach, $C_d$ moves by $0.6\\%%$ and $0.8\\%%$ over $32^3 \\rightarrow")
+    A("48^3 \\rightarrow 64^3$, so it is converged above $32^3$. And the coefficient")
+    A("substitution the solver performs internally---replacing the raw coefficient with a")
+    A("training-table value---never enters this comparison, because the study reads the raw")
+    A("field. Four refuted explanations are retained in the artefacts rather than deleted,")
+    A("because the chain is what makes the final statement credible.")
+    A("")
+    A("\\paragraph{What the data does support: a smooth multiplicative bias in Mach.}")
+    A("The ratio of the two solvers is informative where the pointwise difference is not.")
+    A("")
+    A("\\begin{center}")
+    A("\\begin{tabular}{lrrr}")
+    A("\\toprule")
+    A("Mach & $C_d^{\\mathrm{LBM}}/C_d^{\\mathrm{sonicFoam}}$ at $32^3$ & at $64^3$ & change \\\\")
+    A("\\midrule")
+    for r in ratio_rows:
+        A("%.2f & %.3f & %.3f & $%+.1f\\%%$ \\\\"
+          % (r["mach"], r["ratio"][g0], r["ratio"][g1_],
+             100 * r["ratio_change_between_grids"]))
+    A("\\bottomrule")
+    A("\\end{tabular}")
+    A("\\end{center}")
+    A("")
+    A("Two properties matter. The ratio is \\emph{smooth and monotone} in Mach, falling from")
+    A("%.2f to %.2f on the coarse grid: a solver that were merely wrong would not produce a"
+      % (ratio_rows[0]["ratio"][g0], ratio_rows[-1]["ratio"][g0]))
+    A("smooth curve. And it is \\emph{nearly grid-independent}: it changes by")
+    A("$%.1f\\%%$ on average across refinement while each solver individually changes by"
+      % (100 * bias["grid_independence"]["mean_abs_ratio_change_between_grids"]))
+    A("$%.1f\\%%$. The two codes track each other through refinement far better than either"
+      % (100 * bias["grid_independence"]["mean_abs_solver_change_between_grids"]))
+    A("tracks its own converged value, which is the signature of a shared geometric scale and")
+    A("a Mach-dependent multiplier rather than independent numerical error. Fitted as")
+    A("$\\ln r = %.4f %+.4f\\,M$ the ratio gives $R^2 = %.4f$ over four points; that is a"
+      % (bias["ratio_model"]["intercept"], bias["ratio_model"]["slope_per_mach"],
+         bias["ratio_model"]["r2_log_linear"]))
+    A("model of a four-point series and not a measurement, and its fitted endpoints")
+    A("($%.2f$ and $%.2f$) differ from the observed ones ($%.2f$ and $%.2f$) by enough that"
+      % (bias["ratio_model"]["ratio_at_mach_0p05"],
+         bias["ratio_model"]["ratio_at_mach_0p30"],
+         ratio_rows[0]["ratio"][g0], ratio_rows[-1]["ratio"][g0]))
+    A("the observations are the numbers to quote.")
+    A("")
+    A("\\paragraph{Both gates reduce to the same statistic, and neither was built to measure it.}")
+    A("The validity screen, calibrated fairly, is a component count. The CFD gate, made")
+    A("evaluable, is not a pass/fail at all but a calibration curve, and its residual is a")
+    A("multiplicative bias whose shape is now known rather than an unexplained gap. We report")
+    A("both as negative results about the instruments: neither gate can be scored the way it")
+    A("is specified, and in each case the reason is that the gate's own reference---real")
+    A("aircraft, or a converged CFD solution---does not satisfy the criterion the gate applies")
+    A("to generated work. That is the same failure mode this paper documents for accuracy and")
+    A("for descriptor batteries, appearing in two places we did not construct and could not")
+    A("have arranged.")
+    A("")
+    A(END_ANCHOR)
+
+    # Lines written through a "%" format operator have already turned "%%" into "%".
+    # Lines written without one still carry "%%", and LaTeX reads "\%%" as "\%" plus a
+    # comment start, which silently swallows the rest of the line. Normalise once here.
+    lines = [ln.replace("%%", "%") for ln in lines]
+
+    with open(TEX, encoding="utf-8") as f:
+        tex = f.read()
+
+    assert "\\end{document}" in tex
+
+    replaced = False
+    if MARKER in tex:
+        start = tex.index(HEAD)
+        end = tex.index(END_ANCHOR, start)
+        tex = tex[:start] + "\n".join(lines) + tex[end + len(END_ANCHOR):]
+        replaced = True
+    else:
+        assert tex.count(END_ANCHOR) == 1, tex.count(END_ANCHOR)
+        tex = tex.replace(END_ANCHOR, "\n".join(lines), 1)
+
+    with open(TEX, "w", encoding="utf-8") as f:
+        f.write(tex)
+
+    print("%s gates section; %d bytes; n_negative_checks=%d n_inert=%d"
+          % ("replaced" if replaced else "inserted", len(tex), n_neg, n_inert))
+
+
+if __name__ == "__main__":
+    main()

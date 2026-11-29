@@ -63,8 +63,13 @@ def main():
             print(r.stderr[-2000:])
 
     # 2b. Regenerate prose sections whose numbers must track the artefacts.
+    #     ORDER MATTERS: sec_res48.py rewrites everything from "The dissociation
+    #     replicates" up to "\section{Discussion}", which is the range later
+    #     subsections live in, so any section inserted into that range must be
+    #     regenerated AFTER it or it is silently clobbered. sec_gates.py goes last
+    #     for that reason.
     for g in ["sec_res48.py", "sec_blind_res.py", "sec_desc_topo.py", "sec_mechanism.py",
-         "sec_mechanism_fig.py"]:
+         "sec_mechanism_fig.py", "sec_gates.py"]:
         p = ROOT / "gd" / g
         if not p.exists():
             continue

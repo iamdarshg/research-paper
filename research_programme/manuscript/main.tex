@@ -50,7 +50,8 @@ held-out shape is a single connected component, a variational autoencoder asked 
 34--90\% of the time depending on latent width, and at matched occupancy the deficit
 survives. A Gaussian oracle fitted directly to the aggregate posterior---the strongest
 prior expressible from the first two latent moments given the same decoder---reaches
-$0.57 \pm 0.08$ single-component over 432 re-draws across eighteen (width, training-seed)
+$0.570 \pm 0.067$ single-component (mean and between-configuration spread over the eighteen
+configuration means) over 432 re-draws across those eighteen (width, training-seed)
 configurations, with no configuration averaging above $0.75$ and the corpus reference at
 $1.000$; better training lifts \emph{reconstruction} connectivity to $0.83$ without moving
 the oracle toward the corpus, and refining the grid to $48^3$ leaves the corpus at $1.000$
@@ -119,7 +120,8 @@ the following chain of measurements, each separately falsifiable and rendered in
   from $\mathcal{N}(\mu_{\mathrm{agg}}, \Sigma_{\mathrm{agg}})$, the exact first two moments
   of the aggregate posterior. This oracle is the best possible prior given the decoder and
   the latent's second-order statistics. Measured as a distribution over $432$ re-draws
-  rather than as a single realisation, it reaches $0.57 \pm 0.08$ single-component with no
+  rather than as a single realisation, it reaches $0.570 \pm 0.067$ single-component (mean and
+  between-configuration spread over the eighteen configuration means) with no
   configuration averaging above $0.75$, against a corpus reference of $1.000$; its sample
   radii match the real latents' radii to within sampling error, and \emph{zero} eigenvalues
   are clamped by the covariance floor. Meanwhile better training lifts reconstruction
@@ -545,7 +547,7 @@ That second number is a \emph{between-configuration spread}, not a standard erro
 the distinction matters because the paper treats (width, seed) as the independent unit.
 With $18$ clusters the cluster-level $95\%$ interval for the oracle's mean is
 $[0.537, 0.604]$ (Student $t$, $18-1$ degrees of freedom),
-against a naive interval of $[0.564, 0.577]$ that would treat all $432$ draws as independent. The within-configuration sd is $0.041$, the intraclass correlation is $0.63$, and the design-effect sample size is about $24$, not $432$. We quote the cluster interval wherever we quote a precision.
+against a naive interval of $[0.564, 0.577]$ that would treat all $432$ draws as independent. The within-configuration sd is $0.041$, the intraclass correlation $\mathrm{ICC}(1)$ is $0.72$, and the design-effect sample size is about $24$, not $432$. (An earlier draft printed $0.63$ for this quantity; that number came from a variance-ratio heuristic that is not the intraclass correlation. The corrected value is the one-way ANOVA ratio computed from the same two spreads, and it agrees with a direct ANOVA on the $18 \times 24$ table.) We quote the cluster interval wherever we quote a precision.
 With per-configuration means spanning $0.481$ to $0.747$
 and per-configuration sd of $0.028$--$0.055$. The largest single draw anywhere in the grid is
 $0.805$. Its within-configuration sd of about $0.041$ is the binomial sampling noise for
@@ -689,7 +691,7 @@ resolution, per-voxel metrics become \emph{less} able to see a topological defec
 
 The matched random control behaves the same way and bounds the adversarial advantage. At $48^3$ a
 random volume-matched deletion of 0.60\% of the object takes single-component fraction
-only to 0.955 at an accuracy cost of $1.00\times10^{-4}$ (ratio $4.4\times10^{2}$), against
+only to 0.952 at an accuracy cost of $1.01\times10^{-4}$ (ratio $4.8\times10^{2}$), against
 the slit's $0.000$ at the same cost ($9.7\times10^{3}$). The separation is again about a factor of
 $20$, so the adversarial advantage is a constant of the corruption geometry, not of the
 resolution---and the non-adversarial case is already a ratio of over a hundred.
@@ -741,19 +743,19 @@ blind. We therefore ran the matched control: the same number of voxels removed a
 contiguous slab at a uniformly random position and orientation, repeated four times per
 shape over every one of the $831$ held-out shapes. If the separation came from the adversarial placement, the
 control would collapse it. It does not. At matched removed volume the random slab takes
-single-component fraction only from $1.000$ to $0.953$ at an accuracy cost of
-$3.7\times10^{-4}$---a ratio of $1.3\times10^{2}$---against the slit's $0.000$ at
-$3.8\times10^{-4}$ ($2.6\times10^{3}$). A deletion of $1.2\%$ of the object, placed
+single-component fraction only from $1.000$ to $0.941$ at an accuracy cost of
+$3.9\times10^{-4}$---a ratio of $1.5\times10^{2}$---against the slit's $0.000$ at
+$4.0\times10^{-4}$ ($2.5\times10^{3}$). A deletion of $1.2\%$ of the object, placed
 anywhere, is already invisible to accuracy at the fourth decimal place while cutting the
 fraction of single-body samples by nearly five percentage points. These numbers are computed on the
 \emph{complete} held-out cohort ($n=831$); the $96$-shape subsample used for
-Figure~\ref{fig:blind} gives $0.939$ and $1.6\times10^{2}$ respectively, so the subsample was
+Figure~\ref{fig:blind} gives $0.947$ and $1.3\times10^{2}$ respectively, so the subsample was
 representative and, if anything, understated the effect.
 
 The two arms converge as the corruption grows, which is the expected signature of a
-volume-weighted metric: at $17.7\%$ removed the ratios are $1.9\times10^{2}$ against
-$1.4\times10^{2}$ and the adversarial advantage is a factor of $1.30$; by $48.6\%$ removed a
-random slab is large enough to sever the object itself and the factor is $1.05$. Placement
+volume-weighted metric: at $17.6\%$ removed the ratios are $1.9\times10^{2}$ against
+$1.5\times10^{2}$ and the adversarial advantage is a factor of $1.3$; by $58.5\%$ removed a
+random slab is large enough to sever the object itself and the factor is $1.03$. Placement
 matters most precisely where the defect is smallest, which is exactly the regime in which
 accuracy is least able to see anything. All numbers in
 \texttt{data/blindness\_control.json} and \texttt{data/blindness\_control\_full.json}.
@@ -888,10 +890,54 @@ of $128$ distinct solid ellipsoids---novel, unique, every one a single connected
 aircraft---scores $1.000$ on yield and $0.00$ on
 the novelty test, so it passes both arms. We found this only because a reviewer constructed it after
 we had written that the pair rejected every emitter we could build; the corrected claim is that the
-pair is \emph{necessary but not sufficient}. The same reviewer broke the earlier novelty test at
+pair is \emph{necessary but not sufficient}. That reviewer then pointed out that our own attacker was
+the weaker party: its radii are drawn from a fixed box and its volume-matching retry gives up, so it
+lands at $4.25\times$ the corpus occupancy---a solid blob that any density statistic would catch, not
+the corpus-density blob the attack requires. It is now built by solving each radius for the target
+volume instead of rejecting draws until one is close, and it matches to within $0.03\%$ ($992$ voxels
+against a $992$ target) while still passing both arms. An attacker that is easier to catch than the
+thing it pins is the same error as a control that is not matched, and we had shipped it twice. The
+same reviewer also broke the earlier novelty test at
 exactly the boundary---it read $>0.5$, so a blend of $64$ memorised held-out shapes with $64$
 ellipsoids reached $0.50$ and passed; the test now reads $\geq$,
 and the blend is a standing attacker that pins the fix.
+
+A second reviewer then swept the blend ratio and found that the boundary argument was doing less
+than the sentence claimed. Because the novelty arm is a \emph{threshold on the fraction} of samples
+near a training shape, $\geq 0.5$ does not forbid memorisation below one half: blends of $62$ and
+$63$ memorised shapes against $66$ and $65$ ellipsoids score $0.484$ and $0.492$ on
+$\text{frac}_{>0.95}$ and \emph{passed both arms} under the cut as it then stood. That sweep
+settled the threshold rather than merely documenting it. Over the eighteen honest arms, every single
+one scores exactly $0.000$ on both the held-out and the training column: not $0.23$, not $0.05$,
+zero, because no learned sample in this study is within $0.95$ IoU of any corpus shape. The only
+emitters anywhere above $0.1$ are the two memorisers and the $50/50$ blend. So the cut was moved to
+$0.1$---by mechanism, since a gate against memorisation should reject a population containing a
+verbatim copy at all, and not by quantile, since the honest population is nowhere near it and a cut
+placed by quantile would have been fitted to the arms. The tightened cut rejects the $62$- and
+$63$-blend attackers, changes nothing about any honest arm, and leaves unchanged every other number
+in this subsection. What remains true, and we say it plainly, is that the arm is a threshold on a
+fraction and therefore still licenses up to that fraction of copies: at $0.1$ a population could
+carry twelve verbatim held-out shapes out of $128$ and pass. The gate is necessary, not sufficient,
+and the tolerance is a chosen parameter rather than a proved property.
+
+The third reviewer showed that the tolerance is larger than a fraction argument suggests, and the
+mechanism is worth stating because it is the same one Proposition~\ref{prop:arrangement} identifies
+one section earlier. The novelty arm reads a \emph{nearest-neighbour summary statistic}. A plagiarist
+who thickens each held-out shape at its boundary, one voxel layer at a time, until its self-IoU
+against the original falls below the radius keeps connectivity and distinctness---so the yield arm
+never fires---stays $90$--$95\%$ corpus-derived, and scores $\text{frac}_{>0.95} = 0.000$ on both
+columns. We measured this at four radii: at self-IoU $0.949$ the population is $5.3\%$ inflated and
+$1.000$ single-component; at $0.920$ it is $8.8\%$ inflated; at $0.850$, $17.7\%$. Every one of the
+four passes both arms. Lowering the radius does not close the gap; it prices it, and the price at a
+radius that still admits real generative variation is under a fifth of the object's volume. This is
+not a defect in the cut that a better cut would fix. A statistic that is a continuous function of a
+deformation the adversary controls cannot certify the relational property ``this geometry was not
+derived from that one'', which is the same argument that makes the confusion-matrix metrics blind:
+the numbers are inner products of label indicators and the property is not of that form. What the arm
+buys is real but bounded---it rejects exact and near-verbatim copying, which no honest arm in this
+study approaches (their mean nearest-neighbour IoU to the held-out cohort is $0.29$--$0.46$, against
+$0.95$ for a copy)---and we report the four camouflaged populations as a measured limitation rather
+than closing them by construction.
 
 A structural statistic we hoped would close this does not. Learned samples are denser inside their
 own bounding box than real aircraft are (corpus mean fill 0.040,
@@ -1196,13 +1242,19 @@ model-free measurement.
 \paragraph{The objective cannot see the relation it is being asked to produce.}
 The decoder is trained with per-voxel binary cross-entropy, which is a sum of
 independent terms $f(\ell_i, y_i)$ over voxels. Its Hessian with respect to the
-logits is therefore exactly diagonal: computed by autograd on the shipped loss over
-216 voxels, the largest off-diagonal entry is exactly $0$ and the off-diagonal
-share of total curvature is exactly $0$. Every cross-partial is zero, so no pair of
-voxels is coupled by the objective at any order. ``These two voxels lie in the same
-connected component'' is not a function the gradient can represent. Whatever
-connectivity the decoder achieves, it achieves through its receptive field, and the
-loss neither rewards nor penalises it.
+logits is therefore diagonal \emph{by algebra}, and we state it as such rather than as a
+measurement: the cross-partials of a sum of per-coordinate terms vanish identically, so an
+autograd estimate returning exactly $0$ off-diagonal entries is a check on our arithmetic, not
+evidence about the geometry. The same loss is \emph{not} diagonal in the coordinates the
+optimiser actually moves: two convolutions share their weights across every voxel, and in
+parameter space the largest off-diagonal entry of the same Hessian is 0.153 with
+0.967 of the total curvature off-diagonal, over 166 parameters. What follows is
+therefore a statement about
+separable \emph{objectives}, not about the network: in logit coordinates no pair of voxels is
+coupled by the loss at any order, so ``these two voxels lie in the same connected component'' is
+not a function the loss can represent. Whatever connectivity the decoder achieves, it achieves
+through its receptive field and through the coupling the weights introduce, and the loss neither
+rewards nor penalises it.
 
 \paragraph{I wrote down the loss's own minimiser, and it is not what I expected.}
 Because the objective is separable, its unconstrained minimum over the corpus is the
@@ -1237,12 +1289,31 @@ samples the mean component count is 99.74 and the single-component fraction is
 0.0000. No training, no latent space, no decoder. Independent sampling from the
 corpus's own marginals is already maximally fragmented.
 
-Two controls make that comparison mean something. Real held-out shapes, measured by
-the same code, are single-component in every case (1.0000). And real shapes
-\emph{thinned} to the marginal's own occupancy---so that the fragmented samples
-cannot be dismissed as merely too small---remain single-component in 0.949 of
-cases. The difference between 0.0000 and 0.949 at matched occupancy is the
-joint structure that a factorised representation discards.
+Two controls make that comparison mean something, and the first of them was not good enough until a
+reviewer said so. Real held-out shapes, measured by the same code, are single-component in every
+case (1.0000). The natural second control is to thin real shapes to the marginal's own
+occupancy, so that the fragmented samples cannot be dismissed as merely too small. Our first attempt
+at that control is volume-matched only from above: it removes voxels down to the target and lets
+shapes that are already smaller through unchanged. It therefore lands at occupancy 0.0262
+against the null's 0.0304---a 14\% deficit, in the very control whose purpose is to rule out
+a size objection. Rebuilt to match exactly, rejecting the 144 of 256 draws too small to
+thin ($n = 112$ samples survive at exactly 997 voxels each, occupancy off by
+0.03\%), the answer is 0.902. The conclusion does not depend on which control is used,
+0.949 and 0.902 against 0.0000 at occupancy matched to within a fraction of a
+percent, and the strict number is the one we now quote. The difference is the joint structure that a
+factorised representation discards.
+
+\paragraph{The comparison is decisive at the corpus occupancy, and we now say where it stops.}
+A fourth reviewer pointed out that we report this gap at exactly one occupancy---the corpus's
+own---which invites the reader to read it as scale-free. It is not. Sweeping the target occupancy
+downward with the same thinning rule on the same holdout, the thinned real shapes fall away from
+connectivity as the body runs out of voxels: 0.920 at 3.0\%% occupancy; 0.664 at 2.0\%% occupancy; 0.289 at 1.5\%% occupancy; 0.020 at 1.0\%% occupancy; 0.000 at 0.6\%% occupancy. The null does not move at all, because it
+has no shape to thin---its answer is 0.0000 at every occupancy, which is the whole point---
+so what closes is not the null's advantage but the control's. The separation is therefore decisive
+in the regime the paper is actually about, a sampled distribution at corpus scale on a fine grid,
+and it stops being decisive around one percent occupancy, where a thinned aircraft is no longer a
+body. That boundary is a property of any occupancy-matched argument and stating it is the honest
+form of the claim.
 
 \paragraph{How much correlation would be enough, stated in voxels.}
 The two endpoints are both extremes, so I interpolate between them. Sampling a
@@ -1262,6 +1333,167 @@ diversity, why a prior matched to the posterior inherits the decoder's fragmenta
 rather than repairing it, and why a one-voxel cut is invisible to the objective that
 produced the geometry. It does not say which architecture would fix it, and we have
 not built one.
+
+\section{Two downstream validity gates, audited}\label{sec:gates}
+
+The two instruments a reader is most likely to ask about are not the ones we built.
+This section audits both: the geometric-validity screen that ships with the codebase,
+and the external-CFD agreement gate that the project's own run book requires before any
+aerodynamic claim. Neither was designed to test what this paper is about, and both
+nevertheless reduce to the same statistic once they are required to work.
+
+\subsection{The validity screen rejects two thirds of real aircraft}
+\label{sec:gates:validity}
+
+The screen in \texttt{CLI/aircraft\_validity.py} applies twelve checks to a voxelised
+shape and returns pass or fail. We applied it, unmodified, to the held-out corpus and to
+all twenty-four generated arms ($n=128$ each). It passes
+\textbf{36.3\%} of held-out real aircraft (109 of 300).
+Two checks account for most of the rejections: the planform-sparsity check fails
+148 of 300 real aircraft, and the grounded-occupancy envelope fails 73.
+Generated samples pass at \textbf{0.0\%} to \textbf{29.7\%}
+(best arm \texttt{res32\_k4\_s0\_white}).
+
+A screen that fails two thirds of its own reference population cannot separate a bad
+generator from a badly drawn bound, so its verdicts on generated samples carry no
+information. Re-deriving each of the seventeen underlying bounds at its own $95\%$
+quantile on the \emph{training} split, and evaluating once on held-out data, raises
+acceptance to \textbf{81.0\%}---not $95\%$, because seventeen independent $95\%$ bounds conjoined do not accept $95\%$ of anything.
+Six thresholds were doing the damage; the worst was the planform-fill bound, shipped at
+$0.750$ and admitting only 61.7\% of real aircraft.
+
+Fitting the thresholds jointly until the \emph{training} acceptance reaches $95\%$
+succeeds---95.0\% on training, 97.3\% on held-out, 13 iterations---but only by
+driving fourteen of the seventeen bounds to a non-binding quantile of zero. That is the
+signature of a check set that is individually plausible and collectively contradictory:
+the checks cannot all hold on real aircraft, so satisfying them jointly requires
+switching most of them off.
+
+\paragraph{Required to separate, the battery collapses to one check.}
+A check earns its place only if it (i) accepts at least $95\%$ of held-out real
+aircraft and (ii) rejects the best generated arm by a useful margin. Scoring all
+seventeen on both criteria, \textbf{exactly one is admitted}:
+\texttt{largest\_component\_fraction}, which accepts \textbf{100.0\%} of held-out real aircraft and
+leaves a discrimination margin of \textbf{53.1} points over the best generated arm
+(\texttt{res32\_k4\_s0\_white}, 46.9\%).
+
+Of the remaining sixteen, ten are \emph{worse than inert}: generated samples pass them
+\emph{more often} than real aircraft do. The discrimination column reads
+$-0.009$ (length fraction), $-0.019$ (longitudinal variation), $-0.022$ (spine
+coverage), $-0.027$ (body fraction and body density), $-0.041$ (planform fill),
+$-0.042$ (occupancy and bounding-box fill), $-0.048$ (thickness) and $-0.050$ (tail
+fraction). Only four positive margins survive calibration, all under $0.15$: symmetry
+$0.145$, and the two wing-fraction checks and span at $0.059$, $0.012$ and $0.008$.
+
+The admitted check is a connected-component criterion. With its bound at the $5\%$
+training quantile it accepts \textbf{100.0\%} of held-out real aircraft and
+passes \textbf{46.9\%} of the best generated arm, 45.3\% of the next two, and
+\textbf{0.0\%} of the worst (\texttt{res32\_k16\_s0\_mean}).
+All six constant emitters score exactly zero, because a single repeated volume is
+single-component only if that one volume happens to be, and none of them is.
+
+This is the thesis of this paper arrived at from a direction we did not construct. An
+elaborate, domain-specific, twelve-check validity battery, built by others for exactly
+this purpose, contributes one usable statistic under a fair calibration protocol, and
+that statistic is the component count. We did not choose the battery, did not choose
+its thresholds, and did not know which check would survive. It is the strongest
+external evidence in this paper that the topological axis is the one that matters and
+that the geometric battery around it is measuring something else.
+
+\subsection{The external-CFD gate is unevaluable, and the real defect is a bias}
+\label{sec:gates:cfd}
+
+The project's run book requires agreement with \texttt{sonicFoam} within $5\%$
+before any aerodynamic claim. The shipped comparison comprises eight \texttt{sonicFoam}
+cases (four Mach numbers by two grids) and eight internal-LBM cases, cross-producted
+into sixteen rows. Graded at $5\%$ on both coefficients, \textbf{2 of 8} rows pass
+on matched grids. The drag coefficient clears the gate twice; the lift coefficient
+never does.
+
+Two things are wrong with that accounting, and neither is the solvers' fault.
+First, the lift criterion is ill-posed: reference lift is $0.0197$ to $0.0292$ against
+a mean reference drag of $0.3650$, so lift is about $2\%$ of drag, and a mean
+absolute lift difference near $0.1$ registers as a $300$ to $1000\%$ relative error
+while being a small absolute one. A relative-error gate on a near-zero quantity
+measures the denominator.
+
+Second, and decisively, \textbf{the reference is not grid-converged}. \texttt{sonicFoam}
+disagrees with itself between the two grids it was run on by more than the tolerance it
+is used to judge:
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Mach & $C_d$ at $32^3$ & $C_d$ at $64^3$ & relative change \\
+\midrule
+0.05 & 0.44714 & 0.29301 & $-34.5\%$ \\
+0.10 & 0.42188 & 0.26063 & $-38.2\%$ \\
+0.20 & 0.51806 & 0.35973 & $-30.6\%$ \\
+0.30 & 0.35865 & 0.26103 & $-27.2\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Against a $5\%$ tolerance. A second solver cannot be shown to agree with a reference
+to $5\%$ when the reference moves $27$ to $38\%$ between its own two grids;
+the count of passing rows is a statement about which grid was picked, not about
+agreement. The internal solver is comparably grid-sensitive over the same refinement
+($24.2$ to $27.0\%$), so both sides of the comparison are under-resolved relative to
+the gate.
+
+\paragraph{Four numerical explanations were tested and refuted.}
+Before concluding that the reference was at fault we tried to explain the discrepancy
+as a defect in our own solver, and each hypothesis was killed by its own test. Transit
+count: the shipped budget of $1000$ steps is $0.90$ transits at $M=0.05$ but the run is
+converged there to $1.3\%$, and at $M=0.10$ to $0.2\%$, so under-convergence cannot
+produce an error of this size. Reynolds number: holding the \emph{achieved} lattice
+Reynolds number fixed across $(M,N)=(0.05,64)$, $(0.10,32)$, $(0.20,16)$ leaves a
+$47\%$ spread, barely below the $52\%$ at fixed grid. Grid convergence of our own
+solver: at fixed Mach, $C_d$ moves by $0.6\%$ and $0.8\%$ over $32^3 \rightarrow
+48^3 \rightarrow 64^3$, so it is converged above $32^3$. And the coefficient
+substitution the solver performs internally---replacing the raw coefficient with a
+training-table value---never enters this comparison, because the study reads the raw
+field. Four refuted explanations are retained in the artefacts rather than deleted,
+because the chain is what makes the final statement credible.
+
+\paragraph{What the data does support: a smooth multiplicative bias in Mach.}
+The ratio of the two solvers is informative where the pointwise difference is not.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Mach & $C_d^{\mathrm{LBM}}/C_d^{\mathrm{sonicFoam}}$ at $32^3$ & at $64^3$ & change \\
+\midrule
+0.05 & 4.044 & 4.679 & $+15.7\%$ \\
+0.10 & 2.613 & 3.087 & $+18.1\%$ \\
+0.20 & 1.438 & 1.531 & $+6.5\%$ \\
+0.30 & 0.984 & 0.997 & $+1.4\%$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two properties matter. The ratio is \emph{smooth and monotone} in Mach, falling from
+4.04 to 0.98 on the coarse grid: a solver that were merely wrong would not produce a
+smooth curve. And it is \emph{nearly grid-independent}: it changes by
+$10.4\%$ on average across refinement while each solver individually changes by
+$29.2\%$. The two codes track each other through refinement far better than either
+tracks its own converged value, which is the signature of a shared geometric scale and
+a Mach-dependent multiplier rather than independent numerical error. Fitted as
+$\ln r = 1.5831 -5.5809\,M$ the ratio gives $R^2 = 0.9751$ over four points; that is a
+model of a four-point series and not a measurement, and its fitted endpoints
+($3.68$ and $0.91$) differ from the observed ones ($4.04$ and $0.98$) by enough that
+the observations are the numbers to quote.
+
+\paragraph{Both gates reduce to the same statistic, and neither was built to measure it.}
+The validity screen, calibrated fairly, is a component count. The CFD gate, made
+evaluable, is not a pass/fail at all but a calibration curve, and its residual is a
+multiplicative bias whose shape is now known rather than an unexplained gap. We report
+both as negative results about the instruments: neither gate can be scored the way it
+is specified, and in each case the reason is that the gate's own reference---real
+aircraft, or a converged CFD solution---does not satisfy the criterion the gate applies
+to generated work. That is the same failure mode this paper documents for accuracy and
+for descriptor batteries, appearing in two places we did not construct and could not
+have arranged.
 
 \section{Discussion}
 
@@ -1287,8 +1519,8 @@ interchangeable and both should be reported.
 Feasible-by-construction parameterisations, projection operators, and constrained score
 guidance all guarantee validity by restricting the image of the generator. Our repair result
 shows that when the constraint in question is connectivity, a \emph{post-hoc} projection
-achieves the same guarantee at a volume cost that ranges from under $1\\%$ for a
-well-scaled latent to $29\\%$ in the worst cell (Section~\ref{sec:results:repair}). The
+achieves the same guarantee at a volume cost that ranges from under $1\%$ for a
+well-scaled latent to $29\%$ in the worst cell (Section~\ref{sec:results:repair}). The
 interesting question is therefore
 not whether constraints can be enforced but what enforcing them \emph{costs in
 exploration}, which requires comparing constrained and projected generators on downstream
@@ -1318,14 +1550,14 @@ finding.
   the question in the metric's favour rather than ours. Over every one of the $831$ held-out
   shapes, four repetitions each, at matched removed volume of $1.24\%$ the adversarial waist
   slit takes single-component fraction from $1.000$ to $0.000$ while costing
-  $3.8\times10^{-4}$ accuracy, a ratio of $2.6\times10^{3}$; the \emph{random} slab at the
-  same removed volume takes it to $0.953$ while costing $3.7\times10^{-4}$, a ratio of
-  $1.3\times10^{2}$. The demonstration therefore does not depend on the adversarial
+  $4.0\times10^{-4}$ accuracy, a ratio of $2.5\times10^{3}$; the \emph{random} slab at the
+  same removed volume takes it to $0.941$ while costing $3.9\times10^{-4}$, a ratio of
+  $1.5\times10^{2}$. The demonstration therefore does not depend on the adversarial
   placement: a non-adversarial deletion of just over one percent of the object still moves the
   topological statistic from $1.000$ to $0.95$ at an accuracy cost below half a part in a
   thousand. What the adversarial placement buys is a factor of $\sim\!20$ in the ratio, not
-  the effect itself. As the removed volume grows the two converge (ratio $1.30$ at $17.7\%$
-  removed, $1.05$ at $48.6\%$), because at that point a random slab is large enough to sever
+  the effect itself. As the removed volume grows the two converge (ratio $1.3$ at $17.6\%$
+  removed, $1.03$ at $58.5\%$), because at that point a random slab is large enough to sever
   the object too. Both arms are in \texttt{data/blindness\_control\_full.json}; the earlier
   $96$-shape subsample gave the same picture with slightly larger losses and is retained in
   \texttt{data/blindness\_control.json}. What we can say from the recorded
@@ -1441,9 +1673,10 @@ The actionable recommendation is small and specific, and we give the statistic r
 asking for one: report component count alongside geometry metrics at a stated occupancy, and
 report it jointly with a novelty statistic. Either alone is gameable---a repeater beats
 connectivity, a memoriser beats the pair's novelty half, a fragmented scatter beats novelty
-alone. The two together reject every emitter we could construct except one, which a
-reviewer built against our own recommendation: distinct, connected, novel and
-entirely implausible solids pass both arms. We therefore give the pair as necessary
+alone. The two together reject every emitter we could construct \emph{except} a family the same
+reviewers built against our own recommendation: distinct, connected, novel and entirely implausible
+solids pass both arms, and so do camouflaged copies, which are not novel at all but are disguised.
+We therefore give the pair as necessary
 rather than sufficient, and report the counterexample beside the recommendation. It
 costs one pass over the batch.
 
