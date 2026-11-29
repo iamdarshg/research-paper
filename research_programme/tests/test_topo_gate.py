@@ -49,7 +49,7 @@ def test_the_repeater_is_caught_by_the_yield():
     assert rep["rejected_by_topo_yield"] is True
 
 
-def test_the_pair_rejects_seven_of_eight_attackers_and_no_honest_arm():
+def test_the_pair_rejects_seven_of_nine_attackers_and_no_honest_arm():
     """The pair is necessary but NOT sufficient, and the test must say so.
 
     An earlier version of this test asserted ``attackers_rejected_by_pair == n_attackers``,

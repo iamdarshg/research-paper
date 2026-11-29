@@ -330,7 +330,7 @@ learned sample in this study is within 0.95 IoU of any corpus shape. What remain
 stated in the paper: the arm is still a threshold on a fraction, so at 0.1 a population could carry
 12 verbatim held-out shapes of 128 and pass.
 
-**Tests.** `tests/test_topo_gate.py`, 9 tests. Mutations caught: IoU dividing by the sum instead of
+**Tests.** `tests/test_topo_gate.py`, 11 tests. Mutations caught: IoU dividing by the sum instead of
 the union; the cut moved back to 0.5. The second initially SURVIVED because the tests read the
 built JSON rather than the module — the test now pins `topo_gate.YIELD_REPEATER` against the
 artefact and against a hard upper bound. The margin test asserts `== 1.171875` **and** `< 4.0`, so
@@ -682,7 +682,7 @@ The ratio is smooth and monotone in Mach, and changes by 10.4% on average across
 - **L9** Novelty exposure: the thesis-as-observation is 2019 prior art (`behandish2019topological`
   and five others, all cited and conceded); the instrument findings are what we defend.
 - **L10** Our own proposed remedy is gameable, and we now know by how much. The joint scalar drops
-  a repeater from 1.000 to 0.008 (C16). The pair rejects seven of eight constructed attackers (C17),
+  a repeater from 1.000 to 0.008 (C16). The pair rejects seven of nine constructed attackers (C17),
   and the survivor is named: 128 distinct, connected, novel solid ellipsoids pass both arms. The
   pair is therefore **necessary, not sufficient**, and the paper says so in the abstract, the
   limitations, and the conclusion. Not closed: the scalar has not been validated inside an archive
