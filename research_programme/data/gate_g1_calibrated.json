@@ -1,0 +1,440 @@
+{
+ "purpose": "Re-derive the G1 aircraft-validity bounds from the training split so the screen accepts its own reference population, then re-evaluate generated samples against the calibrated gate.",
+ "accept_target": 0.95,
+ "kept_as_definitional": [
+  "nonempty_occupancy",
+  "dominant_connected_airframe",
+  "normalization_margin"
+ ],
+ "bounds": {
+  "occupancy_ratio": {
+   "n": 600,
+   "direction": "max",
+   "shipped": 0.04,
+   "calibrated": 0.075286865234375,
+   "corpus_p01": 0.00546112060546875,
+   "corpus_p50": 0.0276641845703125,
+   "corpus_p99": 0.087559814453125,
+   "shipped_admits_frac": 0.7566666666666667
+  },
+  "largest_component_fraction": {
+   "n": 600,
+   "direction": "min",
+   "shipped": 0.7,
+   "calibrated": 1.0,
+   "corpus_p01": 1.0,
+   "corpus_p50": 1.0,
+   "corpus_p99": 1.0,
+   "shipped_admits_frac": 1.0
+  },
+  "symmetry_score": {
+   "n": 600,
+   "direction": "min",
+   "shipped": 0.55,
+   "calibrated": 0.7468266542404475,
+   "corpus_p01": 0.5441871521335808,
+   "corpus_p50": 0.9077817645592582,
+   "corpus_p99": 0.9682891912035304,
+   "shipped_admits_frac": 0.9866666666666667
+  },
+  "span_fraction_y": {
+   "n": 600,
+   "direction": "min",
+   "shipped": 0.35,
+   "calibrated": 0.53125,
+   "corpus_p01": 0.4996875,
+   "corpus_p50": 0.8125,
+   "corpus_p99": 0.8125,
+   "shipped_admits_frac": 0.9983333333333333
+  },
+  "length_fraction_x": {
+   "n": 600,
+   "direction": "min",
+   "shipped": 0.35,
+   "calibrated": 0.375,
+   "corpus_p01": 0.3434375,
+   "corpus_p50": 0.78125,
+   "corpus_p99": 0.8125,
+   "shipped_admits_frac": 0.9866666666666667
+  },
+  "thickness_fraction_z": {
+   "n": 600,
+   "direction": "max",
+   "shipped": 0.35,
+   "calibrated": 0.625,
+   "corpus_p01": 0.125,
+   "corpus_p50": 0.3125,
+   "corpus_p99": 0.65625,
+   "shipped_admits_frac": 0.69
+  },
+  "center_body_fraction": {
+   "n": 600,
+   "direction": "min",
+   "shipped": 0.1,
+   "calibrated": 0.2302829810350516,
+   "corpus_p01": 0.19995086705202314,
+   "corpus_p50": 0.35016063542577247,
+   "corpus_p99": 0.6321963007714472,
+   "shipped_admits_frac": 0.9983333333333333
+  },
+  "left_wing_fraction": {
+   "n": 600,
+   "direction": "min",
+   "shipped": 0.05,
+   "calibrated": 0.07941355748150886,
+   "corpus_p01": 0.0542021573049985,
+   "corpus_p50": 0.18217883554273417,
+   "corpus_p99": 0.29685128433929825,
+   "shipped_admits_frac": 0.995
+  },
+  "right_wing_fraction": {
+   "n": 600,
+   "direction": "min",
+   "shipped": 0.05,
+   "calibrated": 0.10413586271908969,
+   "corpus_p01": 0.08258339285714286,
+   "corpus_p50": 0.21592731539564022,
+   "corpus_p99": 0.33195328454731104,
+   "shipped_admits_frac": 0.9983333333333333
+  },
+  "center_body_density_ratio": {
+   "n": 600,
+   "direction": "min",
+   "shipped": 1.15,
+   "calibrated": 1.8445991606447416,
+   "corpus_p01": 1.4607436719719973,
+   "corpus_p50": 3.908818191423889,
+   "corpus_p99": 17.31229085100407,
+   "shipped_admits_frac": 0.9966666666666667
+  },
+  "longitudinal_profile_cv": {
+   "n": 600,
+   "direction": "min",
+   "shipped": 0.18,
+   "calibrated": 0.33544343693938256,
+   "corpus_p01": 0.3120246545928803,
+   "corpus_p50": 0.6084406192672559,
+   "corpus_p99": 1.6087603508934687,
+   "shipped_admits_frac": 1.0
+  },
+  "planform_fill_ratio": {
+   "n": 600,
+   "direction": "max",
+   "shipped": 0.75,
+   "calibrated": 0.8846523448824882,
+   "corpus_p01": 0.2716643491387367,
+   "corpus_p50": 0.6805555522441864,
+   "corpus_p99": 0.9082840085029602,
+   "shipped_admits_frac": 0.6166666666666667
+  },
+  "occupied_bbox_fill_ratio": {
+   "n": 600,
+   "direction": "max",
+   "shipped": 0.65,
+   "calibrated": 0.2761385249366019,
+   "corpus_p01": 0.05873627763936469,
+   "corpus_p50": 0.17307692307692307,
+   "corpus_p99": 0.2943380071851226,
+   "shipped_admits_frac": 1.0
+  },
+  "center_low_end_fraction": {
+   "n": 600,
+   "direction": "min",
+   "shipped": 0.015,
+   "calibrated": 0.0,
+   "corpus_p01": 0.0,
+   "corpus_p50": 0.06014659158828525,
+   "corpus_p99": 0.29755565862708716,
+   "shipped_admits_frac": 0.75
+  },
+  "center_high_end_fraction": {
+   "n": 600,
+   "direction": "min",
+   "shipped": 0.015,
+   "calibrated": 0.0,
+   "corpus_p01": 0.0,
+   "corpus_p50": 0.08540170940170941,
+   "corpus_p99": 0.5835317460317458,
+   "shipped_admits_frac": 0.825
+  },
+  "center_spine_coverage": {
+   "n": 600,
+   "direction": "min",
+   "shipped": 0.7,
+   "calibrated": 0.38461538461538464,
+   "corpus_p01": 0.3075320512820513,
+   "corpus_p50": 1.0,
+   "corpus_p99": 1.0,
+   "shipped_admits_frac": 0.8716666666666667
+  },
+  "tail_fraction": {
+   "n": 600,
+   "direction": "max",
+   "shipped": 0.2,
+   "calibrated": 0.17321208373121197,
+   "corpus_p01": 0.0,
+   "corpus_p50": 0.07368132433080851,
+   "corpus_p99": 0.2028934335758493,
+   "shipped_admits_frac": 0.9866666666666667
+  }
+ },
+ "corpus": {
+  "train_calibration_pass_frac": 0.7866666666666666,
+  "val_heldout_pass_frac": 0.81,
+  "shipped_val_pass_frac": 0.363
+ },
+ "arms": {
+  "res32_k16_s0_gauss": {
+   "n": 128,
+   "pass": 35,
+   "pass_frac": 0.2734375,
+   "top_failures": {
+    "largest_component_fraction": 83,
+    "symmetry_score": 47,
+    "right_wing_fraction": 42,
+    "left_wing_fraction": 40
+   }
+  },
+  "res32_k16_s0_mean": {
+   "n": 128,
+   "pass": 0,
+   "pass_frac": 0.0,
+   "top_failures": {
+    "largest_component_fraction": 128,
+    "left_wing_fraction": 128
+   }
+  },
+  "res32_k16_s0_raw": {
+   "n": 128,
+   "pass": 18,
+   "pass_frac": 0.140625,
+   "top_failures": {
+    "largest_component_fraction": 104,
+    "symmetry_score": 56,
+    "span_fraction_y": 20,
+    "center_body_density_ratio": 20
+   }
+  },
+  "res32_k16_s0_white": {
+   "n": 128,
+   "pass": 23,
+   "pass_frac": 0.1796875,
+   "top_failures": {
+    "largest_component_fraction": 99,
+    "symmetry_score": 53,
+    "left_wing_fraction": 22,
+    "right_wing_fraction": 17
+   }
+  },
+  "res32_k2_s0_gauss": {
+   "n": 128,
+   "pass": 34,
+   "pass_frac": 0.265625,
+   "top_failures": {
+    "largest_component_fraction": 72,
+    "left_wing_fraction": 45,
+    "right_wing_fraction": 45,
+    "span_fraction_y": 41
+   }
+  },
+  "res32_k2_s0_mean": {
+   "n": 128,
+   "pass": 0,
+   "pass_frac": 0.0,
+   "top_failures": {
+    "largest_component_fraction": 128
+   }
+  },
+  "res32_k2_s0_raw": {
+   "n": 128,
+   "pass": 12,
+   "pass_frac": 0.09375,
+   "top_failures": {
+    "largest_component_fraction": 100,
+    "occupied_bbox_fill_ratio": 61,
+    "left_wing_fraction": 56,
+    "span_fraction_y": 53
+   }
+  },
+  "res32_k2_s0_white": {
+   "n": 128,
+   "pass": 13,
+   "pass_frac": 0.1015625,
+   "top_failures": {
+    "largest_component_fraction": 105,
+    "span_fraction_y": 53,
+    "left_wing_fraction": 51,
+    "right_wing_fraction": 43
+   }
+  },
+  "res32_k32_s0_gauss": {
+   "n": 128,
+   "pass": 33,
+   "pass_frac": 0.2578125,
+   "top_failures": {
+    "largest_component_fraction": 84,
+    "symmetry_score": 45,
+    "right_wing_fraction": 37,
+    "left_wing_fraction": 31
+   }
+  },
+  "res32_k32_s0_mean": {
+   "n": 128,
+   "pass": 0,
+   "pass_frac": 0.0,
+   "top_failures": {
+    "largest_component_fraction": 128
+   }
+  },
+  "res32_k32_s0_raw": {
+   "n": 128,
+   "pass": 16,
+   "pass_frac": 0.125,
+   "top_failures": {
+    "largest_component_fraction": 106,
+    "symmetry_score": 46,
+    "center_body_fraction": 30,
+    "center_body_density_ratio": 29
+   }
+  },
+  "res32_k32_s0_white": {
+   "n": 128,
+   "pass": 18,
+   "pass_frac": 0.140625,
+   "top_failures": {
+    "largest_component_fraction": 105,
+    "symmetry_score": 52,
+    "center_body_fraction": 20,
+    "center_body_density_ratio": 20
+   }
+  },
+  "res32_k4_s0_gauss": {
+   "n": 128,
+   "pass": 46,
+   "pass_frac": 0.359375,
+   "top_failures": {
+    "largest_component_fraction": 75,
+    "right_wing_fraction": 45,
+    "span_fraction_y": 43,
+    "left_wing_fraction": 43
+   }
+  },
+  "res32_k4_s0_mean": {
+   "n": 128,
+   "pass": 0,
+   "pass_frac": 0.0,
+   "top_failures": {
+    "largest_component_fraction": 128
+   }
+  },
+  "res32_k4_s0_raw": {
+   "n": 128,
+   "pass": 54,
+   "pass_frac": 0.421875,
+   "top_failures": {
+    "largest_component_fraction": 70,
+    "symmetry_score": 28,
+    "right_wing_fraction": 26,
+    "left_wing_fraction": 25
+   }
+  },
+  "res32_k4_s0_white": {
+   "n": 128,
+   "pass": 48,
+   "pass_frac": 0.375,
+   "top_failures": {
+    "largest_component_fraction": 68,
+    "right_wing_fraction": 29,
+    "symmetry_score": 25,
+    "left_wing_fraction": 24
+   }
+  },
+  "res32_k64_s0_gauss": {
+   "n": 128,
+   "pass": 27,
+   "pass_frac": 0.2109375,
+   "top_failures": {
+    "largest_component_fraction": 85,
+    "symmetry_score": 42,
+    "span_fraction_y": 26,
+    "right_wing_fraction": 25
+   }
+  },
+  "res32_k64_s0_mean": {
+   "n": 128,
+   "pass": 0,
+   "pass_frac": 0.0,
+   "top_failures": {
+    "largest_component_fraction": 128,
+    "occupied_bbox_fill_ratio": 128
+   }
+  },
+  "res32_k64_s0_raw": {
+   "n": 128,
+   "pass": 7,
+   "pass_frac": 0.0546875,
+   "top_failures": {
+    "largest_component_fraction": 118,
+    "symmetry_score": 93,
+    "center_body_density_ratio": 47,
+    "thickness_fraction_z": 46
+   }
+  },
+  "res32_k64_s0_white": {
+   "n": 128,
+   "pass": 28,
+   "pass_frac": 0.21875,
+   "top_failures": {
+    "largest_component_fraction": 93,
+    "symmetry_score": 39,
+    "occupancy_ratio": 12,
+    "left_wing_fraction": 12
+   }
+  },
+  "res32_k8_s0_gauss": {
+   "n": 128,
+   "pass": 34,
+   "pass_frac": 0.265625,
+   "top_failures": {
+    "largest_component_fraction": 77,
+    "symmetry_score": 42,
+    "span_fraction_y": 39,
+    "right_wing_fraction": 39
+   }
+  },
+  "res32_k8_s0_mean": {
+   "n": 128,
+   "pass": 0,
+   "pass_frac": 0.0,
+   "top_failures": {
+    "largest_component_fraction": 128,
+    "symmetry_score": 128,
+    "left_wing_fraction": 128,
+    "right_wing_fraction": 128
+   }
+  },
+  "res32_k8_s0_raw": {
+   "n": 128,
+   "pass": 21,
+   "pass_frac": 0.1640625,
+   "top_failures": {
+    "largest_component_fraction": 101,
+    "symmetry_score": 37,
+    "thickness_fraction_z": 24,
+    "occupancy_ratio": 18
+   }
+  },
+  "res32_k8_s0_white": {
+   "n": 128,
+   "pass": 25,
+   "pass_frac": 0.1953125,
+   "top_failures": {
+    "largest_component_fraction": 89,
+    "symmetry_score": 41,
+    "span_fraction_y": 23,
+    "right_wing_fraction": 22
+   }
+  }
+ },
+ "statement": "The shipped screen passes 36.3% of held-out real aircraft, so its verdicts on generated samples could not distinguish a bad generator from a bad bound. After calibration on the training split it passes 81.0% of the same held-out aircraft; generated pass rates below are measured against that boundary."
+}
