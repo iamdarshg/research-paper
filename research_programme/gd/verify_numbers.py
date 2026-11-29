@@ -300,69 +300,86 @@ def semantic_predicates(flat):
     oci = load("oracle_ci.json")
     o48 = load("oracle_ci_48.json")
     c48 = load("census48.json")
+    c32 = load("connectivity.json")
+    c32s12 = load("connectivity_s12.json")
+
+    def census_clusters():
+        """All eighteen 32^3 (width, seed) reconstruction clusters, from the two committed records.
+
+        `connectivity.json` is seed 0 for the six widths; `connectivity_s12.json` is seeds 1 and 2.
+        Together they are the eighteen clusters the prose refers to. Reading them separately is the
+        point: an earlier draft quoted a seed-0 value as a width mean, which is exactly the error
+        F5 and F13 were.
+        """
+        rows = list(c32["rows"]) + list(c32s12["rows"])
+        return [(int(r["k"]), int(r["seed"]), float(r["recon_val"]["frac_single_component"]))
+                for r in rows]
 
     # --- P1 (F5): the oracle/reconstruction overlap is stated in the right direction ------
-    # The manuscript's truthful sentence is that the largest oracle value sits ABOVE the worst
-    # reconstruction width mean and BELOW the reconstruction mean. Both halves are checked.
+    # The paragraph at main.tex:1070--1078 makes three separable claims and mixes two artefacts
+    # on purpose, naming each: the twelve-cell capacity grid (oracle spans 0.368--0.611, mean
+    # 0.515, reconstruction averages 0.706) and the six census width means (grand 0.655, worst
+    # 0.516 at k=8). F5's defect was calling a single seed-0 cell (0.728) "the worst width mean",
+    # so the guard is: the value the prose calls the worst width mean must be the min over the
+    # six width means computed from the eighteen clusters, and the overlap must be stated in the
+    # direction the numbers actually go.
     def p1():
         cells = cap["cells"]
+        o_vals = [c["oracle_single_mean"] for c in cells]
+        o_min, o_max, o_mean_cap = min(o_vals), max(o_vals), S.mean(o_vals)
+        r_cap = S.mean([c["recon_single_mean"] for c in cells])
+        r_cap_max = max(c["recon_single_mean"] for c in cells)
+
+        cl = census_clusters()
         width_means = {}
-        for c in cells:
-            width_means.setdefault(int(c["base"]), []).append(c["recon_single_mean"])
+        for k, _seed, v in cl:
+            width_means.setdefault(k, []).append(v)
         means = {k: S.mean(v) for k, v in width_means.items()}
         worst_k = min(means, key=means.get)
         worst, grand = means[worst_k], S.mean(means.values())
-        o_mean = oci["pooled_A"]["mean"]
-        o_max_cell = oci["per_cell_mean_max"]["A_max_of_cell_means"]
-        # the two relations the prose asserts
-        above_worst = o_max_cell > worst
-        below_mean = o_max_cell < grand
-        # and the aggregate relations it also asserts
-        recon_beats_oracle = grand > o_mean
-        return (above_worst and below_mean and recon_beats_oracle,
-                f"oracle max cell mean {o_max_cell:.3f}; worst recon width {worst:.3f} "
-                f"(k={worst_k}); recon mean {grand:.3f}; oracle pooled mean {o_mean:.3f} -> "
-                f"above_worst={above_worst} below_mean={below_mean} "
-                f"recon>oracle={recon_beats_oracle}")
+
+        # the three relations the prose actually asserts
+        above_worst = o_max > worst
+        below_mean = o_max < grand
+        recon_beats = r_cap > o_mean_cap
+        # and the prose must not call a lone seed-0 cell a width mean (the F5 defect itself)
+        bad_claim = re.search(r"worst[^.]{0,60}0\.728|0\.728[^.]{0,60}width mean", flat)
+        # the numbers the prose prints must be these
+        prints_worst = f"{worst:.3f}" in flat
+        prints_grand = f"{grand:.3f}" in flat
+        ok = (above_worst and below_mean and recon_beats
+              and not bad_claim and prints_worst and prints_grand)
+        return ok, (f"oracle max {o_max:.3f} vs worst width {worst:.3f} (k={worst_k}) and grand "
+                    f"{grand:.3f}; cap-grid oracle mean {o_mean_cap:.3f} vs recon {r_cap:.3f} "
+                    f"({r_cap_max:.3f} max) -> above={above_worst} below={below_mean} "
+                    f"recon>oracle={recon_beats} no_seed0_as_mean={not bad_claim} "
+                    f"prints {prints_worst}/{prints_grand}")
 
     add("P1 oracle overlap direction (F5)", p1)
 
     # --- P2 (F13): the min/max cluster pair the prose names --------------------------------
     def p2():
-        cells = cap["cells"]
-        vals = sorted(cells, key=lambda c: c["recon_single_mean"])
+        cl = census_clusters()
+        vals = sorted(cl, key=lambda t: t[2])
         lo, hi = vals[0], vals[-1]
-        lo_s = f"{lo['recon_single_mean']:.3f}"
-        hi_s = f"{hi['recon_single_mean']:.3f}"
-        # prose must carry the LOW value as the minimum and the HIGH as the maximum, in that
-        # textual order ("the worst ... is X and the best Y")
-        pat = re.compile(r"worst[^.]{0,80}?" + re.escape(lo_s) + r"[^.]{0,80}?best[^.]{0,40}?"
+        lo_s = f"{lo[2]:.3f}"
+        hi_s = f"{hi[2]:.3f}"
+        pat = re.compile(r"lowest[^.]{0,80}?" + re.escape(lo_s) + r"[^.]{0,120}?highest[^.]{0,40}?"
                          + re.escape(hi_s))
         ok = bool(pat.search(flat))
-        return ok, (f"min cluster {lo_s} (k={lo['base']}, seed {lo['seed']}), "
-                    f"max cluster {hi_s} (k={hi['base']}, seed {hi['seed']}); "
-                    f"prose states min-then-max: {ok}")
+        return ok, (f"min cluster {lo_s} (k={lo[0]}, seed {lo[1]}), "
+                    f"max cluster {hi_s} (k={hi[0]}, seed {hi[1]}); prose states min-then-max: {ok}")
 
     add("P2 worst/best cluster order (F13)", p2)
 
     # --- P3 (F17): 48^3 oracle mean must be below the 48^3 reconstruction mean ------------
     def p3():
         o48m = o48["pooled_A"]["mean"]
-        r48 = S.mean([c["recon_single_mean"] for c in c48_pooled_rows()])
-        return o48m < r48, (f"48^3 oracle pooled {o48m:.3f} < 48^3 recon pooled {r48:.3f}: "
-                            f"{o48m < r48}")
-
-    def c48_pooled_rows():
-        # census48 stores recon per width per seed; flatten to one row per (width, seed)
-        rows = []
-        for k, v in c48["recon_per_width"].items():
-            per = v.get("per_seed") or v.get("seeds") or []
-            if isinstance(per, list) and per:
-                for s in per:
-                    rows.append({"recon_single_mean": s.get("recon_single_mean", 0.0)})
-            elif "recon_single_mean" in v:
-                rows.append({"recon_single_mean": v["recon_single_mean"]})
-        return rows or [{"recon_single_mean": c48["pooled"]["mean"]["mean"]}]
+        r48 = c48["vs_32"]["gauss"]["res48_pooled"]
+        r32 = c48["vs_32"]["gauss"]["res32_pooled"]
+        return (o48m < r48 and r48 < r32,
+                f"48^3 oracle pooled {o48m:.3f} < 48^3 recon pooled {r48:.3f} < 32^3 {r32:.3f}: "
+                f"{o48m < r48 < r32}")
 
     add("P3 48^3 oracle below reconstruction (F17)", p3)
 
@@ -370,18 +387,14 @@ def semantic_predicates(flat):
     def p4():
         d = load("blind_identity.json")
         g32, g48 = d["grids"]["32"], d["grids"]["48"]
-        w = 0  # width 1 is the row Table 3 quotes
-        r32 = next(r for r in g32["rows"] if r["width"] == w + 1)
-        r48 = next(r for r in g48["rows"] if r["width"] == w + 1)
-        # accuracy printed to 6 dp in the table
+        r32 = next(r for r in g32["rows"] if r["width"] == 1)
+        r48 = next(r for r in g48["rows"] if r["width"] == 1)
         a32 = f"{r32['voxel_accuracy']:.6f}"
         a48 = f"{r48['voxel_accuracy']:.6f}"
         ok_pair = (a32 in flat) and (a48 in flat)
-        # and the cohort sizes must be the file's, not another cohort's
         n32 = f"{g32['n']}"
         n48 = f"{g48['n']}"
         ok_n = (n32 in flat) and (n48 in flat)
-        # FP must be reported as zero at every width, which the artefact asserts
         ok_fp = g32["all_fp_zero"] and g48["all_fp_zero"]
         return (ok_pair and ok_n and ok_fp,
                 f"acc {a32}/{a48} present={ok_pair}; n {n32}/{n48} present={ok_n}; "
@@ -393,12 +406,10 @@ def semantic_predicates(flat):
     def p5():
         tg = load("topo_gate.json")
         sm = tg["summary"]
-        # the cut must sit below every honest arm and above the repeater
         ycut = tg["definition"]["yield_cut"]
         lo, hi = sm["honest_yield_min"], sm["honest_yield_max"]
         rep = sm["repeater_yield"]
         ok = rep < ycut < lo
-        # the reported separation must be the one implied by the FULL census, not six arms
         sep = lo / ycut if ycut else None
         msg = (f"cut {ycut} between repeater {rep:.4f} and honest min {lo:.4f} "
                f"(sep {sep:.2f}x, full-census band {lo:.3f}--{hi:.3f}): {ok}")
@@ -410,7 +421,6 @@ def semantic_predicates(flat):
     def p6():
         has_multi = "Bonferroni" in flat or "multiplicity" in flat
         has_alpha = "0.01" in flat
-        # and it must say the oracle correlation does NOT survive
         survives = re.search(r"does\s+\*?not\*?\s+survive|not\s+survive", flat)
         return (has_multi and has_alpha and bool(survives),
                 f"multiplicity={has_multi} alpha_0.01={has_alpha} "
@@ -420,8 +430,6 @@ def semantic_predicates(flat):
 
     # --- P7 (F6): the pooled spread must be called a spread, not a standard error ---------
     def p7():
-        # "between-configuration spread" is the corrected label; "standard error" must not
-        # be attached to the 0.570 figure
         labelled = "between-configuration spread" in flat
         bad = re.search(r"0\.570[^.]{0,40}standard error|standard error[^.]{0,40}0\.570", flat)
         return labelled and not bad, (f"labelled_spread={labelled} "
@@ -471,13 +479,29 @@ def main():
         else:
             bad.append((label, n))
 
+    # Presence checks catch drift; they cannot catch a false *relation* between two numbers that
+    # are each individually true (F5). The predicates below read the artefacts, recompute the
+    # comparison the prose makes, and test the direction. Both arms must pass.
+    preds = semantic_predicates(flat)
+    if not quiet:
+        print()
+        for name, ok, msg in preds:
+            print(f"  {'ok  ' if ok else 'FAIL'} {name:38s} {msg[:120]}")
+    bad_pred = [(n, f"predicate false: {m}") for n, ok, m in preds if not ok]
+
     print()
     if bad:
         print(f"FAIL {len(bad)} of {len(checks)} reported values are not in the manuscript:")
         for label, n in bad:
             print(f"  MISSING  {label:34s} {n[:80]}")
+    if bad_pred:
+        print(f"FAIL {len(bad_pred)} of {len(preds)} semantic predicates do not hold:")
+        for label, n in bad_pred:
+            print(f"  FALSE    {label:34s} {n[:120]}")
+    if bad or bad_pred:
         return 1
-    print(f"OK all {len(checks)} reported values in main.tex match their artefacts")
+    print(f"OK all {len(checks)} reported values in main.tex match their artefacts "
+          f"and all {len(preds)} semantic predicates hold")
     return 0
 
 
