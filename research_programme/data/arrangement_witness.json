@@ -1,0 +1,80 @@
+{
+  "res": 32,
+  "ground_truth": {
+    "ncomp": 2,
+    "occupied": 3840
+  },
+  "rows": [
+    {
+      "name": "bridged",
+      "added_voxel": "gap voxel (bridges)",
+      "ncomp": 1,
+      "ncomp_gt": 2,
+      "counts": {
+        "tp": 3840,
+        "fp": 1,
+        "fn": 0,
+        "tn": 28927
+      },
+      "metrics": {
+        "accuracy": 0.999969482421875,
+        "iou": 0.9997396511325176,
+        "dice": 0.9998698086186695,
+        "precision": 0.9997396511325176,
+        "recall": 1.0,
+        "specificity": 0.9999654314159292,
+        "balanced_accuracy": 0.9999827157079646,
+        "f1": 0.9998698086186695
+      }
+    },
+    {
+      "name": "decorated",
+      "added_voxel": "face voxel (decorates)",
+      "ncomp": 2,
+      "ncomp_gt": 2,
+      "counts": {
+        "tp": 3840,
+        "fp": 1,
+        "fn": 0,
+        "tn": 28927
+      },
+      "metrics": {
+        "accuracy": 0.999969482421875,
+        "iou": 0.9997396511325176,
+        "dice": 0.9998698086186695,
+        "precision": 0.9997396511325176,
+        "recall": 1.0,
+        "specificity": 0.9999654314159292,
+        "balanced_accuracy": 0.9999827157079646,
+        "f1": 0.9998698086186695
+      }
+    }
+  ],
+  "checks": {
+    "confusion_counts_identical": true,
+    "every_metric_identical": true,
+    "component_count_differs": true,
+    "control_counts_differ_for_a_different_volume": true
+  },
+  "control": {
+    "name": "detached debris voxel",
+    "ncomp": 2,
+    "counts": {
+      "tp": 3839,
+      "fp": 0,
+      "fn": 1,
+      "tn": 28928
+    },
+    "metrics": {
+      "accuracy": 0.999969482421875,
+      "iou": 0.9997395833333333,
+      "dice": 0.9998697747102487,
+      "precision": 1.0,
+      "recall": 0.9997395833333333,
+      "specificity": 1.0,
+      "balanced_accuracy": 0.9998697916666667,
+      "f1": 0.9998697747102487
+    }
+  },
+  "statement": "Two volumes whose confusion matrix against the same ground truth is identical (hence whose accuracy, IoU, Dice, precision, recall and F1 are identical) can differ in component count. Arrangement-invariance is therefore not a defect of calibration and cannot be repaired by thresholding."
+}

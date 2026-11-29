@@ -366,6 +366,19 @@ each sample to per-sample statistics before comparing samples: such a battery ca
 and we show in Section~\ref{sec:results:repair} that the battery in use here is not, because
 it reduces to the largest component before measuring anything at all.
 
+\paragraph{A constructive witness.}
+The proof is abstract, so we also exhibit a concrete pair of volumes that the standard battery
+cannot separate. Take a ground truth of two solid blocks separated by exactly one empty
+voxel-wide slice. Filling the single gap voxel yields a volume with one component; filling a
+different single voxel on the face of one block yields a volume with two. Both add exactly one
+false positive and neither removes a true positive, so the confusion matrix is identical and
+accuracy, IoU, Dice, precision, recall and $F_1$ agree to twelve decimal places
+($0.999969$, $0.999740$, $0.999870$ on a $32^3$ grid). The two volumes differ in the property
+an engineer cares about, and no reweighting of these counts can separate them, because the
+counts are equal as integers. The witness is generated and checked by
+\texttt{gd/arrangement\_witness.py} into \texttt{data/arrangement\_witness.json}, including
+a control volume whose counts \emph{do} differ, so the check cannot pass vacuously.
+
 \subsection{Leakage-free splitting}
 
 The corpus contains near-duplicate geometries, so a random row split would place a shape's
