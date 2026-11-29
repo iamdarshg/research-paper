@@ -245,6 +245,39 @@ sample instead of distinct ones; treating an empty volume as connected).
 
 ---
 
+## C17 — The pair of statistics rejects constructed attackers, and neither alone does
+
+**Statement.** Four emitters were built explicitly: a repeater (1 distinct body x 128), a
+held-out memoriser (128 distinct held-out shapes), a train memoriser (128 distinct train
+shapes), and a novel-but-fragmented scatter matched to corpus occupancy. The pair
+(topology, novelty) rejects all four; yield alone rejects one, novelty alone rejects three.
+Neither rejects an honest arm: six real Gaussian arms span yield 0.477-0.586 with maximum
+nn-val IoU 0.430, so zero are rejected.
+
+**Evidence.** `data/topo_gate.json` — per-emitter `topo_yield`, `frac_single`,
+`nn_train_iou_mean`, `nn_val_iou_mean`, `rejected_by_topo_yield`, `rejected_by_novelty`,
+`rejected_by_pair`; `summary` carries the counts and the honest band.
+**Regenerate.** `python gd/topo_gate.py` (needs `data/cache32.npy`).
+**Displayed.** §6.5.
+**Seed scope.** Deterministic given the corpus and split; one RNG seed for the attacker
+constructions, which are constructions and not measurements of a generator.
+**Status: verified.**
+
+**The free parameter, and why it is where it is.** The yield cut is the only tunable. It is
+placed at 0.1 by mechanism — a repeater scores exactly 1/n — rather than by quantile of the
+honest arms. We first placed it at 0.5, which rejected two of six real arms; that is a
+threshold fitted to noise and the paper reports the honest band instead of thresholding it.
+The 61x separation between the repeater (0.008) and the honest floor (0.477) is what makes the
+cut defensible; a cut inside 0.477-0.586 would not be.
+
+**Tests.** `tests/test_topo_gate.py`, 7 tests. Both mutations caught: IoU dividing by the sum
+instead of the union, and the cut moved back to 0.5. The second mutation initially SURVIVED,
+because the tests read the built JSON rather than the module — the test now pins
+`topo_gate.YIELD_REPEATER` against the artefact and against a hard upper bound, so a source
+change without a rebuild fails loudly instead of silently.
+
+---
+
 ## C10 — The historical collapse narrative does not reproduce
 
 **Statement.** At 32³ on this corpus, distinct-array fractions are 0.875–1.000 and the
@@ -380,6 +413,8 @@ which annotates the sub-zero widths explicitly so a reader can check us.
 - **L8** No physics of any kind.
 - **L9** Novelty exposure: the thesis-as-observation is 2019 prior art; the instrument findings
   are what we defend.
-- **L10** Our own proposed remedy is gameable by a constant emitter. **Partly closed by C16:**
+- **L10** Our own proposed remedy is gameable by a constant emitter. **Closed for the two
+  attacks we could construct (C16, C17);** the scalar pair is demonstrated, not validated inside
+  an archive search. Partly closed:
   the joint scalar closes the repetition attack (1.000 -> 0.008) but not the memorisation
   attack, and it has not been validated as an archive objective.

@@ -676,6 +676,10 @@ advantage is a constant of the corruption geometry, not of the resolution.
 
 
 
+
+
+
+
 \begin{table}[t]
   \centering
   \caption{Corruption calibration: what standard metrics report as topology fails. A
@@ -823,9 +827,23 @@ back. Counting invariants hold in all $24$ recorded arms: yield never exceeds ei
 as it must.
 
 This is a scalar that is not gameable by \emph{repetition}. It is still gameable by
-\emph{memorisation}---$128$ distinct corpus shapes would score $1.000$---which is a different
-defect that the same battery already measures through nearest-neighbour IoU, so the two must be
-reported together and neither is sufficient alone. It is also, like everything else here, a
+\emph{memorisation}, and we built that attacker rather than merely naming it: $128$ distinct
+held-out corpus shapes score $1.000$ on yield. The nearest-neighbour statistic the battery
+already computes catches it at the same threshold the rest of the paper uses ($1.00$ of samples
+above $0.95$ IoU), and so the pair rejects all four emitters we constructed --- the repeater
+($0.008$ yield), the held-out memoriser and the train memoriser (both $1.000$ yield, both caught
+by novelty), and a novel-but-fragmented scatter ($1.000$ novelty margin, $0.000$ yield,
+$\text{nn}$-val IoU $0.025$) --- while rejecting none of the six honest arms, whose yield spans
+$0.477$--$0.586$ and whose maximum nn-val IoU is $0.430$. \emph{Neither statistic alone rejects
+all four}: yield misses the two memorisers, novelty misses the fragmented scatter. That is why
+the pair is a recommendation and not a belt-and-braces addition.
+
+The yield cut is the single free parameter, and we place it by mechanism rather than by
+quantile: a generator that emits $n$ copies of one body scores exactly $1/n$, so we cut at
+$0.1$---an order of magnitude above the repeater, an order of magnitude below every honest arm
+($61\times$ separation), and deliberately nowhere near the honest band. We first placed it at
+$0.5$, which rejected two of the six real arms; that is a threshold fitted to noise, and the
+honest band should be reported rather than thresholded. It is also, like everything else here, a
 statement about connectivity and uniqueness and nothing about aerodynamic quality. We did not
 validate it as an archive objective; we show that it is well-defined, that it separates the arm
 the marginal statistic cannot separate, and that it costs one pass over the batch.

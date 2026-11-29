@@ -150,6 +150,17 @@ def build_checks():
         checks.append(("C14 arms", f"{a['n_arrays']}"))
         checks.append(("C14 rotor max", f"${a['no_reduction']['rotor_r']['max_abs_delta']:.2f}$"))
 
+    # --- C17: the two-dimensional gate against constructed attackers -----------
+    tg = load("topo_gate.json")
+    if tg:
+        sm = tg["summary"]
+        checks.append(("C17 attacker count", f"${sm['n_attackers']}$"))
+        checks.append(("C17 honest arm count", f"${sm['n_honest']}$"))
+        checks.append(("C17 repeater yield", f"${sm['repeater_yield']:.3f}$"))
+        checks.append(("C17 honest yield span",
+                       f"${sm['honest_yield_min']:.3f}$--$${sm['honest_yield_max']:.3f}$"))
+        checks.append(("C17 honest nn iou", f"${sm['honest_novelty_iou_max']:.3f}$"))
+
     # --- C16: the joint topology/novelty scalar --------------------------------
     ty = load("topo_yield.json")
     if ty:
