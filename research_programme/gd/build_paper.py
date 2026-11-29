@@ -3,6 +3,7 @@ beside main.tex, compile with tectonic. No inference required; safe to re-run at
 
 Usage: python gd/build_paper.py
 """
+import os
 import shutil
 import subprocess
 import sys
@@ -11,10 +12,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TECTONIC = Path(r"D:\tmp\tectonic\tectonic.exe")
 
+# Reproducible output. Matplotlib and tectonic both stamp wall-clock creation dates into the
+# PDFs they write, so two builds of identical data differ byte-for-byte and every rebuild
+# shows up as a dirty tree. Pinning SOURCE_DATE_EPOCH makes the build a pure function of the
+# recorded artefacts, which is what "reproducible" has to mean for a committed PDF.
+SOURCE_DATE_EPOCH = "1735689600"  # 2025-01-01T00:00:00Z, arbitrary but fixed
+
 
 def run(cmd, **kw):
     print("$", " ".join(str(c) for c in cmd))
-    return subprocess.run(cmd, cwd=kw.pop("cwd", ROOT), capture_output=True, text=True, **kw)
+    env = dict(os.environ)
+    env["SOURCE_DATE_EPOCH"] = SOURCE_DATE_EPOCH
+    env.update(kw.pop("env", {}) or {})
+    return subprocess.run(cmd, cwd=kw.pop("cwd", ROOT), capture_output=True, text=True,
+                          env=env, **kw)
 
 
 def main():
