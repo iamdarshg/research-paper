@@ -82,16 +82,18 @@ What survives is real and verifiable:
 - **The oracle dissociation survives qualitatively** at both resolutions against a corpus of
   1.000, with the intersected overlap stated rather than suppressed.
 - **All 54 cells of Tables 4, 6 and 7 verified** against their artefacts with zero mismatches
-  (reviewer 2's own count), and after the corrections `gd/verify_numbers.py` pins 106 reported
-  values and `gd/build_paper.py` fails the build on any disagreement.
+  (reviewer 2's own count), and after the corrections `gd/verify_numbers.py` pins
+  106 reported values and `gd/build_paper.py` fails the build on any disagreement.
 - **The blindness control now bounds the effect**: the matched random-deletion arm at width 1
   gives single-component 0.941 at an accuracy cost of 3.95e-04
   (ratio 149) against the slit's 0.000 at
-  4.03e-04 (ratio 2481). At 48³ the same pairing reads 0.952 at 1.01e-04 (ratio 478) against
-  0.000 at 1.03e-04 (ratio 9718), so placement buys about 17x on the coarse grid and 20x on the
-  fine one. The effect is not an artifact of adversarial placement, and both arms are now
-  computed by a single slit operator — reviewer 3's N7 found three copies, one of which had
-  silently diverged and produced the control's numbers.
+  4.03e-04 (ratio 2481). At 48³ the same pairing reads
+  0.952 at 1.01e-04 (ratio 478) against
+  0.000 at 1.03e-04 (ratio 9718), so placement
+  buys about 17x on the coarse grid and 20x on the fine one. The effect is
+  not an artifact of adversarial placement, and both arms are now computed by a single slit
+  operator -- reviewer 3's N7 found three copies, one of which had silently diverged and
+  produced the control's numbers.
 
 ## Reviewer 2 findings: disposition
 
@@ -100,7 +102,7 @@ What survives is real and verifiable:
 | F1 | critical | Blindness "identity" is algebra, not measurement | **Withdrawn and restated.** Equation 1 with proof; ratio 1.000000000 measured on both grids; FP zero everywhere |
 | F2 | critical | Table 3 mixes an n=96 cohort with an n=831 constant | **Fixed.** One declared cohort per row; every figure is a placeholder substituted from a single record |
 | F3 | critical | Descriptor suite's headline evidence tautological | **Withdrawn.** `RESPONSE_RATE_IS_DEFINITIONAL`; severity correlation also withdrawn; remedy replaced by a component census |
-| F4 | major | Gate defeatable: ellipsoid passes; strict `>` at 0.500 | **Partially fixed, then narrowed.** The novelty cut moved 0.5 → 0.1 by mechanism; of 9 constructed attackers the pair rejects 7. The two that pass — a volume-matched ellipsoid family and a boundary-thickened memoriser — are shipped as measured limitations, not claimed away |
+| F4 | major | Gate defeatable: ellipsoid passes; strict `>` at 0.500 | **Partially fixed, then narrowed.** The novelty cut moved 0.5 -> 0.1 by mechanism; of 9 constructed attackers the pair rejects 7. The two that pass -- a volume-matched ellipsoid family and a boundary-thickened memoriser -- are shipped as measured limitations, not claimed away |
 | F5 | major | "0.611 below worst width" is false (worst is 0.516) | **Fixed.** Restated as below the mean and above the worst, overlap stated |
 | F6 | major | ±0.077 is a between-configuration spread, not a standard error | **Fixed.** Labelled as a configuration spread with cluster CI, ICC and effective n |
 | F7 | major | Five rank correlations at n=6, no multiplicity statement | **Fixed.** Bonferroni statement; the oracle correlation does not survive, raw and white do |
@@ -118,33 +120,34 @@ What survives is real and verifiable:
 | F19 | minor | "1–2% volume cost" contradicts "up to 29%" | **Fixed.** One range, cross-referenced |
 | F20 | minor | Suite is 81 tests, not 71; fails to collect from repo root | **Fixed.** 129 tests; `research_programme/conftest.py` makes the root invocation work |
 
+
 ## Reviewer 3 findings: disposition
 
-The third adversarial review audited the fixes rather than the original work, and found that
-several of them were arguments rather than measurements. Its verdict was to hold at C until the
-built PDF was rebuilt and N2/N3/N6 were addressed. Every finding now has a disposition.
+The third adversarial review audited the *fixes* rather than the original work, and found several
+of them to be arguments rather than measurements. Its verdict was to hold at C until the built PDF
+was rebuilt and N2/N3/N6 were addressed. Every finding now has a disposition.
 
 | ID | Severity | Finding | Disposition |
 |---|---|---|---|
-| N1 | critical | `$1\\%$` / `$29\\%$` render as a line break plus a LaTeX comment, deleting the sentence | **Fixed at the class, not the string.** Both occurrences corrected, the generator that emitted them corrected, and `latex_escape_checks()` now forbids any double backslash before a percent in `main.tex` or any table. Probe 7 reintroduces it and is caught; the rebuilt PDF was read page by page and no retracted phrasing renders |
-| N2 | major | A boundary-thickened memoriser defeats the novelty arm while staying corpus-derived | **Measured and reported, not closed.** Thickening preserves connectivity and distinctness, so the yield arm cannot fire; at self-IoU 0.949 the population is 5.3% inflated and passes both arms, and the evasion budget at 0.850 is 17.7% of the object. Lowering the radius prices evasion instead of closing it, which is Proposition 1's argument in a second coordinate system. Four populations are shipped in `data/topo_gate.json` under `summary.camouflage` and the prose says they pass |
-| N3 | major | "The Hessian is exactly diagonal" is presented as a measurement | **Fixed and restated.** Diagonal in logit space *by algebra* — a sum of per-coordinate terms has vanishing cross-partials — which is a check on arithmetic, not a result. In parameter space the same loss is not diagonal: 0.967 of the curvature is off-diagonal over 166 parameters. `S1c_hessian_in_parameter_space` is committed and quoted |
+| N1 | critical | `$1\%$` / `$29\%$` render as a line break plus a LaTeX comment, deleting the sentence | **Fixed at the class, not the string.** Both occurrences corrected, the generator that emitted them corrected, and `latex_escape_checks()` now forbids any double backslash before a percent in `main.tex` or any table. Probe 7 reintroduces it and is caught; the rebuilt PDF was read page by page and no retracted phrasing renders |
+| N2 | major | A boundary-thickened memoriser defeats the novelty arm while staying corpus-derived | **Measured and reported, not closed.** Thickening preserves connectivity and distinctness, so the yield arm cannot fire; at self-IoU 0.949 the population is 5.3% inflated and passes both arms, and the evasion budget at self-IoU 0.850 is 17.7% of the object. Lowering the radius prices evasion instead of closing it, which is Proposition 1's argument in a second coordinate system. Four populations ship in `data/topo_gate.json` under `summary.camouflage` and the prose says they pass |
+| N3 | major | "The Hessian is exactly diagonal" is presented as a measurement | **Fixed and restated.** Diagonal in logit space *by algebra* -- a sum of per-coordinate terms has vanishing cross-partials -- which is a check on arithmetic, not a result. In parameter space the same loss is not diagonal: 0.967 of the curvature is off-diagonal over 166 parameters. `S1c_hessian_in_parameter_space` is committed and quoted |
 | N4 | minor | Verifier blind to five classes of drift it claimed to catch | **Fixed.** Recomputed identity, cohort pins, per-value occurrence counts, in-place relation reads, and the escape class. Seven mutation probes, seven caught, all files hash-restored (`gd/probe_verifier_hardened.py`) |
-| N5 | minor | Printed ICC 0.63 is not ICC(1) 0.7206 | **Fixed.** Estimator replaced with the one-way ANOVA ratio built from the RMS of the cluster sds; 0.72 at 32³ and 0.657 at 48³, and the paper discloses that the old number came from a heuristic with no name |
-| N6 | minor | One quantity, three notations, two unlabelled | **Fixed.** 0.570 ± 0.067 is named as a between-configuration spread in both the abstract and the contributions list; §6.8 names its ± as pooled and explains why 0.077 exceeds 0.067 for the same eighteen means |
-| N7 | minor | Two operators both called "the slit"; the control's provenance is not the paper's | **Fixed.** Three copies existed and one had diverged. Both others delegate to `blindness.sever`, equality is asserted at every width, and every control number in the paper was regenerated (0.953/3.73e-04 → 0.941/3.95e-04 at 32³; 48³ 0.952/1.01e-04 against 0.000/1.03e-04) |
+| N5 | minor | Printed ICC 0.63 is not ICC(1) 0.7206 | **Fixed.** Estimator replaced with the one-way ANOVA ratio built from the RMS of the cluster sds; 0.72 at 32^3 and 0.657 at 48^3, and the paper discloses that the old number came from a heuristic with no name |
+| N6 | minor | One quantity, three notations, two unlabelled | **Fixed.** 0.570 +- 0.067 is named as a between-configuration spread in both the abstract and the contributions list; the 6.8 paragraph names its +- as pooled and explains why 0.077 exceeds 0.067 for the same eighteen means |
+| N7 | minor | Two operators both called "the slit"; the control's provenance is not the paper's | **Fixed.** Three copies existed and one had diverged. Both others delegate to `blindness.sever`, equality is asserted at every width, and every control number in the paper was regenerated (0.941/3.95e-04 against 0.000/4.03e-04 at 32^3) |
 | N8 | minor | The paper's own ellipsoid attacker is 4.25x corpus occupancy | **Fixed.** Radii are now solved for the target volume rather than retried until close: 992.20 against a 991.96 target. It still passes both arms, so the attack never depended on the volume error |
-| N9 | minor | The "at matched occupancy" claim holds at one occupancy and is read as scale-free | **Fixed.** The sweep ships: 0.920 at corpus occupancy, 0.664 at 2.0%, 0.289 at 1.5%, 0.020 at 1.0%, 0.000 at 0.6%, with the null flat at 0.0000 throughout. The paragraph states that the separation stops being decisive near one percent, where a thinned aircraft is no longer a body |
+| N9 | minor | The "at matched occupancy" claim holds at one occupancy and is read as scale-free | **Fixed.** The sweep ships: 0.920 at the corpus occupancy down to 0.000 at 0.6%, with the null flat at 0.0000 throughout. The paragraph states that the separation stops being decisive near one percent, where a thinned aircraft is no longer a body |
 | N10 | minor | Suite is 105, documents say 104 | **Fixed.** README, acceptance and claims matrix all read 129 tests at this commit |
 
 ## Completion checklist
-
 
 - **Meaningful contribution identified** — yes, three instrument findings, one proved.
 - **Contemporary literature investigated** — 141 verified bib entries, 72 cited, 6 added
   specifically after reviewer 1 found the thesis was 2019 prior art, all live-verified.
 - **Central claims reproducible** — every number traces to a JSON artefact with a committed
-  producer, and `gd/verify_numbers.py` pins 106 of them; `gd/build_paper.py` aborts on disagreement.
+  producer, and `gd/verify_numbers.py` pins 106 of them; `gd/build_paper.py` aborts on
+  disagreement.
 - **Negative findings disclosed** — C9 (our axis does not reject a constant emitter), C10 (the
   collapse narrative does not reproduce), C17 (a counterexample defeats our own gate), C18
   (our remedy's evidence was definitional). Four of eighteen claims are negative or withdrawn.
@@ -208,5 +211,3 @@ What the paper does not say: that topology should be measured (2019 prior art); 
 collapse catastrophically (they do not here); that fragmentation is unrecoverable (a one-line
 projection fixes it, at a cost of 0.19 volume in the
 worst cell); that connectivity alone is a gate; or anything about aerodynamics.
-
-
