@@ -38,3 +38,6 @@ CLI/.claude/
 research_programme/data/*.npy
 research_programme/data/*.log
 research_programme/data/*.err
+
+# scratch renders from page-by-page visual checks
+tmp_*.png
