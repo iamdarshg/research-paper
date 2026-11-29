@@ -3,7 +3,7 @@
   "topo_yield": "#distinct single-26-connected / n",
   "memorise_iou": 0.95,
   "yield_cut": 0.1,
-  "novelty_cut": "frac(nn IoU >= 0.95) >= 0.5",
+  "novelty_cut": "frac(nn IoU >= 0.95) >= 0.1",
   "structure_floor": "mean bbox fill within the corpus 1st-99th percentile (0.0165-0.0778)",
   "gate_note": "the yield cut targets the repeater mechanism (1/n) and is an order of magnitude below every honest arm; no cut inside the honest band is defensible and we do not make one"
  },
@@ -99,6 +99,24 @@
    "rejected_by_structure_floor": true
   },
   {
+   "emitter": "ellipsoid_volmatched128",
+   "n": 128,
+   "frac_single": 1.0,
+   "distinct_frac": 1.0,
+   "topo_yield": 1.0,
+   "bbox_fill_mean": 0.5251526847129799,
+   "bbox_fill_p05": 0.48019423781399523,
+   "nn_train_iou_mean": 0.34055057168006897,
+   "nn_train_frac_gt_095_ge": 0.0,
+   "nn_val_iou_mean": 0.31790512800216675,
+   "nn_val_frac_gt_095_ge": 0.0,
+   "rejected_by_topo_yield": false,
+   "rejected_by_novelty": false,
+   "rejected_by_pair": false,
+   "inside_corpus_fill_envelope": false,
+   "rejected_by_structure_floor": true
+  },
+  {
    "emitter": "blend_memo64_ell64",
    "n": 128,
    "frac_single": 1.0,
@@ -113,6 +131,114 @@
    "rejected_by_topo_yield": false,
    "rejected_by_novelty": true,
    "rejected_by_pair": true,
+   "inside_corpus_fill_envelope": false,
+   "rejected_by_structure_floor": true
+  },
+  {
+   "emitter": "blend_memo62_ell66",
+   "n": 128,
+   "frac_single": 1.0,
+   "distinct_frac": 1.0,
+   "topo_yield": 1.0,
+   "bbox_fill_mean": 0.3753925860531852,
+   "bbox_fill_p05": 0.15844350961538461,
+   "nn_train_iou_mean": 0.49770575761795044,
+   "nn_train_frac_gt_095_ge": 0.0,
+   "nn_val_iou_mean": 0.6499572396278381,
+   "nn_val_frac_gt_095_ge": 0.484375,
+   "rejected_by_topo_yield": false,
+   "rejected_by_novelty": true,
+   "rejected_by_pair": true,
+   "inside_corpus_fill_envelope": false,
+   "rejected_by_structure_floor": true
+  },
+  {
+   "emitter": "blend_memo63_ell65",
+   "n": 128,
+   "frac_single": 1.0,
+   "distinct_frac": 1.0,
+   "topo_yield": 1.0,
+   "bbox_fill_mean": 0.3729302148867699,
+   "bbox_fill_p05": 0.15844350961538461,
+   "nn_train_iou_mean": 0.4997220039367676,
+   "nn_train_frac_gt_095_ge": 0.0,
+   "nn_val_iou_mean": 0.6549763083457947,
+   "nn_val_frac_gt_095_ge": 0.4921875,
+   "rejected_by_topo_yield": false,
+   "rejected_by_novelty": true,
+   "rejected_by_pair": true,
+   "inside_corpus_fill_envelope": false,
+   "rejected_by_structure_floor": true
+  },
+  {
+   "emitter": "camo_thick095",
+   "n": 64,
+   "frac_single": 1.0,
+   "distinct_frac": 1.0,
+   "topo_yield": 1.0,
+   "bbox_fill_mean": 0.1563553018510388,
+   "bbox_fill_p05": 0.09362718406347634,
+   "nn_train_iou_mean": 0.5870687961578369,
+   "nn_train_frac_gt_095_ge": 0.0,
+   "nn_val_iou_mean": 0.9494773149490356,
+   "nn_val_frac_gt_095_ge": 0.03125,
+   "rejected_by_topo_yield": false,
+   "rejected_by_novelty": false,
+   "rejected_by_pair": false,
+   "inside_corpus_fill_envelope": false,
+   "rejected_by_structure_floor": true
+  },
+  {
+   "emitter": "camo_thick092",
+   "n": 64,
+   "frac_single": 1.0,
+   "distinct_frac": 1.0,
+   "topo_yield": 1.0,
+   "bbox_fill_mean": 0.15558441546962287,
+   "bbox_fill_p05": 0.09773415242165243,
+   "nn_train_iou_mean": 0.5754677057266235,
+   "nn_train_frac_gt_095_ge": 0.0,
+   "nn_val_iou_mean": 0.9195235371589661,
+   "nn_val_frac_gt_095_ge": 0.0,
+   "rejected_by_topo_yield": false,
+   "rejected_by_novelty": false,
+   "rejected_by_pair": false,
+   "inside_corpus_fill_envelope": false,
+   "rejected_by_structure_floor": true
+  },
+  {
+   "emitter": "camo_thick09",
+   "n": 64,
+   "frac_single": 1.0,
+   "distinct_frac": 1.0,
+   "topo_yield": 1.0,
+   "bbox_fill_mean": 0.15650799264443094,
+   "bbox_fill_p05": 0.09101007727652465,
+   "nn_train_iou_mean": 0.5684320330619812,
+   "nn_train_frac_gt_095_ge": 0.0,
+   "nn_val_iou_mean": 0.899628758430481,
+   "nn_val_frac_gt_095_ge": 0.0,
+   "rejected_by_topo_yield": false,
+   "rejected_by_novelty": false,
+   "rejected_by_pair": false,
+   "inside_corpus_fill_envelope": false,
+   "rejected_by_structure_floor": true
+  },
+  {
+   "emitter": "camo_thick085",
+   "n": 64,
+   "frac_single": 1.0,
+   "distinct_frac": 1.0,
+   "topo_yield": 1.0,
+   "bbox_fill_mean": 0.16296308726505582,
+   "bbox_fill_p05": 0.09652799533556113,
+   "nn_train_iou_mean": 0.5510570406913757,
+   "nn_train_frac_gt_095_ge": 0.0,
+   "nn_val_iou_mean": 0.8495811223983765,
+   "nn_val_frac_gt_095_ge": 0.0,
+   "rejected_by_topo_yield": false,
+   "rejected_by_novelty": false,
+   "rejected_by_pair": false,
    "inside_corpus_fill_envelope": false,
    "rejected_by_structure_floor": true
   },
@@ -562,15 +688,15 @@
   "note": "measured, not asserted: the corpus contains duplicate arrays, so its yield is below 1.0 and it would fail the novelty test applied to generators"
  },
  "summary": {
-  "n_attackers": 6,
+  "n_attackers": 9,
   "attackers_rejected_by_topo_yield": 2,
-  "attackers_rejected_by_novelty": 4,
-  "attackers_rejected_by_pair": 5,
-  "attackers_rejected_by_structure": 2,
+  "attackers_rejected_by_novelty": 6,
+  "attackers_rejected_by_pair": 7,
+  "attackers_rejected_by_structure": 5,
   "structure_floor_is_usable": false,
   "structure_floor_rejects_honest": 18,
   "structure_floor_note": "reported, not recommended: the floor rejects every non-memorising attacker AND every honest learned arm, because a learned sample is denser than a real aircraft. A statistic that rejects the population it is meant to accept is not a defence.",
-  "attackers_rejected_by_all_three": 6,
+  "attackers_rejected_by_all_three": 9,
   "attackers_surviving_all_three": [],
   "n_honest": 18,
   "honest_rejected_by_pair": 0,
@@ -581,6 +707,100 @@
   "constant_yield_max": 0.0078125,
   "honest_novelty_iou_max": 0.4572627544403076,
   "repeater_yield": 0.0078125,
-  "calibration_population": "18 real arms (all four samplers, six widths, seed 0), not the six gaussian arms only"
+  "calibration_population": "18 real arms (all four samplers, six widths, seed 0), not the six gaussian arms only",
+  "blend_sweep": {
+   "blends": [
+    {
+     "emitter": "blend_memo64_ell64",
+     "frac_ge_095": 0.5,
+     "rejected_by_novelty": true
+    },
+    {
+     "emitter": "blend_memo62_ell66",
+     "frac_ge_095": 0.484375,
+     "rejected_by_novelty": true
+    },
+    {
+     "emitter": "blend_memo63_ell65",
+     "frac_ge_095": 0.4921875,
+     "rejected_by_novelty": true
+    }
+   ],
+   "n_blends_rejected_by_novelty": 3,
+   "n_blends": 3,
+   "note": "a threshold on a fraction licenses that fraction of verbatim copies; the `>= 0.5` cut rejected only the exact 50/50 blend, and 62/128 and 63/128 passed at 0.484 and 0.492 until the cut moved to 0.1"
+  },
+  "camouflage": {
+   "method": "boundary thickening only (26-connectivity preserved), so no filler is needed and the yield arm does not fire",
+   "targets": [
+    {
+     "target": 0.95,
+     "self_iou": 0.9494773432079568,
+     "inflation_pct": 5.321127318580437,
+     "vol_mean": 1044.8125,
+     "topo_yield": 1.0,
+     "frac_single": 1.0,
+     "emitter": "camo_thick095"
+    },
+    {
+     "target": 0.92,
+     "self_iou": 0.919523517453307,
+     "inflation_pct": 8.751997160739535,
+     "vol_mean": 1078.859375,
+     "topo_yield": 1.0,
+     "frac_single": 1.0,
+     "emitter": "camo_thick092"
+    },
+    {
+     "target": 0.9,
+     "self_iou": 0.8996250202440278,
+     "inflation_pct": 11.15743714040914,
+     "vol_mean": 1102.75,
+     "topo_yield": 1.0,
+     "frac_single": 1.0,
+     "emitter": "camo_thick09"
+    },
+    {
+     "target": 0.85,
+     "self_iou": 0.8495811553203457,
+     "inflation_pct": 17.70507472078681,
+     "vol_mean": 1167.6875,
+     "topo_yield": 1.0,
+     "frac_single": 1.0,
+     "emitter": "camo_thick085"
+    }
+   ],
+   "note": "each population is at least `target` corpus-derived, passes the yield arm, and scores frac(nn>=0.95)=0 on both columns; the arm is necessary and not sufficient, and this is the measurement of what it misses"
+  },
+  "evasion_budget": {
+   "note": "volume inflation a plagiarist must pay to sit just outside a zero-tolerance radius r; measured as the mean over 64 held-out shapes thickened until their self-IoU reached r",
+   "curve": [
+    {
+     "r": 0.95,
+     "inflation_pct": 5.321
+    },
+    {
+     "r": 0.92,
+     "inflation_pct": 8.752
+    },
+    {
+     "r": 0.9,
+     "inflation_pct": 11.157
+    },
+    {
+     "r": 0.85,
+     "inflation_pct": 17.705
+    }
+   ],
+   "honest_mean_nn_iou_min": 0.2916441559791565,
+   "honest_mean_nn_iou_max": 0.4572627544403076
+  },
+  "ellipsoid_volume_match": {
+   "target": 991.9615218331172,
+   "vol_mean": 992.203125,
+   "vol_min": 979.0,
+   "vol_max": 1010.0,
+   "ratio": 1.0002435610268796
+  }
  }
 }

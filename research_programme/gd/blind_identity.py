@@ -47,29 +47,17 @@ def ncomp(b: np.ndarray) -> int:
 
 
 def sever(v: np.ndarray, width: int) -> np.ndarray:
-    """Cut a slab of `width` voxels at the object's waist, perpendicular to its longest axis.
+    """The paper's slit, imported rather than re-implemented.
 
-    Identical in construction to gd/blindness.py::sever so that the confusion counts measured
-    here belong to the corruption the paper actually reports.
+    REVIEWER 3 (N7) found this construction had been copied three times: here, in
+    gd/blindness.py::sever, and in gd/blindness_control.py::slit. The third copy had silently
+    diverged -- it started its slab AT the waist rather than centring it -- so the matched-control
+    numbers and the severity-curve numbers came from different corruptions while both were
+    labelled "the slit". This copy happened to still agree, but a docstring saying "identical in
+    construction to" is a promise no compiler checks; the fix is to have one copy.
     """
-    v = v.astype(bool).copy()
-    if not v.any():
-        return v
-    ext = [v.any(axis=tuple(a for a in range(3) if a != d)).sum() for d in range(3)]
-    ax = int(np.argmax(ext))
-    prof = v.sum(axis=tuple(d for d in range(3) if d != ax))
-    nz = np.nonzero(prof)[0]
-    if len(nz) < 2:
-        return v
-    lo, hi = int(nz.min()), int(nz.max())
-    inner = np.arange(lo + max(1, width), hi - max(1, width))
-    if len(inner) == 0:
-        return v
-    waist = int(inner[np.argmin(prof[inner])])
-    sl = [slice(None)] * 3
-    sl[ax] = slice(max(0, waist - width // 2), max(1, waist - width // 2) + max(1, width))
-    v[tuple(sl)] = False
-    return v
+    from gd.blindness import sever as _sever
+    return _sever(v, width)
 
 
 def confusion(gt: np.ndarray, pred: np.ndarray) -> dict:

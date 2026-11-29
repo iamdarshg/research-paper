@@ -30,7 +30,21 @@ def cluster_stats(path: str) -> dict:
     half = t * sd / np.sqrt(n)
     grand = float(o["pooled_A"]["mean"])
     within = float(np.mean([r["A_posterior"]["sd"] for r in o["rows"]]))
-    icc = max(0.0, (sd ** 2 - within ** 2)) / (sd ** 2) if sd else 0.0
+    # REVIEWER 3 N5: the ad hoc estimator that used to sit here is NOT the intraclass
+    # correlation, and printing it under that name was wrong. It was
+    #     icc = max(0, sd^2 - within^2) / sd^2            -> 0.618
+    # which is a variance-ratio heuristic with no name. ICC(1) is the one-way ANOVA ratio
+    #     (MSB - MSW) / (MSB + (m-1) MSW) = sigma_b^2 / (sigma_b^2 + sigma_w^2),
+    # where sigma_w^2 is the pooled WITHIN-cluster variance (RMS of the cluster sds, not their
+    # mean -- averaging sds understates the pooled variance) and sigma_b^2 = sd^2 - sigma_w^2/m
+    # with `sd` the between-cluster sd of the means and m the cluster size. That gives 0.7206,
+    # which is what reviewer 3 got by running the ANOVA directly on the 18 x 24 table.
+    within_rms = float(np.sqrt(np.mean([r["A_posterior"]["sd"] ** 2 for r in o["rows"]])))
+    m = float(o["pooled_A"]["n"]) / n if n else 1.0
+    icc = 0.0
+    if sd > 0 and m > 0:
+        var_b = sd ** 2 - (within_rms ** 2) / m
+        icc = max(0.0, min(1.0, var_b / (var_b + within_rms ** 2))) if var_b > 0 else 0.0
     return {"n": n, "grand": grand, "sd": sd, "lo": grand - half, "hi": grand + half,
             "within": within, "icc": icc, "pooled_n": int(o["pooled_A"]["n"]),
             "max_draw": float(o["pooled_A"]["max"])}
@@ -104,9 +118,12 @@ def edits(c32: dict, c48: dict) -> list[tuple]:
         ]),
 
         # F19: the Discussion still quoted the retracted 1--2% volume cost.
+        # NOTE the single backslash: `\\%` in a raw string is a LaTeX line break followed by a
+        # comment, which silently deleted the rest of each line from the built PDF. Reviewer 3
+        # caught this as N1. These are raw strings, so what is written is what lands in the .tex.
         ("achieves the same guarantee at $1$--$2\\%$ volume cost. The interesting question is therefore", [
-            r"achieves the same guarantee at a volume cost that ranges from under $1\\%$ for a",
-            r"well-scaled latent to $29\\%$ in the worst cell (Section~\ref{sec:results:repair}). The",
+            r"achieves the same guarantee at a volume cost that ranges from under $1\%$ for a",
+            r"well-scaled latent to $29\%$ in the worst cell (Section~\ref{sec:results:repair}). The",
             r"interesting question is therefore",
         ]),
 

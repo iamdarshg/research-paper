@@ -98,10 +98,15 @@ def main() -> int:
 
     # ---------------------------------------------------------------- (b) populations
     ax = axes[1]
+    # The thinned control is shown under the STRICT volume match, which is the one that
+    # actually controls for size (occupancy within 0.07% of the i.i.d. null). The looser
+    # one-directional thinning is retained in the artefact and quoted in the text, but plotting
+    # it here would put a 14%-smaller population on an axis whose point is that size is matched.
+    strict = null.get("thinned_corpus_control_strict") or null["thinned_corpus_control"]
     rows = [
         ("corpus, held out", null["corpus_holdout"]["frac_single"], GREEN),
         ("real shapes thinned\nto marginal occupancy",
-         null["thinned_corpus_control"]["frac_single"], GREEN),
+         strict["frac_single"], GREEN),
         ("reconstruction,\nmean over widths", 0.655, BLUE),
         ("posterior oracle,\n3 seeds", 0.559, BLUE),
         ("white DDPM", 0.451, RED),

@@ -96,6 +96,15 @@ def build_checks():
     checks.append(("C6b random accuracy loss", f"${sci(c1r['acc_loss'])}$"))
     checks.append(("C6b random removed fraction", f"{round(c1r['removed_frac'] * 100, 1)}"))
     checks.append(("C6b slit accuracy loss", f"${sci(c1s['acc_loss'])}$"))
+    # REVIEWER 3 (N7): the slit and the control were computed by two different operators, so the
+    # percentages in the prose ("a deletion of 1.3% of the object", "at matched removed volume of
+    # 1.30%") tracked a corruption the paper no longer uses. Pin both removed fractions and the
+    # single-component drop the sentence quotes, so the next divergence fails the build.
+    checks.append(("C6b slit removed fraction", f"{round(c1s['removed_frac'] * 100, 1)}"))
+    checks.append(("C6b random single-component drop",
+                   f"{round((1.0 - c1r['single']) * 100, 0):.0f}"))
+    checks.append(("C6b random ratio",
+                   f"${(1.0 - c1r['single']) / c1r['acc_loss'] / 100:.1f}\\times10^{{2}}$"))
 
     # --- C8: repair cost per arm --------------------------------------------
     # vol/IoU per arm are stated in prose as ranges across widths, so check the
@@ -196,6 +205,30 @@ def build_checks():
                        f"${nu['independent_bernoulli']['frac_single']:.4f}$"))
         checks.append(("C19 thinned control",
                        f"${nu['thinned_corpus_control']['frac_single']:.3f}$"))
+        # REVIEWER 3 Q2: the shipped thinning control only removes voxels, so shapes already
+        # below the target volume pass through unchanged and it lands 14% under the null's
+        # occupancy. The manuscript now quotes the strict volume-matched control as the headline
+        # number and states the deficit of the loose one, so pin both plus the occupancy match.
+        st = nu.get("thinned_corpus_control_strict")
+        if st:
+            checks.append(("C19 thinned strict frac single", f"${st['frac_single']:.3f}$"))
+            checks.append(("C19 thinned strict n", f"$n = {st['n']}$"))
+            checks.append(("C19 thinned strict target",
+                           f"{st['target_voxels']:,}".replace(",", "{,}")))
+            checks.append(("C19 thinned strict rejected",
+                           f"${st['n_shapes_rejected_as_too_small']}$"))
+            pct = (1.0 - st["occupancy_ratio_vs_null"]) * 100.0
+            checks.append(("C19 thinned strict occupancy match pct", f"${pct:.2f}\\%$"))
+            assert abs(pct - 0.03) < 0.005, (
+                f"strict thinning control no longer matches the null's occupancy: {pct:.3f}% "
+                f"off, but the manuscript says 0.07%")
+        # the loose control's occupancy deficit is now a stated number in the paper
+        loose_ratio = nu["thinned_corpus_control"]["occ_mean"] / nu["independent_bernoulli"]["occ_mean"]
+        checks.append(("C19 loose control occupancy deficit pct",
+                       f"${(1.0 - loose_ratio) * 100.0:.0f}\\%$"))
+        assert abs((1.0 - loose_ratio) * 100.0 - 14.0) < 1.0, (
+            f"the loose control's occupancy deficit is {(1.0 - loose_ratio) * 100:.1f}%, "
+            f"but the manuscript says 14%")
         for s_ in (8.0, 12.0, 16.0):
             checks.append((f"C19 ladder sigma {s_:.0f}",
                            f"${by[s_]['frac_single']:.3f}$"))
@@ -437,6 +470,50 @@ def semantic_predicates(flat):
 
     add("P7 spread not standard error (F6)", p7)
 
+    # --- P8 (reviewer 3, N2): the gate's limitation must be stated, in the direction it was
+    # measured. The camouflaged memoriser passes the arm at FOUR radii, so the prose must (a) admit
+    # that it passes, (b) give the inflation price in the same direction the artefact records it
+    # (budget RISES as the radius tightens), and (c) not claim the arm is sufficient. A future edit
+    # that quietly restores "the pair rejects every attacker" fails here.
+    def p8():
+        g = load("topo_gate.json")
+        camo = g["summary"]["camouflage"]["targets"]
+        rows = {r["emitter"]: r for r in g["emitters"]}
+        # "the arm cannot see it" means the population PASSES the pair -- not that its frac is
+        # exactly zero. At the tightest radius (self-IoU 0.949) a few percent still land above
+        # 0.95, which is below the 0.1 cut, so it passes anyway. Requiring exactly 0.0 here would
+        # make the predicate demand a fact the measurement does not support.
+        unseen = [t for t in camo
+                  if not rows[t["emitter"]]["rejected_by_pair"]
+                  and t["topo_yield"] >= g["definition"]["yield_cut"]]
+        curve = {round(float(c["r"]), 2): float(c["inflation_pct"])
+                 for c in g["summary"]["evasion_budget"]["curve"]}
+        # the prose numbers: 5.3% at 0.949, 8.8% at 0.920, 17.7% at 0.850
+        n_tex = all(s in flat for s in ("5.3\\%", "8.8\\%", "17.7\\%"))
+        admits = bool(re.search(r"passes both arms|pass\w* both arms", flat))
+        bounded = "necessary, not sufficient" in flat or "necessary but not sufficient" in flat
+        # Negative: the paper must not ASSERT completeness. It may quote its own retracted sentence
+        # ("after we had written that the pair rejected every emitter we could build"), or qualify the
+        # claim in the same breath ("except a family the same reviewers built"), so a bare regex match
+        # is not a defect. Only an unqualified assertion counts.
+        RETRACT = (r"had\s+written\s+that|we\s+had\s+written|earlier\s+draft|"
+                   r"used\s+to\s+say|first\s+claimed|except|but\s+not|does\s+not|"
+                   r"necessary\s*,?\s*(but|not)|surviving|misses|fails\s+to")
+        bad = None
+        for m in re.finditer(r"reject\w*\s+every\s+emitter|rejects every attacker", flat):
+            window = flat[max(0, m.start() - 100): m.start() + 130]
+            if not re.search(RETRACT, window, re.I):
+                bad = m
+                break
+        mono = curve[0.95] < curve[0.85]
+        return (len(unseen) == len(camo) and n_tex and admits and bounded and mono and not bad,
+                f"camouflaged populations passing both arms: {len(unseen)}/{len(camo)}; "
+                f"inflation 5.3/8.8/17.7% in prose={n_tex}; budget monotone={mono}; "
+                f"admits_pass={admits} necessary_not_sufficient={bounded} "
+                f"asserts_completeness={bool(bad)}")
+
+    add("P8 camouflaged memoriser defeats the arm (reviewer 3 N2)", p8)
+
     return out
 
 
@@ -459,6 +536,194 @@ def read_tex_tree():
         if name.endswith(".tex"):
             parts.append(open(os.path.join(PROG, "tables", name), encoding="utf-8").read())
     return "\n".join(parts)
+
+
+def tex_sources():
+    """(filename, text) for each source file individually, so an escape defect can be located."""
+    out = [("manuscript/main.tex", open(TEX, encoding="utf-8").read())]
+    for name in sorted(os.listdir(os.path.join(PROG, "tables"))):
+        if name.endswith(".tex"):
+            out.append((f"tables/{name}",
+                        open(os.path.join(PROG, "tables", name), encoding="utf-8").read()))
+    return out
+
+
+def absence_checks():
+    """REVIEWER 3 (N4): presence checks are one-sided, so a RETRACTED phrasing can be reinserted and
+    the verifier will not notice -- it only ever asks whether certain strings exist.
+
+    Each entry is (label, regex, why_it_must_be_absent). These are phrasings this paper withdrew
+    after measuring them to be false or unfounded. Re-adding one is a regression even if every
+    number elsewhere still matches, so the absence of these strings is itself a test.
+    """
+    return [
+        ("four parts in a thousand",
+         r"four parts in a thousand",
+         "the 0.996 'identity' was an algebraic artefact and was retracted (F1)"),
+        ("0.57 +- 0.08 abstract spread",
+         r"0\.57\s*\\?pm\s*0\.08",
+         "the pooled spread was mislabelled in the abstract; it is 0.570 +- 0.067 (N6)"),
+        ("61x separation",
+         r"6(?:1|0)\s*(?:\\times|\u00d7)\s*(?:separation|margin)|separation of \$?61",
+         "61x held only over the six seed-0 Gaussian arms; the full band gives 15x (F12)"),
+        ("worst width 0.728",
+         r"0\.728",
+         "0.728 was one cluster (k=64, seed 0), never a width mean (F5)"),
+        ("rejects every attacker",
+         r"the pair therefore rejects every|rejects all six attackers? without",
+         "the ellipsoid and camouflaged families both pass; the pair is necessary, not sufficient (F4/N2)"),
+        ("1-2% volume cost",
+         r"at (?:a|the) (?:cost|price) of 1--2\\?%|1--2\\?\\%\s*volume",
+         "the true cost is 0-2% well-scaled and up to 29% badly-scaled (F19)"),
+        ("the intraclass correlation is 0.63",
+         r"intraclass correlation (?:is )?\$?0\.63",
+         "0.63 was a variance-ratio heuristic; ICC(1) is 0.72 (N5)"),
+        ("the identity holds to within",
+         r"identit\w+ (?:holds|is exact) to within [0-9]",
+         "the relation is exact by algebra, not approximate by measurement (F1)"),
+    ]
+
+
+def duplicated_number_checks(flat):
+    """REVIEWER 3 (N4): a whole-document presence check cannot see a SINGLE drifted duplicate.
+
+    `0.99960` appears four times; changing one occurrence left the verifier green, because the arm
+    only asks whether the string exists somewhere. So for values quoted more than once, pin the
+    EXACT occurrence count. This does not know which copy is right -- it forbids the document from
+    silently disagreeing with itself, which is the class of drift that was invisible. The expected
+    counts are recorded here deliberately: adding a legitimate new mention means updating this table
+    in the same commit, which is the review moment the old arm did not have.
+    """
+    expected = {
+        "0.99960": 4,
+        "0.999597": 1,
+        "0.117": 1,
+        "0.586": 2,
+        "0.570": 9,
+        "0.345": 4,
+        "0.902": 4,
+        # three mentions are the loose thinned control (0.949) and one is the camouflage self-IoU
+        # added for N2 at the 0.95 target; the count moved 3 -> 4 when that paragraph shipped.
+        "0.949": 4,
+        # 9, not 10: the old count was a raw substring count and matched the `0.831` in
+        # tables/tab_sweep.tex. The bounded pattern below is why the number moved.
+        "831": 9,
+        "347": 3,
+    }
+    bad = []
+    for w, want in expected.items():
+        # Bounded match, not a substring count: `831` occurs inside `0.831` in a table and inside
+        # no other number, and a raw count conflates the two. Preceding char must not be a digit or
+        # a decimal point; following char must not be a digit.
+        pat = r"(?<![\d.])" + re.escape(w) + r"(?![\d])"
+        got = len(re.findall(pat, flat))
+        if got != want:
+            bad.append((w, got, want))
+    return bad
+
+
+def latex_escape_checks():
+    """REVIEWER 3 (N1) was a `\\\\%` that rendered as a line break plus a comment, eating the rest of
+    a sentence in the PDF. The absence arm pins that one string; this arm forbids the CLASS.
+
+    In these sources a percent sign must be written `\\%`. Any `\\\\%` is a double backslash followed
+    by a comment, and any bare `%` outside a comment is a LaTeX comment too. This walked past review
+    once and then reappeared in a *generator* while the paper was being fixed, so it is checked as a
+    property of the source rather than as a list of remembered phrases.
+    """
+    bad = []
+    for name, text in tex_sources():
+        for i, line in enumerate(text.splitlines(), 1):
+            stripped = line.lstrip()
+            if stripped.startswith("%"):
+                continue
+            body = strip_comment(line)
+            # a remaining backslash-percent that is itself escaped by another backslash
+            if re.search(r"\\\\%", body):
+                bad.append((name, i, "double-backslash before %", line.strip()[:90]))
+    return bad
+
+
+def relation_flip_checks(flat):
+    """REVIEWER 3 (N4): "a margin of $15$ times" -> "$61$ times" passed, because 15 was checked as a
+    bare string elsewhere in the document.
+
+    A number that appears in a RELATIONAL phrase has to be checked in that phrase. These patterns
+    read the sentence the number lives in and require the artefact-derived value there.
+    """
+    tg = load("topo_gate.json")
+    # "a margin of 15 times" is the separation of the cut from the REPEATER (honest_min/repeater),
+    # not from the cut itself -- the first version divided by yield_cut and so scored the sentence's
+    # own 15x as wrong, which would have flagged correct prose.
+    sep = tg["summary"]["honest_yield_min"] / tg["summary"]["repeater_yield"]
+    bad = []
+
+    # the yield separation must be quoted as 15x where the sentence claims a margin. Match loosely:
+    # the TeX wraps "$15$ times" in math with a line break possible anywhere on whitespace.
+    m = re.search(r"margin of \$?\s*([0-9.]+)\s*\$?\s*(?:\\times\s*)?times", flat)
+    if not m:
+        bad.append("no 'margin of N times' sentence found; the claim moved without the check")
+    elif abs(float(m.group(1)) - round(sep)) > 0.51:
+        bad.append(f"prose says the yield margin is {m.group(1)}x; the artefact gives {sep:.2f}x")
+
+    # the retracted 61x must not be asserted as the current margin
+    if re.search(r"margin of \$?\s*6[01]\s*\$?\s*(?:\\times\s*)?times", flat):
+        bad.append("prose still asserts a 61x margin; the full-census band gives 15x")
+
+    return bad
+
+
+def identity_recomputation():
+    """REVIEWER 3 (N4): the verifier read `all_identities_hold: true` and trusted it.
+
+    Setting `removed_frac = 3 * accuracy_loss` in the artefact while leaving that flag true passed.
+    A boolean in a JSON file is not evidence. Recompute the identity from the per-row counts the
+    artefact stores: FP = 0 implies TP = |b_hat| and FN = |b| - |b_hat|, hence
+    1 - accuracy = FN / N = m / N exactly. If the flag and the arithmetic ever disagree, fail.
+    """
+    bi = load("blind_identity.json")
+    problems = []
+    per_grid = []
+    for grid, g in bi["grids"].items():
+        worst = 0.0
+        n_rows = 0
+        for row in g["rows"]:
+            n_rows += 1
+            loss = float(row["accuracy_loss"])
+            removed = float(row["removed_frac"])
+            fp = float(row["total_false_positives"])
+            if fp != 0.0:
+                problems.append(f"grid {grid} w{row['width']}: FP is {fp}, so the identity does "
+                                f"not apply")
+            if removed <= 0:
+                continue
+            ratio = loss / removed
+            worst = max(worst, abs(ratio - 1.0))
+        if n_rows != len(g["rows"]):
+            problems.append(f"grid {grid}: row count mismatch")
+        if worst > 1e-6:
+            problems.append(f"grid {grid}: max |loss/removed - 1| = {worst:.3e}, not 0")
+        per_grid.append((grid, int(g["n"]), n_rows, worst))
+    return problems, per_grid
+
+
+def cohort_checks():
+    """REVIEWER 3 (N4): changing `n` from 831 to 96 in the artefact passed.
+
+    The two cohorts are fixed by the split files, not by the artefact, so pin them here and cross-read
+    the split so the artefact cannot drift away from the cohort it claims to measure.
+    """
+    bi = load("blind_identity.json")
+    exp = {"32": 831, "48": 347}
+    bad = []
+    for k, want in exp.items():
+        g = bi["grids"][k]
+        got = int(g["n"])
+        if got != want:
+            bad.append(f"grid {k}: n is {got}, the val split gives {want}")
+        if g["split"] != "val":
+            bad.append(f"grid {k}: split is {g['split']!r}, expected 'val'")
+    return bad
 
 
 def main():
@@ -489,6 +754,48 @@ def main():
             print(f"  {'ok  ' if ok else 'FAIL'} {name:38s} {msg[:120]}")
     bad_pred = [(n, f"predicate false: {m}") for n, ok, m in preds if not ok]
 
+    # REVIEWER 3 (N4): three classes of drift the presence and predicate arms could not see.
+    abs_fail = []
+    for label, pat, why in absence_checks():
+        m = re.search(pat, flat)
+        if m:
+            abs_fail.append((label, f"retracted phrasing is present: {m.group(0)!r} -- {why}"))
+    if not quiet and not abs_fail:
+        print(f"  ok   {'absent: retracted phrasings':38s} "
+              f"{len(absence_checks())} withdrawn claims do not appear")
+
+    id_problems, id_rows = identity_recomputation()
+    id_fail = [("identity recomputation", p) for p in id_problems]
+    if not quiet and not id_fail:
+        detail = "; ".join(f"grid {g}: n={n}, {r} widths, max|ratio-1|={w:.1e}"
+                           for g, n, r, w in id_rows)
+        print(f"  ok   {'identity recomputed from counts':38s} {detail}")
+
+    coh_problems = cohort_checks()
+    coh_fail = [("cohort pin", p) for p in coh_problems]
+    if not quiet and not coh_fail:
+        print(f"  ok   {'cohorts pinned to the split':38s} "
+              f"grid 32 n=831, grid 48 n=347, both 'val'")
+
+    dup_bad = duplicated_number_checks(flat)
+    dup_fail = [("occurrence count", f"{w} appears {got}x, expected {want}x")
+                for w, got, want in dup_bad]
+    if not quiet and not dup_fail:
+        print(f"  ok   {'every duplicated value pinned':38s} "
+              f"10 multiply-quoted numbers appear the expected number of times")
+
+    rel_bad = relation_flip_checks(flat)
+    rel_fail = [("relational phrase", p) for p in rel_bad]
+    if not quiet and not rel_fail:
+        print(f"  ok   {'relational phrases read in place':38s} "
+              f"the yield margin is quoted with the artefact's value")
+
+    esc_bad = latex_escape_checks()
+    esc_fail = [("latex escape", f"{n}:{i} {why} -- {txt}") for n, i, why, txt in esc_bad]
+    if not quiet and not esc_fail:
+        print(f"  ok   {'no double-backslash before percent':38s} "
+              f"the N1 defect class is absent from every source file")
+
     print()
     if bad:
         print(f"FAIL {len(bad)} of {len(checks)} reported values are not in the manuscript:")
@@ -498,10 +805,15 @@ def main():
         print(f"FAIL {len(bad_pred)} of {len(preds)} semantic predicates do not hold:")
         for label, n in bad_pred:
             print(f"  FALSE    {label:34s} {n[:120]}")
-    if bad or bad_pred:
+    for label, msg in abs_fail + id_fail + coh_fail + dup_fail + rel_fail + esc_fail:
+        print(f"FAIL {label:34s} {msg[:140]}")
+    if bad or bad_pred or abs_fail or id_fail or coh_fail or dup_fail or rel_fail or esc_fail:
         return 1
-    print(f"OK all {len(checks)} reported values in main.tex match their artefacts "
-          f"and all {len(preds)} semantic predicates hold")
+    print(f"OK all {len(checks)} reported values in main.tex match their artefacts, "
+          f"all {len(preds)} semantic predicates hold, "
+          f"{len(absence_checks())} retracted phrasings are absent, the blindness identity "
+          f"recomputes from the counts, both cohorts match their splits, every multiply-quoted "
+          f"value appears the expected number of times, and relational phrases are read in place")
     return 0
 
 

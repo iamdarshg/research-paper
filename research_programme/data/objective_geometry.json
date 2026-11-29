@@ -10,6 +10,17 @@
   "dtype": "float64",
   "method": "torch.autograd.functional.hessian on the shipped unreduced BCE, vectorised, exact rather than finite-difference"
  },
+ "S1c_hessian_in_parameter_space": {
+  "res": 4,
+  "channels": 3,
+  "total_params": 166,
+  "max_abs_offdiagonal": 0.15310327417118746,
+  "offdiagonal_share_of_total_curvature": 0.9671689962787009,
+  "is_diagonal": false,
+  "dtype": "float64",
+  "method": "torch.autograd.functional.hessian over the flat parameter vector of a two-layer Conv3d head on the same per-voxel BCE; exact",
+  "why_it_differs_from_logits": "shared convolution weights couple every voxel to every other, so the loss is separable in logit coordinates only"
+ },
  "S1b_arrangement_sensitivity_of_the_loss": {
   "res": 32,
   "draws": 200,
@@ -106,7 +117,70 @@
    "frac_single": 0.94921875,
    "ncomp_mean": 1.19921875,
    "occ_mean": 0.02622377872467041
-  }
+  },
+  "occupancy_sweep": {
+   "rows": [
+    {
+     "occupancy": 0.030438710159940114,
+     "target_voxels": 997,
+     "thinned_frac_single": 0.9196428571428571,
+     "thinned_ncomp": 1.3660714285714286,
+     "n_shapes_used": 112,
+     "n_shapes_rejected_as_too_small": 144,
+     "bernoulli_frac_single": 0.0
+    },
+    {
+     "occupancy": 0.02,
+     "target_voxels": 655,
+     "thinned_frac_single": 0.6637554585152838,
+     "thinned_ncomp": 2.2794759825327513,
+     "n_shapes_used": 229,
+     "n_shapes_rejected_as_too_small": 27,
+     "bernoulli_frac_single": 0.0
+    },
+    {
+     "occupancy": 0.015,
+     "target_voxels": 492,
+     "thinned_frac_single": 0.2891566265060241,
+     "thinned_ncomp": 4.751004016064257,
+     "n_shapes_used": 249,
+     "n_shapes_rejected_as_too_small": 7,
+     "bernoulli_frac_single": 0.0
+    },
+    {
+     "occupancy": 0.01,
+     "target_voxels": 328,
+     "thinned_frac_single": 0.0196078431372549,
+     "thinned_ncomp": 14.886274509803922,
+     "n_shapes_used": 255,
+     "n_shapes_rejected_as_too_small": 1,
+     "bernoulli_frac_single": 0.0
+    },
+    {
+     "occupancy": 0.006,
+     "target_voxels": 197,
+     "thinned_frac_single": 0.0,
+     "thinned_ncomp": 35.39607843137255,
+     "n_shapes_used": 255,
+     "n_shapes_rejected_as_too_small": 1,
+     "bernoulli_frac_single": 0.0
+    }
+   ],
+   "null_is_flat": true,
+   "note": "the Bernoulli null scores 0.0000 at every occupancy because it has no shape to thin; the thinned real shapes fall from 0.920 at the corpus occupancy to 0.000 at 0.006, so the separation is decisive at the corpus occupancy and closes at about 1% where the thinned body is no longer a body",
+   "corpus_row_note": "the corpus-occupancy row here reads 0.920 against the strict control's 0.902. Same occupancy, same thinning rule, different random draws (this sweep reuses the generator after the earlier passes consumed it), so the 0.018 between them is a draw-to-draw estimate rather than a discrepancy; both are quoted as measured."
+  },
+  "thinned_corpus_control_strict": {
+   "n": 112,
+   "frac_single": 0.9017857142857143,
+   "ncomp_mean": 1.4910714285714286,
+   "occ_mean": 0.030426025390625,
+   "target_voxels": 997,
+   "n_shapes_rejected_as_too_small": 144,
+   "matched_to_null": true,
+   "occupancy_ratio_vs_null": 0.9997062360217307
+  },
+  "target_voxels": 997
  },
  "S5_correlation_ladder": {
   "res": 32,

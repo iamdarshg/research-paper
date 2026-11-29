@@ -197,3 +197,20 @@ def test_tautology_partition_matches_the_shipped_artefact():
     assert taut["n_identity"] == pooled["n_projection_is_identity"]
     assert taut["n_removed"] == pooled["n_projection_removed_something"]
     assert taut["n_identity"] + taut["n_removed"] == taut["n_identity"] + taut["n_removed"]
+def test_the_n1_escape_class_is_absent_from_every_source_file():
+    """REVIEWER 3 (N1) was a `\\\\%` that rendered as a line break plus a LaTeX comment, silently
+    eating the rest of a sentence in the PDF. It was fixed once, then reintroduced by a *generator*
+    while the paper was being repaired -- so it is now checked as a property of the sources rather
+    than as one remembered string. See gd/verify_numbers.py::latex_escape_checks.
+    """
+    import re
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from gd.verify_numbers import latex_escape_checks, strip_comment
+
+    assert latex_escape_checks() == [], "a double backslash precedes a percent in a source file"
+
+    # and the check has teeth: the exact defect it is meant to catch must be reported
+    assert re.search(r"\\\\%", strip_comment("a fraction \\\\% of a")), "the pattern is wrong"

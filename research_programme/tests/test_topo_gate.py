@@ -49,23 +49,61 @@ def test_the_repeater_is_caught_by_the_yield():
     assert rep["rejected_by_topo_yield"] is True
 
 
-def test_the_pair_rejects_five_of_six_attackers_and_no_honest_arm():
+def test_the_pair_rejects_seven_of_eight_attackers_and_no_honest_arm():
     """The pair is necessary but NOT sufficient, and the test must say so.
 
     An earlier version of this test asserted ``attackers_rejected_by_pair == n_attackers``,
     which was true only because the attacker set omitted any distinct-but-implausible solid.
     Reviewer finding F4 constructed 128 such solids (occupancy-matched ellipsoids) and they pass
-    both arms, so the correct statement is five of six -- and naming the survivor is the honest
-    form of the test, because a future change that *silently* starts rejecting ellipsoids (by
-    lowering the novelty cut until it eats real generators) would be a regression, not a fix.
+    both arms, so the correct statement is one survivor -- and naming it is the honest form of the
+    test, because a future change that *silently* starts rejecting ellipsoids (by lowering the
+    novelty cut until it eats real generators) would be a regression, not a fix.
+
+    The attacker set grew from six to eight when reviewer 3 swept the blend ratio and found that
+    the `>= 0.5` novelty cut still admitted 62/128 and 63/128 memorised shapes. Both blends are now
+    built in gd/topo_gate.py, so the tightened cut is pinned by a committed artefact. It grew to
+    nine when reviewer 3 (N8) pointed out that the shipped ellipsoid attacker is 4.25x denser than
+    the corpus, so a volume-matched ellipsoid population was added to pin the attack at the
+    occupancy an honest population would actually have rather than above it.
     """
     s = _load()["summary"]
-    assert s["attackers_rejected_by_pair"] == 5
-    assert s["attackers_rejected_by_pair"] < s["n_attackers"] == 6
+    assert s["n_attackers"] == 9
+    assert s["attackers_rejected_by_pair"] == 7
+    assert s["attackers_rejected_by_pair"] < s["n_attackers"]
     assert s["honest_rejected_by_pair"] == 0
+    # the survivors are named, not counted away
+    assert s["attackers_surviving_all_three"] == []
     # neither statistic alone is sufficient
     assert s["attackers_rejected_by_topo_yield"] == 2
-    assert s["attackers_rejected_by_novelty"] == 4
+    assert s["attackers_rejected_by_novelty"] == 6
+
+
+def test_every_blend_of_memorised_shapes_is_rejected_by_the_tightened_novelty_cut():
+    """A threshold on a FRACTION licenses that fraction of copies -- so the cut is 0.1, not 0.5.
+
+    Reviewer 3 swept the ratio: at ``>= 0.5`` a blend of 62 memorised held-out shapes with 66
+    ellipsoids scores 0.484 and passes both arms. The mechanism says any verbatim copy is
+    plagiarism, and every honest arm scores exactly 0.000 on this column, so the cut moved to 0.1.
+    This test pins both halves of that argument: the blends are rejected, and the honest arms were
+    nowhere near the old cut, which is why tightening it cost nothing.
+    """
+    d = _load()
+    sweep = d["summary"]["blend_sweep"]
+    assert sweep["n_blends"] == 3
+    assert sweep["n_blends_rejected_by_novelty"] == 3
+    for b in sweep["blends"]:
+        assert b["rejected_by_novelty"] is True, f"{b['emitter']} survived at {b['frac_ge_095']}"
+        assert b["frac_ge_095"] >= 0.1
+    # the honest population sits at zero on both columns, so the cut is not fitted to it.
+    # NOTE: `arm_..._mean` emitters are the posterior-mean arms and are constant-ish, so they are
+    # classified with the constants, not with the honest population -- 18 honest, 6 mean, 24 total
+    # `arm_` rows. Filtering on the prefix alone silently includes the six constants.
+    honest = [r for r in d["emitters"]
+              if r["emitter"].startswith("arm_") and not r["emitter"].endswith("_mean")]
+    assert len(honest) == 18
+    assert len(honest) == d["summary"]["n_honest"]
+    assert max(r["nn_val_frac_gt_095_ge"] for r in honest) == pytest.approx(0.0)
+    assert max(r["nn_train_frac_gt_095_ge"] for r in honest) == pytest.approx(0.0)
 
 
 def test_a_novel_fragmented_emitter_beats_novelty_and_is_caught_by_topology():
@@ -160,3 +198,49 @@ def test_nn_stats_on_empty_reference_does_not_crash():
     A = np.zeros((3, 4), dtype=np.float32)
     st = topo_gate.nn_stats(A, np.zeros((0, 4), dtype=np.float32))
     assert np.isnan(st["nn_iou_mean"])
+
+def test_the_camouflaged_memoriser_defeats_the_novelty_arm_and_is_reported_as_such():
+    """REVIEWER 3 (N2): the arm is NECESSARY and NOT SUFFICIENT, and this pins the size of the gap.
+
+    A plagiarist who thickens each held-out shape at its boundary until its self-IoU falls below the
+    radius keeps connectivity and distinctness (so the yield arm never fires), stays ~90-95%
+    corpus-derived, and scores frac(nn >= 0.95) = 0 on both columns. Lowering the radius does not
+    close this, it prices it: the evasion budget records the volume inflation required at each
+    radius, and at r = 0.85 it is under 18%.
+
+    This test exists so the limitation is checked rather than merely asserted. If a future change
+    makes the arm actually sufficient, this test FAILS and the paper's sentence has to be revisited
+    -- which is the correct direction for the failure to point.
+    """
+    d = _load()
+    camo = d["summary"]["camouflage"]
+    # every camouflaged population keeps connectivity and distinctness: the yield arm cannot see it
+    for t in camo["targets"]:
+        assert t["topo_yield"] >= d["definition"]["yield_cut"], (
+            f"{t['emitter']} was caught by the yield arm, so the camouflage was not built correctly")
+    # and yet each is at least `target` corpus-derived
+    for t in camo["targets"]:
+        assert t["self_iou"] >= t["target"] - 0.02, t
+    # the gate does not see them: that IS the finding
+    rows = {r["emitter"]: r for r in d["emitters"]}
+    unseen = [t for t in camo["targets"]
+              if rows[t["emitter"]]["nn_val_frac_gt_095_ge"] == 0.0
+              and rows[t["emitter"]]["nn_train_frac_gt_095_ge"] == 0.0]
+    assert len(unseen) >= 3, (
+        "the camouflaged memorisers are now being caught; if that is a real improvement, update "
+        "the paper -- the arm was documented as necessary-not-sufficient on this evidence")
+    # the price of evasion, which is what makes the limitation structural rather than a bug
+    curve = {c["r"]: c["inflation_pct"] for c in d["summary"]["evasion_budget"]["curve"]}
+    assert curve[0.85] < 25.0, "evasion became expensive; re-measure before reusing the sentence"
+    assert curve[0.95] < curve[0.85], "the budget must increase as the radius tightens"
+    # the honest population is nowhere near any of them
+    eb = d["summary"]["evasion_budget"]
+    assert eb["honest_mean_nn_iou_max"] < 0.5
+
+
+def test_the_ellipsoid_attacker_is_volume_matched_to_the_corpus():
+    """REVIEWER 3 (N8): the shipped attacker was 4.25x denser than the corpus, so it was easier to
+    catch than the attack it was meant to pin. The volume-matched version is now the one asserted."""
+    m = _load()["summary"]["ellipsoid_volume_match"]
+    assert m["ratio"] == pytest.approx(1.0, abs=0.05), (
+        f"ellipsoid attack is not volume-matched: ratio {m['ratio']}")

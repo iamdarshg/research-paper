@@ -3,6 +3,7 @@
  "_why": "REVIEWER FINDING F8: the record had no committed producer and carried no res/n/split metadata, so a reader could not tell which cohort its numbers came from. The metadata is kept in a sidecar rather than inside blindness_full.json because that file is a bare width->record map and its consumers iterate its keys; adding metadata keys there would silently break the table generator.",
  "producer": "gd/blind_identity.py",
  "producer_writes": "data/blind_identity.json",
+ "producer_crosscheck_key": "legacy_crosscheck",
  "res": 32,
  "n": 831,
  "split": "val",

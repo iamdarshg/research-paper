@@ -41,13 +41,19 @@ model-free measurement.
 \paragraph{The objective cannot see the relation it is being asked to produce.}
 The decoder is trained with per-voxel binary cross-entropy, which is a sum of
 independent terms $f(\ell_i, y_i)$ over voxels. Its Hessian with respect to the
-logits is therefore exactly diagonal: computed by autograd on the shipped loss over
-@NVOX@ voxels, the largest off-diagonal entry is @OFFDIAG@ and the off-diagonal
-share of total curvature is @OFFSHARE@. Every cross-partial is zero, so no pair of
-voxels is coupled by the objective at any order. ``These two voxels lie in the same
-connected component'' is not a function the gradient can represent. Whatever
-connectivity the decoder achieves, it achieves through its receptive field, and the
-loss neither rewards nor penalises it.
+logits is therefore diagonal \emph{by algebra}, and we state it as such rather than as a
+measurement: the cross-partials of a sum of per-coordinate terms vanish identically, so an
+autograd estimate returning @OFFDIAG@ off-diagonal entries is a check on our arithmetic, not
+evidence about the geometry. The same loss is \emph{not} diagonal in the coordinates the
+optimiser actually moves: two convolutions share their weights across every voxel, and in
+parameter space the largest off-diagonal entry of the same Hessian is @PARAMOFFDIAG@ with
+@PARAMOFFSHARE@ of the total curvature off-diagonal, over @PARAMN@ parameters. What follows is
+therefore a statement about
+separable \emph{objectives}, not about the network: in logit coordinates no pair of voxels is
+coupled by the loss at any order, so ``these two voxels lie in the same connected component'' is
+not a function the loss can represent. Whatever connectivity the decoder achieves, it achieves
+through its receptive field and through the coupling the weights introduce, and the loss neither
+rewards nor penalises it.
 
 \paragraph{I wrote down the loss's own minimiser, and it is not what I expected.}
 Because the objective is separable, its unconstrained minimum over the corpus is the
@@ -82,12 +88,31 @@ samples the mean component count is @NULLNCOMP@ and the single-component fractio
 @NULLFRAC@. No training, no latent space, no decoder. Independent sampling from the
 corpus's own marginals is already maximally fragmented.
 
-Two controls make that comparison mean something. Real held-out shapes, measured by
-the same code, are single-component in every case (@CORPUSFRAC@). And real shapes
-\emph{thinned} to the marginal's own occupancy---so that the fragmented samples
-cannot be dismissed as merely too small---remain single-component in @THINFRAC@ of
-cases. The difference between @NULLFRAC@ and @THINFRAC@ at matched occupancy is the
-joint structure that a factorised representation discards.
+Two controls make that comparison mean something, and the first of them was not good enough until a
+reviewer said so. Real held-out shapes, measured by the same code, are single-component in every
+case (@CORPUSFRAC@). The natural second control is to thin real shapes to the marginal's own
+occupancy, so that the fragmented samples cannot be dismissed as merely too small. Our first attempt
+at that control is volume-matched only from above: it removes voxels down to the target and lets
+shapes that are already smaller through unchanged. It therefore lands at occupancy @LOOSEOCC@
+against the null's @NULLOCC@---a @LOOSEDEF@ deficit, in the very control whose purpose is to rule out
+a size objection. Rebuilt to match exactly, rejecting the @STRICTREJ@ of @NULLN@ draws too small to
+thin ($n = @DRAWN@$ samples survive at exactly @STRICTTARGET@ voxels each, occupancy off by
+@STRICTPCT@), the answer is @STRICTFRAC@. The conclusion does not depend on which control is used,
+@THINFRAC@ and @STRICTFRAC@ against @NULLFRAC@ at occupancy matched to within a fraction of a
+percent, and the strict number is the one we now quote. The difference is the joint structure that a
+factorised representation discards.
+
+\paragraph{The comparison is decisive at the corpus occupancy, and we now say where it stops.}
+A fourth reviewer pointed out that we report this gap at exactly one occupancy---the corpus's
+own---which invites the reader to read it as scale-free. It is not. Sweeping the target occupancy
+downward with the same thinning rule on the same holdout, the thinned real shapes fall away from
+connectivity as the body runs out of voxels: @SWEEPTEXT@. The null does not move at all, because it
+has no shape to thin---its answer is @NULLFRAC@ at every occupancy, which is the whole point---
+so what closes is not the null's advantage but the control's. The separation is therefore decisive
+in the regime the paper is actually about, a sampled distribution at corpus scale on a fine grid,
+and it stops being decisive around one percent occupancy, where a thinned aircraft is no longer a
+body. That boundary is a property of any occupancy-matched argument and stating it is the honest
+form of the claim.
 
 \paragraph{How much correlation would be enough, stated in voxels.}
 The two endpoints are both extremes, so I interpolate between them. Sampling a
@@ -118,9 +143,30 @@ def fnum(x, dp=3):
     return f"{x:.{dp}f}"
 
 
+def _sweep_text(null):
+    """REVIEWER 3 (N9): the occupancy-matched claim holds at one occupancy, and the paper said so
+    as though it were scale-free. Turn the measured sweep into the sentence that bounds it, so the
+    numbers cannot drift from the artefact."""
+    sw = null.get("occupancy_sweep")
+    if not sw or not sw.get("rows"):
+        raise SystemExit("objective_geometry.json lacks S4_factorised_null_model.occupancy_sweep; "
+                         "rerun gd/objective_geometry.py")
+    rows = sw["rows"]
+    # ONE backslash before the percent. "\\%%" emits "\%%", where "\%" is a literal percent and the
+    # second "%" opens a LaTeX comment that eats the remainder of the line -- the same escaping
+    # defect as reviewer 3's N1, which is why the absence arm greps for it.
+    parts = [f"{fnum(r['thinned_frac_single'], 3)} at {fnum(r['occupancy'] * 100, 1)}\\% occupancy"
+             for r in rows]
+    return "; ".join(parts)
+
+
 def main() -> int:
     d = json.load(io.open(os.path.join(DATA, "objective_geometry.json"), encoding="utf-8"))
     hess = d["S1_hessian_is_pair_diagonal"]
+    _hpar = d.get("S1c_hessian_in_parameter_space")
+    if not _hpar:
+        raise SystemExit("objective_geometry.json lacks S1c_hessian_in_parameter_space; "
+                         "rerun gd/objective_geometry.py")
     arr = d["S1b_arrangement_sensitivity_of_the_loss"]
     marg = d["S3_marginal_minimiser"]
     null = d["S4_factorised_null_model"]
@@ -128,12 +174,27 @@ def main() -> int:
     bayes = marg["bayes_0p5"]
     by = {r["sigma_voxels"]: r for r in lad["rows"]}
 
+    # The strict volume-matched control (reviewer 3, Q2). It is required: the loose control is
+    # matched only from above and lands 14% under the null's occupancy, which is a size confound in
+    # the one comparison whose point is that size is not the explanation.
+    _strict = null.get("thinned_corpus_control_strict")
+    if not _strict:
+        raise SystemExit("objective_geometry.json lacks thinned_corpus_control_strict; "
+                         "rerun gd/objective_geometry.py")
+    loose_deficit_pct = (1.0 - null["thinned_corpus_control"]["occ_mean"]
+                         / null["independent_bernoulli"]["occ_mean"]) * 100.0
+    strict_pct = (1.0 - _strict["occupancy_ratio_vs_null"]) * 100.0
+
     vals = {
         "@NVOX@": f"{hess['n_voxels']:,}".replace(",", "{,}"),
         "@OFFDIAG@": ("exactly $0$" if hess["max_abs_offdiagonal"] == 0.0
                       else fnum(hess["max_abs_offdiagonal"], 6)),
         "@OFFSHARE@": ("exactly $0$" if hess["offdiagonal_share_of_total_curvature"] == 0.0
                        else fnum(hess["offdiagonal_share_of_total_curvature"], 6)),
+        # N3: the same loss in parameter space, where shared weights couple every voxel.
+        "@PARAMOFFDIAG@": fnum(_hpar["max_abs_offdiagonal"], 3),
+        "@PARAMOFFSHARE@": fnum(_hpar["offdiagonal_share_of_total_curvature"], 3),
+        "@PARAMN@": f"{_hpar['total_params']:,}".replace(",", "{,}"),
         "@BAYESVOX@": f"{bayes['n_voxels']:,}".replace(",", "{,}"),
         "@BAYESNCOMP@": str(bayes["n_comp"]),
         "@BAYESFRAC@": fnum(bayes["share_of_typical_object"], 3),
@@ -144,9 +205,21 @@ def main() -> int:
         "@NULLFRAC@": fnum(null["independent_bernoulli"]["frac_single"], 4),
         "@CORPUSFRAC@": fnum(null["corpus_holdout"]["frac_single"], 4),
         "@THINFRAC@": fnum(null["thinned_corpus_control"]["frac_single"], 3),
+        # REVIEWER 3 Q2: the shipped control matched volume only from above and landed 14% under
+        # the null's occupancy. The prose now states that deficit and quotes the strict control.
+        "@LOOSEOCC@": fnum(null["thinned_corpus_control"]["occ_mean"], 4),
+        "@NULLOCC@": fnum(null["independent_bernoulli"]["occ_mean"], 4),
+        "@LOOSEDEF@": f"{loose_deficit_pct:.0f}\\%",
+        "@STRICTFRAC@": fnum(_strict["frac_single"], 3),
+        "@STRICTTARGET@": f"{_strict['target_voxels']:,}".replace(",", "{,}"),
+        "@STRICTREJ@": f"{_strict['n_shapes_rejected_as_too_small']}",
+        "@STRICTPCT@": f"{strict_pct:.2f}\\%",
+        "@DRAWN@": f"{_strict['n']}",
         "@SIG8@": fnum(by[8.0]["frac_single"], 3),
         "@SIG12@": fnum(by[12.0]["frac_single"], 3),
         "@SIG16@": fnum(by[16.0]["frac_single"], 3),
+        # REVIEWER 3 N9: the occupancy sweep that bounds the "at matched occupancy" claim.
+        "@SWEEPTEXT@": _sweep_text(null),
     }
     text = TEMPLATE
     for k, v in vals.items():

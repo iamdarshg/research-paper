@@ -6,7 +6,7 @@ This directory is the reproducibility package for the paper
 > `manuscript/main.pdf` — 34 pages, 7 tables, 5 figures.
 
 Everything quantitative in the manuscript is produced by the scripts here and traced to a
-committed JSON/JSONL artefact. `gd/verify_numbers.py` pins 75 reported values to those
+committed JSON/JSONL artefact. `gd/verify_numbers.py` pins 106 reported values to those
 artefacts, and `gd/build_paper.py` **aborts the build** if any of them disagrees, so a stale
 number cannot reach the PDF silently.
 
@@ -27,7 +27,7 @@ number cannot reach the PDF silently.
 ```powershell
 cd research_programme
 python gd/build_paper.py      # regenerate tables + figures + prose sections, verify, compile
-python -m pytest tests/ -q    # 104 tests
+python -m pytest tests/ -q    # 107 tests
 python gd/topo_stats.py --selftest   # 29/29
 python gd/analyze.py --selftest      # 31/31
 ```
@@ -49,7 +49,7 @@ gd/            analysis, training, measurement and figure scripts (one owner per
 data/          every committed measurement the paper cites, as JSON/JSONL
 tables/        generated LaTeX tables (7)          figs/    generated figures (14 + PDF/PNG)
 manuscript/    main.tex, refs.bib, staged figs/tables, main.pdf
-tests/         104 tests; the review-driven ones are mutation-verified
+tests/         107 tests; the review-driven ones are mutation-verified
 runs/          30 run directories, 60 checkpoints (18 at 32³ = 6 widths × 3 seeds;
                12 at 48³ = 6 widths × 2 seeds), each holding vae.pt and diff_white.pt
 literature/    141 verified bibliography entries and the novelty audit
@@ -87,3 +87,4 @@ the contribution is the instrument findings above. Connectivity alone is **not**
 gate — a constant emitter passes it — which is why the paper recommends reporting it jointly
 with a novelty statistic. See the "Claims deliberately NOT made" table in
 `CLAIMS_EVIDENCE_MATRIX.md` for the full list.
+

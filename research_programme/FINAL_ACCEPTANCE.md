@@ -82,13 +82,16 @@ What survives is real and verifiable:
 - **The oracle dissociation survives qualitatively** at both resolutions against a corpus of
   1.000, with the intersected overlap stated rather than suppressed.
 - **All 54 cells of Tables 4, 6 and 7 verified** against their artefacts with zero mismatches
-  (reviewer 2's own count), and after the corrections `gd/verify_numbers.py` pins 97 reported
+  (reviewer 2's own count), and after the corrections `gd/verify_numbers.py` pins 106 reported
   values and `gd/build_paper.py` fails the build on any disagreement.
 - **The blindness control now bounds the effect**: the matched random-deletion arm at width 1
   gives single-component 0.941 at an accuracy cost of 3.95e-04
   (ratio 149) against the slit's 0.000 at
-  4.03e-04 (ratio 2481). At 48³: 478 vs
-  9718. The effect is not an artifact of adversarial placement.
+  4.03e-04 (ratio 2481). At 48³ the same pairing reads 0.952 at 1.01e-04 (ratio 478) against
+  0.000 at 1.03e-04 (ratio 9718), so placement buys about 17x on the coarse grid and 20x on the
+  fine one. The effect is not an artifact of adversarial placement, and both arms are now
+  computed by a single slit operator — reviewer 3's N7 found three copies, one of which had
+  silently diverged and produced the control's numbers.
 
 ## Reviewer 2 findings: disposition
 
@@ -185,3 +188,4 @@ What the paper does not say: that topology should be measured (2019 prior art); 
 collapse catastrophically (they do not here); that fragmentation is unrecoverable (a one-line
 projection fixes it, at a cost of 0.19 volume in the
 worst cell); that connectivity alone is a gate; or anything about aerodynamics.
+

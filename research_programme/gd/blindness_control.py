@@ -56,43 +56,19 @@ def metrics(pred, ref):
 
 
 def slit(x, width):
-    """Cut a slab of `width` voxels through the object's narrowest cross-section.
+    """The paper's slit, imported rather than re-implemented.
 
-    This MUST match `gd/blindness.py::sever`, because the random-slab control is only
-    meaningful if the adversarial corruption it is being compared against is the same one
-    the paper reports. An earlier version searched `range(lo, hi - w + 2)`, which includes
-    the endpoints: the minimum-cost position was therefore always the object's TIP, so the
-    corruption shaved an end rather than cutting a waist, which does not fragment. That is
-    why the first fixed run reported frac_single = 0.906 identically at every width while
-    `blindness.json` reports 0.000 at every width. The cut must exclude `width` voxels from
-    each end, exactly as `sever` does.
+    REVIEWER 3 (N7) found that this function and `gd/blindness.py::sever` were two different
+    operators wearing one name: `sever` centres its slab on the waist (`waist - width//2`), while
+    this one started the slab AT the waist. Over the six widths the control deleted 0.82-1.38x as
+    many voxels as the published slit on 32^3 and 1.00-1.38x on 48^3, so the two numbers in the
+    paper came from different corruptions and the proximity of the magnitudes was a coincidence
+    rather than a check. Keeping two copies of an operator and asserting their equality in a
+    docstring is not a guarantee; the fix is to have one copy. This wrapper exists only so the
+    call sites read naturally, and it delegates so the two cannot drift again.
     """
-    v = x.astype(bool).copy()
-    if not v.any():
-        return v
-    ext = [v.any(axis=tuple(a for a in range(3) if a != d)).sum() for d in range(3)]
-    axis = int(np.argmax(ext))
-    others = tuple(a for a in range(3) if a != axis)
-    prof = v.sum(axis=others)
-    nz = np.nonzero(prof)[0]
-    if nz.size == 0:
-        return v
-    lo, hi = int(nz.min()), int(nz.max())
-    span = hi - lo + 1
-    # `width` is a WIDTH IN VOXELS, not a fraction of the span. The earlier
-    # `int(round(width * span))` treated it as a fraction, so width=1 on a 32-voxel span
-    # produced w=32 and deleted the entire object at every setting -- which is why the
-    # first run of this script returned bit-identical numbers for all six widths.
-    w = max(1, min(int(width), span))
-    # Exclude the ends, mirroring severity's `inner = arange(lo+w, hi-w)`.
-    cand = np.arange(lo + w, hi - w + 1)
-    if cand.size == 0:
-        return v
-    start = int(cand[np.argmin(prof[cand])])
-    sl = [slice(None)] * 3
-    sl[axis] = slice(start, start + w)
-    v[tuple(sl)] = False
-    return v
+    from gd.blindness import sever
+    return sever(x, width)
 
 
 def random_slab(x, n_remove, rng):

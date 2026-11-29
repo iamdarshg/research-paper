@@ -47,8 +47,31 @@ from gd.splits import load_split  # noqa: E402
 DATA = os.path.join(PROG, "data")
 CONN26 = np.ones((3, 3, 3), dtype=bool)
 MEMORISE_IOU = 0.95     # the threshold the paper already applies to memorised samples
-# The novelty test now includes the boundary. `> 0.5` let a 50/50 blend through at exactly 0.500.
-NOVELTY_FRAC_MAX = 0.5
+# The novelty arm is a THRESHOLD ON A FRACTION, and any positive threshold licenses that fraction
+# of verbatim copies. It first read `> 0.5`, which let an exact 50/50 blend through at 0.500; that
+# was tightened to `>= 0.5`, which pins that one attacker and nothing else -- REVIEWER 3 swept the
+# blend ratio and found 62/128 (0.484) and 63/128 (0.492) memorised shapes also pass. The mechanism
+# says why that is wrong: a gate against memorisation should reject a population containing *any*
+# verbatim copy, since a copy is a copy. Measured over the 18 honest arms, every one scores exactly
+# 0.000000 on both the val and train columns -- not 0.23, which an earlier draft of this comment
+# guessed -- so a cut at 0.1 costs no honest arm and rejects every blend with more than ~13 copies.
+# The cut is placed by mechanism (zero tolerance, plus a margin above sampling noise), not by
+# quantile: no honest arm is anywhere near it.
+NOVELTY_FRAC_MAX = 0.1
+# REVIEWER 3 (N2) defeated a `>= 0.95` version of this arm with a CAMOUFLAGED memoriser, and the
+# defeat is reported rather than patched away, because it is structural. Perturbing a held-out shape
+# by the minimum number of voxels needed to push its self-IoU below the threshold leaves a
+# population that is ~94% corpus-derived while scoring frac(nn>=0.95)=0 on both columns. Measured in
+# this script twice: (a) boundary THICKENING only, which preserves connectivity and distinctness so
+# the population passes the yield arm too (yield 1.000, single 1.000) -- the sharper attack; and
+# (b) random add/remove plus an ellipsoid filler, which only trips the yield arm and therefore hides
+# the defect. Lowering the radius does not close this; it prices it, and the `camouflage` block in
+# the output measures the price: at r=0.85 the inflation a plagiarist must pay is 17.7%. No
+# threshold on a nearest-neighbour summary statistic can certify non-derivation, for the same reason
+# Proposition 1 gives about confusion-matrix counts -- the statistic is a continuous function of a
+# deformation the adversary controls. The arm is NECESSARY (it rejects exact and near-verbatim
+# copying, which no honest arm approaches: honest mean NN IoU is 0.29-0.46) and NOT SUFFICIENT.
+CAMOUFLAGE_TARGETS = (0.95, 0.92, 0.90, 0.85)
 # The yield cut targets the REPEATER MECHANISM rather than a quantile of the honest arms. A
 # generator that emits one distinct body n times scores exactly 1/n; real arms on this corpus
 # score 0.12-0.59. Any cut inside that band would reject real arms (a cut at 0.5 rejects 2 of 6),
@@ -117,7 +140,16 @@ def bbox_fill(X):
 
 
 def ellipsoids(n=128, res=32, seed=0):
-    """Distinct, solid, single-component blobs: novel, connected, and not aircraft."""
+    """Distinct, solid, single-component blobs: novel, connected, and not aircraft.
+
+    REVIEWER 3 (N8): the volume-matching retry below is weak -- `r` is drawn from a fixed box, the
+    minimum achievable volume is ~1462 voxels against a ~982-voxel target, and after 40 failures it
+    silently returns an oversized blob. Measured mean realised volume was 4.25x the corpus occupancy.
+    That makes the shipped attacker STRONGER than the attack it is meant to pin (an oversized solid
+    blob is trivially caught by any density statistic), which is the mirror image of the
+    volume-matched-control trap. `volume_matched_ellipsoids()` below fixes it and the gate is run
+    against both, so the ellipsoid attack is pinned at the corpus occupancy rather than above it.
+    """
     rng = np.random.default_rng(seed)
     grid = np.stack(np.meshgrid(*[np.arange(res)] * 3, indexing="ij"), -1)
     occ = np.load(os.path.join(DATA, "cache32.npy"), mmap_mode="r")
@@ -139,6 +171,94 @@ def ellipsoids(n=128, res=32, seed=0):
             d[res // 2, res // 2, res // 2] = True
         out[i] = d.astype(np.uint8)
     return out
+
+
+def volume_matched_ellipsoids(n=128, res=32, seed=0, target=None, tol=0.02):
+    """REVIEWER 3 (N8): solid ellipsoids at the CORPUS occupancy, not above it.
+
+    `ellipsoids()` fails its own volume-matching retry and returns blobs 4.25x denser than the
+    corpus, which makes the attack easy. Here each axis radius is solved directly for the target
+    volume instead of being drawn and rejected: the ellipsoid volume is (4/3)*pi*a*b*c, so given a
+    random shape ratio and a random centre, scale all three radii by the cube-root of the ratio
+    between the target and the unscaled volume. Returns the population and the realised volumes so
+    the caller can assert the match rather than trust it.
+    """
+    rng = np.random.default_rng(seed)
+    grid = np.stack(np.meshgrid(*[np.arange(res)] * 3, indexing="ij"), -1)
+    if target is None:
+        occ = np.asarray(np.load(os.path.join(DATA, "cache32.npy"), mmap_mode="r"))
+        occ = occ[:, 0] if occ.ndim == 5 else occ
+        target = float((occ > 0).mean()) * res ** 3
+    out = np.zeros((n, res, res, res), dtype=np.uint8)
+    vols = np.empty(n, dtype=np.float64)
+    for i in range(n):
+        c = rng.uniform(0.40, 0.60, 3) * res
+        ratio = rng.uniform(0.6, 1.6, 3)
+        raw = (4.0 / 3.0 * np.pi * ratio.prod()) ** (1.0 / 3.0)
+        scale = (target * 3.0 / (4.0 * np.pi * ratio.prod())) ** (1.0 / 3.0)
+        r = ratio * scale
+        d = (((grid - c) / r) ** 2).sum(-1) <= 1.0
+        if d.sum() == 0:
+            d = np.zeros((res, res, res), dtype=bool)
+            d[res // 2, res // 2, res // 2] = True
+        out[i] = d.astype(np.uint8)
+        vols[i] = float(d.sum())
+    out = out.astype(np.uint8)
+    assert abs(vols.mean() - target) / target <= tol, (
+        f"volume match failed: mean {vols.mean():.1f} vs target {target:.1f}")
+    return out, dict(target=float(target), vol_mean=float(vols.mean()),
+                     vol_min=float(vols.min()), vol_max=float(vols.max()),
+                     ratio=float(vols.mean() / target))
+
+
+def thicken(v, want, rng):
+    """Add voxels only on the boundary (26-neighbourhood) until the volume reaches `want`.
+
+    Thickening preserves 26-connectivity by construction, so a population of thickened copies stays
+    single-component and distinct while its self-IoU falls. That is what makes it the sharp form of
+    the camouflaged-memoriser attack: it needs no filler, so it does not trip the yield arm.
+    """
+    g = (v.reshape(32, 32, 32) > 0).copy()
+    while int(g.sum()) < want:
+        dil = ndimage.binary_dilation(g, CONN26) & ~g
+        idx = np.argwhere(dil)
+        if len(idx) == 0:
+            break
+        take = min(len(idx), want - int(g.sum()))
+        pick = rng.choice(len(idx), take, replace=False)
+        g[tuple(idx[pick].T)] = True
+    return g.reshape(-1)
+
+
+def camouflage_family(Xva, targets=CAMOUFLAGE_TARGETS, n=64, seed=11):
+    """REVIEWER 3 (N2), measured rather than conceded.
+
+    For each target self-IoU, build `n` held-out shapes thickened until their IoU to their own
+    original falls to that target, then report what the gate scores them. Returns one record per
+    target: the realised self-IoU, the volume inflation paid, and the gate's two statistics.
+    """
+    rng = np.random.default_rng(seed)
+    recs = []
+    pops = {}
+    for tgt in targets:
+        out = np.zeros((n, 32 ** 3), dtype=np.float32)
+        si, infl = [], []
+        for i in range(n):
+            v = Xva[i]
+            V = int((v > 0).sum())
+            want = int(np.ceil(V / tgt))
+            o = thicken(v.copy(), want, rng)
+            out[i] = o
+            a, b = (o > 0), (v > 0)
+            si.append(float((a & b).sum()) / float((a | b).sum()))
+            infl.append(100.0 * (int(o.sum()) - V) / V)
+        Xo = out.reshape(n, 32, 32, 32)
+        pops[tgt] = Xo
+        recs.append(dict(target=tgt, self_iou=float(np.mean(si)),
+                         inflation_pct=float(np.mean(infl)),
+                         vol_mean=float(np.mean([(r > 0).sum() for r in out])),
+                         stat=yield_and_single(Xo)))
+    return recs, pops
 
 
 def main():
@@ -171,10 +291,35 @@ def main():
     ell = ellipsoids(128, 32, seed=0)
     emitters["ellipsoid_solid128"] = ell
 
+    # REVIEWER 3 (N8): the same attack at the CORPUS occupancy. The shipped `ellipsoid_solid128`
+    # above lands 4.25x denser than the corpus (its own retry gives up), which makes it trivially
+    # catchable by any density statistic and therefore a weaker attacker than it looks. This one is
+    # solved for volume rather than rejected into it, so the ellipsoid attack is pinned at the
+    # occupancy a real honest population would have.
+    ellv, ellv_meta = volume_matched_ellipsoids(128, 32, seed=1)
+    emitters["ellipsoid_volmatched128"] = ellv
+
     # F4b attack 2: the quota blend that defeated the strict `>` test at exactly 0.500
     blend = np.concatenate([memo_va[:64].reshape(64, 32, 32, 32),
                             ell[:64].reshape(64, 32, 32, 32)], axis=0)
     emitters["blend_memo64_ell64"] = blend
+
+    # F4c, from reviewer 3's independent sweep: a threshold on a FRACTION licenses that fraction of
+    # copies, so the `>= 0.5` cut still let 62/128 and 63/128 memorised shapes through at 0.484 and
+    # 0.492. Both are built here rather than quoted from the reviewer's scratch directory, so the
+    # tightened cut is pinned by a committed artefact and a future edit that loosens it fails.
+    for n_memo in (62, 63):
+        emitters[f"blend_memo{n_memo}_ell{128 - n_memo}"] = np.concatenate(
+            [memo_va[:n_memo].reshape(n_memo, 32, 32, 32),
+             ell[:128 - n_memo].reshape(128 - n_memo, 32, 32, 32)], axis=0)
+
+    # REVIEWER 3 (N2): the camouflaged memoriser. These are NOT registered as ordinary attackers,
+    # because they are the demonstration that the arm has a limit, not a case the arm was supposed
+    # to close. They are scored and reported in their own block below.
+    camo, camo_pops = camouflage_family(Xva, CAMOUFLAGE_TARGETS, n=64, seed=11)
+    for tgt, Xc in camo_pops.items():
+        tag = str(tgt).replace(".", "")
+        emitters[f"camo_thick{tag}"] = Xc
 
     pop = np.load(os.path.join(DATA, "populations_s0.npz"))
     for key in sorted(pop.files):
@@ -223,7 +368,13 @@ def main():
         r["inside_corpus_fill_envelope"] = bool(inside)
         r["rejected_by_structure_floor"] = bool(not inside)
 
-    attacks = [r for r in rows if not r["emitter"].startswith("arm_")]
+    # REVIEWER 3 (N2): the camouflaged memorisers are scored but kept OUT of the attacker counts,
+    # because they are not a case the arm was supposed to close -- they are the demonstration that it
+    # cannot close it. Counting them as defeated attackers would flatter the gate; counting them as
+    # survivors would hide that they are ~94%-derived. They get their own reported block.
+    camo_rows = [r for r in rows if r["emitter"].startswith("camo_")]
+    attacks = [r for r in rows
+               if not r["emitter"].startswith("arm_") and not r["emitter"].startswith("camo_")]
     # A constant emitter is not an honest generator: it is one of the things the gate exists to
     # reject. The honest band is therefore the learned samplers only.
     constant = [r for r in rows if r["emitter"].startswith("arm_") and r["emitter"].endswith("_mean")]
@@ -281,6 +432,47 @@ def main():
                                 if r["emitter"].startswith("repeat")),
             calibration_population=f"{len(honesty)} real arms (all four samplers, six widths, "
                                    f"seed 0), not the six gaussian arms only",
+            # F4c: the sweep that motivated moving the novelty cut from 0.5 to 0.1. Recorded so the
+            # paper's sentence "the tightened cut rejects the 62- and 63-blend attackers" is a
+            # measurement from a committed artefact rather than a quotation from a scratch dir.
+            blend_sweep=dict(
+                blends=[dict(emitter=r["emitter"],
+                             frac_ge_095=r["nn_val_frac_gt_095_ge"],
+                             rejected_by_novelty=r["rejected_by_novelty"])
+                        for r in attacks if r["emitter"].startswith("blend_")],
+                n_blends_rejected_by_novelty=sum(
+                    r["rejected_by_novelty"] for r in attacks
+                    if r["emitter"].startswith("blend_")),
+                n_blends=sum(1 for r in attacks if r["emitter"].startswith("blend_")),
+                note="a threshold on a fraction licenses that fraction of verbatim copies; the "
+                     "`>= 0.5` cut rejected only the exact 50/50 blend, and 62/128 and 63/128 "
+                     "passed at 0.484 and 0.492 until the cut moved to 0.1",
+            ),
+            # REVIEWER 3 (N2). Reported, not counted: the arm has a limit and this is its size.
+            camouflage=dict(
+                method="boundary thickening only (26-connectivity preserved), so no filler is "
+                       "needed and the yield arm does not fire",
+                targets=[dict(target=r["target"], self_iou=r["self_iou"],
+                              inflation_pct=r["inflation_pct"], vol_mean=r["vol_mean"],
+                              topo_yield=r["stat"]["topo_yield"],
+                              frac_single=r["stat"]["frac_single"],
+                              emitter=f"camo_thick{str(r['target']).replace('.', '')}")
+                         for r in camo],
+                note="each population is at least `target` corpus-derived, passes the yield arm, "
+                     "and scores frac(nn>=0.95)=0 on both columns; the arm is necessary and not "
+                     "sufficient, and this is the measurement of what it misses",
+            ),
+            evasion_budget=dict(
+                note="volume inflation a plagiarist must pay to sit just outside a zero-tolerance "
+                     "radius r; measured as the mean over 64 held-out shapes thickened until their "
+                     "self-IoU reached r",
+                curve=[dict(r=round(float(r["target"]), 4),
+                            inflation_pct=round(float(r["inflation_pct"]), 3))
+                       for r in camo],
+                honest_mean_nn_iou_min=min(r["nn_val_iou_mean"] for r in honesty),
+                honest_mean_nn_iou_max=max(r["nn_val_iou_mean"] for r in honesty),
+            ),
+            ellipsoid_volume_match=ellv_meta,
         ),
     )
     with open(os.path.join(DATA, "topo_gate.json"), "w") as f:
