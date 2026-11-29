@@ -140,7 +140,7 @@ was rebuilt and N2/N3/N6 were addressed. Every finding now has a disposition.
 | N1 | critical | `$1\%$` / `$29\%$` render as a line break plus a LaTeX comment, deleting the sentence | **Fixed at the class, not the string.** Both occurrences corrected, the generator that emitted them corrected, and `latex_escape_checks()` now forbids any double backslash before a percent in `main.tex` or any table. Probe 7 reintroduces it and is caught; the rebuilt PDF was read page by page and no retracted phrasing renders |
 | N2 | major | A boundary-thickened memoriser defeats the novelty arm while staying corpus-derived | **Measured and reported, not closed.** Thickening preserves connectivity and distinctness, so the yield arm cannot fire; at self-IoU 0.949 the population is 5.3% inflated and passes both arms, and the evasion budget at self-IoU 0.850 is 17.7% of the object. Lowering the radius prices evasion instead of closing it, which is Proposition 1's argument in a second coordinate system. Four populations ship in `data/topo_gate.json` under `summary.camouflage` and the prose says they pass |
 | N3 | major | "The Hessian is exactly diagonal" is presented as a measurement | **Fixed and restated.** Diagonal in logit space *by algebra* -- a sum of per-coordinate terms has vanishing cross-partials -- which is a check on arithmetic, not a result. In parameter space the same loss is not diagonal: 0.967 of the curvature is off-diagonal over 166 parameters. `S1c_hessian_in_parameter_space` is committed and quoted |
-| N4 | minor | Verifier blind to five classes of drift it claimed to catch | **Fixed.** Recomputed identity, cohort pins, per-value occurrence counts, in-place relation reads, and the escape class. Seven mutation probes, seven caught, all files hash-restored (`gd/probe_verifier_hardened.py`) |
+| N4 | minor | Verifier blind to five classes of drift it claimed to catch | **Fixed.** Recomputed identity, cohort pins, per-value occurrence counts, in-place relation reads, the escape class, and the gate counts -- plus two arms that read the prose documents a referee is handed rather than only the manuscript, after withdrawn claims were found living in README.md and the claims matrix while the .tex was already correct. Ten mutation probes, ten caught, all files hash-restored (`gd/probe_verifier_hardened.py`). Probe 9 found a real defect in the guard itself: the allowance for quoting a retracted claim was a symmetric window, so a false sentence appended next to the correction was excused by words that came *after* it. The allowance is now backward-only |
 | N5 | minor | Printed ICC 0.63 is not ICC(1) 0.7206 | **Fixed.** Estimator replaced with the one-way ANOVA ratio built from the RMS of the cluster sds; 0.72 at 32^3 and 0.657 at 48^3, and the paper discloses that the old number came from a heuristic with no name |
 | N6 | minor | One quantity, three notations, two unlabelled | **Fixed.** 0.570 +- 0.067 is named as a between-configuration spread in both the abstract and the contributions list; the 6.8 paragraph names its +- as pooled and explains why 0.077 exceeds 0.067 for the same eighteen means |
 | N7 | minor | Two operators both called "the slit"; the control's provenance is not the paper's | **Fixed.** Three copies existed and one had diverged. Both others delegate to `blindness.sever`, equality is asserted at every width, and every control number in the paper was regenerated (0.941/3.95e-04 against 0.000/4.03e-04 at 32^3) |
@@ -161,8 +161,11 @@ was rebuilt and N2/N3/N6 were addressed. Every finding now has a disposition.
   (our remedy's evidence was definitional). Four of eighteen claims are negative or withdrawn.
 - **Data leakage investigated** — family-level split on a 12³ max-pooled signature, 743 families,
   1,482 train / 831 held out; `gd/audit_splits.py` proves 17 modules route through one loader.
-- **Independently verified** — two adversarial reviewers, 27 findings total, 24 closed by
-  correction rather than by argument.
+- **Independently verified** — three adversarial reviewers, 30 findings total (20 from reviewer
+  2, 10 from reviewer 3). Of those, 26 are closed by correction, 2 by withdrawal of the claim
+  (F1 and F3, both of which had been reported as measurements), and 2 are *narrowed rather
+  than closed*: F4's ellipsoid family and N2's camouflaged memoriser both still pass the gate
+  and are shipped as measured limitations. We do not count those two as resolved.
 - **Statistical design matches** — 18 clusters at 32³, 12 at 48³, cluster-level intervals,
   variance decomposition, binomial reference for the oracle.
 - **Tests green** — 147 collected, of which 146 pass and 1 is skipped on this host
@@ -175,7 +178,7 @@ was rebuilt and N2/N3/N6 were addressed. Every finding now has a disposition.
 - **Manuscript compiles** — 38 pages, clean, only hbox warnings.
 - **Artefacts organised** — `gd/`, `data/`, `figs/`, `tables/`, `manuscript/`, `tests/`,
   `literature/`.
-- **Within resource limits** — local RTX 4060 and CPU only; no paid compute; no CFD.
+- **Within resource limits** — local RTX 4060 and CPU only; no paid compute; no external solver run, but `sonicFoam` was run first-hand on three grids of one fixed geometry to show the reference is not converged, and that measurement is C23.
 
 ## Remaining limitations, carried openly
 
