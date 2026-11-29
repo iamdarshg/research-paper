@@ -662,6 +662,8 @@ advantage is a constant of the corruption geometry, not of the resolution.
 
 
 
+
+
 \begin{table}[t]
   \centering
   \caption{Corruption calibration: what standard metrics report as topology fails. A
@@ -1152,12 +1154,27 @@ All numbers are produced by scripts committed alongside this manuscript under
 matched-sampler sweep: \texttt{gd/stage\_a.py} (records to
 \texttt{data/stage\_a\_full.jsonl}, $114$ records covering $k\in\{2,4,8,16,32,64\}$, three
 seeds, four samplers, and a truncation ablation at $k=64$). Connectivity census:
-\texttt{gd/connectivity.py}. Threshold, oracle-fairness and raw-resolution controls:
-\texttt{gd/robust.py}. Matched-occupancy and repair experiments: \texttt{gd/repair.py}.
-Corruption calibration: \texttt{gd/blindness.py}. Capacity and budget control:
-\texttt{gd/capacity.py}. Figures and tables: \texttt{gd/topo\_figures.py}, which reads only
-recorded JSON and refuses to draw a panel whose data are absent. Splits are committed as
-arrays so every reported number is traceable to one immutable partition. The unit-test suite
+\texttt{gd/connectivity.py}, with the oracle's own uncertainty separated into
+posterior-redraw and sampling components by \texttt{gd/oracle\_ci.py}. Threshold,
+oracle-fairness and raw-resolution controls: \texttt{gd/robust.py}. Matched-occupancy and
+repair experiments: \texttt{gd/repair.py}, extended to all four arms by
+\texttt{gd/repair\_all.py}. Corruption calibration: \texttt{gd/blindness.py}; the
+volume-matched random-deletion control: \texttt{gd/blindness\_control.py}, at both grids.
+Capacity and budget control: \texttt{gd/capacity.py} (seed $0$) and
+\texttt{gd/capacity\_seeds12.py} (seeds $1$--$2$), pooled into
+\texttt{data/capacity\_all3.json}. The $48^3$ replication reuses these scripts with
+\texttt{--res 48}; splits are resolution-scoped through \texttt{gd/splits.py}, which refuses
+to pair a model with a split from a different grid. The descriptor ablation:
+\texttt{gd/desc\_ablation.py}, which recompiles \texttt{describe()} from its own source with
+the largest-component block removed. Figures and tables: \texttt{gd/topo\_figures.py},
+\texttt{gd/fig\_res48.py}, \texttt{gd/fig\_repair\_all.py},
+\texttt{gd/fig\_blindness2.py}, each reading only recorded JSON and refusing to draw a panel
+whose data are absent; the sections that quote many numbers are substituted from the same
+records by \texttt{gd/sec\_res48.py} and \texttt{gd/sec\_blind\_res.py} rather than typed.
+\texttt{gd/build\_paper.py} rebuilds everything in order and then runs
+\texttt{gd/verify\_numbers.py}, which recomputes every quantitative claim from the records and
+aborts the build if any formatted value is absent from the manuscript. Splits are committed
+as arrays so every reported number is traceable to one immutable partition. The unit-test suite
 pins the coordinate conventions (axis $0=x$, $1=y$, $2=z$), the sampler contracts, the
 metric definitions and the leakage-free split.
 
