@@ -1,0 +1,95 @@
+{
+ "purpose": "Test whether the internal LBM Cd is grid-converged at the grids the shipped sonicFoam comparison used, after transit and Reynolds explanations were refuted.",
+ "mach": 0.1,
+ "requested_re": 100000.0,
+ "transits": 4.0,
+ "rows": [
+  {
+   "grid": 16,
+   "steps": 1100,
+   "cd": 0.5038020740693058,
+   "cl": 0.00281366179189357,
+   "tau_actual": 0.52,
+   "re_turbulent": 138.10580060441634,
+   "projected_area_lattice": 7.0
+  },
+  {
+   "grid": 24,
+   "steps": 1700,
+   "cd": 0.4340217169898796,
+   "cl": 0.004160731477308506,
+   "tau_actual": 0.52,
+   "re_turbulent": 207.61682215648548,
+   "projected_area_lattice": 9.0
+  },
+  {
+   "grid": 32,
+   "steps": 2200,
+   "cd": 0.41192260249886276,
+   "cl": 0.0011983148299048885,
+   "tau_actual": 0.52,
+   "re_turbulent": 276.985889127584,
+   "projected_area_lattice": 11.0
+  },
+  {
+   "grid": 48,
+   "steps": 3300,
+   "cd": 0.4095386826627478,
+   "cl": 0.0006218587292364869,
+   "tau_actual": 0.52,
+   "re_turbulent": 415.6089478844391,
+   "projected_area_lattice": 17.0
+  },
+  {
+   "grid": 64,
+   "steps": 4400,
+   "cd": 0.41282778332085984,
+   "cl": 0.0004222894473934349,
+   "tau_actual": 0.52,
+   "re_turbulent": 554.1996212278995,
+   "projected_area_lattice": 23.0
+  }
+ ],
+ "successive_differences": [
+  {
+   "from": 16,
+   "to": 24,
+   "dcd": -0.06978035707942615,
+   "rel": -0.13850748274177763
+  },
+  {
+   "from": 24,
+   "to": 32,
+   "dcd": -0.02209911449101687,
+   "rel": -0.05091707079609606
+  },
+  {
+   "from": 32,
+   "to": 48,
+   "dcd": -0.002383919836114967,
+   "rel": -0.0057873003852017295
+  },
+  {
+   "from": 48,
+   "to": 64,
+   "dcd": 0.003289100658112054,
+   "rel": 0.008031233183461219
+  }
+ ],
+ "observed_order": -1.118832486228798,
+ "last_rel_change": 0.008031233183461219,
+ "monotone_fall": false,
+ "refuted_hypotheses": [
+  {
+   "hypothesis": "transit under-convergence",
+   "artefact": "data/gate_g7_convergence.json",
+   "why_refuted": "Cd within 0.15% of converged by two transits at M=0.10"
+  },
+  {
+   "hypothesis": "Reynolds mismatch",
+   "artefact": "data/gate_g7_equal_re.json",
+   "why_refuted": "47.1% Cd spread remains at fixed achieved Re_lat"
+  }
+ ],
+ "verdict": "NO MONOTONE REFINEMENT: Cd does not fall consistently with grid, so the grid hypothesis is not supported either and the Mach dependence has a different cause."
+}
