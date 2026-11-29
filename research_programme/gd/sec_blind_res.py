@@ -133,7 +133,12 @@ def main():
             cut = region.rindex("\\end{table}") + len("\\end{table}")
         else:
             cut = len(region)
-        s = s[:i] + block + table + s[i + cut:]
+        # Canonicalise the gap that follows. TABLE ends with a blank line, so leaving the
+        # old trailing whitespace in place adds two newlines on every run -- harmless to the
+        # PDF but it makes the file drift, which defeats the point of a regenerator. Strip the
+        # stale blank run and supply exactly one separator.
+        rest = s[i + cut:].lstrip("\n")
+        s = s[:i] + block + table.rstrip("\n") + "\n\n" + rest
         action = "replaced"
     else:
         j = s.index(ANCHOR)
