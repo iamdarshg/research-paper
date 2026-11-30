@@ -40,6 +40,39 @@ def _collected():
     return int(m.group(1))
 
 
+def _pdf_pages():
+    """Page count of the built manuscript, so the README cannot describe a shorter paper.
+    It said 34 pages while the manuscript was 39 -- the paper grew and nothing checked."""
+    try:
+        import pymupdf
+        return int(pymupdf.open(os.path.join(PROG, "manuscript", "main.pdf")).page_count)
+    except Exception:
+        pytest.skip("the manuscript PDF is not built on this host")
+
+
+def _pin_count():
+    """How many values gd/verify_numbers.py actually pins."""
+    sys.path.insert(0, PROG)
+    from gd.verify_numbers import build_checks
+    return len(build_checks())
+
+
+def test_the_readme_describes_the_manuscript_it_actually_ships():
+    with open(os.path.join(PROG, "README.md"), encoding="utf-8") as f:
+        text = f.read()
+    m = re.search(r"main\.pdf` \u2014 (\d+) pages", text)
+    assert m, "the README no longer states a page count in the expected form"
+    pages = _pdf_pages()
+    assert int(m.group(1)) == pages, (
+        f"README says {m.group(1)} pages, the built manuscript has {pages}")
+
+    m2 = re.search(r"pins (\d+) reported values", text)
+    assert m2, "the README no longer states a pin count in the expected form"
+    pins = _pin_count()
+    assert int(m2.group(1)) == pins, (
+        f"README says {m2.group(1)} pinned values, gd/verify_numbers.py pins {pins}")
+
+
 def test_every_document_states_the_collected_test_count():
     n = _collected()
     assert n > 100, f"collection looks wrong: {n}"
