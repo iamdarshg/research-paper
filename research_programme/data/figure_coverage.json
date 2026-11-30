@@ -23,16 +23,17 @@
   ],
   "missing": [],
   "why": {
-    "fig_capacity": "superseded by Table 5 (the capacity grid reads better as a table)",
-    "fig_collapse_vs_k": "retired: the collapse narrative is refuted in Section 6.6",
-    "fig_corpus": "retired: corpus statistics are reported as prose and a census count",
+    "fig_capacity": "superseded by the capacity grid in tab:capacity",
+    "fig_collapse_vs_k": "retired: the collapse narrative does not reproduce in Section 6.6",
+    "fig_corpus": "retired: corpus statistics are reported as prose and as the census in tab:census",
     "fig_grammar_vs_latent": "retired: the grammar arm is not a claim in this paper",
-    "fig_oracle_gap": "superseded by Table 2 and the cluster statistics in Section 6.2",
-    "fig_spectrum": "retired: the spectrum analysis became the gain argument in Section 4.2",
-    "fig_topo_repair": "superseded by Table 4 (repair by arm, all four columns)",
-    "fig_topo_threshold": "superseded by the calibration chain in Section 7.1",
-    "fig_truncation": "retired: truncation is prior art, explicitly disclaimed in Section 2"
+    "fig_oracle_gap": "superseded by the matched-occupancy control in tab:matched and the cluster statistics in Section 6.2",
+    "fig_spectrum": "retired: the spectrum analysis became the decoder-gain argument in Section 4.2",
+    "fig_topo_repair": "superseded by the repair-by-arm panel in tab:repair",
+    "fig_topo_threshold": "superseded by the corruption calibration in tab:blind and the blindness law in tab:blind_res",
+    "fig_truncation": "retired: truncation is prior art, disclaimed in Section 2"
   },
+  "reasons_cite_labels": true,
   "unaccounted_orphans": [],
-  "note": "An orphan is not an error: the results it carried may live in a table. What would be an error is an orphan with no recorded reason, because a reader reproducing the figures would produce a picture the paper does not use."
+  "note": "An orphan is not an error: the results it carried may live in a table. What would be an error is an orphan with no recorded reason, because a reader reproducing the figures would produce a picture the paper does not use. Reasons name LaTeX labels, not printed numbers, because a number written into a reason goes stale the moment a float is inserted above it."
 }

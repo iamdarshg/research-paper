@@ -6,6 +6,11 @@ capacity grid each became a table row set), and five are from the earlier trunca
 spectrum / grammar programme that the paper no longer makes claims about. Leaving that
 unrecorded is how a stale figure later gets cited as though it were part of the argument.
 
+Reasons cite LaTeX LABELS, not printed numbers. The first version of this map named "Table 5"
+and "Table 4" by number; inserting one table earlier in the paper shifted the capacity grid
+to 6 and repair-by-arm to 5, and every reason became wrong while still looking checked.
+gd/check_figure_map.py resolves each label to the number LaTeX actually printed.
+
 Read-only. Writes data/figure_coverage.json and prints the mapping.
 """
 from __future__ import annotations
@@ -23,17 +28,23 @@ MS = os.path.join(PROG, "manuscript")
 # Why each orphan is not in the manuscript. Named per figure rather than by a blanket
 # "unused", because "superseded by a table" and "belongs to a retired claim" are different
 # facts and only one of them could later be reinstated.
+#
+# Labels, not numbers: see the module docstring.
 WHY = {
-    "fig_capacity": "superseded by Table 5 (the capacity grid reads better as a table)",
-    "fig_oracle_gap": "superseded by Table 2 and the cluster statistics in Section 6.2",
-    "fig_topo_repair": "superseded by Table 4 (repair by arm, all four columns)",
+    "fig_capacity": "superseded by the capacity grid in tab:capacity",
+    "fig_oracle_gap": "superseded by the matched-occupancy control in tab:matched and the "
+                      "cluster statistics in Section 6.2",
+    "fig_topo_repair": "superseded by the repair-by-arm panel in tab:repair",
     "fig_topo_census": "IN USE - Figure 3",
-    "fig_topo_threshold": "superseded by the calibration chain in Section 7.1",
-    "fig_collapse_vs_k": "retired: the collapse narrative is refuted in Section 6.6",
+    "fig_topo_threshold": "superseded by the corruption calibration in tab:blind and the "
+                          "blindness law in tab:blind_res",
+    "fig_collapse_vs_k": "retired: the collapse narrative does not reproduce in Section 6.6",
     "fig_grammar_vs_latent": "retired: the grammar arm is not a claim in this paper",
-    "fig_spectrum": "retired: the spectrum analysis became the gain argument in Section 4.2",
-    "fig_truncation": "retired: truncation is prior art, explicitly disclaimed in Section 2",
-    "fig_corpus": "retired: corpus statistics are reported as prose and a census count",
+    "fig_spectrum": "retired: the spectrum analysis became the decoder-gain argument in "
+                    "Section 4.2",
+    "fig_truncation": "retired: truncation is prior art, disclaimed in Section 2",
+    "fig_corpus": "retired: corpus statistics are reported as prose and as the census in "
+                  "tab:census",
     "fig_blindness": "IN USE - Figure 2",
     "fig_res48": "IN USE - Figure 5",
     "fig_repair_all": "IN USE - Figure 4",
@@ -65,10 +76,13 @@ def main() -> int:
         "orphaned": orphans,
         "missing": missing,
         "why": {k: WHY.get(k, "UNEXPLAINED") for k in orphans},
+        "reasons_cite_labels": True,
         "unaccounted_orphans": unaccounted,
         "note": "An orphan is not an error: the results it carried may live in a table. What "
                 "would be an error is an orphan with no recorded reason, because a reader "
-                "reproducing the figures would produce a picture the paper does not use.",
+                "reproducing the figures would produce a picture the paper does not use. "
+                "Reasons name LaTeX labels, not printed numbers, because a number written "
+                "into a reason goes stale the moment a float is inserted above it.",
     }
     with open(os.path.join(DATA, "figure_coverage.json"), "w", encoding="utf-8") as fh:
         json.dump(payload, fh, indent=2)

@@ -38,69 +38,7 @@ and the Standard Metrics Cannot See It}
 \maketitle
 
 \begin{abstract}
-\noindent
-Generative models of three-dimensional engineering geometry are usually judged by
-per-voxel reconstruction accuracy, intersection-over-union, and distributional realism.
-We show that the members of this battery which factor through the confusion-matrix counts
-are structurally incapable of detecting the failure mode that voxel-based latent generators
-actually exhibit---the destruction of \emph{topological integrity}---and we prove it rather
-than assert it (Proposition~\ref{prop:arrangement}). On a corpus of 2{,}313 voxelised multirotor airframes in which \emph{every}
-held-out shape is a single connected component, a variational autoencoder asked to
-\emph{reconstruct} its own held-out inputs emits single-component geometry only
-34--90\% of the time depending on latent width, and at matched occupancy the deficit
-survives. A Gaussian oracle fitted directly to the aggregate posterior---the strongest
-prior expressible from the first two latent moments given the same decoder---reaches
-$0.570 \pm 0.067$ single-component (mean and between-configuration spread over the eighteen
-configuration means) over 432 re-draws across those eighteen (width, training-seed)
-configurations, with no configuration averaging above $0.75$ and the corpus reference at
-$1.000$; better training lifts \emph{reconstruction} connectivity to $0.83$ without moving
-the oracle toward the corpus, and refining the grid to $48^3$ leaves the corpus at $1.000$
-while lowering every generator, the oracle to $0.345 \pm 0.069$. That dissociation localises
-the failure in the
-latent/decoder representation rather than in the learned score model. We then
-calibrate the blindness quantitatively: a \emph{one-voxel} slit driven through an otherwise
-clean shape reduces the single-component fraction from $1.000$ to $0.000$ while per-voxel
-accuracy remains $0.99960$ and IoU against the clean shape remains $0.987$. A
-topologically total failure is a $0.04\%$ accuracy event, and we explain why: accuracy is
-volume-weighted, so its sensitivity to a defect is $O(m/N)$ and vanishes exactly where
-topology changes sit. We report two further findings that constrain interpretation. First,
-the historical claim that these models suffer severe free-running collapse does \emph{not}
-reproduce at this scale: distinct-array fractions are $0.875$--$1.000$ and a constant
-emitter is cleanly rejected. Second, largest-connected-component projection repairs
-connectivity to $0.96$--$1.00$ at a cost that depends sharply on the sampler: it retains a
-median of $99.9$--$100\%$ of voxels for the oracle but only $71\%$ for the raw (unwhitened)
-sampler at the largest width, where it deletes more than $20\%$ of the object in $61\%$ of
-samples. We also show that this axis alone does \emph{not} reject a constant emitter, which
-scores $1.000$ at one width, so connectivity must be reported jointly with a diversity
-statistic. The joint scalar costs one pass over the batch and drops that same emitter
-from $1.000$ to $0.008$, but we also show it is necessary rather than
-sufficient: a population of distinct, connected, novel and entirely implausible solids
-passes both arms (yield $1.000$, novelty margin
-$0.00$), which is why we report the gate with its
-counterexample rather than as a solved problem. The blindness is not confined to
-accuracy-type metrics: the descriptor battery used by quality-diversity methods reduces each
-shape to its largest connected component before measuring anything, so a fragmented shape and
-its repair receive identical descriptor vectors and collide in the same archive cell with
-probability one. The
-defensible conclusion is therefore narrower
-than the failure is dramatic: the defect is real, it is present before any sampling occurs,
-it is invisible to the standard metric battery, and because it is cheap to fix, evaluation
-protocols---not generators---are the thing that must change. The slit is a worst case, so we
-ran the matched control: a \emph{random} volume-matched deletion of $1.3\%$ of the object
-still takes the single-component fraction from $1.000$ to $0.953$ at an accuracy cost of
-$3.7\times10^{-4}$. The blindness is a property of the metric, not of the adversarial cut.
-Finally, we audit two validity gates the generator is expected to pass, and both fail as
-\emph{instruments} rather than as verdicts. The shipped geometric-validity screen accepts only
-$36.3\%$ of held-out real aircraft, and once each of its seventeen bounds is calibrated on the
-training split and required both to accept the corpus and to separate generated samples,
-exactly one check survives---the connected-component count---while ten of the remaining
-sixteen discriminate in the wrong direction. The external-CFD gate cannot be scored at all:
-running \texttt{sonicFoam} on this host, the reference drag coefficient falls
-$0.4366 \to 0.3932 \to 0.3334 \to 0.2642$ across four grids with the last refinement still
-moving it by $20.8\%$, four times its own $5\%$ tolerance, and the companion
-\texttt{simpleFoam} arm holds Reynolds number fixed by construction so that Mach is not a
-parameter of its problem. Neither negative result is a defect of the generator; both are
-defects of the instruments used to certify it.
+\noindent Generative models of three-dimensional engineering geometry are judged by per-voxel accuracy, intersection-over-union and distributional realism. We show that the members of this battery which factor through the confusion-matrix counts cannot detect the failure mode voxel generators actually exhibit---the destruction of \emph{topological integrity}---and we prove it rather than assert it (Proposition~\ref{prop:arrangement}). On 2{,}313 voxelised multirotor airframes in which \emph{every} held-out shape is a single connected component, a variational autoencoder asked to \emph{reconstruct} its own held-out inputs emits single-component geometry only 34--90\% of the time, depending on latent width. A Gaussian oracle fitted to the aggregate posterior reaches $0.570 \pm 0.067$ over 432 re-draws across eighteen (width, training-seed) configurations, against a corpus reference of $1.000$; better training lifts \emph{reconstruction} connectivity to $0.83$ without moving the oracle, and refining to $48^3$ lowers the oracle to $0.345$. The failure therefore sits in the latent/decoder representation, not the learned score model. A \emph{one-voxel} slit reduces the single-component fraction from $1.000$ to $0.000$ while per-voxel accuracy stays $0.99960$. Two further results constrain interpretation: the historical collapse claim does not reproduce at this scale, and largest-component projection repairs connectivity to $0.96$--$1.00$ yet retains only $71\%$ of voxels for the raw sampler at the largest width. Connectivity alone also accepts a constant emitter, so we give our joint gate as necessary rather than sufficient. Finally, we audit two validity gates: the shipped geometric screen accepts only $36.3\%$ of held-out real aircraft and reduces to one check once calibrated, and the external-CFD comparison cannot be scored because its reference is not grid-converged. Both fail as \emph{instruments}, not as verdicts.
 \end{abstract}
 
 \section{Introduction}
