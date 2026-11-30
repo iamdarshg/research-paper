@@ -5,6 +5,7 @@ runs/
 checkpoints/
 checkpoints_smoke/
 checkpoint*
+!research_programme/data/checkpoint_manifest.json
 test_checkpoints
 __pycache__/
 GUI/__pycache__
@@ -36,6 +37,13 @@ CLI/.claude/
 # them explicitly. Large binary caches (*.npy) and checkpoints stay excluded.
 !research_programme/data/
 research_programme/data/*.npy
+# the split manifests are the definition of the held-out cohort: 37 KB in total and
+# the only record of which designs were held out. The blanket rule above exists to
+# keep the 316 MB feature caches out of the tree, and was catching these too.
+!research_programme/data/split_train.npy
+!research_programme/data/split_val.npy
+!research_programme/data/split_train_48.npy
+!research_programme/data/split_val_48.npy
 research_programme/data/*.log
 research_programme/data/*.err
 

@@ -123,7 +123,11 @@ DELIVERABLES = [
     ("immutable split manifests", ["data/split_train.npy", "data/split_val.npy",
                                    "data/split_train_48.npy", "data/split_val_48.npy"]),
     ("dataset provenance", ["DATASET_PROVENANCE.md"]),
-    ("model checkpoints", ["runs"]),
+    # the weights themselves are 140 MB and deliberately not committed; what ships is
+    # a sha256 manifest plus the commands that regenerate them, which is what the
+    # mandate asks for large files. Pointing this row at "runs" passed only on the
+    # author's disk and failed on a clean clone -- the audit catching its own scope bug.
+    ("model checkpoints", ["data/checkpoint_manifest.json"]),
     ("raw experimental results", ["data/stage_a_full.jsonl", "data/stage_a_48.jsonl"]),
     ("figures and tables", ["figs", "tables"]),
     ("baseline comparisons", ["data/gate_g1_discriminative.json", "data/topo_gate.json",

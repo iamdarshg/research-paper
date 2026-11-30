@@ -1,0 +1,391 @@
+{
+  "entries": [
+    {
+      "bytes": 3619061,
+      "file": "diff_white.pt",
+      "run": "res32_k16_s0",
+      "sha256": "e185a8b0df8c85d775280e046fd45a9422e7fa4501ff1b861243d7398f49b18d"
+    },
+    {
+      "bytes": 900829,
+      "file": "vae.pt",
+      "run": "res32_k16_s0",
+      "sha256": "f2734643ba6fe3c26d14da5acf8aab39df70fcfa5345a265ff65165122c7b7e6"
+    },
+    {
+      "bytes": 3619061,
+      "file": "diff_white.pt",
+      "run": "res32_k16_s1",
+      "sha256": "799bcaff04cbac9390b1eb6151a7a91db9c23429ec9f7641a9b48a7092f41082"
+    },
+    {
+      "bytes": 900829,
+      "file": "vae.pt",
+      "run": "res32_k16_s1",
+      "sha256": "636c0d6866e6ed9b9beeacb6598ae31f09b1d2916dda44ba0a56a10f928a0163"
+    },
+    {
+      "bytes": 3619061,
+      "file": "diff_white.pt",
+      "run": "res32_k16_s2",
+      "sha256": "2d86ad1afb9fd373df0dee2f4744521e77317bdae8c9833c7f0d772858f39993"
+    },
+    {
+      "bytes": 900829,
+      "file": "vae.pt",
+      "run": "res32_k16_s2",
+      "sha256": "f218179b6a1aa4b600a1ed35d2b26f8ba09c59e7d0f785ff14d6194652e94b18"
+    },
+    {
+      "bytes": 3561653,
+      "file": "diff_white.pt",
+      "run": "res32_k2_s0",
+      "sha256": "2b39ee62324477bb0ace0371348b0e1ea948fc17082a1c47fc32868e38c192eb"
+    },
+    {
+      "bytes": 836253,
+      "file": "vae.pt",
+      "run": "res32_k2_s0",
+      "sha256": "d06d0a390ed333032cea95e1ea9006cdb12d03220976bec8753413f30d2fe48d"
+    },
+    {
+      "bytes": 3561653,
+      "file": "diff_white.pt",
+      "run": "res32_k2_s1",
+      "sha256": "12e5ce914b06d2cb3982fdbaf347d4b8b6e68af3219e60863d6240abb0e557b9"
+    },
+    {
+      "bytes": 836253,
+      "file": "vae.pt",
+      "run": "res32_k2_s1",
+      "sha256": "0d10d692ad9db4da00778d7b0e3d34cbec461d9627ecbb8194e4ea1aeb181dca"
+    },
+    {
+      "bytes": 3561653,
+      "file": "diff_white.pt",
+      "run": "res32_k2_s2",
+      "sha256": "a9efb97dba6aca84205f5a587d3fa03d2a45fc3fe7422a5668a4b19406c19ce5"
+    },
+    {
+      "bytes": 836253,
+      "file": "vae.pt",
+      "run": "res32_k2_s2",
+      "sha256": "b93fed6f549a043ee151175726ba70c1fba97d93e04a8dc1ac5d014a067ddd44"
+    },
+    {
+      "bytes": 3684661,
+      "file": "diff_white.pt",
+      "run": "res32_k32_s0",
+      "sha256": "70ddeab83d126a689e5ee69540f477aed756b4c9f5413ddc0670e7bc28f1a2a0"
+    },
+    {
+      "bytes": 974685,
+      "file": "vae.pt",
+      "run": "res32_k32_s0",
+      "sha256": "f0e464513253d387bc84af6820d3c02526b44fee582be446699636498352ee10"
+    },
+    {
+      "bytes": 3684661,
+      "file": "diff_white.pt",
+      "run": "res32_k32_s1",
+      "sha256": "cfbcdd5482e05d0ed6cff858f962091bba493b56b1b388b34caae3b7148bffa8"
+    },
+    {
+      "bytes": 974685,
+      "file": "vae.pt",
+      "run": "res32_k32_s1",
+      "sha256": "b01f47ff06545d335a84b5d73f8a32100d6b05dd42d84ece96f1652c297ecb59"
+    },
+    {
+      "bytes": 3684661,
+      "file": "diff_white.pt",
+      "run": "res32_k32_s2",
+      "sha256": "6d6a2d6d869d38bfd8521b3467cf54ede84b6b8ab5985e557cf4e2ef784d78d6"
+    },
+    {
+      "bytes": 974685,
+      "file": "vae.pt",
+      "run": "res32_k32_s2",
+      "sha256": "d3668a8b6903cb456f2317eefccd4f2f515d97c1a6718a13930f40132dce0a47"
+    },
+    {
+      "bytes": 3569845,
+      "file": "diff_white.pt",
+      "run": "res32_k4_s0",
+      "sha256": "acb91a162294427f1ead69e62e204c8721c937e92b796e76f929ed3c32a444d6"
+    },
+    {
+      "bytes": 845469,
+      "file": "vae.pt",
+      "run": "res32_k4_s0",
+      "sha256": "8e752e140f14825197944351b5535f36cf496b12ac837b83a4c147a8f3731e00"
+    },
+    {
+      "bytes": 3569845,
+      "file": "diff_white.pt",
+      "run": "res32_k4_s1",
+      "sha256": "c50bea9f30ae3b40aead1323aaba647d1785cd0198a4868e79c4f95b7d258c2e"
+    },
+    {
+      "bytes": 845469,
+      "file": "vae.pt",
+      "run": "res32_k4_s1",
+      "sha256": "bd81450e33b3cb437488a6b94f128e7e87121b26fedd6e5c59cabfae92121df0"
+    },
+    {
+      "bytes": 3569845,
+      "file": "diff_white.pt",
+      "run": "res32_k4_s2",
+      "sha256": "abeac900a3d21102831060ad04abf639a79133040b5a26978b9832e01a7d825e"
+    },
+    {
+      "bytes": 845469,
+      "file": "vae.pt",
+      "run": "res32_k4_s2",
+      "sha256": "859edbeea78eea24c75249208245fcbd39446210923f7a54d1ff874331f0c7ba"
+    },
+    {
+      "bytes": 3815861,
+      "file": "diff_white.pt",
+      "run": "res32_k64_s0",
+      "sha256": "3111ff4305f279e3a0a218533d99acb34c313f662b41a7252ec7ac72613724bc"
+    },
+    {
+      "bytes": 1122397,
+      "file": "vae.pt",
+      "run": "res32_k64_s0",
+      "sha256": "b9faf85a0ffeea5b0ed80b926d8e92d386dbd1999657056585b8a18fe7c35650"
+    },
+    {
+      "bytes": 3815861,
+      "file": "diff_white.pt",
+      "run": "res32_k64_s1",
+      "sha256": "fd5fec35ed6f8651ce347c64f33430457da29a88eaa507d0890c3c60d3494659"
+    },
+    {
+      "bytes": 1122397,
+      "file": "vae.pt",
+      "run": "res32_k64_s1",
+      "sha256": "e603b49195795b9fa2844fbe52412c6768b758086739c1cb584a06e4814a4172"
+    },
+    {
+      "bytes": 3815861,
+      "file": "diff_white.pt",
+      "run": "res32_k64_s2",
+      "sha256": "21e2b15a377b81a1c69f2b47da690621ee06269bb39e97a9f858c30006164bfe"
+    },
+    {
+      "bytes": 1122397,
+      "file": "vae.pt",
+      "run": "res32_k64_s2",
+      "sha256": "cf8c7cb19d9ec476e416022f8066641a9b9995819ed52150e13b9b8e6af56158"
+    },
+    {
+      "bytes": 3586229,
+      "file": "diff_white.pt",
+      "run": "res32_k8_s0",
+      "sha256": "2276ddf1ef70feeb0af00e774d3da99d7dc0403f9a9d87140e38459049b51a2e"
+    },
+    {
+      "bytes": 863901,
+      "file": "vae.pt",
+      "run": "res32_k8_s0",
+      "sha256": "76129252d597a39ae9fb723d87a2b6b5e64e51f73d920c7445f5d7876ef44473"
+    },
+    {
+      "bytes": 3586229,
+      "file": "diff_white.pt",
+      "run": "res32_k8_s1",
+      "sha256": "0b1067355638c196d029fbbd36195a70f4a0dd23723a2a727c656226aa30b140"
+    },
+    {
+      "bytes": 863901,
+      "file": "vae.pt",
+      "run": "res32_k8_s1",
+      "sha256": "e3f6d148a17232bf05c4c56c4f56e57cbe79ba5b1f2beb695c3d44e6f841b76c"
+    },
+    {
+      "bytes": 3586229,
+      "file": "diff_white.pt",
+      "run": "res32_k8_s2",
+      "sha256": "e017b3ce9d1c4a8263b275ec7916bd705a489c599dc73c20dc524aa68e3421dc"
+    },
+    {
+      "bytes": 863901,
+      "file": "vae.pt",
+      "run": "res32_k8_s2",
+      "sha256": "14df1763bfbd7eb7110bd91cf67e793df99f203f050625df89880f5b0e31995e"
+    },
+    {
+      "bytes": 3619061,
+      "file": "diff_white.pt",
+      "run": "res48_k16_s0",
+      "sha256": "dc229c54a91601b032267110eb541091825cc8b7be6f090419c4196afa5de322"
+    },
+    {
+      "bytes": 1079581,
+      "file": "vae.pt",
+      "run": "res48_k16_s0",
+      "sha256": "1f21d21813d4c19ee4cdb5e76e8a4d1a6924ab965aae2808280106ac82317fb2"
+    },
+    {
+      "bytes": 3619061,
+      "file": "diff_white.pt",
+      "run": "res48_k16_s1",
+      "sha256": "1b5ff39d26aa7d25b2fa537f5502e91524e932ac25983850342021bb1c8bb511"
+    },
+    {
+      "bytes": 1079581,
+      "file": "vae.pt",
+      "run": "res48_k16_s1",
+      "sha256": "9b4023eb2ab7c873be689da8baa38266e5ea1d3c9a035688fe4a81d1a1f59141"
+    },
+    {
+      "bytes": 3561653,
+      "file": "diff_white.pt",
+      "run": "res48_k2_s0",
+      "sha256": "2f84d80aa47d9656b84d695734eaf90eac2d8009e365b543ffb6d1f830bb166c"
+    },
+    {
+      "bytes": 861789,
+      "file": "vae.pt",
+      "run": "res48_k2_s0",
+      "sha256": "c2715f78bcba17dbda0c8fa1c76e54dd20a2b07981db9577f0566db39c4c3b94"
+    },
+    {
+      "bytes": 3561653,
+      "file": "diff_white.pt",
+      "run": "res48_k2_s1",
+      "sha256": "ba0687ffde2c96b698bbf4a1db570cb69420e0a7f139d5e2a25e1b7400df81dd"
+    },
+    {
+      "bytes": 861789,
+      "file": "vae.pt",
+      "run": "res48_k2_s1",
+      "sha256": "4d22d85fddbcff1e103f5406b9a4d4258718ed206f476ff50b0f1a2e585a2a6f"
+    },
+    {
+      "bytes": 3684661,
+      "file": "diff_white.pt",
+      "run": "res48_k32_s0",
+      "sha256": "8e2c2589a4df17b8e482e9ca7a468f9438b55325b449f0821ca8a32c9d2a7553"
+    },
+    {
+      "bytes": 1328541,
+      "file": "vae.pt",
+      "run": "res48_k32_s0",
+      "sha256": "bc7331d57f8c728b2218b6c1f6d48b493cc0451ce8fe7bac00c947fbf2e592c1"
+    },
+    {
+      "bytes": 3684661,
+      "file": "diff_white.pt",
+      "run": "res48_k32_s1",
+      "sha256": "14a95fdc18c303c0985a05f4268bc8e3956e42143d7d8c5daa25479a539d7341"
+    },
+    {
+      "bytes": 1328541,
+      "file": "vae.pt",
+      "run": "res48_k32_s1",
+      "sha256": "01b59162be6c16caeb5bed5dc3ae73b73d4e83bb63b3110d9fe29324ae6ce8d7"
+    },
+    {
+      "bytes": 3569845,
+      "file": "diff_white.pt",
+      "run": "res48_k4_s0",
+      "sha256": "e87159ebcf88ac395d4414e824efa5957e47ad4ce4906c7a2582656a5c7392be"
+    },
+    {
+      "bytes": 892893,
+      "file": "vae.pt",
+      "run": "res48_k4_s0",
+      "sha256": "ba983743294f06780233a2cd664864a8ed6aaa57bf7fb2445ec9fa51bc3c6615"
+    },
+    {
+      "bytes": 3569845,
+      "file": "diff_white.pt",
+      "run": "res48_k4_s1",
+      "sha256": "c7df5e9986a8f2011ee467faa0e85be64998e9667087b90bda81cca574d6301d"
+    },
+    {
+      "bytes": 892893,
+      "file": "vae.pt",
+      "run": "res48_k4_s1",
+      "sha256": "62d5b866c60795c1cac937489a2406215485804b796088f2898358d00d1a8375"
+    },
+    {
+      "bytes": 3815861,
+      "file": "diff_white.pt",
+      "run": "res48_k64_s0",
+      "sha256": "6dce7ba215471d604b98711fd3d5d0b6c84d9923cb3e8911560de11410db8416"
+    },
+    {
+      "bytes": 1826461,
+      "file": "vae.pt",
+      "run": "res48_k64_s0",
+      "sha256": "3dfba6608190dfe588d16443b3ab69cf022c7e1d7f9060f7d0498b24a0b1d123"
+    },
+    {
+      "bytes": 3815861,
+      "file": "diff_white.pt",
+      "run": "res48_k64_s1",
+      "sha256": "6c9812fdc3d36ad6ce621fc38d36bdc52ea7d1373a13bbb8770ed6f8b88fceb6"
+    },
+    {
+      "bytes": 1826461,
+      "file": "vae.pt",
+      "run": "res48_k64_s1",
+      "sha256": "5e7b780446f5863df6fd1720a3bdabc52fbf7b561ce71ff8e66e766bee889282"
+    },
+    {
+      "bytes": 3586229,
+      "file": "diff_white.pt",
+      "run": "res48_k8_s0",
+      "sha256": "1bd99ccf839345b4a7819cdae24ed062fbf16deeae3ebfc393e7700b42529874"
+    },
+    {
+      "bytes": 955101,
+      "file": "vae.pt",
+      "run": "res48_k8_s0",
+      "sha256": "8e5a2816679cafc17ea12a49780508917cbd9ad2e15906b8b17d66dc34c84ba6"
+    },
+    {
+      "bytes": 3586229,
+      "file": "diff_white.pt",
+      "run": "res48_k8_s1",
+      "sha256": "0209386e80f8fc8523ad04abbd52b56719f6fc2f7f4bfe323d78b326cf304fa2"
+    },
+    {
+      "bytes": 955101,
+      "file": "vae.pt",
+      "run": "res48_k8_s1",
+      "sha256": "fd94b0ee2583af0af2ba2983e833ca4410ea50c16118ea3aa33e22c3e260cdcc"
+    }
+  ],
+  "n_checkpoints": 60,
+  "regenerate": [
+    "python gd/prepare_corpus.py          # rebuilds data/cache32.npy and data/cache48.npy",
+    "python gd/stage_a.py --k 16 --seed 0 # writes runs/res32_k16_s0/{vae.pt,diff_white.pt}",
+    "python gd/stage_a_pop.py             # the full sweep: 6 widths x 3 seeds at 32^3"
+  ],
+  "splits": {
+    "split_train.npy": {
+      "bytes": 11984,
+      "sha256": "795973353c7178ac0a3d26100149cdc55d9364441a9a400936f42e87e36e417b"
+    },
+    "split_train_48.npy": {
+      "bytes": 15856,
+      "sha256": "6465340b3cfd8fe48c8cb3a2a675061e596668f7fbd5c4c9d1a1b0530e53375d"
+    },
+    "split_val.npy": {
+      "bytes": 6776,
+      "sha256": "25bdb0cb7912055ffe3233c3365e4ee8d6471117b39a7803a284507ae9a19446"
+    },
+    "split_val_48.npy": {
+      "bytes": 2904,
+      "sha256": "479bbe6af939a3f7023fb088e2caccfa514e71d8f05daa3d86fe2533ca6beef7"
+    }
+  },
+  "total_bytes": 139705884,
+  "verification": "sha256 of each file's bytes; compare against the row for that run. A mismatch means the checkpoint is not the one these results came from, and numbers reproduced from it are not comparable to the paper.",
+  "why_not_committed": "139.7 MB of weights across 60 files. The mandate directs provenance references for large files rather than indiscriminate commits, so the hashes ship and the weights do not. Every claim in the paper is regenerated from committed JSON artefacts by committed scripts, so the weights are needed only to re-run generation, not to verify a reported number."
+}

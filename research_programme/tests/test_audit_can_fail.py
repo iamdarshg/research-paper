@@ -92,3 +92,54 @@ def test_the_readme_names_the_command_that_rebuilds_the_paper():
     assert problems == []
     readme = open(os.path.join(PROG, "README.md"), encoding="utf-8").read()
     assert "build_paper.py" in readme
+
+
+def test_the_split_manifests_and_checkpoint_hashes_are_not_gitignored():
+    """A fresh clone must be able to check what was held out.
+
+    The definitive record of the held-out cohort is four .npy files totalling 37 KB.
+    A blanket `research_programme/data/*.npy` rule, written to keep 316 MB of feature
+    caches out of the tree, was swallowing them too, so the audit passed on the author's
+    disk and failed on a clean checkout. This test asks git directly.
+    """
+    import subprocess
+
+    repo = os.path.dirname(PROG)
+    paths = [
+        "research_programme/data/split_train.npy",
+        "research_programme/data/split_val.npy",
+        "research_programme/data/split_train_48.npy",
+        "research_programme/data/split_val_48.npy",
+    ]
+    for rel in paths:
+        out = subprocess.run(["git", "check-ignore", "-q", rel], cwd=repo,
+                             capture_output=True, text=True)
+        assert out.returncode == 1, (
+            "%s is gitignored, so a clean checkout cannot verify the split" % rel)
+    # the weights stay out on purpose; their hashes must be in
+    out = subprocess.run(["git", "check-ignore", "-q",
+                          "research_programme/data/checkpoint_manifest.json"],
+                         cwd=repo, capture_output=True, text=True)
+    assert out.returncode == 1, "the checkpoint hash manifest is gitignored"
+
+
+def test_the_checkpoint_manifest_covers_every_shipped_checkpoint():
+    import hashlib
+    import json
+
+    path = os.path.join(PROG, "data", "checkpoint_manifest.json")
+    man = json.loads(open(path, encoding="utf-8").read())
+    runs = os.path.join(PROG, "runs")
+    on_disk = []
+    for tag in sorted(os.listdir(runs)):
+        d = os.path.join(runs, tag)
+        if os.path.isdir(d):
+            on_disk += [(tag, f) for f in sorted(os.listdir(d)) if f.endswith(".pt")]
+    listed = [(e["run"], e["file"]) for e in man["entries"]]
+    assert sorted(listed) == sorted(on_disk), (
+        "manifest lists %d checkpoints, disk has %d" % (len(listed), len(on_disk)))
+    # verify one hash end to end: a manifest nobody has checked is a guess
+    e = man["entries"][0]
+    p = os.path.join(runs, e["run"], e["file"])
+    h = hashlib.sha256(open(p, "rb").read()).hexdigest()
+    assert h == e["sha256"], "hash mismatch for %s/%s" % (e["run"], e["file"])
