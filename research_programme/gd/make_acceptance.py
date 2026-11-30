@@ -108,11 +108,24 @@ def main():
     # collected at build time.
     try:
         import sys as _sys
-        _sys.path.insert(0, os.path.dirname(HERE))
+        # HERE is research_programme/, and `gd` lives directly inside it, so HERE is the
+        # path that must be on sys.path. The previous version inserted dirname(HERE) --
+        # the repository root -- which never resolves `gd`, so the import failed on every
+        # run and the count silently fell back to a hard-coded 106 while the verifier had
+        # grown to 114. Removing the fallback is what exposed it.
+        if HERE not in _sys.path:
+            _sys.path.insert(0, HERE)
         from gd.verify_numbers import build_checks
         n_pins = len(build_checks())
-    except Exception:
-        n_pins = 106
+    except Exception as exc:  # noqa: BLE001
+        # Fall back to a value that will fail the `assert n_pins == 106` style checks
+        # below rather than to a plausible stale number: a document that quietly reports
+        # the last known pin count while the verifier is unloadable is worse than one
+        # that refuses to be written.
+        raise SystemExit(
+            "could not build the verifier's checks, so the pin count this document "
+            "quotes cannot be measured: %r" % (exc,)
+        )
 
     # the identity table: confirm FP is zero everywhere before we claim it
     for grid in ident["grids"].values():

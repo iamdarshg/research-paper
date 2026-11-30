@@ -1,0 +1,16 @@
+acceptance: the pin count was never measured, and the fallback hid it
+
+FINAL_ACCEPTANCE reported "106 reported values" and "pins 106 of them". The verifier
+has 114. The count was meant to be measured but the import never succeeded: the code did
+sys.path.insert(0, os.path.dirname(HERE)) where HERE is research_programme/ and gd lives
+directly inside it, so dirname(HERE) -- the repository root -- could never resolve gd.
+The exception was swallowed by an "except Exception: n_pins = 106" fallback, so every run
+silently reported the stale literal.
+
+Removing the fallback is what exposed it: the very next run failed loudly with a
+ModuleNotFoundError for gd. The path is now HERE, and an unloadable verifier aborts the
+document instead of quoting a number it did not measure.
+
+Same failure mode as the test count two commits ago: a generated document whose numbers
+are typed, with a rescue path that converts a measurement failure into a plausible
+constant. Both are now measured, or fatal.
