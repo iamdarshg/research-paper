@@ -225,6 +225,39 @@ def _flat_tex():
     return re.sub(r"\s+", " ", body.replace("$", ""))
 
 
+def test_the_evasion_budget_is_reported_as_an_identity_not_a_fitted_curve():
+    """We committed this paper's own defect and shipped it for about an hour.
+
+    The camouflage evasion budget measured 5.321% volume inflation at self-IoU 0.949, and
+    1/0.949 - 1 = 5.321% -- so we wrote a paragraph claiming a "closed form" that "predicts
+    5.26, 8.70, 11.11 and 17.65" and that "the measurement lands within 0.06 percentage points
+    of all four". That agreement is not evidence: gd/topo_gate.py builds a thickened copy that
+    CONTAINS the original, so self-IoU against the original is exactly V/V_thick and the
+    inflation is exactly (V_thick - V)/V. The residual is zero by construction. This is
+    precisely the F1/F3 defect the paper retracts three times, so the artefact now carries
+    curve_is_an_identity and no residual key, and this test pins both the artefact and the prose.
+    """
+    from gd.verify_numbers import semantic_predicates
+
+    def p9(flat):
+        for name, ok, msg in semantic_predicates(flat):
+            if name.startswith("P9"):
+                return ok, msg
+        raise AssertionError("no P9 predicate is registered")
+
+    ok, msg = p9(_flat_tex())
+    assert ok, msg
+
+    # reintroducing the withdrawn sentence must fail the predicate
+    bad = _flat_tex().replace(
+        "Those rows are one quantity in two notations, not an empirical curve: a",
+        "Those numbers follow a closed form, and the measurement lands within 0.06 percentage "
+        "points of all four. A")
+    ok2, msg2 = p9(bad)
+    assert not ok2, "a closed-form agreement claim slipped through the identity arm"
+    assert "reintroduced" in msg2, msg2
+
+
 def test_the_gate_section_prose_is_reconstructed_from_its_artefacts():
     """The downstream-gate section is generated, and its generator hand-counted a number.
 

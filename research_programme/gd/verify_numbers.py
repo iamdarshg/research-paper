@@ -514,6 +514,29 @@ def semantic_predicates(flat):
 
     add("P8 camouflaged memoriser defeats the arm (reviewer 3 N2)", p8)
 
+    # --- P9: the evasion budget must be reported as an IDENTITY, not as a fitted curve with a
+    # residual. We got this wrong once: `1/self_iou - 1 == inflation/100` follows from
+    # `self_iou = |A n B|/|A u B|` with `B subset A`, so a printed residual is zero by construction
+    # and any sentence claiming the measurement lands "within X of the closed form" is the F1/F3
+    # defect repeating. The artefact carries the flag; the prose must not reintroduce the claim.
+    def p9():
+        g = load("topo_gate.json")
+        eb = g["summary"]["evasion_budget"]
+        flagged = eb.get("curve_is_an_identity") is True
+        no_residual_key = not any("residual" in k for k in eb)
+        states_identity = bool(re.search(r"one quantity in two notations|identically", flat, re.I))
+        # a reintroduced claim of the form "lands within 0.06 percentage points of all four"
+        reintroduced = re.search(
+            r"lands\s+within\s+[\d.]+\s+percentage\s+points?"
+            r"|within\s+[\d.]+\s+percentage\s+points?\s+of\s+(the\s+)?closed\s+form"
+            r"|closed[\s-]form\s+prediction\s+agree", flat, re.I)
+        return (flagged and no_residual_key and states_identity and not reintroduced,
+                f"curve_is_an_identity={flagged}; no residual key={no_residual_key}; "
+                f"prose states the identity={states_identity}; "
+                f"reintroduced_agreement_claim={bool(reintroduced)}")
+
+    add("P9 evasion budget is an identity, not a fitted curve", p9)
+
     return out
 
 

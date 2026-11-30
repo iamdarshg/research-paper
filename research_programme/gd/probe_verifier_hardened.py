@@ -121,6 +121,17 @@ results["retracted ratio reinserted in the README"] = probe(
     lambda d: d + "\nPer-voxel accuracy loses exactly the removed cell fraction (ratio 0.996 "
                  "at 32-cubed, 1.000 at 48-cubed).\n")
 
+# (11) the defect this paper is about, committed by us: stating that a measured budget agrees with
+# a "closed form" when the agreement is the definition. `1/self_iou - 1` IS `inflation/100` because
+# the thickened copy contains the original. We actually wrote this paragraph and shipped it for
+# about an hour before catching it, so it is pinned as a probe.
+results["evasion budget described as a fitted closed form"] = probe(
+    "evasion budget described as a fitted closed form", TEX,
+    lambda d: rep1(d, "Those rows are one quantity in two notations, not an empirical curve: a",
+                   "Those numbers follow a closed form: it predicts 5.26, 8.70, 11.11 and 17.65 "
+                   "percent at those four radii, and the measurement lands within 0.06 percentage "
+                   "points of all four. A"))
+
 print()
 print(f"caught {sum(results.values())}/{len(results)}; all files restored")
 sys.exit(0 if all(results.values()) else 1)
