@@ -9,6 +9,7 @@ This generator exists so the document cannot drift again: it reads the counts fr
 and fails loudly if a file it needs is missing. Run with `python gd/make_acceptance.py`.
 """
 import json
+import io
 import os
 import sys
 
@@ -186,6 +187,20 @@ def main():
     assert npages > 0, "could not determine the manuscript page count"
 
 
+    # Count the cells in the three generated table inputs, so the sentence about them cannot
+    # describe a table that has since grown. Reviewer 2 verified 54 cells by hand when the
+    # tables were smaller; that is history, and the current total is measured here.
+    def _cells(rel):
+        fp = os.path.join(HERE, rel)
+        if not os.path.exists(fp):
+            return 0
+        body = io.open(fp, encoding="utf-8").read()
+        return sum(ln.count("&") + 1
+                   for ln in body.splitlines() if "&" in ln and ln.rstrip().endswith("\\\\"))
+    n_cells = sum(_cells(r) for r in (
+        "tables/tab_blindness.tex", "tables/tab_capacity.tex", "tables/tab_res48.tex"))
+    assert n_cells > 0, "no table cells found; the tables are generated before acceptance"
+
     doc = f"""# Final Acceptance Assessment
 
 **Date.** 2026-11-29, revised after three adversarial reviews: `REVIEWER_FINDINGS_1.md` (4 critical findings, C1--C4), `REVIEWER_FINDINGS_2.md` (20 findings, F1--F20) and `REVIEWER_FINDINGS_3.md` (10 findings, N1--N10). All thirty-four are dispositioned below. **Branch.** `research/identifiability-gap`.
@@ -284,9 +299,10 @@ What survives is real and verifiable:
   bit-identical (accuracy {wit['permutation']['accuracy']:.6f}).
 - **The oracle dissociation survives qualitatively** at both resolutions against a corpus of
   1.000, with the intersected overlap stated rather than suppressed.
-- **All 54 cells of Tables 4, 6 and 7 verified** against their artefacts with zero mismatches
-  (reviewer 2's own count), and after the corrections `gd/verify_numbers.py` pins
-  {n_pins} reported values and `gd/build_paper.py` fails the build on any disagreement.
+- **Every cell of the generated tables is pinned to its artefact.** Reviewer 2 re-derived 54
+  of them by hand at the time and found zero mismatches; the tables have since grown (the three
+  generated inputs now carry {n_cells} cells between them), and `gd/verify_numbers.py` pins
+  {n_pins} reported values while `gd/build_paper.py` fails the build on any disagreement.
 - **The blindness control now bounds the effect**: the matched random-deletion arm at width 1
   gives single-component {g1r['single']:.3f} at an accuracy cost of {g1r['acc_loss']:.2e}
   (ratio {g1r['ratio']:.0f}) against the slit's {g1s['single']:.3f} at

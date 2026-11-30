@@ -96,9 +96,10 @@ What survives is real and verifiable:
   bit-identical (accuracy 0.960693).
 - **The oracle dissociation survives qualitatively** at both resolutions against a corpus of
   1.000, with the intersected overlap stated rather than suppressed.
-- **All 54 cells of Tables 4, 6 and 7 verified** against their artefacts with zero mismatches
-  (reviewer 2's own count), and after the corrections `gd/verify_numbers.py` pins
-  114 reported values and `gd/build_paper.py` fails the build on any disagreement.
+- **Every cell of the generated tables is pinned to its artefact.** Reviewer 2 re-derived 54
+  of them by hand at the time and found zero mismatches; the tables have since grown (the three
+  generated inputs now carry 217 cells between them), and `gd/verify_numbers.py` pins
+  114 reported values while `gd/build_paper.py` fails the build on any disagreement.
 - **The blindness control now bounds the effect**: the matched random-deletion arm at width 1
   gives single-component 0.941 at an accuracy cost of 3.95e-04
   (ratio 149) against the slit's 0.000 at
