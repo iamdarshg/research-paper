@@ -1502,6 +1502,17 @@ early exit. It is the prescription rather than a step budget that ran out: three
 body transits at $M=0.10$ with a reference length of $0.9036$ give $0.0797$\,s, and
 every grid reached it to within $0.9\%$.
 
+We also tried to repair the mesh rather than only report it, and the repair
+failed in a way that is itself informative: raising the surface refinement and
+enabling snapping makes \texttt{snappyHexMesh} finish cleanly but
+\texttt{sonicFoam} die inside its linear solver, and because the solver stage is
+piped through \texttt{tee} the pipeline inherits \texttt{tee}'s exit status, so
+every stage reports success and the force integration returns a coefficient of
+exactly zero. That attempt is recorded as a failed run rather than as a converged
+grid, because a coefficient of zero from a solver that crashed is not a
+measurement. Improving the mesh would require a case template built for
+a stair-stepped body, which is beyond what this audit can claim.
+
 What survives is the bias. Across the same ladder the internal LBM and \texttt{sonicFoam}
 maintain a ratio that is far more stable than either coefficient, which is why the
 calibration curve above is the reportable object and the pass/fail count is not.
@@ -1575,10 +1586,15 @@ threshold-dependent.
 
 A weaker version of this recommendation is already implicit in engineering practice: the
 validity gate shipped with this codebase requires only that the largest connected component
-hold at least $70\%$ of the object, which tolerates $30\%$ detached debris. Our measurements
-show that gate is satisfiable by populations whose single-component fraction is near zero,
-so ``largest component fraction'' and ``fraction of samples that are one object'' are not
-interchangeable and both should be reported.
+hold at least $70\%$ of the object, which tolerates $30\%$ detached debris. We measured
+whether that tolerance is exploitable rather than asserting it: taking held-out aircraft and
+redistributing $25\%$ of each body's mass into isolated satellite voxels leaves $75\%$ of the
+population satisfying the dominant-component rule while the single-component fraction of that
+same population is $0.000$. The rule and the census are therefore not interchangeable, and
+both should be reported. The composite gate does reject these samples, but not for this
+reason---it rejects them on the same planform and sparsity bounds that reject two thirds of
+real aircraft (Section~\ref{sec:gates}), so its agreement here is a coincidence of two
+independent failures rather than a defence.
 
 \paragraph{What this implies for constrained generation.}
 Feasible-by-construction parameterisations, projection operators, and constrained score

@@ -302,6 +302,44 @@ def build_checks():
     checks.append(("C13 48^3 max single draw",
                    f"${f3(o48['per_cell_mean_max']['A_max_of_any_draw'])}$"))
 
+    # --- C24: the 70% dominant-component rule is blind to fragmentation --------
+    # Measured, not asserted: 25% of each body's mass redistributed into isolated
+    # satellites leaves 75% of the population satisfying the dominant-component rule
+    # while the single-component fraction of that same population is 0.000.
+    sev = load("gate_g1_seventy_rule.json")
+    if sev:
+        assert sev["frac_samples_single_component_after"] == 0.0, (
+            "the fragmentation construction no longer fragments the population, so the "
+            "dominance claim would be vacuous")
+        assert sev["dominant_rule_is_satisfiable_by_fragmented_population"], (
+            "the dominant rule is no longer satisfiable by the fragmented population; "
+            "the Discussion sentence is false and must be rewritten")
+        checks.append(("C24 dominant rule pass pct",
+                       f"${sev['dominant_check_pass_frac_after'] * 100:.0f}\\%$"))
+        checks.append(("C24 fragmented single-component pct",
+                       f"${sev['frac_samples_single_component_after'] * 100:.0f}\\%$"))
+        checks.append(("C24 composite gate pass pct",
+                       f"${sev['shipped_pass_frac_after'] * 100:.0f}\\%$"))
+
+    # --- C23: the measured sonicFoam ladder -----------------------------------
+    # Section 7.2 quotes the whole ladder and its last step. Pinning both means a
+    # reconverged re-run cannot leave the old sentence standing.
+    try:
+        with open(os.path.join(DATA, "gate_g7_resolution.json"), encoding="utf-8") as fh:
+            lad7 = json.load(fh)
+    except FileNotFoundError:
+        lad7 = None
+    if lad7:
+        an = lad7["analysis"]
+        assert an["converged_by_5pct"] is False, (
+            "the ladder now converges by 5%; Section 7.2 says it does not")
+        assert lad7["mesh_quality"]["mesh_ok_all"] is False, (
+            "the mesh caveat says every grid failed checkMesh; the artefact disagrees")
+        for g_, c_ in zip(an["grids"], an["cd"]):
+            checks.append((f"C23 ladder cd grid {g_}", f"${c_:.4f}$"))
+        checks.append(("C23 ladder last change pct",
+                       f"${an['last_relative_change'] * 100:.1f}\\%$"))
+
     return checks
 
 
