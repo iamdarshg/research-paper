@@ -481,6 +481,13 @@ worst cell); that connectivity alone is a gate; or anything about aerodynamics.
     for _row in allrows:
         _b = _bucket(_row)
         buckets[_b] = buckets.get(_b, 0) + 1
+    _named = {}
+    for _row in allrows:
+        _named.setdefault(_bucket(_row), []).append(_row[0])
+    # Name the findings rather than describing them, so the summary sentence cannot
+    # survive a change to the table it summarises.
+    narrowed_names = ", ".join(_named.get("narrowed", [])).replace("C3, F4", "C3 and F4")
+    open_names = ", ".join(_named.get("open", []))
     assert n_findings == 34, (n_findings, len(r1), len(r2), len(r3))
     assert not [k for k in buckets if k.startswith("unclassified")], buckets
     assert sum(buckets.values()) == n_findings, (buckets, n_findings)
@@ -497,6 +504,8 @@ worst cell); that connectivity alone is a gate; or anything about aerodynamics.
            .replace("@@N_FIXED@@", str(n_fixed))
            .replace("@@N_WITHDRAWN@@", str(n_withdrawn))
            .replace("@@N_NARROWED@@", str(n_narrowed))
+           .replace("@@N_NARROWED_NAMES@@", narrowed_names or "none")
+           .replace("@@N_OPEN_NAMES@@", open_names or "none")
            .replace("@@N_OPEN@@", str(n_open)))
     assert "@@N_" not in doc, "unsubstituted disposition count"
 

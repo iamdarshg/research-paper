@@ -184,10 +184,10 @@ was rebuilt and N2/N3/N6 were addressed. Every finding now has a disposition.
 - **Independently verified** — three adversarial reviewers, 34 findings total
   (4 from reviewer 1, 20 from reviewer 2, 10 from reviewer 3), of which
   27 are closed by correction, 4 by withdrawing the claim, and
-  2 are *narrowed rather than closed* (C3's novelty claim and F4's gate boundary).
-  1 is reported open: N2's camouflaged memoriser still defeats the novelty arm and is
-  shipped as a measured limitation. We do not count that one as resolved. These counts are
-  parsed from the disposition tables above, not typed.
+  2 are *narrowed rather than closed* (C3 and F4).
+  1 reported open (N2) and shipped as a measured limitation. We do
+  not count those as resolved. These counts and the findings they name are parsed from the
+  disposition tables above, not typed.
 - **Statistical design matches** — 18 clusters at 32³, 12 at 48³, cluster-level intervals,
   variance decomposition, binomial reference for the oracle.
 - **Tests green** — all 152 collected tests pass on this host except those the suite itself marks skipped for host reasons; the per-test split is printed by `python -m pytest tests/ -q -rs`, not restated here
