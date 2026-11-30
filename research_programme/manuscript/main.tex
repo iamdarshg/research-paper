@@ -38,7 +38,13 @@ and the Standard Metrics Cannot See It}
 \maketitle
 
 \begin{abstract}
-\noindent Generative models of three-dimensional engineering geometry are judged by per-voxel accuracy, intersection-over-union and distributional realism. We show that the members of this battery which factor through the confusion-matrix counts cannot detect the failure mode voxel generators actually exhibit---the destruction of \emph{topological integrity}---and we prove it rather than assert it (Proposition~\ref{prop:arrangement}). On 2{,}313 voxelised multirotor airframes in which \emph{every} held-out shape is a single connected component, a variational autoencoder asked to \emph{reconstruct} its own held-out inputs emits single-component geometry only 34--90\% of the time, depending on latent width. A Gaussian oracle fitted to the aggregate posterior reaches $0.570 \pm 0.067$ over 432 re-draws across eighteen (width, training-seed) configurations, against a corpus reference of $1.000$; better training lifts \emph{reconstruction} connectivity to $0.83$ without moving the oracle, and refining to $48^3$ lowers the oracle to $0.345$. The failure therefore sits in the latent/decoder representation, not the learned score model. A \emph{one-voxel} slit reduces the single-component fraction from $1.000$ to $0.000$ while per-voxel accuracy stays $0.99960$. Two further results constrain interpretation: the historical collapse claim does not reproduce at this scale, and largest-component projection repairs connectivity to $0.96$--$1.00$ yet retains only $71\%$ of voxels for the raw sampler at the largest width. Connectivity alone also accepts a constant emitter, so we give our joint gate as necessary rather than sufficient. Finally, we audit two validity gates: the shipped geometric screen accepts only $36.3\%$ of held-out real aircraft and reduces to one check once calibrated, and the external-CFD comparison cannot be scored because its reference is not grid-converged. Both fail as \emph{instruments}, not as verdicts.
+\noindent Generative models of three-dimensional engineering geometry are judged by per-voxel accuracy, intersection-over-union and distributional realism. We show that the members of this battery which factor through the confusion-matrix counts cannot detect the failure mode voxel generators actually exhibit---the destruction of \emph{topological integrity}---and we prove it rather than assert it (Proposition~\ref{prop:arrangement}). On 2{,}313 voxelised multirotor airframes in which \emph{every} held-out shape is a single connected component, a variational autoencoder asked to \emph{reconstruct} its own held-out inputs emits single-component geometry only $0.52$--$0.85$ of the time across the six latent
+widths, and $0.34$--$0.90$ across all eighteen (width, training-seed) combinations: $57\%$ of
+the variance is between seeds rather than between widths. A Gaussian oracle fitted to the aggregate posterior reaches $0.570 \pm 0.067$ over 432 re-draws across eighteen (width, training-seed) configurations, against a corpus reference of $1.000$; tripling the training budget moves reconstruction by at most $+0.21$ while moving the
+oracle by $+0.004$, though the gain does not persist at a further tripling---so this is a
+dissociation at matched budget, not a monotone reward for more training; refining to $48^3$
+lowers the oracle to $0.345$. The failure therefore sits in the latent/decoder representation, not the learned score model. A \emph{one-voxel} slit reduces the single-component fraction from $1.000$ to $0.000$ while per-voxel accuracy stays $0.99960$. Two further results constrain interpretation: the historical collapse claim does not reproduce at this scale, and largest-component projection repairs arm-mean connectivity to $0.96$--$1.00$ (worst single cell $0.91$) yet retains
+only $71\%$ of voxels for the raw sampler at the largest width. Connectivity alone also accepts a constant emitter, so we give our joint gate as necessary rather than sufficient. Finally, we audit two validity gates: the shipped geometric screen accepts only $36.3\%$ of held-out real aircraft and reduces to one check once calibrated, and the external-CFD comparison cannot be scored because its reference is not grid-converged. Both fail as \emph{instruments}, not as verdicts.
 \end{abstract}
 
 \section{Introduction}
@@ -98,7 +104,8 @@ the following chain of measurements, each separately falsifiable and rendered in
   identical for a fragmented shape and its repair by construction.
 
 \item \textbf{The corruption is real, and cheaper than we first claimed.} Largest-component
-  projection restores connectivity to $0.96$--$1.00$, but its cost is arm-dependent: median
+  projection restores arm-mean connectivity to $0.96$--$1.00$ (worst single cell $0.91$),
+but its cost is arm-dependent: median
   voxel retention is $99.9$--$100\%$ for the oracle and $71\%$ for the raw sampler at the
   largest width, where $61\%$ of samples lose more than a fifth of the object. The axis also
   fails to reject a constant emitter. This is the finding that limits our claim, and we
@@ -511,11 +518,14 @@ Trend: the oracle is the \emph{most} monotone arm in $k$, not a flat one. Its pe
 decline monotonically across the six widths of the re-draw experiment
 (\texttt{data/oracle\_ci.json} width means $0.626, 0.621, 0.579, 0.543, 0.539, 0.515$;
 Spearman $\rho = -1.000$ on those six points). On the independent three-seed census the
-same column gives $\rho = -0.83$ with $p = 0.042$ and endpoints $0.617$ to $0.547$
+same column gives $\rho = -0.83$ with \emph{exact} permutation $p = 0.033$ (asymptotic
+$p = 0.042$; with $n = 6$ the exact two-sided floor is $2/720 = 0.0028$) and endpoints $0.617$
+to $0.547$
 (\texttt{data/connectivity\_all3.json}). We report five rank correlations against $\log_2 k$
 in this paper, each on six points, so we state the multiplicity explicitly: at a
 Bonferroni-corrected level of $0.01$ the oracle's $\rho = -0.83$ does \emph{not} survive
-($p = 0.042$), while raw and whitened both give $\rho = -0.94$ at $p = 0.005$, which do.
+($p = 0.033$), while raw and whitened both give $\rho = -0.94$ at $p = 0.0028$, the
+resolution floor of a six-point permutation test, which do.
 We therefore treat the oracle's monotonicity as suggestive rather than established and
 rely on the level comparison, which does not depend on a rank test. Reconstruction
 connectivity, by contrast, is not monotone in width at all ($\rho = +0.14$, $p=0.79$;
@@ -1062,6 +1072,10 @@ than a simple confound check.
   \centering
   \caption{Capacity and budget control at fixed $k=16$, $n=96$. Every row is the mean of
   three independent training seeds. More training lifts \emph{reconstruction} connectivity
+at the shortest interval only: aggregated over the twelve cells the reconstruction mean is
+$0.753$ at 25 epochs, $0.689$ at 75 and $0.677$ at 150, so the reward is not monotone and the
+dissociation is best stated at matched budget rather than as a property of training length.
+More training lifts \emph{reconstruction} connectivity
   substantially while the Gaussian oracle stays pinned. Corpus $=1.000$.}
   \label{tab:capacity}
   \input{tables/tab_capacity.tex}

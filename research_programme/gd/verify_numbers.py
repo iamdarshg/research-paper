@@ -1145,6 +1145,49 @@ def gate_prose_checks(flat):
                     bad.append(f"prose ladder says {got_s}; artefact {want_v:.4f}")
     except (FileNotFoundError, KeyError):
         pass
+
+    # ---- The saturated collapse criterion, Section 6.6.
+    #
+    # `gd/analyze.py` reported the maximum over three legitimate samplers and the spread
+    # of the primary sampler alone, so the manuscript's "maximum 0.016, spread sd 0.0025"
+    # paired a 54-arm maximum with an 18-arm width. The producer now records both numbers
+    # over the same arms and names the population, and this pin requires the manuscript to
+    # keep them together: if either the sd or the arm count drifts from the artefact, the
+    # sentence is no longer describing one population.
+    try:
+        with open(os.path.join(tg_dir, "analysis_results.json"), encoding="utf-8") as f:
+            ana = json.load(f)
+        stats = ana.get("_no_collapse_stats")
+        if stats:
+            want_max = float(stats["max"])
+            want_sd = float(stats["sd_over_same_arms"])
+            want_n = int(stats["n_arms"])
+            # `flat` is the LaTeX SOURCE with math delimiters stripped (main(), line ~1200:
+            # `re.sub(r"\s+", " ", body.replace("$", ""))`), so the sentence reads
+            # "maximum 0.016 over all 54 arms" -- no dollar signs. The first version of
+            # this pattern required `$...$` and could therefore never match, which made the
+            # pin report a failure it could not distinguish from a reworded sentence. The
+            # `\$?` is kept so the pattern also holds if the value is later re-quoted.
+            m = re.search(r"maximum \$?([0-9.]+)\$? over all \$?(\d+)\$? arms, standard "
+                          r"deviation \$?([0-9.]+)\$? over those same arms", flat)
+            if not m:
+                bad.append("the saturated-criterion sentence no longer names both numbers "
+                           "over one population; if it was reworded, move the pin with it")
+            else:
+                if int(m.group(2)) != want_n:
+                    bad.append(f"prose says the maximum spans {m.group(2)} arms; "
+                               f"the artefact measured {want_n}")
+                if abs(float(m.group(1)) - want_max) > 5e-4:
+                    bad.append(f"prose says the maximum is {m.group(1)}; "
+                               f"artefact {want_max:.4f}")
+                if abs(float(m.group(3)) - want_sd) > 5e-5:
+                    bad.append(f"prose says the spread is {m.group(3)}; "
+                               f"artefact {want_sd:.4f} over the same arms")
+                if float(m.group(3)) > 0.01 and want_sd < 0.01:
+                    bad.append("the quoted spread is an order of magnitude larger than the "
+                               "artefact's; a different population was substituted")
+    except (FileNotFoundError, KeyError, ValueError):
+        pass
     return bad
 
 

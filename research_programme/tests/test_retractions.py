@@ -359,3 +359,60 @@ def test_no_reader_facing_document_asserts_a_withdrawn_claim():
     finally:
         V.prose_sources = original
 
+
+
+# ---------------------------------------------------------------------------------------------
+# (b) The saturated collapse criterion: one population, not two
+#
+# gd/analyze.py reported `max` over the three legitimate samplers and `sd` over the primary
+# sampler alone, so the manuscript's "maximum 0.016, spread sd 0.0025" paired a 54-arm maximum
+# with an 18-arm width. Both numbers now come from the same arms and the sentence says so.
+# These tests prove the pin that keeps them together can actually fail -- an untested pin
+# reported "ok" for two rounds because its pattern was written against LaTeX source while
+# `flat` is the rendered PDF, where the math delimiters are gone.
+# ---------------------------------------------------------------------------------------------
+
+def _flat_source():
+    """The same normalized text the verifier reads: LaTeX SOURCE with math delimiters gone.
+
+    Not the PDF. gd/verify_numbers.main() builds `flat` from read_tex_tree() with `$`
+    stripped, so a test written against PDF text is not testing the string the pin sees,
+    and a pin whose pattern assumes `$...$` can never match here at all.
+    """
+    from gd import verify_numbers as V
+    return re.sub(r"\s+", " ", V.read_tex_tree().replace("$", ""))
+
+
+def test_the_saturation_numbers_are_measured_over_one_population():
+    art = _load("analysis_results.json")
+    stats = art.get("_no_collapse_stats")
+    if not stats:
+        pytest.skip("gd/analyze.py has not been re-run since the cohort fix")
+    assert stats["n_arms"] == 54, stats
+    assert abs(stats["max"] - 0.016) < 5e-4, stats
+    # The two populations differ by 20%; that difference is the defect, so assert it is
+    # visible in the artefact rather than silently averaged away.
+    assert stats["sd_over_same_arms"] > stats["sd_primary_only"] * 1.1, stats
+
+
+def test_the_manuscript_quotes_the_spread_measured_over_the_same_arms():
+    from gd import verify_numbers as V
+    flat = _flat_source()
+    art = _load("analysis_results.json")
+    stats = art.get("_no_collapse_stats")
+    if not stats:
+        pytest.skip("gd/analyze.py has not been re-run since the cohort fix")
+    assert V.gate_prose_checks(flat) == [], V.gate_prose_checks(flat)
+    # Each of the three drifts the pin exists to catch must produce a complaint.
+    probes = [
+        ("standard deviation 0.0030 over those same arms",
+         "standard deviation 0.0025 over those same arms", "spread"),
+        ("over all 54 arms", "over all 18 arms", "arms"),
+        ("maximum 0.016 over all", "maximum 0.019 over all", "maximum"),
+        ("over those same arms", "across the whole sweep", "no longer names"),
+    ]
+    for old, new, expect in probes:
+        assert flat.count(old) == 1, f"probe anchor appears {flat.count(old)} times: {old!r}"
+        out = V.gate_prose_checks(flat.replace(old, new, 1))
+        hits = [q for q in out if expect in q]
+        assert hits, f"undetected drift {old!r} -> {new!r}: {out}"
