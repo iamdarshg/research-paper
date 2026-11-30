@@ -623,13 +623,30 @@ def adjudicate(ds, gfloor=G_FLOOR, d_m=D_M_CENTRAL, primary_sampler=PRIMARY_SAMP
                    if (k, s, m) in out_rows]
         no_collapse = bool(legible) and max(legible) < 0.10
         if no_collapse:
+            # The spread must be taken over the SAME population as the maximum. `y_sd` is
+            # the sd of the primary sampler alone (C(k,s,primary)), while `max(legible)`
+            # spans all three legitimate samplers -- reporting them together mixes
+            # cohorts, and the resulting sentence ("max 0.016, spread sd 0.0025") implies
+            # a population spread four times wider than the one it measured. The
+            # white-only sd is 0.0025 and the 54-arm sd is 0.0030; the second is the
+            # honest companion to the 0.016 maximum. This is the same mixed-cohort defect
+            # the blindness and topology sections retract, so it is fixed here at the
+            # producer rather than in the prose that quotes it.
+            spread_sd = float(np.std(np.asarray(legible, float))) if len(legible) > 1 else 0.0
             gate_reasons.append(
                 f"NO COLLAPSE OBSERVED: every legitimate sampler at every analysable "
-                f"cluster has C < 0.10 (max {max(legible):.3f}, spread sd={y_sd:.4f}); "
+                f"cluster has C < 0.10 (max {max(legible):.3f} over {len(legible)} arms, "
+                f"spread sd={spread_sd:.4f} over the same arms); "
                 f"the degenerate floor sampler still has C={floor_mean_tmp:.2f}, so the "
                 f"metric works but there is no collapse gradient to predict. Sensitivity "
                 f"to collapse is NOT TESTABLE in this configuration (plan §10)")
             res.setdefault("_no_collapse", True)
+            res.setdefault("_no_collapse_stats", {
+                "n_arms": len(legible),
+                "max": max(legible),
+                "sd_over_same_arms": spread_sd,
+                "sd_primary_only": float(y_sd),
+            })
         else:
             gate_reasons.append(
                 f"outcome C({primary_sampler}) is degenerate (sd={y_sd:.4f} < "

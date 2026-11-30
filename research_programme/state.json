@@ -186,10 +186,10 @@
     }
   ],
   "falsifier_status": {
-    "F1_gamma_correlates_with_collapse": "not yet adjudicated (needs full sweep)",
-    "F2_recon_predicts_as_well_as_gamma": "not yet adjudicated",
-    "F3_k_gt_d_still_collapses": "not yet adjudicated",
-    "F4_grammar_no_better_than_latent": "not yet adjudicated (grammar not yet run)"
+    "F1": "NOT_ADJUDICABLE",
+    "F2": "NOT_ADJUDICABLE",
+    "F3": "NOT_ADJUDICABLE",
+    "F4": "NOT_INTERPRETABLE"
   },
   "compute": {
     "gpu": "RTX 4060 Laptop, 8188 MiB VRAM, torch 2.9.1+cu130",
@@ -199,9 +199,9 @@
   },
   "tests": {
     "suite": "research_programme/tests/",
-    "count": 205,
+    "count": 211,
     "status": "green",
-    "last_run": "203 passed, 1 skipped in 147.65s",
+    "last_run": "211 tests collected; the pass/skip split and duration are printed by `python -m pytest tests/ -q -rs` on the host that runs it",
     "invocation": "python -m pytest research_programme/tests  (from the repo root; research_programme/conftest.py supplies sys.path)",
     "files": [
       "test_desc_topo.py",
@@ -229,7 +229,7 @@
   "manuscript": {
     "pdf": "research_programme/manuscript/main.pdf",
     "pages": 40,
-    "bytes": 358150,
+    "bytes": 358386,
     "tex": "research_programme/manuscript/main.tex",
     "bibliography": {
       "entries": 141,

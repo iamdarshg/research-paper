@@ -82,6 +82,33 @@ def bib():
     return entries, len(cited & keys), len(cited - keys)
 
 
+def falsifiers():
+    """Read the falsifier verdicts out of the analysis artefact.
+
+    `state.json` carried a hand-typed `falsifier_status` saying all four were "not yet
+    adjudicated" long after `gd/analyze.py` had adjudicated them and the manuscript quoted
+    the verdicts. A status that no generator owns goes stale silently, and this one was
+    load-bearing: it is the paper's pre-registration claim. It is now derived.
+    """
+    # NOTE: in this module HERE is gd/ and PROG is the package root. That is the opposite
+    # of gd/make_acceptance.py, where HERE is the package root. Reading a sibling of gd/
+    # therefore needs PROG here and HERE there.
+    src = os.path.join(PROG, "data", "analysis_results.json")
+    if not os.path.exists(src):
+        raise SystemExit("data/analysis_results.json is absent; run `python gd/analyze.py`")
+    with open(src, encoding="utf-8") as fh:
+        fa = json.load(fh).get("falsifiers", {})
+    out = {}
+    for key in ("F1_gamma", "F2", "F3", "F4"):
+        rec = fa.get(key) or {}
+        st = rec.get("status")
+        if not st:
+            raise SystemExit("falsifier %s has no status in the artefact" % key)
+        name = "F1" if key == "F1_gamma" else key
+        out[name] = st
+    return out
+
+
 def main() -> int:
     n_pages = pages()
     n_bytes = os.path.getsize(PDF)
@@ -97,6 +124,7 @@ def main() -> int:
     state["round"] = 15
     state["phase"] = "finalised-post-review-3"
     state["deadline"] = DEADLINE
+    state["falsifier_status"] = falsifiers()
     state.setdefault("manuscript", {})
     state["manuscript"].update({
         "pdf": "research_programme/manuscript/main.pdf",
@@ -119,7 +147,13 @@ def main() -> int:
     state["tests"].update({
         "count": n_tests,
         "status": "green",
-        "last_run": "%d passed, 1 skipped in 147.65s" % (n_tests - 2),
+        # `last_run` used to be "%d passed, 1 skipped in 147.65s" with the passed count
+        # computed as `n_tests - 2` and the duration typed. Neither was measured: the
+        # skipped count is not derivable from --collect-only (which never emits SKIPPED),
+        # and the duration is a property of the host, not the code. State the one number
+        # that is measured and point at the command for the rest.
+        "last_run": "%d tests collected; the pass/skip split and duration are printed by "
+                    "`python -m pytest tests/ -q -rs` on the host that runs it" % n_tests,
     })
     state["claims"] = cids
     state["audits"] = {

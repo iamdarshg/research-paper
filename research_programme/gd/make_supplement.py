@@ -206,11 +206,24 @@ emitter & yield & bboxfill & NNval & $f_{>.95}$ & yld & nov & pair & flr\\
           f"{'rej' if e['rejected_by_structure_floor'] else '.'} \\\\")
     A(r"\end{longtable}")
     s = gate["summary"]
-    A(f"\n\\noindent Decisions: {s.get('attackers_rejected_by_all_three', '?')} attackers rejected "
-      f"by all three arms, {len(s.get('attackers_surviving_all_three', []))} surviving; "
-      f"{s.get('honest_rejected_by_pair', '?')} of {s.get('n_honest', '?')} honest arms rejected. "
-      f"The structure floor rejects {s.get('structure_floor_rejects_honest', '?')} honest arms and is "
-      f"therefore refused as a gate ({esc(s.get('structure_floor_is_usable'))}).")
+    # The old sentence counted "rejected by all three arms", which included the structure
+    # floor -- an arm the paper explicitly REFUSES as a gate because it rejects every honest
+    # learned arm. Quoting that as a success made the gate look stronger than it is. The
+    # numbers that matter are the pair, and the emitters that survive it.
+    _em = gate["emitters"]
+    _surv = [e["emitter"] for e in _em if not e["rejected_by_pair"]]
+    _attack_surv = [n for n in _surv if not n.startswith("arm_")]
+    A(f"\n\\noindent Decisions: the pair rejects "
+      f"{s.get('attackers_rejected_by_pair', '?')} of {s.get('n_attackers', '?')} attackers; "
+      f"{s.get('honest_rejected_by_pair', '?')} of {s.get('n_honest', '?')} honest arms are "
+      f"rejected. It is necessary and \\emph{{not}} sufficient: "
+      f"{len(_attack_surv)} attacking families survive it---"
+      f"{esc(', '.join(_attack_surv))}. "
+      f"The structure floor rejects {s.get('structure_floor_rejects_honest', '?')} honest arms "
+      f"and is therefore refused as a gate "
+      f"(\\texttt{{structure\\_floor\\_is\\_usable}} = {esc(s.get('structure_floor_is_usable'))}); "
+      f"quoting its rejections as a defence would be a statistic that rejects the population it "
+      f"is meant to accept.")
 
 # ------------------------------------------------------------------ S4 g1 detail
 if disc:
@@ -413,21 +426,46 @@ Cells are means over three training seeds.
 \centering
 \caption{Capacity sweep, from \texttt{data/capacity\_all3.json}.}
 \label{tab:capacity}
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-width $k$ & single-component & distinct & mean pair IoU\\
+base & epochs & params & recon IoU & recon single & oracle single & oracle sd\\
 \midrule
 """)
     cells = capac.get("cells") or []
     if isinstance(cells, dict):
-        cells = [dict(v, k=k) for k, v in cells.items()]
-    for c in sorted(cells, key=lambda c: c.get("k", 0)):
-        A(f"{c.get('k', '?')} & {f3(c.get('frac_single_component', float('nan')))} & "
-          f"{f3(c.get('distinct_frac', float('nan')))} & "
-          f"{f3(c.get('mean_pair_iou', float('nan')))} \\\\")
+        cells = [dict(v, base=k) for k, v in cells.items()]
+    # The sweep varies (base, epochs); it does not measure distinct_frac or mean_pair_iou,
+    # and there is no single `k` per cell. Asking for those keys produced twelve rows of
+    # "? & nan & nan & nan" labelled "the capacity sweep".
+    for c in sorted(cells, key=lambda c: (c.get("base", 0), c.get("epochs", 0))):
+        A(f"{c.get('base', '?')} & {c.get('epochs', '?')} & "
+          f"{int(c.get('n_params', 0)):,} & "
+          f"{f3(c.get('recon_iou_mean', float('nan')))} & "
+          f"{f3(c.get('recon_single_mean', float('nan')))} & "
+          f"{f3(c.get('oracle_single_mean', float('nan')))} & "
+          f"{f3(c.get('oracle_single_sd', float('nan')))} \\\\")
+    _pl = capac.get("pooled") or {}
+    if _pl:
+        A(r"\midrule"
+          f"\npooled & {_pl.get('n_cells', '?')} cells & "
+          f"{_pl.get('n_seeds', '?')} seeds & "
+          f"{f3(_pl.get('recon_iou_mean', float('nan')))} & "
+          f"{f3(_pl.get('recon_single_mean', float('nan')))} & "
+          f"{f3(_pl.get('oracle_single_mean', float('nan')))} & "
+          f"{f3(_pl.get('oracle_single_sd', float('nan')))} \\\\")
     A(r"""\bottomrule
 \end{tabular}
 \end{table}""")
+    _co = capac.get("corpus") or {}
+    if _co:
+        A(f"\n\\noindent Corpus reference: single-component {f3(_co.get('frac_single', float('nan')))}, "
+          f"mean component count {f3(_co.get('ncomp_mean', float('nan')))}. "
+          f"Pooled reconstruction single-component "
+          f"{f3(_pl.get('recon_single_min', float('nan')))}--"
+          f"{f3(_pl.get('recon_single_max', float('nan')))} against the oracle's "
+          f"{f3(_pl.get('oracle_single_min', float('nan')))}--"
+          f"{f3(_pl.get('oracle_single_max', float('nan')))}, "
+          f"which is the dissociation at matched training budget.")
 
 if repair:
     A(r"""
@@ -536,4 +574,65 @@ if problems:
         print("  - " + p)
     raise SystemExit(1)
 
-print(f"wrote {OUT} ({os.path.getsize(OUT):,} B), every table's field count matches its preamble")
+# A placeholder is not a measurement. Tables 9 and 11 previously shipped with every cell
+# reading "?" or "nan" -- the generator asked for row keys that the artefacts do not carry,
+# and .get(key, '?') turned a schema mismatch into a plausible-looking default. Compiled
+# fine; read as data. Count placeholders per table and refuse to write one that is mostly
+# empty, and refuse any table that is entirely empty.
+def _tables(text):
+    tex = re.sub(r"\\begin\{table\}", "", text)
+    for m in re.finditer(
+            r"\\begin\{(longtable|tabular)\}\{(.*?)\}\s*(?:\n.*?)?\n(.*?)\\end\{\1\}",
+            tex, re.S):
+        cells = [c.strip() for ln in m.group(3).splitlines()
+                 if ln.strip() and not ln.strip().startswith(("\\", "%"))
+                 for c in ln.strip().rstrip("\\").split("&")]
+        yield cells
+
+
+PLACEHOLDER = re.compile(r"\?+|nan|NaN|None|NoneType|--+")
+
+
+def _rows(text):
+    """Yield (table_index, row_cells) so a single blanked row is caught on its own.
+
+    A table-wide ratio is the wrong unit: one fully blanked row in a ten-row table is 10%
+    and slips under any threshold above that, which a probe of this very guard demonstrated
+    by blanking one capacity row and getting zero complaints.
+    """
+    for i, m in enumerate(re.finditer(
+            r"\\begin\{(longtable|tabular)\}\{(.*?)\}\s*(?:\n.*?)?\n(.*?)\\end\{\1\}",
+            text, re.S), start=1):
+        for ln in m.group(3).splitlines():
+            s = ln.strip()
+            if not s or s.startswith(("\\", "%")):
+                continue
+            yield i, [c.strip() for c in s.rstrip("\\").split("&")]
+
+
+bad_rows = []
+seen_rows = {}
+for i, cells in _rows(body):
+    vals = [c for c in cells if c and not re.fullmatch(r"[\s\-]*", c)]
+    if not vals:
+        continue
+    seen_rows[i] = seen_rows.get(i, 0) + 1
+    ph = [c for c in vals if PLACEHOLDER.fullmatch(c)]
+    # A row is a defect if it is entirely placeholders (and carries real columns), or if
+    # more than half of it is.
+    if len(ph) >= 2 and len(ph) / len(vals) > 0.5:
+        bad_rows.append((i, "%d of %d cells: %s" % (len(ph), len(vals),
+                                                    " ".join(cells)[:80])))
+# And a table with no data rows at all is still a defect.
+data_tables = set(i for i, _ in _rows(body))
+missing = [i for i in data_tables if i not in seen_rows]
+if missing:
+    bad_rows.append((missing[0], "table has no data rows"))
+if bad_rows:
+    print(f"PLACEHOLDER CELLS ({len(bad_rows)}):")
+    for i, why in bad_rows:
+        print(f"  - table {i}: {why}")
+    raise SystemExit(1)
+
+print(f"wrote {OUT} ({os.path.getsize(OUT):,} B), every table's field count matches its "
+      f"preamble and every table carries data rather than placeholders")

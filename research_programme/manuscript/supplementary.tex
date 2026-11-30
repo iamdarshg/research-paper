@@ -229,7 +229,7 @@ arm\_res32\_k8\_s0\_mean & 0.000 & 0.211 & 0.302 & 0.000 & rej & . & rej & rej \
 scatter\_novel\_fragmented & 0.000 & 0.030 & 0.025 & 0.000 & rej & . & rej & . \\
 \end{longtable}
 
-\noindent Decisions: 9 attackers rejected by all three arms, 0 surviving; 0 of 18 honest arms rejected. The structure floor rejects 18 honest arms and is therefore refused as a gate (False).
+\noindent Decisions: the pair rejects 7 of 9 attackers; 0 of 18 honest arms are rejected. It is necessary and \emph{not} sufficient: 6 attacking families survive it---ellipsoid\_solid128, ellipsoid\_volmatched128, camo\_thick095, camo\_thick092, camo\_thick09, camo\_thick085. The structure floor rejects 18 honest arms and is therefore refused as a gate (\texttt{structure\_floor\_is\_usable} = False); quoting its rejections as a defence would be a statistic that rejects the population it is meant to accept.
 
 \section{Validity-screen calibration, check by check}\label{app:g1}
 
@@ -406,18 +406,18 @@ count is zero. The table reports the two sides at every width and both grids.
 grid & width & removed $m$ & false positives & loss $\div$ $(m/N)$\\
 \midrule
 
-32 & 1 & 13.209386281588447 & 0 & 1.000000000 \\
-32 & 2 & 29.56558363417569 & 0 & 1.000000000 \\
-32 & 3 & 66.36582430806257 & 0 & 1.000000000 \\
-32 & 5 & 172.98676293622142 & 0 & 1.000000000 \\
-32 & 8 & 397.0373044524669 & 0 & 1.000000000 \\
-32 & 10 & 574.2214199759326 & 0 & 1.000000000 \\
-48 & 1 & 11.380403458213257 & 0 & 1.000000000 \\
-48 & 2 & 27.386167146974064 & 0 & 1.000000000 \\
-48 & 3 & 52.91066282420749 & 0 & 1.000000000 \\
-48 & 5 & 132.97118155619597 & 0 & 1.000000000 \\
-48 & 8 & 323.8155619596542 & 0 & 1.000000000 \\
-48 & 10 & 519.7838616714697 & 0 & 1.000000000 \\
+32 & 1 & 13.21 & 0 & 1.000000000 \\
+32 & 2 & 29.57 & 0 & 1.000000000 \\
+32 & 3 & 66.37 & 0 & 1.000000000 \\
+32 & 5 & 172.99 & 0 & 1.000000000 \\
+32 & 8 & 397.04 & 0 & 1.000000000 \\
+32 & 10 & 574.22 & 0 & 1.000000000 \\
+48 & 1 & 11.38 & 0 & 1.000000000 \\
+48 & 2 & 27.39 & 0 & 1.000000000 \\
+48 & 3 & 52.91 & 0 & 1.000000000 \\
+48 & 5 & 132.97 & 0 & 1.000000000 \\
+48 & 8 & 323.82 & 0 & 1.000000000 \\
+48 & 10 & 519.78 & 0 & 1.000000000 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -433,26 +433,30 @@ Cells are means over three training seeds.
 \centering
 \caption{Capacity sweep, from \texttt{data/capacity\_all3.json}.}
 \label{tab:capacity}
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-width $k$ & single-component & distinct & mean pair IoU\\
+base & epochs & params & recon IoU & recon single & oracle single & oracle sd\\
 \midrule
 
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
+8 & 25 & 103,297 & 0.453 & 0.771 & 0.611 & 0.039 \\
+8 & 75 & 103,297 & 0.663 & 0.830 & 0.583 & 0.045 \\
+8 & 150 & 103,297 & 0.687 & 0.781 & 0.556 & 0.033 \\
+12 & 25 & 222,321 & 0.515 & 0.576 & 0.524 & 0.061 \\
+12 & 75 & 222,321 & 0.688 & 0.781 & 0.528 & 0.024 \\
+12 & 150 & 222,321 & 0.709 & 0.628 & 0.521 & 0.010 \\
+20 & 25 & 595,153 & 0.637 & 0.833 & 0.576 & 0.059 \\
+20 & 75 & 595,153 & 0.709 & 0.521 & 0.444 & 0.073 \\
+20 & 150 & 595,153 & 0.716 & 0.660 & 0.410 & 0.016 \\
+32 & 25 & 1,491,361 & 0.668 & 0.830 & 0.611 & 0.039 \\
+32 & 75 & 1,491,361 & 0.717 & 0.625 & 0.451 & 0.048 \\
+32 & 150 & 1,491,361 & 0.718 & 0.639 & 0.368 & 0.061 \\
+\midrule
+pooled & 12 cells & 3 seeds & 0.657 & 0.706 & 0.515 & 0.080 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\noindent Corpus reference: single-component 1.000, mean component count 1.000. Pooled reconstruction single-component 0.521--0.833 against the oracle's 0.368--0.611, which is the dissociation at matched training budget.
 
 \section{Repair operators}\label{app:repair}
 

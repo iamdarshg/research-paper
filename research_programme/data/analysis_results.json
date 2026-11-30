@@ -1,7 +1,7 @@
 {
  "meta": {
   "plan_version": "1.0 (signed 2026-11-28, before results)",
-  "generated_utc": "2026-11-28T11:33:37Z",
+  "generated_utc": "2026-11-30T20:43:34Z",
   "input_path": "D:\\CodeProjects\\research-paper\\research_programme\\data\\stage_a_full.jsonl",
   "n_lines": 117,
   "n_bad_records": 0,
@@ -1794,7 +1794,7 @@
   "n_clusters": 18,
   "n_k_levels": 6,
   "admissible": false,
-  "error": "NOT ADJUDICABLE: NO COLLAPSE OBSERVED: every legitimate sampler at every analysable cluster has C < 0.10 (max 0.016, spread sd=0.0025); the degenerate floor sampler still has C=1.00, so the metric works but there is no collapse gradient to predict. Sensitivity to collapse is NOT TESTABLE in this configuration (plan \u00a710); RIG is SATURATED at g_floor=1.0: 78% of clusters have RIG exactly 0 or 1 (5 distinct values over 18 clusters). A share pinned at its bound carries no ranking information; the g_floor is below the bulk of the decoded gains. See the g_floor sweep in sensitivity.gfloor_grid."
+  "error": "NOT ADJUDICABLE: NO COLLAPSE OBSERVED: every legitimate sampler at every analysable cluster has C < 0.10 (max 0.016 over 54 arms, spread sd=0.0030 over the same arms); the degenerate floor sampler still has C=1.00, so the metric works but there is no collapse gradient to predict. Sensitivity to collapse is NOT TESTABLE in this configuration (plan \u00a710); RIG is SATURATED at g_floor=1.0: 78% of clusters have RIG exactly 0 or 1 (5 distinct values over 18 clusters). A share pinned at its bound carries no ranking information; the g_floor is below the bulk of the decoded gains. See the g_floor sweep in sensitivity.gfloor_grid."
  },
  "falsifiers": {
   "F1_gamma": {
@@ -1802,14 +1802,14 @@
    "statistic": "spearman",
    "value": null,
    "threshold_abs_rho": 0.3,
-   "detail": "NOT ADJUDICABLE: NO COLLAPSE OBSERVED: every legitimate sampler at every analysable cluster has C < 0.10 (max 0.016, spread sd=0.0025); the degenerate floor sampler still has C=1.00, so the metric works but there is no collapse gradient to predict. Sensitivity to collapse is NOT TESTABLE in this configuration (plan \u00a710); RIG is SATURATED at g_floor=1.0: 78% of clusters have RIG exactly 0 or 1 (5 distinct values over 18 clusters). A share pinned at its bound carries no ranking information; the g_floor is below the bulk of the decoded gains. See the g_floor sweep in sensitivity.gfloor_grid."
+   "detail": "NOT ADJUDICABLE: NO COLLAPSE OBSERVED: every legitimate sampler at every analysable cluster has C < 0.10 (max 0.016 over 54 arms, spread sd=0.0030 over the same arms); the degenerate floor sampler still has C=1.00, so the metric works but there is no collapse gradient to predict. Sensitivity to collapse is NOT TESTABLE in this configuration (plan \u00a710); RIG is SATURATED at g_floor=1.0: 78% of clusters have RIG exactly 0 or 1 (5 distinct values over 18 clusters). A share pinned at its bound carries no ranking information; the g_floor is below the bulk of the decoded gains. See the g_floor sweep in sensitivity.gfloor_grid."
   },
   "F1_rig": {
    "status": "NOT_ADJUDICABLE",
    "statistic": "spearman",
    "value": null,
    "threshold_abs_rho": 0.3,
-   "detail": "NOT ADJUDICABLE: NO COLLAPSE OBSERVED: every legitimate sampler at every analysable cluster has C < 0.10 (max 0.016, spread sd=0.0025); the degenerate floor sampler still has C=1.00, so the metric works but there is no collapse gradient to predict. Sensitivity to collapse is NOT TESTABLE in this configuration (plan \u00a710); RIG is SATURATED at g_floor=1.0: 78% of clusters have RIG exactly 0 or 1 (5 distinct values over 18 clusters). A share pinned at its bound carries no ranking information; the g_floor is below the bulk of the decoded gains. See the g_floor sweep in sensitivity.gfloor_grid."
+   "detail": "NOT ADJUDICABLE: NO COLLAPSE OBSERVED: every legitimate sampler at every analysable cluster has C < 0.10 (max 0.016 over 54 arms, spread sd=0.0030 over the same arms); the degenerate floor sampler still has C=1.00, so the metric works but there is no collapse gradient to predict. Sensitivity to collapse is NOT TESTABLE in this configuration (plan \u00a710); RIG is SATURATED at g_floor=1.0: 78% of clusters have RIG exactly 0 or 1 (5 distinct values over 18 clusters). A share pinned at its bound carries no ranking information; the g_floor is below the bulk of the decoded gains. See the g_floor sweep in sensitivity.gfloor_grid."
   },
   "F2": {
    "status": "NOT_ADJUDICABLE",
@@ -1818,13 +1818,13 @@
     0.05,
     0.1
    ],
-   "detail": "NOT ADJUDICABLE: NO COLLAPSE OBSERVED: every legitimate sampler at every analysable cluster has C < 0.10 (max 0.016, spread sd=0.0025); the degenerate floor sampler still has C=1.00, so the metric works but there is no collapse gradient to predict. Sensitivity to collapse is NOT TESTABLE in this configuration (plan \u00a710); RIG is SATURATED at g_floor=1.0: 78% of clusters have RIG exactly 0 or 1 (5 distinct values over 18 clusters). A share pinned at its bound carries no ranking information; the g_floor is below the bulk of the decoded gains. See the g_floor sweep in sensitivity.gfloor_grid."
+   "detail": "NOT ADJUDICABLE: NO COLLAPSE OBSERVED: every legitimate sampler at every analysable cluster has C < 0.10 (max 0.016 over 54 arms, spread sd=0.0030 over the same arms); the degenerate floor sampler still has C=1.00, so the metric works but there is no collapse gradient to predict. Sensitivity to collapse is NOT TESTABLE in this configuration (plan \u00a710); RIG is SATURATED at g_floor=1.0: 78% of clusters have RIG exactly 0 or 1 (5 distinct values over 18 clusters). A share pinned at its bound carries no ranking information; the g_floor is below the bulk of the decoded gains. See the g_floor sweep in sensitivity.gfloor_grid."
   },
   "F3": {
    "statistic": "ratio of mean collapse severity, wide-k / k=2",
    "threshold": 0.5,
    "status": "NOT_ADJUDICABLE",
-   "detail": "NOT ADJUDICABLE: NO COLLAPSE OBSERVED: every legitimate sampler at every analysable cluster has C < 0.10 (max 0.016, spread sd=0.0025); the degenerate floor sampler still has C=1.00, so the metric works but there is no collapse gradient to predict. Sensitivity to collapse is NOT TESTABLE in this configuration (plan \u00a710); RIG is SATURATED at g_floor=1.0: 78% of clusters have RIG exactly 0 or 1 (5 distinct values over 18 clusters). A share pinned at its bound carries no ranking information; the g_floor is below the bulk of the decoded gains. See the g_floor sweep in sensitivity.gfloor_grid."
+   "detail": "NOT ADJUDICABLE: NO COLLAPSE OBSERVED: every legitimate sampler at every analysable cluster has C < 0.10 (max 0.016 over 54 arms, spread sd=0.0030 over the same arms); the degenerate floor sampler still has C=1.00, so the metric works but there is no collapse gradient to predict. Sensitivity to collapse is NOT TESTABLE in this configuration (plan \u00a710); RIG is SATURATED at g_floor=1.0: 78% of clusters have RIG exactly 0 or 1 (5 distinct values over 18 clusters). A share pinned at its bound carries no ranking information; the g_floor is below the bulk of the decoded gains. See the g_floor sweep in sensitivity.gfloor_grid."
   },
   "F4": {
    "status": "NOT_INTERPRETABLE",
@@ -2201,6 +2201,12 @@
   "table_truncation.tex"
  ],
  "_no_collapse": true,
+ "_no_collapse_stats": {
+  "n_arms": 54,
+  "max": 0.015994094488188976,
+  "sd_over_same_arms": 0.0029730474962731037,
+  "sd_primary_only": 0.002494845129807646
+ },
  "truncation": {
   "trunc_on": 64,
   "rows": [
