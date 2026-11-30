@@ -18,6 +18,9 @@ smoke_outputs*/
 tmp-checkpoints/
 deprecated/
 *.log
+*.blg
+# main.blg was tracked and rewritten by every build, so a clean checkout never looked
+# clean. It is a BibTeX log, not a deliverable.
 # Worktree-local scratch: RAM-watch helpers and the 08-16 merge reconciliation
 # report (its merges are already in history). Never swept into the PR.
 /.ramcheck.ps1
