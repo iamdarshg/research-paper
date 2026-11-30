@@ -19,11 +19,22 @@ failed for that reason alone.
 """
 from __future__ import annotations
 
+import os
+
 import numpy as np
 import pytest
 import torch
 
 from gd import objective_geometry as O
+
+# `marginal_minimiser` and friends read the max-pooled cache, which is 75 MB and
+# gitignored on purpose. Skip rather than fail: a checkout that has not run
+# gd/prepare_corpus.py has no cache, and that is not a defect in this module.
+_CACHE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                      "data", "cache32.npy")
+pytestmark = pytest.mark.skipif(
+    not os.path.exists(_CACHE),
+    reason="data/cache32.npy is absent; run `python gd/prepare_corpus.py` to build it")
 
 
 # ---------------------------------------------------------------------------------------------
