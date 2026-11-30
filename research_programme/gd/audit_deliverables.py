@@ -103,6 +103,67 @@ def current_claims_only(acc):
     return "\n".join(kept)
 
 
+
+# --- the mandate's deliverables, as concrete paths -------------------------------
+# The audit above checks that the package's self-description is internally consistent.
+# It cannot notice a deliverable that was never written, because nothing describes it.
+# Four of these were missing when the package was first called complete (the supplementary
+# material, dataset provenance, the limitations register and the resource report), and
+# they were found by hand. This table is the fix: the mandate's list, each item bound to
+# a path that either exists or does not.
+DELIVERABLES = [
+    ("compiled manuscript PDF", ["manuscript/main.pdf"]),
+    ("LaTeX source", ["manuscript/main.tex"]),
+    ("verified bibliography", ["manuscript/refs.bib"]),
+    ("supplementary material", ["manuscript/supplementary.tex",
+                                "manuscript/supplementary.pdf"]),
+    ("integrated implementation", ["gd/model.py", "gd/splits.py", "tests"]),
+    ("experimental configurations", ["gd/stage_a.py", "gd/stage_a_pop.py",
+                                     "data/stage_a_full.jsonl"]),
+    ("immutable split manifests", ["data/split_train.npy", "data/split_val.npy",
+                                   "data/split_train_48.npy", "data/split_val_48.npy"]),
+    ("dataset provenance", ["DATASET_PROVENANCE.md"]),
+    ("model checkpoints", ["runs"]),
+    ("raw experimental results", ["data/stage_a_full.jsonl", "data/stage_a_48.jsonl"]),
+    ("figures and tables", ["figs", "tables"]),
+    ("baseline comparisons", ["data/gate_g1_discriminative.json", "data/topo_gate.json",
+                              "data/connectivity_all3.json"]),
+    ("statistical analysis scripts", ["gd/analyze.py", "gd/topo_stats.py"]),
+    ("literature and novelty matrix", ["literature/PRIOR_ART_MATRIX.md",
+                                       "literature/NOVELTY_VERDICT.md"]),
+    ("claim evidence matrix", ["CLAIMS_EVIDENCE_MATRIX.md"]),
+    ("independent reviewer reports", ["REVIEWER_FINDINGS_1.md", "REVIEWER_FINDINGS_2.md",
+                                      "REVIEWER_FINDINGS_3.md"]),
+    ("limitations register", ["LIMITATIONS.md"]),
+    ("reproduction instructions", ["README.md"]),
+    ("resource and latency report", ["RESOURCE_ACCOUNTING.md"]),
+    ("integrated git branch", [".git"]),
+    ("author-facing summary", ["FINAL_ACCEPTANCE.md"]),
+    ("scientific readiness assessment", ["FINAL_ACCEPTANCE.md"]),
+]
+
+
+def deliverables(problems):
+    """Every mandate deliverable must resolve to a real, non-empty path."""
+    absent = []
+    for label, paths in DELIVERABLES:
+        for rel in paths:
+            p = os.path.join(REPO if rel == ".git" else PROG, rel)
+            if not os.path.exists(p):
+                absent.append("%s (%s)" % (label, rel))
+            elif os.path.isfile(p) and os.path.getsize(p) == 0:
+                absent.append("%s (%s is empty)" % (label, rel))
+            elif os.path.isdir(p) and not os.listdir(p):
+                absent.append("%s (%s is an empty directory)" % (label, rel))
+    if absent:
+        problems.append("deliverables absent: " + "; ".join(absent))
+    # the reproduction instructions must actually name the command that rebuilds the paper
+    if "build_paper.py" not in read(README):
+        problems.append("README.md does not name gd/build_paper.py, so it does not tell a "
+                        "reader how to rebuild the paper")
+    bad = {a.split(" (")[0] for a in absent}
+    return len(DELIVERABLES) - len(bad)
+
 def main() -> int:
     problems = []
 
@@ -162,6 +223,10 @@ def main() -> int:
         if int(tm.group(1)) != ntests:
             problems.append("README says %s tests, pytest collects %d"
                             % (tm.group(1), ntests))
+    rpm = re.search(r"pins\s+(\d+)\s+reported", rd)
+    if rpm and int(rpm.group(1)) != npins:
+        problems.append("README says %s pins, the verifier holds %d"
+                        % (rpm.group(1), npins))
     bm = re.search(r"(\d+)\s+(?:verified\s+)?bibliography\s+entries", rd)
     if bm and int(bm.group(1)) != nent:
         problems.append("README says %s bib entries, refs.bib has %d"
@@ -192,6 +257,9 @@ def main() -> int:
     if missing:
         problems.append("cited but absent from refs.bib: %s" % ", ".join(missing))
 
+    n_deliv = deliverables(problems)
+    print("deliverables: %d of %d resolve to a non-empty path"
+          % (n_deliv, len(DELIVERABLES)))
     print("claim headings: %s" % ", ".join(cids))
     print()
 

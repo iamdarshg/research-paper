@@ -690,7 +690,7 @@ The ratio is smooth and monotone in Mach, and changes by 10.4% on average across
 
 ## C23 — The sonicFoam reference is not grid-converged, measured first-hand
 
-**Statement.** Running `sonicFoam` on one fixed whole-aircraft geometry at three grid resolutions makes the drag coefficient fall monotonically, and the last refinement still moves it by more than the five per cent the gate applies. The reference therefore cannot adjudicate a five per cent agreement claim, and the reason is its own resolution rather than a disagreement between codes.
+**Statement.** Running `sonicFoam` on one fixed whole-aircraft geometry at successively finer grid resolutions makes the drag coefficient fall monotonically, and the last refinement still moves it by more than the five per cent the gate applies. The reference therefore cannot adjudicate a five per cent agreement claim, and the reason is its own resolution rather than a disagreement between codes.
 
 **Evidence (measured on this host, not inferred).**
 
@@ -699,19 +699,22 @@ The ratio is smooth and monotone in Mach, and changes by 10.4% on average across
 | 16 | 0.4366 | 0.0191 | --- |
 | 24 | 0.3932 | 0.0436 | -9.9% |
 | 32 | 0.3334 | 0.0228 | -15.2% |
+| 48 | 0.2642 | 0.0366 | -20.8% |
 
-- Grids [16, 24, 32]; $C_d$ 0.4366 -> 0.3932 -> 0.3334; last relative change **15.2%** against a 5% tolerance.
-- Observed order of accuracy **-1.47**, i.e. pre-asymptotic, not a converged scheme.
+- Grids [16, 24, 32, 48]; $C_d$ 0.4366 -> 0.3932 -> 0.3334 -> 0.2642; last relative change **20.8%** against a 5% tolerance.
+- Observed order of accuracy **-0.77**, i.e. pre-asymptotic, not a converged scheme.
 - Reference length and reference area are **identical across every grid** ([0.903604], [0.119713]), so refinement changes the flow and not the normalisation.
 - Every point carries its `resource_guard` evidence (triangles, grid, free GB at launch), so the run can be shown to have been bounded.
+- `checkMesh` **failed on 4 of 4 grids**: concave cells (checkMesh 'Failed 1 mesh checks'). The coefficients are still computed, so this is a resolution study on a mesh we would not submit.
+- The flow ran **above its configured Courant number**: the launcher is given `--max-co 0.25`, the case writer hard-codes `maxCo 0.35` into `controlDict`, and the solver log peaks at **0.622** -- 1.78 times the value it was told and 2.49 times the value the launch configuration implies, because `maxDeltaT` is derived from the base grid spacing while `snappyHexMesh` subdivides the surface cells one level.
 
 **Raw artefact.** `data/gate_g7_resolution.json`.
 
-**Regenerate.** `python gd/gate_g7_resolution.py --grids 16,24,32` (bounded; ~12 min at these grids).
+**Regenerate.** `python gd/gate_g7_resolution.py --grids 16,24,32` then `python gd/merge_g7_ladder.py` to fold in the grid-48 point (bounded; ~12 min at these grids, ~19 min for grid 48).
 
 **Displayed in.** Section 7.2, paragraph \emph{We did not have to infer this}; `gd/sec_gates.py` asserts monotonicity, non-convergence and a fixed normalisation before writing it.
 
-**Seed scope.** Deterministic: no sampling, no seed. Fixed geometry, fixed Mach, fixed transition model, three grids.
+**Seed scope.** Deterministic: no sampling, no seed. Fixed geometry, fixed Mach, fixed transition model, one ladder of resolutions.
 
 **Correction recorded — a published claim retracted.** An earlier version of Section 7 said the gate could not be tested because no runnable OpenFOAM existed on this host. That was false. It was inferred from `which` on an unsourced `PATH` plus a stale distribution name (`Ubuntu-24.04` versus the registered `Ubuntu2404`). OpenFOAM 2406 is installed and every solver resolves once `etc/bashrc` is sourced; `CLI/openfoam_case_utils.py` now detects the environment instead of assuming it, and `gd/probe_openfoam_env.py` proves it by performing a real solve rather than a lookup. **A missing environment variable is indistinguishable from a missing tool until the tool is run.**
 

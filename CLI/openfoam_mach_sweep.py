@@ -81,7 +81,13 @@ def patch_sonic_case(case: Path, *, end_time: float, max_delta_t: float) -> None
     control = re.sub(r"endTime\s+[^;]+;", f"endTime {end_time:.8g};", control)
     control = re.sub(r"deltaT\s+[^;]+;", f"deltaT {max_delta_t:.8g};", control)
     control = re.sub(r"adjustTimeStep\s+[^;]+;", "adjustTimeStep yes;", control)
-    control = re.sub(r"maxCo\s+[^;]+;", "maxCo 0.35;", control)
+    # DEFECT FIXED: this was a hard-coded "maxCo 0.35;" while the caller computes
+    # max_delta_t from args.max_co and believes that value is what the solver honours.
+    # The published grid ladder was therefore run at maxCo 0.35 by a script configured
+    # for --max-co 0.25, and its solver log peaks at Courant 0.622 -- 1.78x the value
+    # the configuration implies, because snappyHexMesh refinement subdivides cells while
+    # dx is taken from the base grid. Pass the configured value through instead.
+    control = re.sub(r"maxCo\s+[^;]+;", f"maxCo {args.max_co:.8g};", control)
     control = re.sub(r"maxDeltaT\s+[^;]+;", f"maxDeltaT {max_delta_t:.8g};", control)
     control = re.sub(r"writeControl\s+[^;]+;", "writeControl adjustableRunTime;", control)
     control = re.sub(r"writeInterval\s+[^;]+;", f"writeInterval {write_interval:.8g};", control)

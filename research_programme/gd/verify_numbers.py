@@ -340,6 +340,28 @@ def build_checks():
         checks.append(("C23 ladder last change pct",
                        f"${an['last_relative_change'] * 100:.1f}\\%$"))
 
+    # --- C23b: the ladder exceeded its own Courant target ----------------------
+    # Section 7.2's third weakness quotes the peak Courant number the retained case
+    # reached, next to the value the solver was told and the value the launcher meant.
+    # All three are pinned: quoting the peak alone would let a corrected re-run leave
+    # the sentence standing while its comparison went stale.
+    try:
+        with open(os.path.join(DATA, "gate_g7_courant.json"), encoding="utf-8") as fh:
+            cour7 = json.load(fh)
+    except FileNotFoundError:
+        cour7 = None
+    if cour7:
+        _surv = [r for r in cour7["rows"] if r["peak"] is not None and not r["fatal"]]
+        assert len(_surv) == 1, _surv
+        _peak = _surv[0]["peak"]
+        _w = cour7["written_to_controldict"]
+        _c = cour7["configured_max_co"]
+        assert _peak > _w > _c, (_peak, _w, _c)
+        checks.append(("C23b ladder peak Courant", f"${_peak:.3f}$"))
+        checks.append(("C23b maxCo written to controlDict", f"${_w:.2f}$"))
+        checks.append(("C23b maxCo the launcher configured", f"${_c:.2f}$"))
+        checks.append(("C23b peak over configured", f"${_peak / _c:.2f}$"))
+
     # --- C25: the simpleFoam arm is incompressible at fixed Re -----------------
     # Section 7.2's second CFD paragraph makes four claims, and each is pinned against
     # the artefact rather than restated: Re is fixed by construction, the drag spread,

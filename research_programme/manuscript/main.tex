@@ -1503,8 +1503,9 @@ finest grid. This reproduces, on this host, the conclusion the shipped
 artefacts only suggested: \textbf{the reference is unevaluable at $5\%$ because it has
 not converged}, not because two codes disagree.
 
-Two things about this ladder are weaknesses, and we report them rather than leaving
-them in a field nobody reads. First, \texttt{checkMesh} \emph{failed} on every grid
+Three things about this ladder are weaknesses, and we report them rather than
+leaving them in a field nobody reads. First, \texttt{checkMesh} \emph{failed} on
+every grid
 in the ladder: 4 of 4 runs carry a mesh that is not fully valid, the failure being
 concave cells produced by \texttt{snappyHexMesh} with snapping disabled (732 cells at
 the finest grid we inspected). The coefficients are still computed and the trend is
@@ -1514,6 +1515,21 @@ Second, every run stops at the same physical time, which is easy to read as an
 early exit. It is the prescription rather than a step budget that ran out: three
 body transits at $M=0.10$ with a reference length of $0.9036$ give $0.0797$\,s, and
 every grid reached it to within $0.9\%$.
+
+Third, and this one we found only by reading the solver's log rather than
+the summary fields, the flow ran above the Courant number it was configured
+for. The ladder is launched with \texttt{--max-co $0.25$}, but the case
+writer writes \texttt{maxCo $0.35$} into \texttt{controlDict}, so that
+argument never reaches the solver. On top of that, \texttt{maxDeltaT} is
+derived from the base grid spacing while \texttt{snappyHexMesh} subdivides
+the surface cells one level, so a refined cell up to twice smaller sees up to
+twice the prescribed Courant number. The log peaks at $0.622$---1.78 times the
+value the solver was told and 2.49 times the value the launch configuration
+implies. A coefficient produced by a flow that exceeded its own stability
+target is, like the rest of this ladder, an indication rather than a value. We
+report the configuration defect rather than silently re-running at a corrected
+setting, because the published column is what a reader comparing against this
+section would use.
 
 We also tried to repair the mesh rather than only report it, and the repair
 failed in a way that is itself informative: raising the surface refinement and

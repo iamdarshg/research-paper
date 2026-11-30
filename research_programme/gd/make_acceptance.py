@@ -8,6 +8,7 @@ dead end when it had in fact been fixed and re-run.
 This generator exists so the document cannot drift again: it reads the counts from the artefacts
 and fails loudly if a file it needs is missing. Run with `python gd/make_acceptance.py`.
 """
+import importlib.util
 import json
 import io
 import os
@@ -228,6 +229,14 @@ def main():
         "tables/tab_blindness.tex", "tables/tab_capacity.tex", "tables/tab_res48.tex"))
     assert n_cells > 0, "no table cells found; the tables are generated before acceptance"
 
+    # the deliverable count comes from the audit's table, so the checklist cannot claim
+    # coverage the audit does not check
+    _spec = importlib.util.spec_from_file_location(
+        "audit_deliverables", os.path.join(HERE, "gd", "audit_deliverables.py"))
+    _audit = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(_audit)
+    n_deliv = len(_audit.DELIVERABLES)
+    assert n_deliv == 22, "the mandate lists 22 deliverables, the audit table has %d" % n_deliv
     doc = f"""# Final Acceptance Assessment
 
 **Date.** 2026-11-29, revised after three adversarial reviews: `REVIEWER_FINDINGS_1.md` (4 critical findings, C1--C4), `REVIEWER_FINDINGS_2.md` (20 findings, F1--F20) and `REVIEWER_FINDINGS_3.md` (10 findings, N1--N10). All thirty-four are dispositioned below. **Branch.** `research/identifiability-gap`.
@@ -450,6 +459,12 @@ was rebuilt and N2/N3/N6 were addressed. Every finding now has a disposition.
 - **Manuscript compiles** — {npages} pages, clean, only hbox warnings.
 - **Artefacts organised** — `gd/`, `data/`, `figs/`, `tables/`, `manuscript/`, `tests/`,
   `literature/`.
+- **All {n_deliv} mandated deliverables exist** — `gd/audit_deliverables.py` binds every
+  item on the mandate's list to a path and fails if any of them is absent, empty, or an
+  empty directory. Four were missing when this package was first called complete (the
+  supplementary material, dataset provenance, this limitations register and the resource
+  report); that check is what found them, and it is what stops the next one from being
+  assumed.
 - **Within resource limits** — local RTX 4060 and CPU only; no paid compute. The one external solver used is the `sonicFoam` already installed in WSL2 (`Ubuntu2404`, `openfoam2406`), run first-hand on four grids of one fixed geometry to show the reference is not grid-converged; that measurement is C23, and every mesh it produced failed `checkMesh`, which is a stated limitation rather than a hidden one.
 
 ## Remaining limitations, carried openly

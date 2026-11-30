@@ -92,6 +92,13 @@ def main():
     ref = load("gate_g7_reference.json")
     bias = load("gate_g7_bias.json")
     sf = load("gate_g7_simplefoam.json")
+    # Measured Courant numbers: the ladder's own solver log shows the flow exceeded the
+    # stability target it was configured for. Optional artefact -- if it is absent the
+    # paragraph is skipped rather than narrated from memory.
+    try:
+        cour = load("gate_g7_courant.json")
+    except FileNotFoundError:
+        cour = None
     # First-hand sonicFoam resolution ladder run on this host. Optional: the section
     # is still writable without it, but the paragraph that reports it only appears
     # when the artefact exists, so a missing run cannot be silently narrated.
@@ -397,8 +404,9 @@ def main():
         A("artefacts only suggested: \\textbf{the reference is unevaluable at $5\\%%$ because it has")
         A("not converged}, not because two codes disagree.")
         A("")
-        A("Two things about this ladder are weaknesses, and we report them rather than leaving")
-        A("them in a field nobody reads. First, \\texttt{checkMesh} \\emph{failed} on every grid")
+        A("Three things about this ladder are weaknesses, and we report them rather than")
+        A("leaving them in a field nobody reads. First, \\texttt{checkMesh} \\emph{failed} on")
+        A("every grid")
         A("in the ladder: %d of %d runs carry a mesh that is not fully valid, the failure being"
           % (res_mesh["n_mesh_failed"], len(res_rows)))
         A("concave cells produced by \\texttt{snappyHexMesh} with snapping disabled (%s cells at"
@@ -412,6 +420,32 @@ def main():
           % (res_mach, res_time["reference_length"], res_time["expected_end_time"]))
         A("every grid reached it to within $%.1f\\%%$."
           % (100 * res_time["worst_relative_deviation_from_prescription"]))
+        if cour is not None:
+            _crows = [r for r in cour["rows"] if r["peak"] is not None and not r["fatal"]]
+            assert len(_crows) == 1, _crows
+            _cpeak = _crows[0]["peak"]
+            _cwritten = cour["written_to_controldict"]
+            _cconf = cour["configured_max_co"]
+            assert _cpeak > _cwritten > _cconf, (_cpeak, _cwritten, _cconf)
+            A("")
+            A("Third, and this one we found only by reading the solver's log rather than")
+            A("the summary fields, the flow ran above the Courant number it was configured")
+            A("for. The ladder is launched with \\texttt{--max-co $%.2f$}, but the case"
+              % _cconf)
+            A("writer writes \\texttt{maxCo $%.2f$} into \\texttt{controlDict}, so that"
+              % _cwritten)
+            A("argument never reaches the solver. On top of that, \\texttt{maxDeltaT} is")
+            A("derived from the base grid spacing while \\texttt{snappyHexMesh} subdivides")
+            A("the surface cells one level, so a refined cell up to twice smaller sees up to")
+            A("twice the prescribed Courant number. The log peaks at $%.3f$---%.2f times the"
+              % (_cpeak, _cpeak / _cwritten))
+            A("value the solver was told and %.2f times the value the launch configuration"
+              % (_cpeak / _cconf))
+            A("implies. A coefficient produced by a flow that exceeded its own stability")
+            A("target is, like the rest of this ladder, an indication rather than a value. We")
+            A("report the configuration defect rather than silently re-running at a corrected")
+            A("setting, because the published column is what a reader comparing against this")
+            A("section would use.")
         A("")
         A("We also tried to repair the mesh rather than only report it, and the repair")
         A("failed in a way that is itself informative: raising the surface refinement and")

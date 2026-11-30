@@ -6,7 +6,7 @@ This directory is the reproducibility package for the paper
 > `manuscript/main.pdf` — 40 pages, 7 tables, 5 figures.
 
 Everything quantitative in the manuscript is produced by the scripts here and traced to a
-committed JSON/JSONL artefact. `gd/verify_numbers.py` pins 118 reported values to those
+committed JSON/JSONL artefact. `gd/verify_numbers.py` pins 122 reported values to those
 artefacts, and `gd/build_paper.py` **aborts the build** if any of them disagrees, so a stale
 number cannot reach the PDF silently.
 
@@ -14,7 +14,7 @@ number cannot reach the PDF silently.
 
 | If you want to | Read |
 |---|---|
-| the claim-by-claim evidence trail (C1–C17, plus "claims deliberately NOT made") | `CLAIMS_EVIDENCE_MATRIX.md` |
+| the claim-by-claim evidence trail (C1–C25, plus "claims deliberately NOT made") | `CLAIMS_EVIDENCE_MATRIX.md` |
 | the acceptance classification and its reasoning | `FINAL_ACCEPTANCE.md` |
 | the adversarial review that forced most of the corrections | `REVIEWER_FINDINGS_1.md` |
 | the mathematics (propositions, proofs, identity results) | `MATH_NOTES.md`, `THEORY.md` |
@@ -57,7 +57,7 @@ runs/          30 run directories, 60 checkpoints (18 at 32³ = 6 widths × 3 se
 literature/    141 verified bibliography entries and the novelty audit
 ```
 
-## The five load-bearing results
+## The six load-bearing results
 
 1. **Proved.** No metric that factors through the confusion-matrix counts can detect a
    topology change: those four counts are inner products of indicator vectors, so they depend
@@ -84,15 +84,28 @@ literature/    141 verified bibliography entries and the novelty audit
    reaches `0.96–1.00` at a volume cost of 0–2% for the oracle but up to 29% in the worst
    cell, and keeps only 71% of voxels for the raw sampler at the largest width, where it
    deletes >20% of the object in 61% of samples.
+6. **The two downstream validity gates fail as instruments.** The shipped geometric-validity
+   screen rejects `63.7%` of its own reference population; once its seventeen bounds are
+   calibrated on the training split and required both to accept the corpus and to separate
+   generated samples, exactly **one** check survives — the connected-component count — while
+   ten of the other sixteen discriminate in the wrong direction. The external-CFD gate cannot
+   be scored: `sonicFoam`'s reference drag falls `0.4366 → 0.3932 → 0.3334 → 0.2642` across
+   four grids with a `20.8%` last step, and the `simpleFoam` arm fixes Reynolds by
+   construction, so Mach is not a parameter of its problem at all. Neither result is a defect
+   of the generator; both are defects of the instruments used to certify it.
 
 ## What this paper does not claim
 
-No aerodynamic claim of any kind — no CFD was run, and no generated geometry was evaluated
-for performance. The corpus is multirotor UAV geometry, not fixed-wing. The observation that
-local topology matters is 2019 prior art (`behandish2019topological`) and is cited as such;
-the contribution is the instrument findings above. Connectivity alone is **not** a validity
-gate — a constant emitter passes it — which is why the paper recommends reporting it jointly
-with a novelty statistic. See the "Claims deliberately NOT made" table in
+No aerodynamic claim of any kind. No generated geometry was evaluated for performance, and
+the paper does not assert that any design is good. Section 7 *does* run `sonicFoam` on this
+host — but on one fixed whole-aircraft geometry, to test whether the *reference* is grid
+converged, not to evaluate a generated shape. Its finding is negative about the instrument:
+the reference moves by 20.8% on the last refinement, four times the tolerance the gate
+applies. The corpus is multirotor UAV geometry, not fixed-wing. The observation that local
+topology matters is 2019 prior art (`behandish2019topological`) and is cited as such; the
+contribution is the instrument findings above. Connectivity alone is **not** a validity gate
+— a constant emitter passes it — which is why the paper recommends reporting it jointly with
+a novelty statistic. See the "Claims deliberately NOT made" table in
 `CLAIMS_EVIDENCE_MATRIX.md` for the full list.
 
 

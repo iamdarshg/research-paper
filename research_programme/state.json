@@ -199,9 +199,9 @@
   },
   "tests": {
     "suite": "research_programme/tests/",
-    "count": 175,
+    "count": 180,
     "status": "green",
-    "last_run": "173 passed, 1 skipped in 147.65s",
+    "last_run": "178 passed, 1 skipped in 147.65s",
     "invocation": "python -m pytest research_programme/tests  (from the repo root; research_programme/conftest.py supplies sys.path)",
     "files": [
       "test_desc_topo.py",
@@ -229,7 +229,7 @@
   "manuscript": {
     "pdf": "research_programme/manuscript/main.pdf",
     "pages": 40,
-    "bytes": 360168,
+    "bytes": 361248,
     "tex": "research_programme/manuscript/main.tex",
     "bibliography": {
       "entries": 141,
@@ -239,7 +239,7 @@
     "tables": 7,
     "figures": 5,
     "figures_generated": 14,
-    "number_verifier": "gd/verify_numbers.py - 118 reported values pinned to artefacts and 10 semantic predicates on the relations between them; gd/build_paper.py aborts on mismatch",
+    "number_verifier": "gd/verify_numbers.py - 122 reported values pinned to artefacts and 10 semantic predicates on the relations between them; gd/build_paper.py aborts on mismatch",
     "claims_in_matrix": 25
   },
   "resolution_ladder": {

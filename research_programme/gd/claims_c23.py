@@ -36,10 +36,11 @@ def build() -> str:
     lines = [HEADER, ""]
     lines.append(
         "**Statement.** Running `sonicFoam` on one fixed whole-aircraft geometry at "
-        "three grid resolutions makes the drag coefficient fall monotonically, and the "
-        "last refinement still moves it by more than the five per cent the gate applies. "
-        "The reference therefore cannot adjudicate a five per cent agreement claim, and "
-        "the reason is its own resolution rather than a disagreement between codes."
+        "successively finer grid resolutions makes the drag coefficient fall "
+        "monotonically, and the last refinement still moves it by more than the five per "
+        "cent the gate applies. The reference therefore cannot adjudicate a five per cent "
+        "agreement claim, and the reason is its own resolution rather than a disagreement "
+        "between codes."
     )
     lines.append("")
     lines.append("**Evidence (measured on this host, not inferred).**")
@@ -75,18 +76,49 @@ def build() -> str:
         "- Every point carries its `resource_guard` evidence (triangles, grid, free GB at "
         "launch), so the run can be shown to have been bounded."
     )
+    # Two weaknesses were found by inspecting the artefact and the solver logs after the
+    # ladder had been committed. Both change how the magnitudes must be read, so they are
+    # generated from the records rather than typed here.
+    mesh = res.get("mesh_quality") or {}
+    if mesh:
+        lines.append(
+            "- `checkMesh` **failed on %d of %d grids**: %s. The coefficients are still "
+            "computed, so this is a resolution study on a mesh we would not submit."
+            % (mesh["n_mesh_failed"], len(rows), mesh["failed_check"])
+        )
+    try:
+        cour = load("gate_g7_courant.json")
+    except FileNotFoundError:
+        cour = None
+    if cour:
+        surv = [r for r in cour["rows"] if r["peak"] is not None and not r["fatal"]]
+        assert len(surv) == 1, surv
+        peak = surv[0]["peak"]
+        written = cour["written_to_controldict"]
+        configured = cour["configured_max_co"]
+        assert peak > written > configured, (peak, written, configured)
+        lines.append(
+            "- The flow ran **above its configured Courant number**: the launcher is given "
+            "`--max-co %.2f`, the case writer hard-codes `maxCo %.2f` into `controlDict`, "
+            "and the solver log peaks at **%.3f** -- %.2f times the value it was told and "
+            "%.2f times the value the launch configuration implies, because `maxDeltaT` is "
+            "derived from the base grid spacing while `snappyHexMesh` subdivides the "
+            "surface cells one level."
+            % (configured, written, peak, peak / written, peak / configured)
+        )
     lines.append("")
     lines.append("**Raw artefact.** `data/gate_g7_resolution.json`.")
     lines.append("")
-    lines.append("**Regenerate.** `python gd/gate_g7_resolution.py --grids 16,24,32` "
-                 "(bounded; ~12 min at these grids).")
+    lines.append("**Regenerate.** `python gd/gate_g7_resolution.py --grids 16,24,32` then "
+                 "`python gd/merge_g7_ladder.py` to fold in the grid-48 point "
+                 "(bounded; ~12 min at these grids, ~19 min for grid 48).")
     lines.append("")
     lines.append("**Displayed in.** Section 7.2, paragraph "
                  "\\emph{We did not have to infer this}; `gd/sec_gates.py` asserts "
                  "monotonicity, non-convergence and a fixed normalisation before writing it.")
     lines.append("")
     lines.append("**Seed scope.** Deterministic: no sampling, no seed. Fixed geometry, "
-                 "fixed Mach, fixed transition model, three grids.")
+                 "fixed Mach, fixed transition model, one ladder of resolutions.")
     lines.append("")
     lines.append(
         "**Correction recorded — a published claim retracted.** An earlier version of "
@@ -134,11 +166,21 @@ def build() -> str:
 
 def main() -> int:
     src = io.open(MATRIX, encoding="utf-8").read()
+    block = build()
     if HEADER in src:
-        print("C23 already present; nothing to do")
+        # Replace in place: this generator originally only inserted, so re-running it could
+        # never refresh C23 after the artefact gained points or weaknesses. A claim that
+        # cannot be regenerated is a claim that silently goes stale.
+        start = src.index(HEADER)
+        # the section ends at the next top-level claim heading or the sentinel
+        ends = [p for p in (src.find("\n## ", start + 1), src.find(INSERT_BEFORE, start + 1))
+                if p != -1]
+        end = min(ends) + 1 if ends else len(src)
+        src = src[:start] + block + "\n" + src[end:]
+        io.open(MATRIX, "w", encoding="utf-8").write(src)
+        print("replaced C23; %d bytes" % len(src))
         return 0
     assert INSERT_BEFORE in src, "anchor missing from the claims matrix"
-    block = build()
     src = src.replace(INSERT_BEFORE, block + "\n" + INSERT_BEFORE, 1)
     io.open(MATRIX, "w", encoding="utf-8").write(src)
     print("appended C23; %d bytes" % len(src))

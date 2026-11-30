@@ -1,0 +1,50 @@
+{
+  "purpose": "measure the Courant number each shipped sonicFoam case actually reached, because the snapped case died at CFL 4.667 while configured for 0.25",
+  "configured_max_co": 0.25,
+  "written_to_controldict": 0.35,
+  "rows": [
+    {
+      "log": "build/g7_resolution/mach_0.1_sonicFoam/log.sonicFoam",
+      "n_steps": 790,
+      "mean_max": 0.06391432304556963,
+      "peak": 0.62238564,
+      "fatal": null,
+      "label": "retained case dir (reused)",
+      "refinement": "1 1",
+      "refinement_levels": 1,
+      "expected_courant": 0.5
+    },
+    {
+      "log": "build/g7_snapped/mach_0.1_sonicFoam/log.sonicFoam",
+      "n_steps": 14,
+      "mean_max": 0.028997732571428573,
+      "peak": 4.6670032,
+      "fatal": "[stack trace]",
+      "label": "snapped, refine 2 2",
+      "refinement": "2 2",
+      "refinement_levels": 2,
+      "expected_courant": 1.0
+    },
+    {
+      "log": null,
+      "n_steps": 0,
+      "mean_max": null,
+      "peak": null,
+      "fatal": null,
+      "label": "snapped, refine 2 2 (2)",
+      "refinement": "2 2",
+      "refinement_levels": 2,
+      "expected_courant": 1.0
+    }
+  ],
+  "hypothesis": {
+    "statement": "the time step is derived from the base grid spacing, so a cell refined n levels sees a local Courant number up to 2**n times the configured maxCo",
+    "configured_max_co": 0.25,
+    "crashed_peak_min": 4.6670032,
+    "survived_peak_max": 0.62238564,
+    "separates": true,
+    "interpretation": "the crashed cases ran at a higher Courant number than the case that survived, consistent with refinement multiplying the local CFL"
+  },
+  "why_it_matters": "the committed grid ladder was run at refinement '1 1', so if local CFL inflation is real the published coefficients were produced by a flow that exceeded its configured CFL target and that must be disclosed beside them",
+  "correction_recorded": "an earlier diagnostic said the crash was a 'negative initial temperature', which was a different failed attempt; the log for this case fails in the energy solve at Courant 4.667"
+}
