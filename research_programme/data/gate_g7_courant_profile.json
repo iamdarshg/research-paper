@@ -1,0 +1,33 @@
+{
+  "purpose": "profile the Courant series instead of quoting its peak, because a peak alone cannot distinguish a sustained violation from the startup transient of adaptive time stepping",
+  "case": "build\\g7_resolution\\mach_0.1_sonicFoam",
+  "maxCo_written_to_controlDict": 0.35,
+  "maxCo_the_launcher_configured": 0.25,
+  "n_steps": 790,
+  "peak_overall": 0.62238564,
+  "peak_step": 8,
+  "n_steps_above_written_maxco": 67,
+  "frac_steps_above_written_maxco": 0.08481012658227848,
+  "contiguous_runs_above_maxCo": [
+    [
+      3,
+      69
+    ]
+  ],
+  "decile_max": [
+    0.62238564,
+    0.33647597,
+    0.28213185,
+    0.25401736,
+    0.23658911,
+    0.22150295,
+    0.20819008,
+    0.19604537,
+    0.18371245,
+    0.17193165
+  ],
+  "peak_in_final_decile": 0.17193165,
+  "verdict": "STARTUP_TRANSIENT",
+  "what_is_still_a_defect": "the launcher's --max-co 0.25 never reached the solver, because CLI/openfoam_mach_sweep.py:84 hard-coded maxCo 0.35 into controlDict. That is a configuration defect independent of whether the transient was harmful, and it is fixed.",
+  "correction_recorded": "an earlier version of this artefact reported SUSTAINED_OVERSHOOT by testing whether all exceedances fell within 50 steps. They end at step 69, so a startup transient was mislabelled a sustained violation. The test is now contiguity plus monotone settling, which is what actually distinguishes the two."
+}

@@ -92,13 +92,13 @@ def main():
     ref = load("gate_g7_reference.json")
     bias = load("gate_g7_bias.json")
     sf = load("gate_g7_simplefoam.json")
-    # Measured Courant numbers: the ladder's own solver log shows the flow exceeded the
-    # stability target it was configured for. Optional artefact -- if it is absent the
-    # paragraph is skipped rather than narrated from memory.
+    # Courant profile: a real configuration defect, and the correction of our first
+    # reading of its consequence. Optional -- if the artefact is absent the paragraph is
+    # skipped rather than narrated from memory.
     try:
-        cour = load("gate_g7_courant.json")
+        prof = load("gate_g7_courant_profile.json")
     except FileNotFoundError:
-        cour = None
+        prof = None
     # First-hand sonicFoam resolution ladder run on this host. Optional: the section
     # is still writable without it, but the paragraph that reports it only appears
     # when the artefact exists, so a missing run cannot be silently narrated.
@@ -420,32 +420,42 @@ def main():
           % (res_mach, res_time["reference_length"], res_time["expected_end_time"]))
         A("every grid reached it to within $%.1f\\%%$."
           % (100 * res_time["worst_relative_deviation_from_prescription"]))
-        if cour is not None:
-            _crows = [r for r in cour["rows"] if r["peak"] is not None and not r["fatal"]]
-            assert len(_crows) == 1, _crows
-            _cpeak = _crows[0]["peak"]
-            _cwritten = cour["written_to_controldict"]
-            _cconf = cour["configured_max_co"]
-            assert _cpeak > _cwritten > _cconf, (_cpeak, _cwritten, _cconf)
+        # @@COURANT-BEGIN@@
+        if prof is not None:
+            _pw = prof["maxCo_written_to_controlDict"]
+            _pc = prof["maxCo_the_launcher_configured"]
+            _pp = prof["peak_overall"]
+            _pdec = prof["decile_max"]
+            _pset = prof["peak_in_final_decile"]
+            _runs = prof["contiguous_runs_above_maxCo"]
+            assert prof["verdict"] == "STARTUP_TRANSIENT", prof["verdict"]
+            assert _pp > _pw > _pc, (_pp, _pw, _pc)
+            assert len(_runs) == 1 and _runs[0][0] <= 5, _runs
+            assert _pset < _pw, (_pset, _pw)
             A("")
-            A("Third, and this one we found only by reading the solver's log rather than")
-            A("the summary fields, the flow ran above the Courant number it was configured")
-            A("for. The ladder is launched with \\texttt{--max-co $%.2f$}, but the case"
-              % _cconf)
-            A("writer writes \\texttt{maxCo $%.2f$} into \\texttt{controlDict}, so that"
-              % _cwritten)
-            A("argument never reaches the solver. On top of that, \\texttt{maxDeltaT} is")
-            A("derived from the base grid spacing while \\texttt{snappyHexMesh} subdivides")
-            A("the surface cells one level, so a refined cell up to twice smaller sees up to")
-            A("twice the prescribed Courant number. The log peaks at $%.3f$---%.2f times the"
-              % (_cpeak, _cpeak / _cwritten))
-            A("value the solver was told and %.2f times the value the launch configuration"
-              % (_cpeak / _cconf))
-            A("implies. A coefficient produced by a flow that exceeded its own stability")
-            A("target is, like the rest of this ladder, an indication rather than a value. We")
-            A("report the configuration defect rather than silently re-running at a corrected")
-            A("setting, because the published column is what a reader comparing against this")
-            A("section would use.")
+            A("Third, we found a configuration defect by reading the solver's log instead of")
+            A("its summary fields, and then had to correct our own reading of it. The ladder")
+            A("is launched with \\texttt{--max-co $%.2f$}, but the case writer hard-codes"
+              % _pc)
+            A("\\texttt{maxCo $%.2f$} into \\texttt{controlDict}, so that argument never"
+              % _pw)
+            A("reaches the solver. That is a real defect and it is fixed. Our first report")
+            A("of its consequence was wrong: we quoted the log's peak Courant number,")
+            A("$%.3f$, as though it characterised the run. It does not. The exceedances form"
+              % _pp)
+            A("one contiguous block over steps %d--%d and never recur, and the decile maxima"
+              % (_runs[0][0], _runs[0][1]))
+            A("fall monotonically from $%.3f$ to $%.3f$ over the final tenth of the run."
+              % (_pdec[0], _pdec[-1]))
+            A("That is the startup transient of adaptive time stepping from a uniform")
+            A("initial field, not a sustained violation: \\texttt{adjustTimeStep} sets")
+            A("\\texttt{deltaT} at the end of a step from that step's Courant number, so a")
+            A("uniform field always overshoots for the first few steps while the controller")
+            A("catches up. The coefficients were therefore \\emph{not} produced by a flow")
+            A("running above its target throughout. The paragraph stays because the")
+            A("configuration defect is real and the correction is the point: a peak read")
+            A("out of a log is not a property of the run.")
+        # @@COURANT-END@@
         A("")
         A("We also tried to repair the mesh rather than only report it, and the repair")
         A("failed in a way that is itself informative: raising the surface refinement and")

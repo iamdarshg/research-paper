@@ -341,26 +341,42 @@ def build_checks():
                        f"${an['last_relative_change'] * 100:.1f}\\%$"))
 
     # --- C23b: the ladder exceeded its own Courant target ----------------------
-    # Section 7.2's third weakness quotes the peak Courant number the retained case
-    # reached, next to the value the solver was told and the value the launcher meant.
-    # All three are pinned: quoting the peak alone would let a corrected re-run leave
-    # the sentence standing while its comparison went stale.
+    # Section 7.2's third weakness reports the peak Courant number the retained case
+    # reached, the value the solver was told, the value the launcher meant, and — because a
+    # peak alone cannot distinguish a startup transient from a sustained violation — the
+    # contiguous block of exceedances and the settled maximum in the final tenth of the run.
+    # All of them are pinned: quoting a peak without its distribution was the error this
+    # block exists to prevent, so the pin must cover the evidence for the correction too.
     try:
         with open(os.path.join(DATA, "gate_g7_courant.json"), encoding="utf-8") as fh:
             cour7 = json.load(fh)
+        with open(os.path.join(DATA, "gate_g7_courant_profile.json"),
+                  encoding="utf-8") as fh:
+            prof7 = json.load(fh)
     except FileNotFoundError:
-        cour7 = None
-    if cour7:
+        cour7, prof7 = None, None
+    if cour7 and prof7:
         _surv = [r for r in cour7["rows"] if r["peak"] is not None and not r["fatal"]]
         assert len(_surv) == 1, _surv
         _peak = _surv[0]["peak"]
         _w = cour7["written_to_controldict"]
         _c = cour7["configured_max_co"]
         assert _peak > _w > _c, (_peak, _w, _c)
+        assert prof7["verdict"] == "STARTUP_TRANSIENT", (
+            "Section 7.2 calls the exceedance a startup transient; the profile disagrees")
+        _runs = prof7["contiguous_runs_above_maxCo"]
+        assert len(_runs) == 1 and _runs[0][0] <= 5, _runs
+        _settled = prof7["peak_in_final_decile"]
+        assert _settled < _w, (
+            "the final-decile peak is no longer below maxCo, so the settling claim is "
+            "false and the paragraph must be rewritten")
         checks.append(("C23b ladder peak Courant", f"${_peak:.3f}$"))
         checks.append(("C23b maxCo written to controlDict", f"${_w:.2f}$"))
         checks.append(("C23b maxCo the launcher configured", f"${_c:.2f}$"))
-        checks.append(("C23b peak over configured", f"${_peak / _c:.2f}$"))
+        checks.append(("C23b exceedance block start",
+                       f"${_runs[0][0]}$--${_runs[0][1]}$"))
+        checks.append(("C23b settled peak in final decile", f"${_settled:.3f}$"))
+        checks.append(("C23b peak at which step", f"${prof7['peak_step']}$"))
 
     # --- C25: the simpleFoam arm is incompressible at fixed Re -----------------
     # Section 7.2's second CFD paragraph makes four claims, and each is pinned against

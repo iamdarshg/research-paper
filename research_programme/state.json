@@ -229,7 +229,7 @@
   "manuscript": {
     "pdf": "research_programme/manuscript/main.pdf",
     "pages": 40,
-    "bytes": 361248,
+    "bytes": 361643,
     "tex": "research_programme/manuscript/main.tex",
     "bibliography": {
       "entries": 141,
@@ -239,7 +239,7 @@
     "tables": 7,
     "figures": 5,
     "figures_generated": 14,
-    "number_verifier": "gd/verify_numbers.py - 122 reported values pinned to artefacts and 10 semantic predicates on the relations between them; gd/build_paper.py aborts on mismatch",
+    "number_verifier": "gd/verify_numbers.py - 124 reported values pinned to artefacts and 10 semantic predicates on the relations between them; gd/build_paper.py aborts on mismatch",
     "claims_in_matrix": 25
   },
   "resolution_ladder": {

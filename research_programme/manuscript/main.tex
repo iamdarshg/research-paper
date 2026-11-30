@@ -1516,20 +1516,23 @@ early exit. It is the prescription rather than a step budget that ran out: three
 body transits at $M=0.10$ with a reference length of $0.9036$ give $0.0797$\,s, and
 every grid reached it to within $0.9\%$.
 
-Third, and this one we found only by reading the solver's log rather than
-the summary fields, the flow ran above the Courant number it was configured
-for. The ladder is launched with \texttt{--max-co $0.25$}, but the case
-writer writes \texttt{maxCo $0.35$} into \texttt{controlDict}, so that
-argument never reaches the solver. On top of that, \texttt{maxDeltaT} is
-derived from the base grid spacing while \texttt{snappyHexMesh} subdivides
-the surface cells one level, so a refined cell up to twice smaller sees up to
-twice the prescribed Courant number. The log peaks at $0.622$---1.78 times the
-value the solver was told and 2.49 times the value the launch configuration
-implies. A coefficient produced by a flow that exceeded its own stability
-target is, like the rest of this ladder, an indication rather than a value. We
-report the configuration defect rather than silently re-running at a corrected
-setting, because the published column is what a reader comparing against this
-section would use.
+Third, we found a configuration defect by reading the solver's log instead of
+its summary fields, and then had to correct our own reading of it. The ladder
+is launched with \texttt{--max-co $0.25$}, but the case writer hard-codes
+\texttt{maxCo $0.35$} into \texttt{controlDict}, so that argument never
+reaches the solver. That is a real defect and it is fixed. Our first report
+of its consequence was wrong: we quoted the log's peak Courant number,
+$0.622$, as though it characterised the run. It does not. The exceedances form
+one contiguous block over steps 3--69 and never recur, and the decile maxima
+fall monotonically from $0.622$ to $0.172$ over the final tenth of the run.
+That is the startup transient of adaptive time stepping from a uniform
+initial field, not a sustained violation: \texttt{adjustTimeStep} sets
+\texttt{deltaT} at the end of a step from that step's Courant number, so a
+uniform field always overshoots for the first few steps while the controller
+catches up. The coefficients were therefore \emph{not} produced by a flow
+running above its target throughout. The paragraph stays because the
+configuration defect is real and the correction is the point: a peak read
+out of a log is not a property of the run.
 
 We also tried to repair the mesh rather than only report it, and the repair
 failed in a way that is itself informative: raising the surface refinement and

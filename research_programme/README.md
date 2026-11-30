@@ -6,7 +6,7 @@ This directory is the reproducibility package for the paper
 > `manuscript/main.pdf` — 40 pages, 7 tables, 5 figures.
 
 Everything quantitative in the manuscript is produced by the scripts here and traced to a
-committed JSON/JSONL artefact. `gd/verify_numbers.py` pins 122 reported values to those
+committed JSON/JSONL artefact. `gd/verify_numbers.py` pins every reported value to those
 artefacts, and `gd/build_paper.py` **aborts the build** if any of them disagrees, so a stale
 number cannot reach the PDF silently.
 

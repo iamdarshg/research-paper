@@ -118,7 +118,7 @@ What survives is real and verifiable:
 - **Every cell of the generated tables is pinned to its artefact.** Reviewer 2 re-derived 54
   of them by hand at the time and found zero mismatches; the tables have since grown (the three
   generated inputs now carry 217 cells between them), and `gd/verify_numbers.py` pins
-  122 reported values while `gd/build_paper.py` fails the build on any disagreement.
+  124 reported values while `gd/build_paper.py` fails the build on any disagreement.
 - **The blindness control now bounds the effect**: the matched random-deletion arm at width 1
   gives single-component 0.941 at an accuracy cost of 3.95e-04
   (ratio 149) against the slit's 0.000 at
@@ -194,7 +194,7 @@ was rebuilt and N2/N3/N6 were addressed. Every finding now has a disposition.
 - **Contemporary literature investigated** — 141 verified bib entries, 72 cited, 6 added
   specifically after reviewer 1 found the thesis was 2019 prior art, all live-verified.
 - **Central claims reproducible** — every number traces to a JSON artefact with a committed
-  producer, and `gd/verify_numbers.py` pins 122 of them; `gd/build_paper.py` aborts on
+  producer, and `gd/verify_numbers.py` pins 124 of them; `gd/build_paper.py` aborts on
   disagreement.
 - **Negative findings disclosed** — C9 (our axis does not reject a constant emitter), C10 (the
   collapse narrative does not reproduce), C17 (a counterexample defeats our own gate), C18
