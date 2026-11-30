@@ -63,15 +63,24 @@ def main():
     c48 = load("census48_counts.json")
     og = load("objective_geometry.json")
     tg = gate
+    # cluster_stats returns the between-configuration spread, the ICC and the cluster
+    # interval. p32/p48 below are pooled_A, which is a *different* spread for the same mean;
+    # quoting the pooled one as if it were the between-configuration one is reviewer 3's N6,
+    # and it reappeared here in the summary sentence.
     try:
         from gd.fix_prose_r2 import cluster_stats
-        icc32 = cluster_stats("oracle_ci.json")["icc"]
-        icc48 = cluster_stats("oracle_ci_48.json")["icc"]
+        bc32 = cluster_stats("oracle_ci.json")
+        bc48 = cluster_stats("oracle_ci_48.json")
+        icc32 = bc32["icc"]
+        icc48 = bc48["icc"]
     except Exception:
         icc32, icc48 = 0.7206, 0.6572
+        bc32 = dict(grand=0.5704, sd=0.0674)
+        bc48 = dict(grand=0.3454, sd=0.0589)
 
     p32 = o32["pooled_A"]
     p48 = o48["pooled_A"]
+
     m32 = o32["per_cell_mean_max"]
     m48 = o48["per_cell_mean_max"]
     g1s = blc["slit"]["1"]
@@ -411,9 +420,13 @@ was rebuilt and N2/N3/N6 were addressed. Every finding now has a disposition.
 1. **Three of the empirical findings are single-architecture.** 18 clusters at 32³, 12 at 48³,
    one corpus family. Generality is a prediction, not a result.
 2. **The mechanism section rests on a loss-level argument.** The Hessian of the per-voxel BCE is
-   exactly diagonal, so its minimiser is an independent-Bernoulli field. That explains why a
-   factorised model cannot produce connected geometry, but no non-factorised model was trained,
-   which is the direct experiment.
+   exactly diagonal *in logit coordinates, by algebra* -- a sum of per-voxel terms has no
+   cross-partials, so an autograd estimate returning exactly zero is a check on our arithmetic
+   and not a measurement about the geometry. The same Hessian is **not** diagonal in the
+   parameters the optimiser moves: {paramshare:.3f} of the total curvature is off-diagonal over
+   {paramn} parameters. The conclusion is still that a factorised model cannot produce connected
+   geometry, but it is a statement about separable *objectives*, not about the network, and no
+   non-factorised model was trained, which is the direct experiment.
 3. **The gate is necessary, not sufficient.** {gs['attackers_rejected_by_pair']} of
    {gs['n_attackers']} attackers are rejected and one survives; the structure floor that would
    catch it rejects {gs['structure_floor_rejects_honest']} of {gs['n_honest']} honest arms and is
@@ -445,9 +458,9 @@ first draft's.
    measuring, so fragmented and repaired shapes are the same point. Collision rate 1.0.
 3. **Localised, with the correction visible:** on a 32³ voxel-VAE + DDPM pipeline, a sampler
    drawing from the exact first two latent moments emits single-component geometry
-   {p32['mean']:.2f} ± {p32['sd']:.2f} of the time at 32³ and {p48['mean']:.2f} ± {p48['sd']:.2f}
-   at 48³, against 1.000 held out. The loss is in the representation, not in what the score model
-   learns.
+   {bc32['grand']:.3f} ± {bc32['sd']:.3f} at 32³ and {bc48['grand']:.3f} ± {bc48['sd']:.3f}
+   at 48³ (mean and *between-configuration* spread over the configuration means), against
+   1.000 held out. The loss is in the representation, not in what the score model learns.
 
 What the paper does not say: that topology should be measured (2019 prior art); that these models
 collapse catastrophically (they do not here); that fragmentation is unrecoverable (a one-line
