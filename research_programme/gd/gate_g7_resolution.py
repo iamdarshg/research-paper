@@ -172,7 +172,13 @@ def body_frame(mesh) -> tuple[float, float]:
 
 
 def build_args(
-    stl: Path, output_dir: Path, grid: int, timeout: int, reference_length: float
+    stl: Path,
+    output_dir: Path,
+    grid: int,
+    timeout: int,
+    reference_length: float,
+    refinement: str = REFINEMENT,
+    snap: bool = False,
 ) -> argparse.Namespace:
     return argparse.Namespace(
         stl=str(stl),
@@ -188,14 +194,21 @@ def build_args(
         compressible_body_transits=BODY_TRANSITS,
         max_co=MAX_CO,
         max_delta_t=1e-4,
-        refinement_level=REFINEMENT,
-        snap=False,
+        refinement_level=refinement,
+        snap=snap,
         distro=None,
         timeout=timeout,
     )
 
 
-def run_grid(stl: Path, grid: int, outdir: Path, timeout: int) -> dict:
+def run_grid(
+    stl: Path,
+    grid: int,
+    outdir: Path,
+    timeout: int,
+    refinement: str = REFINEMENT,
+    snap: bool = False,
+) -> dict:
     mesh = normalise_mesh(trimesh.load_mesh(stl))
 
     # Write the NORMALISED mesh to disk and hand THAT path to the case builder.
@@ -213,7 +226,10 @@ def run_grid(stl: Path, grid: int, outdir: Path, timeout: int) -> dict:
     )
     reference_length, reference_area = body_frame(mesh)
 
-    args = build_args(scaled_stl, outdir, grid, timeout, reference_length)
+    args = build_args(
+        scaled_stl, outdir, grid, timeout, reference_length,
+        refinement=refinement, snap=snap,
+    )
     args.reference_area = reference_area
 
     started = time.perf_counter()
@@ -228,11 +244,57 @@ def run_grid(stl: Path, grid: int, outdir: Path, timeout: int) -> dict:
     cd = force.get("cd_total")
     cl = force.get("cl_total")
     stages = {k: v.get("returncode") for k, v in (result.get("commands") or {}).items()}
+    fatal_tail = result.get("fatal_error_tail") or ""
+
+    # The runner's exit code cannot be trusted to indicate solver failure: a snapped
+    # mesh made sonicFoam die inside its linear solver and every stage still reported
+    # rc 0, because the solver stage is piped through tee and the pipeline inherits
+    # tee's status. So read the solver's own log from disk and treat any crash marker
+    # there as authoritative. Measured crash signatures, all observed on this host:
+    #   "[stack trace]"        -- sigFpe inside symGaussSeidelSmoother::smooth
+    #   "FOAM FATAL ERROR"     -- e.g. "Negative initial temperature T0: -623.28112"
+    #   "FOAM aborting"
+    log_fatal = ""
+    crash_markers = ("[stack trace]", "FOAM FATAL ERROR", "FOAM aborting", "sigFpe")
+    # Only logs written BY THIS RUN count. The case directory is reused across grids,
+    # so an unfiltered scan would let a crashed log from an earlier attempt invalidate
+    # a clean run -- and, worse, would have hidden the grid-48 crash behind a stale
+    # clean log. The mtime guard is the difference between evidence and coincidence.
+    for log_path in Path(outdir).rglob("log.sonicFoam"):
+        try:
+            if log_path.stat().st_mtime < started - 1.0:
+                continue
+        except OSError:
+            continue
+        text = log_path.read_text(errors="replace")
+        if any(marker in text for marker in crash_markers):
+            log_fatal = text[-800:]
+
+    # Do not trust the case runner's own success flag. A snapped mesh made sonicFoam
+    # abort with "Negative initial temperature T0: -623.28" and the runner still
+    # reported failed=False with cd = -0.0, because the post-processing stage exited
+    # cleanly. A coefficient of exactly zero from a solver that died is a fabricated
+    # success, which is the error this paper spends three sections retracting, so the
+    # row is invalidated on three independent signals instead.
+    solver_rc = (stages or {}).get("sonicFoam")
+    reasons = []
+    if solver_rc not in (0, None):
+        reasons.append("solver exit %r" % (solver_rc,))
+    if "FOAM FATAL ERROR" in fatal_tail or "FOAM aborting" in fatal_tail:
+        reasons.append("solver raised a fatal error")
+    if log_fatal:
+        reasons.append("solver log carries a fatal error")
+    if cd is None:
+        reasons.append("no drag coefficient")
+    elif not (0.0 < cd < 1.0):
+        reasons.append("drag coefficient %r is outside (0,1)" % (cd,))
+    invalid = bool(reasons)
 
     return {
         "grid": grid,
         "solver": result.get("solver"),
-        "failed": result.get("failed"),
+        "failed": bool(result.get("failed")) or invalid,
+        "invalid_reasons": reasons,
         "mesh_ok": result.get("mesh_ok"),
         "cd": cd,
         "cl": cl,
@@ -244,7 +306,7 @@ def run_grid(stl: Path, grid: int, outdir: Path, timeout: int) -> dict:
         "seconds": round(elapsed, 1),
         "stage_returncodes": stages,
         "guard": guard_evidence,
-        "fatal_tail": (result.get("fatal_error_tail") or "")[-800:],
+        "fatal_tail": (fatal_tail or log_fatal)[-800:],
     }
 
 
@@ -256,6 +318,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--timeout", type=int, default=SOLVER_TIMEOUT_S)
     ap.add_argument(
         "--out", default=os.path.join(PROG, "data", "gate_g7_resolution.json")
+    )
+    ap.add_argument(
+        "--refinement",
+        default=REFINEMENT,
+        help="snappyHexMesh surface refinement levels, e.g. '1 1' or '2 2'",
+    )
+    ap.add_argument(
+        "--snap",
+        action="store_true",
+        help="enable surface snapping (the committed ladder runs with it off)",
     )
     args = ap.parse_args(argv)
 
@@ -270,7 +342,10 @@ def main(argv: list[str] | None = None) -> int:
     for grid in grids:
         print(f"--- grid {grid} ---", flush=True)
         try:
-            row = run_grid(stl, grid, outdir, args.timeout)
+            row = run_grid(
+                stl, grid, outdir, args.timeout,
+                refinement=args.refinement, snap=args.snap,
+            )
         except Exception as exc:  # keep the sweep alive; record the failure
             row = {"grid": grid, "failed": True, "error": repr(exc)[:1000]}
         rows.append(row)
@@ -282,13 +357,13 @@ def main(argv: list[str] | None = None) -> int:
         )
         # Stop early on a hard failure: a study with a missing point cannot answer
         # the convergence question, and continuing burns host resources.
-        if row.get("failed") and row.get("cd") is None:
-            print("    stopping: this grid produced no coefficient", flush=True)
+        if row.get("failed") or row.get("cd") is None:
+            print("    stopping: this grid did not produce a usable coefficient", flush=True)
             break
 
     ok = [r for r in rows if r.get("cd") is not None and not r.get("failed")]
     analysis: dict = {"n_points": len(ok), "grids": [r["grid"] for r in ok]}
-    if len(ok) >= 2:
+    if len(ok) >= 2 and all(r["cd"] > 0 for r in ok):
         cd = [r["cd"] for r in ok]
         n = [r["grid"] for r in ok]
         rel = [(cd[i + 1] - cd[i]) / cd[i] for i in range(len(cd) - 1)]

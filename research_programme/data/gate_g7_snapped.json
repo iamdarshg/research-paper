@@ -1,0 +1,72 @@
+{
+  "analysis": {
+    "grids": [],
+    "n_points": 0,
+    "verdict": "INSUFFICIENT_POINTS"
+  },
+  "body_transits": 3.0,
+  "domain_scale": 2.0,
+  "fixes_recorded": [
+    "geometry scaled to unit size AND the scaled file written to disk; scaling in memory only left a 171-unit body inside a +/-1 domain",
+    "reference_length derived from the streamwise extent, not hard-coded 1.0",
+    "reference_area computed once per geometry, not per grid",
+    "cd read from cd_total, the key the parser actually returns",
+    "surface refinement set to a level, because at (0 0) the body patch was too coarse to integrate and cd came out negative"
+  ],
+  "geometry": "D:\\CodeProjects\\research-paper\\biplane.stl",
+  "mach": 0.1,
+  "note_on_geometry": "The STL named in the shipped summary (build/solver_diagnostics/.../implicit_snappy_g32_snap0_lvl00.stl) was never committed -- build/ is gitignored and git history contains no copy. This study therefore uses a whole-aircraft geometry that is present in the repository. It tests the resolution behaviour of the reference solver, not the exact numbers of the shipped column.",
+  "purpose": "Test whether sonicFoam converges under grid refinement on one fixed geometry, which decides whether the 5% external-CFD gate can be evaluated at all.",
+  "refinement": "1 1",
+  "reynolds": 100000.0,
+  "rows": [
+    {
+      "cd": -0.0,
+      "cd_method": null,
+      "cd_source": "manual_pressure_integration_forces_dat",
+      "cl": 0.0,
+      "failed": true,
+      "fatal_tail": "enFOAM.so\n#6  Foam::fvMatrix<double>::solveSegregated(Foam::dictionary const&) in /usr/lib/openfoam/openfoam2406/platforms/linux64GccDPInt32Opt/lib/libfiniteVolume.so\n#7  ? in /usr/lib/openfoam/openfoam2406/platforms/linux64GccDPInt32Opt/lib/libfiniteVolume.so\n#8  Foam::fvMesh::solve(Foam::fvMatrix<double>&, Foam::dictionary const&) const in /usr/lib/openfoam/openfoam2406/platforms/linux64GccDPInt32Opt/lib/libfiniteVolume.so\n#9  ? in /usr/lib/openfoam/openfoam2406/platforms/linux64GccDPInt32Opt/bin/sonicFoam\n#10  ? in /usr/lib/openfoam/openfoam2406/platforms/linux64GccDPInt32Opt/bin/sonicFoam\n#11  ? in /lib/x86_64-linux-gnu/libc.so.6\n#12  __libc_start_main in /lib/x86_64-linux-gnu/libc.so.6\n#13  ? in /usr/lib/openfoam/openfoam2406/platforms/linux64GccDPInt32Opt/bin/sonicFoam\n=============\n",
+      "grid": 16,
+      "guard": {
+        "allowed": true,
+        "estimated_cells": 16384,
+        "grid": 16,
+        "label": "biplane.stl g16",
+        "limits": {
+          "max_estimated_cells": 4000000,
+          "max_grid": 48,
+          "max_triangles": 250000,
+          "min_free_gb_to_start": 4.0
+        },
+        "memory": {
+          "free_gb": 7.6,
+          "total_gb": 23.21,
+          "vmmem_mb": 0
+        },
+        "reasons": [],
+        "triangles": 37298
+      },
+      "invalid_reasons": [
+        "solver log carries a fatal error",
+        "drag coefficient -0.0 is outside (0,1)"
+      ],
+      "latest_time": "0",
+      "mesh_ok": false,
+      "reference_area": 0.11971282958984375,
+      "reference_length": 0.9036041801674917,
+      "seconds": 52.9,
+      "solver": "sonicFoam",
+      "stage_returncodes": {
+        "blockMesh": 0,
+        "checkMesh": 0,
+        "forces": 0,
+        "snappyHexMesh": 0,
+        "sonicFoam": 0,
+        "surfaceCheck": 0,
+        "surfaceFeatureExtract": 0
+      }
+    }
+  ],
+  "solver_forced": "sonicFoam"
+}
