@@ -1,0 +1,38 @@
+{
+  "purpose": "record which generated figures the manuscript uses, so a superseded or retired figure cannot later be cited as though it were part of the argument",
+  "n_generated": 14,
+  "n_staged": 14,
+  "n_included": 5,
+  "included": [
+    "fig_blindness",
+    "fig_mechanism",
+    "fig_repair_all",
+    "fig_res48",
+    "fig_topo_census"
+  ],
+  "orphaned": [
+    "fig_capacity",
+    "fig_collapse_vs_k",
+    "fig_corpus",
+    "fig_grammar_vs_latent",
+    "fig_oracle_gap",
+    "fig_spectrum",
+    "fig_topo_repair",
+    "fig_topo_threshold",
+    "fig_truncation"
+  ],
+  "missing": [],
+  "why": {
+    "fig_capacity": "superseded by Table 5 (the capacity grid reads better as a table)",
+    "fig_collapse_vs_k": "retired: the collapse narrative is refuted in Section 6.6",
+    "fig_corpus": "retired: corpus statistics are reported as prose and a census count",
+    "fig_grammar_vs_latent": "retired: the grammar arm is not a claim in this paper",
+    "fig_oracle_gap": "superseded by Table 2 and the cluster statistics in Section 6.2",
+    "fig_spectrum": "retired: the spectrum analysis became the gain argument in Section 4.2",
+    "fig_topo_repair": "superseded by Table 4 (repair by arm, all four columns)",
+    "fig_topo_threshold": "superseded by the calibration chain in Section 7.1",
+    "fig_truncation": "retired: truncation is prior art, explicitly disclaimed in Section 2"
+  },
+  "unaccounted_orphans": [],
+  "note": "An orphan is not an error: the results it carried may live in a table. What would be an error is an orphan with no recorded reason, because a reader reproducing the figures would produce a picture the paper does not use."
+}

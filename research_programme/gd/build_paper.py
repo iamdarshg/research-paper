@@ -118,6 +118,33 @@ def main():
     sup_pdf = ms / "supplementary.pdf"
     assert sup_pdf.stat().st_mtime >= sup_tex.stat().st_mtime - 1.0, (
         "supplementary.pdf is older than supplementary.tex; the compile did not take")
+
+    # 5. Sweep the compiled deliverables for the defect classes this programme has actually
+    # hit: leaked sentinels, unsubstituted placeholders, duplicated paragraphs, lost
+    # subjects, retracted phrasings that survived one copy of the rewrite, and figure/table
+    # numbering gaps. Every one of those reached a committed PDF at least once, which is why
+    # this runs on the output rather than on the source.
+    r = run([sys.executable, str(ROOT / "gd" / "sweep_pdfs.py")])
+    tail = (r.stdout or r.stderr).strip()
+    print(tail.splitlines()[-1] if tail else "sweep produced no output")
+    if r.returncode != 0:
+        print(tail)
+        print("RELEASE SWEEP FAILED - the compiled PDF carries a defect, not just the source")
+        return 1
+
+    # 6. Every staged figure that the manuscript does not use must have a recorded reason,
+    # and every reason must be borne out by the compiled text. Nine of fourteen figures are
+    # orphans; the census and the oracle gap became tables, and five belong to retired
+    # claims. An unexplained orphan is a picture a reproducing reader would build and the
+    # paper would not use.
+    for script in ("figure_coverage.py", "check_figure_map.py"):
+        r = run([sys.executable, str(ROOT / "gd" / script)])
+        tail = (r.stdout or r.stderr).strip()
+        print(tail.splitlines()[-1] if tail else "%s produced no output" % script)
+        if r.returncode != 0:
+            print(tail)
+            print("FIGURE MAP FAILED - run gd/figure_coverage.py and check the reasons")
+            return 1
     return 0
 
 
