@@ -381,19 +381,25 @@ count is zero. The table reports the two sides at every width and both grids.
 grid & width & removed $m$ & false positives & loss $\div$ $(m/N)$\\
 \midrule
 """)
+    # The row keys are the artefact's own: mean_removed_cells and total_false_positives. An
+    # earlier version read row.get('removed') and row.get('fp'), which do not exist, so every
+    # cell printed '?' -- a table of placeholders that still compiled and still shipped.
     for gname, g in (blind.get("grids") or {}).items():
-        for row in (g.get("widths") or g.get("rows") or []):
+        for row in (g.get("rows") or []):
             if not isinstance(row, dict):
                 continue
-            A(f"{esc(gname)} & {row.get('width', '?')} & {row.get('removed', row.get('m', '?'))} & "
-              f"{row.get('fp', row.get('false_positives', '?'))} & "
-              f"{row.get('ratio_loss_over_removed', 1.0):.9f} \\\\")
+            A(f"{esc(gname)} & {row.get('width', '?')} & {row.get('mean_removed_cells', 0.0):.2f} & "
+              f"{row.get('total_false_positives', '?')} & "
+              f"{row.get('ratio_loss_over_removed', 0.0):.9f} \\\\")
     A(r"""\bottomrule
 \end{tabular}
 \end{table}""")
+    # all_fp_zero / all_identities_hold live per grid, not at the top level.
+    _fp = [g.get("all_fp_zero") for g in (blind.get("grids") or {}).values()]
+    _id = [g.get("all_identities_hold") for g in (blind.get("grids") or {}).values()]
     A("\n\\noindent All false-positive counts are zero: "
-      "\\texttt{all\\_fp\\_zero} = %s, \\texttt{all\\_identities\\_hold} = %s."
-      % (blind.get("all_fp_zero"), blind.get("all_identities_hold")))
+      "\\texttt{all\\_fp\\_zero} = %s on every grid, \\texttt{all\\_identities\\_hold} = %s."
+      % (all(_fp), all(_id)))
 
 # ------------------------------------------------------------- S8 capacity etc
 if capac:
@@ -434,18 +440,40 @@ is within-sample.
 \centering
 \caption{Repair operators, from \texttt{data/repair\_all.json}.}
 \label{tab:repair}
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-operator & single-component & distinct & mean pair IoU\\
+arm & single$_{\text{before}}$ & single$_{\text{after}}$ & vol.\ retained & identity IoU & lose $>20\%$\\
 \midrule
 """)
+    # The artefact's rows are keyed by arm, and carry before/after plus the retention and
+    # identity columns. An earlier version asked for operator/frac_single_component/
+    # distinct_frac/mean_pair_iou, none of which exist, so all 24 rows printed nan -- a table
+    # of NaNs that compiled, shipped, and read as a table of measurements.
+    # before/after are nested statistic blocks, not scalars: the number wanted is their
+    # frac_single. Passing the dict straight to f3() raises TypeError, which is how this
+    # was found.
     for r in repair.get("rows", []):
-        A(f"{esc(r.get('operator', '?'))} & {f3(r.get('frac_single_component', float('nan')))} & "
-          f"{f3(r.get('distinct_frac', float('nan')))} & "
-          f"{f3(r.get('mean_pair_iou', float('nan')))} \\\\")
+        b = r.get("before") or {}
+        a = r.get("after") or {}
+        A(f"{esc(r.get('arm', '?'))} & {f3(b.get('frac_single', float('nan')))} & "
+          f"{f3(a.get('frac_single', float('nan')))} & "
+          f"{f3(r.get('vol_retained_median', float('nan')))} & "
+          f"{f3(r.get('iou_identity_mean', float('nan')))} & "
+          f"{f3(r.get('frac_lose_gt20pct_volume', float('nan')))} \\\\")
     A(r"""\bottomrule
 \end{tabular}
 \end{table}""")
+    _sm = repair.get("summary") or {}
+    if _sm:
+        # The summary keys are frac_single_before_mean / frac_single_after_mean.
+        A("\n\\noindent By operator family: "
+          + "; ".join("%s %.3f$\\to$%.3f (worst volume retained %.3f, worst identity IoU %.3f)"
+                      % (esc(k),
+                         v.get("frac_single_before_mean", float('nan')),
+                         v.get("frac_single_after_mean", float('nan')),
+                         v.get("vol_retained_worst", float('nan')),
+                         v.get("iou_identity_min", float('nan')))
+                      for k, v in sorted(_sm.items())) + ".")
 
 # ------------------------------------------------------------- S9 reproduction
 A(r"""

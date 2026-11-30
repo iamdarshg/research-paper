@@ -30,6 +30,10 @@ BS = chr(92)
 def run_with(why_patch=None, tex_patch=None):
     """Run the check against a copy of the manuscript, with optional patches applied.
 
+    `tex_patch` is one (old, new) pair or a list of them. Every pair must match, because a
+    patch that silently fails to apply makes the probe test nothing while reporting MISSED --
+    which is how an earlier version of probe 7 passed a check it never exercised.
+
     Returns (exit_code, stdout).
     """
     orig_why = dict(FC.WHY)
@@ -37,11 +41,17 @@ def run_with(why_patch=None, tex_patch=None):
     tex_copy = os.path.join(tmp, "main.tex")
     try:
         tex = io.open(os.path.join(MS, "main.tex"), encoding="utf-8").read()
+        pairs = []
         if tex_patch is not None:
-            new = tex.replace(tex_patch[0], tex_patch[1])
-            if new == tex:
-                raise AssertionError("probe did not change the source: %r" % (tex_patch[0],))
-            tex = new        io.open(tex_copy, "w", encoding="utf-8").write(tex)
+            pairs = list(tex_patch) if isinstance(tex_patch, list) else [tex_patch]
+        for old, new in pairs:
+            if tex.count(old) != 1:
+                raise AssertionError("probe anchor appears %d times, need exactly 1: %r"
+                                     % (tex.count(old), old))
+            tex = tex.replace(old, new, 1)
+        # Always write the copy: a probe that patches only WHY (no source change) still needs
+        # a readable path, and a missing write would make the check read a stale file.
+        io.open(tex_copy, "w", encoding="utf-8").write(tex)
         if why_patch:
             FC.WHY.update(why_patch)
         old_stdout = sys.stdout
@@ -88,7 +98,10 @@ def main() -> int:
                           ["is in that section"]))
 
     # 4. A reason citing a real label of the WRONG KIND (a figure label for a table claim).
-    code, out = run_with(why_patch={"fig_capacity": "superseded by fig_mechanism"})
+    #    The label must be written as 'fig:mechanism'. An earlier probe wrote 'fig_mechanism'
+    #    with no colon, the label regex found nothing, and the probe reported MISSED -- the
+    #    check was right and the probe was testing nothing.
+    code, out = run_with(why_patch={"fig_capacity": "superseded by fig:mechanism"})
     results.append(report("cites a figure label as a table", code, out,
                           ["table label", "resolves", "printed as"]))
 
@@ -103,13 +116,22 @@ def main() -> int:
                           ["figures are in use"]))
 
     # 7. A caption's SUBJECT is replaced in the source but not in the compiled PDF, so the
-    #    source caption no longer describes the printed float. Renaming one word is not
-    #    enough: a caption renamed in one word still shares most of its words, and the check
-    #    is right to accept it. This replaces the subject phrase outright, which is what a
-    #    wrong-table claim actually looks like.
+    #    source caption no longer describes the printed float. Three earlier versions of this
+    #    probe tested nothing and reported MISSED:
+    #      (a) it patched a caption whose figure is marked IN USE, which the check skips;
+    #      (b) it reworded the caption, which still shared 16 of 27 content words (0.593,
+    #          above the 0.5 bar) and correctly still resolved;
+    #      (c) it patched an \input-ed table whose caption is not in main.tex at all.
+    #    It now patches tab:matched, which fig_oracle_gap's reason cites, with a caption about
+    #    an unrelated subject.
     code, out = run_with(tex_patch=(
-        BS + "caption{Capacity and budget control at fixed $k=16$, $n=96$.",
-        BS + "caption{Quantile sweep of the spatial extent predictor at fixed $k=16$, $n=96$."))
+        BS + "caption{Matched-occupancy control. The threshold is chosen per arm so that "
+             "occupancy\n  equals the corpus value $0.0300$; connectivity is then read off "
+             "at that threshold. This\n  removes the confound that a lower threshold simply "
+             "fills the box. Corpus $=1.000$.}",
+        BS + "caption{Xylographic registration of the hull's binder humidity against a "
+             "slurry\n  viscosity proxy, per kiln. Nothing here concerns occupancy, "
+             "thresholds or\n  connectivity; the measurements are of drying lumber.}"))
     results.append(report("a caption's subject stops matching the PDF", code, out,
                           ["resolves", "printed as"]))
 

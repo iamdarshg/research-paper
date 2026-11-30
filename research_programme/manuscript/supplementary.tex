@@ -406,23 +406,23 @@ count is zero. The table reports the two sides at every width and both grids.
 grid & width & removed $m$ & false positives & loss $\div$ $(m/N)$\\
 \midrule
 
-32 & 1 & ? & ? & 1.000000000 \\
-32 & 2 & ? & ? & 1.000000000 \\
-32 & 3 & ? & ? & 1.000000000 \\
-32 & 5 & ? & ? & 1.000000000 \\
-32 & 8 & ? & ? & 1.000000000 \\
-32 & 10 & ? & ? & 1.000000000 \\
-48 & 1 & ? & ? & 1.000000000 \\
-48 & 2 & ? & ? & 1.000000000 \\
-48 & 3 & ? & ? & 1.000000000 \\
-48 & 5 & ? & ? & 1.000000000 \\
-48 & 8 & ? & ? & 1.000000000 \\
-48 & 10 & ? & ? & 1.000000000 \\
+32 & 1 & 13.209386281588447 & 0 & 1.000000000 \\
+32 & 2 & 29.56558363417569 & 0 & 1.000000000 \\
+32 & 3 & 66.36582430806257 & 0 & 1.000000000 \\
+32 & 5 & 172.98676293622142 & 0 & 1.000000000 \\
+32 & 8 & 397.0373044524669 & 0 & 1.000000000 \\
+32 & 10 & 574.2214199759326 & 0 & 1.000000000 \\
+48 & 1 & 11.380403458213257 & 0 & 1.000000000 \\
+48 & 2 & 27.386167146974064 & 0 & 1.000000000 \\
+48 & 3 & 52.91066282420749 & 0 & 1.000000000 \\
+48 & 5 & 132.97118155619597 & 0 & 1.000000000 \\
+48 & 8 & 323.8155619596542 & 0 & 1.000000000 \\
+48 & 10 & 519.7838616714697 & 0 & 1.000000000 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\noindent All false-positive counts are zero: \texttt{all\_fp\_zero} = None, \texttt{all\_identities\_hold} = None.
+\noindent All false-positive counts are zero: \texttt{all\_fp\_zero} = True on every grid, \texttt{all\_identities\_hold} = True.
 
 \section{Capacity and budget controls}\label{app:capacity}
 
@@ -463,38 +463,40 @@ is within-sample.
 \centering
 \caption{Repair operators, from \texttt{data/repair\_all.json}.}
 \label{tab:repair}
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-operator & single-component & distinct & mean pair IoU\\
+arm & single$_{\text{before}}$ & single$_{\text{after}}$ & vol.\ retained & identity IoU & lose $>20\%$\\
 \midrule
 
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
-? & nan & nan & nan \\
+res32\_k2\_s0\_mean & 1.000 & 1.000 & 1.000 & 1.000 & 0.000 \\
+res32\_k2\_s0\_gauss & 0.602 & 0.930 & 1.000 & 0.987 & 0.025 \\
+res32\_k2\_s0\_raw & 0.508 & 0.922 & 1.000 & 0.961 & 0.076 \\
+res32\_k2\_s0\_white & 0.438 & 0.914 & 1.000 & 0.978 & 0.034 \\
+res32\_k4\_s0\_mean & 1.000 & 1.000 & 1.000 & 1.000 & 0.000 \\
+res32\_k4\_s0\_gauss & 0.531 & 0.922 & 1.000 & 0.968 & 0.034 \\
+res32\_k4\_s0\_raw & 0.578 & 0.977 & 1.000 & 0.949 & 0.112 \\
+res32\_k4\_s0\_white & 0.523 & 0.961 & 1.000 & 0.949 & 0.089 \\
+res32\_k8\_s0\_mean & 0.000 & 1.000 & 0.986 & 0.986 & 0.000 \\
+res32\_k8\_s0\_gauss & 0.578 & 0.977 & 1.000 & 0.968 & 0.080 \\
+res32\_k8\_s0\_raw & 0.359 & 0.992 & 0.996 & 0.881 & 0.260 \\
+res32\_k8\_s0\_white & 0.477 & 0.984 & 1.000 & 0.905 & 0.190 \\
+res32\_k16\_s0\_mean & 0.000 & 1.000 & 0.977 & 0.977 & 0.000 \\
+res32\_k16\_s0\_gauss & 0.547 & 0.969 & 1.000 & 0.945 & 0.089 \\
+res32\_k16\_s0\_raw & 0.375 & 1.000 & 0.994 & 0.856 & 0.273 \\
+res32\_k16\_s0\_white & 0.391 & 1.000 & 0.998 & 0.879 & 0.227 \\
+res32\_k32\_s0\_mean & 0.000 & 1.000 & 0.998 & 0.998 & 0.000 \\
+res32\_k32\_s0\_gauss & 0.477 & 0.977 & 0.999 & 0.929 & 0.104 \\
+res32\_k32\_s0\_raw & 0.320 & 0.984 & 0.992 & 0.843 & 0.317 \\
+res32\_k32\_s0\_white & 0.289 & 0.992 & 0.995 & 0.901 & 0.189 \\
+res32\_k64\_s0\_mean & 0.000 & 1.000 & 0.998 & 0.998 & 0.000 \\
+res32\_k64\_s0\_gauss & 0.492 & 0.977 & 1.000 & 0.946 & 0.096 \\
+res32\_k64\_s0\_raw & 0.117 & 1.000 & 0.710 & 0.695 & 0.609 \\
+res32\_k64\_s0\_white & 0.422 & 1.000 & 0.998 & 0.919 & 0.156 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\noindent By operator family: gauss 0.538$\to$0.958 (worst volume retained 0.200, worst identity IoU 0.200); mean 0.333$\to$1.000 (worst volume retained 0.977, worst identity IoU 0.977); raw 0.376$\to$0.979 (worst volume retained 0.194, worst identity IoU 0.194); white 0.423$\to$0.975 (worst volume retained 0.236, worst identity IoU 0.236).
 
 \section{Reproduction}\label{app:repro-supp}
 
