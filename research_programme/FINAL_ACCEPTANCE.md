@@ -80,6 +80,25 @@ Disclosed with it: `checkMesh` failed on all 4 grids (concave cells from
 `snappyHexMesh` with snapping disabled), so this is a resolution study on a mesh we would not
 submit. The trend is the finding; the magnitudes are an indication, not values.
 
+**The second reference arm cannot test Mach at all.** The other 14 reference cases
+in the same study use `simpleFoam`, and none lands within 5% either. That count has been read as
+further evidence against the internal solver. It is not: the case builder sets
+`mu = rho*U*L/Re`, so `nu = U*L/Re` tracks the freestream speed, and the
+Reynolds number is reproduced at 100000.0 at every Mach from 0.05
+to 0.50. `simpleFoam` is incompressible, so with geometry and Re fixed
+Mach is not a parameter of the problem at all — the measured drag varies by only
+3.0% across a tenfold Mach span, and that
+flatness is correct behaviour rather than a defect. 11 of 14 rows share a
+normalised residual, and every shared group sits at a power-of-two velocity ratio while
+0 pairs outside a group do: multiplying
+a binary float by two is exact, so those cases trace the identical non-dimensional trajectory.
+We first read that grouping as case reuse, then rebuilt the cases and found them differing in
+nine of fifteen files, so the reuse reading is withdrawn. What the 0-of-14 result
+licenses is "these two columns disagree"; it does **not** license "the internal solver is wrong",
+because an incompressible fixed-Re reference cannot respond to the variable under test. This is a
+second, independent reason the gate is unevaluable: the `sonicFoam` arm fails on resolution, the
+`simpleFoam` arm fails on design.
+
 Both gates are therefore **not met, and not passed** — they are audited, and in each case the
 audit explains why the gate could not have been met by any generator evaluated against that
 reference. That is a negative result about the instruments, which is the same kind of result this

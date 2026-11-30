@@ -276,6 +276,43 @@ def test_the_gate_section_prose_is_reconstructed_from_its_artefacts():
     assert bad, "a hand count slipped through the gate-prose arm"
     assert "fourteen" in bad[0] or "14" in bad[0], bad
 
+def test_every_gate_pin_matches_the_text_and_can_fail_it():
+    """Two failure modes, and only one of them is loud.
+
+    A pin whose regex matches nothing reports "ok" because it looked for a sentence it
+    cannot see. I shipped exactly that: `r"...(\\w+)..."` written through a generator
+    string became a double backslash in a raw string, which matches a literal backslash
+    followed by "w" and therefore never matches "one". The first check I ran retyped the
+    pattern by hand, so it reported MATCH while the shipped function MISSED. So each
+    pattern here is exercised through the shipped function, and each must produce a
+    complaint on drifted text - matching is not enough, it has to be able to fail.
+    """
+    from gd.verify_numbers import gate_prose_checks
+
+    flat = _flat_tex()
+    assert gate_prose_checks(flat) == [], gate_prose_checks(flat)
+
+    cases = [
+        ("held-out count", "(109 of 300)", "(110 of 300)"),
+        ("held-out rate", r"\textbf{36.3\%} of held-out", r"\textbf{39.3\%} of held-out"),
+        ("discrimination margin", r"margin of \textbf{53.1} points",
+         r"margin of \textbf{63.1} points"),
+        ("exactly-one", r"\textbf{exactly one is admitted}",
+         r"\textbf{exactly two is admitted}"),
+        ("coefficient ladder", r"0.4366 \to 0.3932", r"0.4400 \to 0.3932"),
+    ]
+    unreachable = []
+    silent = []
+    for label, old, new in cases:
+        if old not in flat:
+            unreachable.append(label)
+            continue
+        if not gate_prose_checks(flat.replace(old, new, 1)):
+            silent.append(label)
+    assert not unreachable, f"pins that can never match the text: {unreachable}"
+    assert not silent, f"pins that match but cannot fail: {silent}"
+
+
 def test_the_retraction_allowance_is_directional_not_a_proximity_window():
     """Probe 9 caught a real mistake in the guard itself. The allowance that lets a document quote
     its own withdrawn claim was written as a symmetric +/-220 character window, so a FALSE sentence

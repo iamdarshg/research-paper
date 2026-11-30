@@ -1,0 +1,193 @@
+{
+ "purpose": "Explain why the simpleFoam reference arm returns a nearly constant Cd across M = 0.05-0.50, and say what the historical '0 of 14 within 5%' therefore licenses.",
+ "source": "docs/benchmarks/simplefoam_low_mach_suite_20260613/suite_rows.json",
+ "n_rows": 14,
+ "viscosity_ladder": {
+  "reference_length": 378.92698669433594,
+  "rows": [
+   {
+    "mach": 0.05,
+    "speed_mps": 17.0,
+    "nu": 0.06441758773803712,
+    "reynolds_realised": 99999.99999999999
+   },
+   {
+    "mach": 0.1,
+    "speed_mps": 34.0,
+    "nu": 0.12883517547607423,
+    "reynolds_realised": 99999.99999999999
+   },
+   {
+    "mach": 0.15,
+    "speed_mps": 51.0,
+    "nu": 0.19325276321411133,
+    "reynolds_realised": 100000.0
+   },
+   {
+    "mach": 0.2,
+    "speed_mps": 68.0,
+    "nu": 0.25767035095214846,
+    "reynolds_realised": 99999.99999999999
+   },
+   {
+    "mach": 0.3,
+    "speed_mps": 102.0,
+    "nu": 0.38650552642822267,
+    "reynolds_realised": 100000.0
+   },
+   {
+    "mach": 0.4,
+    "speed_mps": 136.0,
+    "nu": 0.5153407019042969,
+    "reynolds_realised": 99999.99999999999
+   },
+   {
+    "mach": 0.5,
+    "speed_mps": 170.0,
+    "nu": 0.6441758773803712,
+    "reynolds_realised": 99999.99999999999
+   }
+  ],
+  "reynolds_min": 99999.99999999999,
+  "reynolds_max": 100000.0,
+  "reynolds_is_constant": true,
+  "why": "make_case computes mu = rho*U*L/Re, so nu = U*L/Re tracks U and the Reynolds number is identical at every Mach. Nothing in the case makes Mach a parameter."
+ },
+ "residual_groups": {
+  "16": {
+   "n_rows": 10,
+   "mach_span": 10.0,
+   "cd_rel_spread": 0.03047290922198835,
+   "n_residual_groups": 5,
+   "n_groups_with_more_than_one_mach": 3,
+   "all_shared_groups_are_power_of_two": true,
+   "n_unshared_pairs_at_a_power_of_two_ratio": 0,
+   "groups": [
+    {
+     "machs": [
+      0.05,
+      0.1,
+      0.2,
+      0.4
+     ],
+     "mach_span": 8.0,
+     "mach_span_is_power_of_two": true,
+     "cds": [
+      0.43459084234267625,
+      0.4345908440490832,
+      0.43459084555376387,
+      0.43459084414002525
+     ],
+     "cd_rel_spread": 7.388760398893457e-09
+    },
+    {
+     "machs": [
+      0.15,
+      0.3
+     ],
+     "mach_span": 2.0,
+     "mach_span_is_power_of_two": true,
+     "cds": [
+      0.43813580126291995,
+      0.43813580176815414
+     ],
+     "cd_rel_spread": 1.1531451802663616e-09
+    },
+    {
+     "machs": [
+      0.25,
+      0.5
+     ],
+     "mach_span": 2.0,
+     "mach_span_is_power_of_two": true,
+     "cds": [
+      0.4384240973819126,
+      0.4384240886746072
+     ],
+     "cd_rel_spread": 1.9860462895843852e-08
+    },
+    {
+     "machs": [
+      0.35
+     ],
+     "mach_span": null,
+     "mach_span_is_power_of_two": null,
+     "cds": [
+      0.4251767548172544
+     ],
+     "cd_rel_spread": null
+    },
+    {
+     "machs": [
+      0.45
+     ],
+     "mach_span": null,
+     "mach_span_is_power_of_two": null,
+     "cds": [
+      0.43059241097487677
+     ],
+     "cd_rel_spread": null
+    }
+   ]
+  },
+  "24": {
+   "n_rows": 4,
+   "mach_span": 4.0,
+   "cd_rel_spread": 0.05089901436539707,
+   "n_residual_groups": 2,
+   "n_groups_with_more_than_one_mach": 1,
+   "all_shared_groups_are_power_of_two": true,
+   "n_unshared_pairs_at_a_power_of_two_ratio": 0,
+   "groups": [
+    {
+     "machs": [
+      0.05,
+      0.1,
+      0.2
+     ],
+     "mach_span": 4.0,
+     "mach_span_is_power_of_two": true,
+     "cds": [
+      0.4292810047267264,
+      0.42928100278662557,
+      0.4292810030622084
+     ],
+     "cd_rel_spread": 4.519419312321896e-09
+    },
+    {
+     "machs": [
+      0.15
+     ],
+     "mach_span": null,
+     "mach_span_is_power_of_two": null,
+     "cds": [
+      0.4514126018875904
+     ],
+     "cd_rel_spread": null
+    }
+   ]
+  }
+ },
+ "power_of_two_test": {
+  "all_shared_groups_are_at_a_power_of_two_ratio": true,
+  "n_unshared_pairs_that_are_at_a_power_of_two_ratio": 0,
+  "why_it_matters": "Multiplying a binary float by two is exact, so two cases at a power-of-two velocity ratio trace the identical non-dimensional trajectory and their normalised residuals coincide to ~1e-9. Pairs at a non-power-of-two ratio cannot, and their residuals differ in the fourth digit. The grouping is therefore what the fixed-Re mechanism predicts, not a sign that one case was reused."
+ },
+ "why_cd_flatness_alone_is_not_evidence": "A nearly Mach-independent drag coefficient is what an incompressible solver at fixed Reynolds number should produce on this geometry: with U and L fixed by the case and nu = U L / Re, the non-dimensional problem is identical at every Mach number. Flatness is therefore consistent with correct behaviour and cannot on its own identify a Mach-blind reference. It became evidence only once the mechanism was measured and the power-of-two residual grouping was shown to be its signature.",
+ "corrections_recorded": [
+  {
+   "reading": "Cd is flat, so the reference is Mach-blind",
+   "status": "WITHDRAWN",
+   "why": "incompressible Cd on a bluff body is expected to be nearly Mach-independent over this range, so flat Cd has no diagnostic power either way; the criterion could not separate a defect from physics"
+  },
+  {
+   "reading": "11 of 14 rows share residuals, so the case was reused",
+   "status": "WITHDRAWN",
+   "why": "rebuilding the cases shows 9 of 15 files differ between Mach 0.05 and 0.10, including the freestream velocity and the viscosity; the case is not reused (gd/gate_g7_case_diff.py)"
+  }
+ ],
+ "mechanism": "simpleFoam is incompressible and the case fixes Re by setting nu = U*L/Re. With Re and geometry fixed, Mach is not a parameter of the non-dimensional problem, so Cd cannot respond to it and the normalised residuals agree to ~1e-9. The flat column is correct behaviour, not a defect.",
+ "what_0_of_14_licenses": "It licenses 'these two columns disagree'. It does not license 'the internal solver is wrong', because the reference arm is structurally unable to respond to the independent variable being varied. A disagreement test requires a reference that varies with the variable under test; an incompressible fixed-Re reference cannot test a compressibility-dependent solver.",
+ "relation_to_the_grid_result": "This is a second, independent reason the CFD gate is unevaluable, and it is different from the first. The grid-convergence result (C23) shows the sonicFoam reference changes by 20.8% under refinement, so it cannot certify 5% agreement. This result shows the simpleFoam reference cannot vary with Mach at all, so it cannot certify a Mach-dependent discrepancy. Neither finding depends on the other.",
+ "verdict": "REFERENCE_ARM_IS_INCOMPRESSIBLE_AND_FIXES_RE"
+}

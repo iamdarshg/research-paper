@@ -174,6 +174,24 @@ def main():
     assert gref["n_within_gate"] == 2 and gref["n_matched"] == 8
     assert gref["reference_spread"]["worst_abs_relative_change"] > gref["gate_tolerance"]
     assert gbias["ratio_model"]["slope_per_mach"] < 0
+    gsf = json.load(open(os.path.join(DATA, "gate_g7_simplefoam.json")))
+    _sfv = gsf["viscosity_ladder"]
+    _sfp = gsf["power_of_two_test"]
+    assert _sfv["reynolds_is_constant"] is True, "the simpleFoam arm no longer holds Re fixed"
+    assert abs(_sfv["reynolds_min"] - 100000.0) < 1.0
+    assert _sfp["all_shared_groups_are_at_a_power_of_two_ratio"] is True
+    assert _sfp["n_unshared_pairs_that_are_at_a_power_of_two_ratio"] == 0
+    assert gsf["n_rows"] == 14
+    assert gsf["verdict"] == "REFERENCE_ARM_IS_INCOMPRESSIBLE_AND_FIXES_RE"
+    assert len([c for c in gsf["corrections_recorded"] if c["status"] == "WITHDRAWN"]) == 2, \
+        "both withdrawn readings of the simpleFoam arm must be kept"
+    _sf_shared = sum(
+        len(g["machs"])
+        for d in gsf["residual_groups"].values()
+        for g in d["groups"]
+        if len(g["machs"]) > 1
+    )
+    assert _sf_shared == 11
 
     # The page count was typed by hand at 38 and the manuscript grew to 39 when the evasion
     # identity paragraph went in. Read it from the artefact instead: a document that certifies
@@ -291,6 +309,25 @@ unevaluable at 5% because it has not converged, not because two codes disagree.
 Disclosed with it: `checkMesh` failed on all {gres_mesh["n_mesh_failed"]} grids (concave cells from
 `snappyHexMesh` with snapping disabled), so this is a resolution study on a mesh we would not
 submit. The trend is the finding; the magnitudes are an indication, not values.
+
+**The second reference arm cannot test Mach at all.** The other {gsf["n_rows"]} reference cases
+in the same study use `simpleFoam`, and none lands within 5% either. That count has been read as
+further evidence against the internal solver. It is not: the case builder sets
+`mu = rho*U*L/Re`, so `nu = U*L/Re` tracks the freestream speed, and the
+Reynolds number is reproduced at {_sfv["reynolds_min"]:.1f} at every Mach from {_sfv["rows"][0]["mach"]:.2f}
+to {_sfv["rows"][-1]["mach"]:.2f}. `simpleFoam` is incompressible, so with geometry and Re fixed
+Mach is not a parameter of the problem at all — the measured drag varies by only
+{100*gsf["residual_groups"]["16"]["cd_rel_spread"]:.1f}% across a tenfold Mach span, and that
+flatness is correct behaviour rather than a defect. {_sf_shared} of {gsf["n_rows"]} rows share a
+normalised residual, and every shared group sits at a power-of-two velocity ratio while
+{_sfp["n_unshared_pairs_that_are_at_a_power_of_two_ratio"]} pairs outside a group do: multiplying
+a binary float by two is exact, so those cases trace the identical non-dimensional trajectory.
+We first read that grouping as case reuse, then rebuilt the cases and found them differing in
+nine of fifteen files, so the reuse reading is withdrawn. What the 0-of-{gsf["n_rows"]} result
+licenses is "these two columns disagree"; it does **not** license "the internal solver is wrong",
+because an incompressible fixed-Re reference cannot respond to the variable under test. This is a
+second, independent reason the gate is unevaluable: the `sonicFoam` arm fails on resolution, the
+`simpleFoam` arm fails on design.
 
 Both gates are therefore **not met, and not passed** — they are audited, and in each case the
 audit explains why the gate could not have been met by any generator evaluated against that

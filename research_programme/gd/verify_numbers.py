@@ -340,6 +340,57 @@ def build_checks():
         checks.append(("C23 ladder last change pct",
                        f"${an['last_relative_change'] * 100:.1f}\\%$"))
 
+    # --- C25: the simpleFoam arm is incompressible at fixed Re -----------------
+    # Section 7.2's second CFD paragraph makes four claims, and each is pinned against
+    # the artefact rather than restated: Re is fixed by construction, the drag spread,
+    # the number of rows sharing a residual across Mach, and the power-of-two prediction.
+    try:
+        with open(os.path.join(DATA, "gate_g7_simplefoam.json"), encoding="utf-8") as fh:
+            sfarm = json.load(fh)
+    except FileNotFoundError:
+        sfarm = None
+    if sfarm:
+        vl = sfarm["viscosity_ladder"]
+        assert vl["reynolds_is_constant"] is True, (
+            "the paragraph says the case fixes Re across Mach; the artefact disagrees")
+        pt = sfarm["power_of_two_test"]
+        assert pt["all_shared_groups_are_at_a_power_of_two_ratio"] is True, (
+            "the paragraph claims every shared group is at a power-of-two ratio")
+        assert pt["n_unshared_pairs_that_are_at_a_power_of_two_ratio"] == 0, (
+            "an unshared pair sits at a power-of-two ratio, which contradicts the "
+            "mechanism the paragraph describes")
+        g16 = sfarm["residual_groups"]["16"]
+        shared = sum(
+            len(g["machs"]) for d in sfarm["residual_groups"].values()
+            for g in d["groups"] if len(g["machs"]) > 1
+        )
+        assert shared == 11, shared
+        assert sfarm["n_rows"] == 14, sfarm["n_rows"]
+        checks.append(("C25 simpleFoam rows", f"${sfarm['n_rows']}$"))
+        checks.append(("C25 simpleFoam rows sharing a residual", f"${shared}$"))
+        checks.append(("C25 simpleFoam drag spread pct",
+                       f"${g16['cd_rel_spread'] * 100:.1f}\\%$"))
+
+        def _sci(x, digits=2):
+            if x == 0:
+                return "$0$"
+            e, v = 0, abs(x)
+            while v >= 10.0:
+                v /= 10.0
+                e += 1
+            while v < 1.0:
+                v *= 10.0
+                e -= 1
+            sign = "-" if x < 0 else ""
+            return f"${sign}{v:.{digits}f}\\times10^{{{e}}}$"
+
+        wide = max(
+            (g for d in sfarm["residual_groups"].values() for g in d["groups"]
+             if len(g["machs"]) > 1),
+            key=lambda g: len(g["machs"]),
+        )
+        checks.append(("C25 widest shared group cd spread", _sci(wide["cd_rel_spread"])))
+
     return checks
 
 
@@ -575,6 +626,52 @@ def semantic_predicates(flat):
 
     add("P9 evasion budget is an identity, not a fitted curve", p9)
 
+    # --- P10: the simpleFoam paragraph must not slide back into the reading it withdrew.
+    # We held two wrong readings of this arm before the measurement settled it, and both are
+    # the same error: treating a reference that cannot vary with the independent variable as
+    # evidence about the other solver. The paragraph must therefore state the mechanism, keep
+    # the withdrawal, and refrain from blaming the internal solver. A future edit that
+    # restores "the reference is Mach-blind" or "the internal solver is wrong" fails here.
+    def p10():
+        sf = load("gate_g7_simplefoam.json")
+        vl = sf["viscosity_ladder"]
+        pt = sf["power_of_two_test"]
+        mechanism_stated = bool(
+            re.search(r"Mach is not a parameter of it|incompressible", flat, re.I)
+        )
+        re_fixed = bool(re.search(r"fixes?\s+Re|fixed\s+Re|Reproduced exactly|fixed Re", flat, re.I))
+        reuse_withdrawn = bool(
+            re.search(r"reuse reading is withdrawn|not reused|are not reused", flat, re.I)
+        )
+        blames_solver = bool(
+            re.search(r"the internal solver is wrong\s*\}|\bthe internal solver is wrong$", flat)
+        )
+        # Only the negated form ("does not license 'the internal solver is wrong'") is allowed.
+        negated = bool(
+            re.search(r"does not license\s*`{0,2}the internal solver is wrong", flat, re.I)
+        )
+        mach_blind_claim = bool(
+            re.search(r"reference is Mach-blind|Mach-bli[nd]d reference arm", flat, re.I)
+        )
+        ok = (
+            vl["reynolds_is_constant"] is True
+            and pt["all_shared_groups_are_at_a_power_of_two_ratio"] is True
+            and mechanism_stated
+            and re_fixed
+            and reuse_withdrawn
+            and negated
+            and not mach_blind_claim
+            and not (blames_solver and not negated)
+        )
+        return (
+            ok,
+            f"re_constant={vl['reynolds_is_constant']} pow2={pt['all_shared_groups_are_at_a_power_of_two_ratio']} "
+            f"mechanism={mechanism_stated} re_fixed={re_fixed} reuse_withdrawn={reuse_withdrawn} "
+            f"negated_blame={negated} mach_blind_claim={mach_blind_claim}",
+        )
+
+    add("P10 the simpleFoam arm is explained, not blamed, and its withdrawal is kept", p10)
+
     return out
 
 
@@ -691,6 +788,7 @@ def label_required_checks():
             bad.append(f"{doc_name}: the 0.077 spread is quoted without its 'pooled' label "
                        f"(it is not the between-configuration spread of 0.067)")
             break
+
     return bad
 
 
@@ -957,6 +1055,52 @@ def gate_prose_checks(flat):
     if m and abs(float(m.group(1)) - train) > 0.15:
         bad.append(f"prose says the planform bound admits {m.group(1)}% of the calibration "
                    f"split; that rate is {train:.1f}%")
+    # Section 5 also asserts a held-out pass rate, the count behind it, a discrimination
+    # margin, how many checks survive, and a four-grid coefficient ladder. Each appears
+    # once, in a generated sentence, so a presence pin could not see any of them drift.
+    m = re.search(r"\\textbf\{([0-9.]+)\\%\} of held-out real aircraft "
+                  r"\(([0-9]+) of ([0-9]+)\)", flat)
+    if m:
+        got_pct, got_pass, got_n = float(m.group(1)), int(m.group(2)), int(m.group(3))
+        if got_n != row["n"]:
+            bad.append(f"prose says the held-out cohort is {got_n}; artefact {row['n']}")
+        if got_pass != row["pass"]:
+            bad.append(f"prose says {got_pass} of {got_n} pass; artefact "
+                       f"{row['pass']} of {row['n']}")
+        if abs(got_pct - 100.0 * row["pass_frac"]) > 0.06:
+            bad.append(f"prose says {got_pct}% of held-out aircraft pass; "
+                       f"artefact {100.0 * row['pass_frac']:.1f}%")
+
+    m = re.search(r"discrimination margin of \\textbf\{([0-9.]+)\} points", flat)
+    if m:
+        admitted = dis["admitted_checks"]
+        want = max(dis["per_check"][k]["discrimination"] for k in admitted)
+        if abs(float(m.group(1)) - 100.0 * want) > 0.06:
+            bad.append(f"prose says a {m.group(1)}-point margin; the best admitted "
+                       f"check gives {100.0 * want:.1f}")
+
+    m = re.search(r"\\textbf\{exactly (\w+) is admitted\}", flat)
+    if m:
+        got = words.get(m.group(1).lower())
+        if got is not None and got != len(dis["admitted_checks"]):
+            bad.append(f"prose says exactly {got} check is admitted; the artefact "
+                       f"admits {len(dis['admitted_checks'])}")
+
+    try:
+        with open(os.path.join(tg_dir, "gate_g7_resolution.json"), encoding="utf-8") as f:
+            ldr = json.load(f)
+        cds = [r["cd"] for r in ldr["rows"]]
+        stated = re.findall(r"C_d falls monotonically, ([0-9.]+) \\to ([0-9.]+) "
+                               r"\\to ([0-9.]+) \\to ([0-9.]+)", flat)
+        for quad in stated:
+            if len(quad) != len(cds):
+                bad.append(f"prose quotes {len(quad)} ladder values; artefact has {len(cds)}")
+                continue
+            for got_s, want_v in zip(quad, cds):
+                if abs(float(got_s) - want_v) > 5e-5:
+                    bad.append(f"prose ladder says {got_s}; artefact {want_v:.4f}")
+    except (FileNotFoundError, KeyError):
+        pass
     return bad
 
 

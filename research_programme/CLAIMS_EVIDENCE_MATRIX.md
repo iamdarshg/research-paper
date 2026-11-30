@@ -661,6 +661,83 @@ The ratio is smooth and monotone in Mach, and changes by 10.4% on average across
 
 **Not claimed either:** that this reproduces the shipped column's exact values. The STL the shipped sweep used (`build/solver_diagnostics/.../implicit_snappy_g32_snap0_lvl00.stl`) was never committed -- `build/` is gitignored and git history holds no copy -- so this study tests the reference solver's resolution behaviour on a geometry that does exist in the repository.
 
+## C24 — The 70% dominance rule is satisfiable by a population with zero single-component fraction
+
+**Statement.** The shipped composite validity gate includes a dominant-connected-airframe rule at a 70% threshold. We measured whether that tolerance is exploitable rather than asserting it: taking 60 held-out aircraft and redistributing 25% of each body's mass into isolated satellite voxels leaves **75%** of the population satisfying the dominant-component rule, while the single-component fraction of that same population falls to **0.000**. The rule and the population-level census are therefore not interchangeable measures of the same property.
+
+**Evidence.**
+
+| quantity | measured |
+|---|---|
+| held-out aircraft perturbed | 60 |
+| mass moved into isolated satellites | 25% of each body |
+| dominant-component rule pass, after | 0.750 |
+| single-component fraction, after | 0.000 |
+| lowest dominant fraction observed | 0.189 |
+| composite gate pass, after | 0.000 |
+| composite gate pass, before | 0.317 |
+
+**Why the composite gate still rejects them, and why that is not a defence.** not because of fragmentation: the samples pass the dominant-component rule in 75% of cases. They fail on planform_sparsity and the other geometric bounds, the same checks that reject two thirds of real aircraft. The gate rejects the debris loudly and for the wrong reason, which is the point of Section 7.1 rather than a defence of the gate.
+
+**What the 0.75 is.** A lower bound on the blindness, not an estimate of it. Moving 25% of a body's mass disconnects the body itself in some shapes, which drops the dominant fraction below 0.70 for a reason unrelated to the satellites. The 25% mass budget is enough to disconnect the body itself in some shapes, which is why the minimum dominant fraction (0.189) is below the 0.70 bound for the remaining quarter. Those samples fail the dominant rule, so the 75% is a lower bound on how often the rule is blind to fragmentation.
+
+**Correction recorded.** The first version of this module reduced the whole result to a single boolean, `claim_upheld = (dom_ok > 0.9 and single_after < 0.05)`. That flag would have been false, and reporting only the flag would have hidden the measured split that is the actual finding: the rule is blind here, and the composite gate rejects for an unrelated reason. The artefact therefore carries the two halves separately.
+
+**Not claimed.** That the dominant-component rule is useless. It is a real check on real geometry. What is claimed is narrower: a threshold on the largest component's *share* is not a test of whether the geometry is connected, and the two can diverge by the entire range.
+
+**Raw artefact.** `data/gate_g1_seventy_rule.json`.
+
+**Regenerate.** `python gd/gate_g1_seventy.py`.
+
+**Displayed in.** Section 8, the Discussion paragraph on what the gate tolerates.
+
+**Seed scope.** Deterministic given the fixed perturbation seeds; 60 shapes.
+
+**Status.** `verified`.
+
+## C25 — The simpleFoam arm cannot test Mach, and that is a second, independent reason
+
+**Statement.** The second reference arm in the shipped study --- 14 `simpleFoam` cases, of which none lands within 5% --- cannot license any conclusion about the internal solver. The case builder reproduces the Reynolds number exactly at every Mach, and `simpleFoam` is incompressible, so Mach does not enter the problem being solved.
+
+**Evidence.**
+
+| quantity | measured |
+|---|---|
+| reference length | 378.9270 |
+| Reynolds number, realised | 100000.0 at every Mach in 0.05--0.50 |
+| Reynolds constant across the ladder | True |
+| drag range, grid 16 | 3.0% over a 10-fold Mach span |
+| drag range, grid 24 | 5.1% over a 4-fold Mach span |
+| rows sharing a normalised residual | 11 of 14 |
+| shared groups at a power-of-two velocity ratio | True |
+| unshared pairs at a power-of-two ratio | 0 |
+| widest shared group (0.05/0.10/0.20/0.40) | $C_d$ spread 7.39e-09 |
+
+**Mechanism.** `_compute_dynamic_viscosity` in `run_internal_benchmark.py` returns `rho*U*L/Re`, so the kinematic viscosity is `nu = U*L/Re` and it tracks the freestream speed. Holding geometry and Re fixed, an incompressible solver is asked the identical non-dimensional question at every Mach. The measured drag coefficient is therefore flat by construction, and the flatness reported in the suite is correct behaviour.
+
+The residual grouping is evidence *for* this mechanism rather than against the arm: multiplying a binary float by two is exact, so cases at a power-of-two velocity ratio trace the identical non-dimensional trajectory and their normalised residuals coincide to about $10^{-9}$. Pairs at a non-power-of-two ratio differ in the fourth digit. All shared groups land on a power of two and no unshared pair does, which is what the mechanism predicts and what case reuse would not.
+
+**Corrections recorded.** Two readings of this same data were held and withdrawn before the measurement settled it.
+
+1. Cd is flat, so the reference is Mach-blind --- *withdrawn*: incompressible Cd on a bluff body is expected to be nearly Mach-independent over this range, so flat Cd has no diagnostic power either way; the criterion could not separate a defect from physics
+2. 11 of 14 rows share residuals, so the case was reused --- *withdrawn*: rebuilding the cases shows 9 of 15 files differ between Mach 0.05 and 0.10, including the freestream velocity and the viscosity; the case is not reused (gd/gate_g7_case_diff.py)
+
+Both share one error: treating a reference that cannot vary with the independent variable as evidence about the other solver. The second was refuted by rebuilding the cases and diffing them (`gd/gate_g7_case_diff.py`, `data/gate_g7_case_diff.json`): between $M=0.05$ and $M=0.10$ the cases differ in nine of fifteen files, including the freestream velocity in `0/U`, the patch name and the viscosity. They are not reused.
+
+**Relation to C23.** This is a second, independent reason the CFD gate is unevaluable. C23 shows the `sonicFoam` reference cannot certify 5% because it has not converged. This shows the `simpleFoam` reference cannot certify a Mach-dependent discrepancy because Mach is not in its problem. Neither finding depends on the other.
+
+**Not claimed.** That the internal solver is correct. The arm licenses ``these two columns disagree''; it does not license ``the internal solver is wrong'', because a disagreement test needs a reference that varies with the variable under test.
+
+**Raw artefact.** `data/gate_g7_simplefoam.json` (verdict `REFERENCE_ARM_IS_INCOMPRESSIBLE_AND_FIXES_RE`), `data/gate_g7_case_diff.json`.
+
+**Regenerate.** `python gd/gate_g7_simplefoam.py` then `python gd/gate_g7_case_diff.py`.
+
+**Displayed in.** Section 7.2, the paragraph headed *The second reference arm cannot test Mach at all, and that is a different defect.*
+
+**Seed scope.** Deterministic: the artefact is read from a committed suite of runs, not sampled. The viscosity ladder is closed-form and reproduces to machine precision.
+
+**Status.** `verified`.
+
 # Claims deliberately NOT made
 
 | Not claimed | Why |

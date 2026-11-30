@@ -1517,6 +1517,51 @@ What survives is the bias. Across the same ladder the internal LBM and \texttt{s
 maintain a ratio that is far more stable than either coefficient, which is why the
 calibration curve above is the reportable object and the pass/fail count is not.
 
+\paragraph{The second reference arm cannot test Mach at all, and that is a different defect.}
+The run book also quotes a \texttt{simpleFoam} arm: 14 rows, of which none lands
+within $5\%$. That count has been read as further evidence against the internal
+solver. It is not, and the reason is structural rather than numerical.
+
+\texttt{simpleFoam} is incompressible. The case builder sets the dynamic viscosity
+from $\mu = \rho U L / \mathrm{Re}$, so $\nu = U L / \mathrm{Re}$ tracks the
+freestream speed and the Reynolds number is reproduced exactly at every Mach number:
+we measure $\mathrm{Re} = 100000.0$ to within $10^{-9}$ across $M = 0.05$ to $0.50$.
+For an incompressible solver with fixed geometry and fixed Re the normalised problem
+is the same problem at every Mach---Mach is not a parameter of it. The measured drag
+coefficient is therefore flat by construction, $C_d$ varying by only $3.0\%$ across
+a tenfold Mach range, and that flatness is \emph{correct} behaviour rather than a
+defect in the reference.
+
+The residuals make the mechanism visible rather than merely plausible. All 11 of the
+14 rows that share their normalised initial residuals with a row at a different
+declared Mach sit in a group whose velocity ratio is an exact power of two: Mach
+$0.05/0.10/0.20/0.40$ agree in $C_d$ to $7.39\times10^{-9}$.
+Multiplying a binary float by two is exact, so those cases trace the identical
+non-dimensional trajectory and their residuals coincide; every pair at a
+non-power-of-two ratio differs in the fourth digit instead. We tested that prediction
+rather than asserting it: 4 shared groups all land on a power of two, and 0 pairs
+outside a shared group do.
+
+We first read the grouping as evidence that one case had been solved repeatedly, and
+rebuilt the cases to check. They are not reused: between $M=0.05$ and $M=0.10$ the case
+file sets differ in nine of fifteen files, including the freestream velocity in
+\texttt{0/U}, the patch name and the viscosity. The grouping is the fixed-Re
+mechanism's signature, and the reuse reading is withdrawn.
+
+What this licenses is narrower than the pasted count suggests. \textbf{It licenses
+``these two columns disagree''. It does not license ``the internal solver is wrong''},
+because the reference arm is structurally unable to respond to the variable under
+test. A disagreement test needs a reference that varies with that variable; an
+incompressible fixed-Re reference cannot test a compressibility-dependent solver, and
+a $0$-of-$14$ result from it is a statement about the comparison's design.
+
+This is a second, independent reason the CFD gate is unevaluable, and it is not the
+same as the first. The ladder above shows the \texttt{sonicFoam} reference cannot
+certify $5\%$ because it has not converged; this shows the \texttt{simpleFoam}
+reference cannot certify a Mach-dependent discrepancy because Mach is not in its
+problem. Neither finding depends on the other, so the gate fails on both arms for two
+different reasons.
+
 \paragraph{Four numerical explanations were tested and refuted.}
 Before concluding that the reference was at fault we tried to explain the discrepancy
 as a defect in our own solver, and each hypothesis was killed by its own test. Transit

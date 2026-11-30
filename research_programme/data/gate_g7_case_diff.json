@@ -1,0 +1,272 @@
+{
+ "purpose": "Reproduce two cases at different Mach and diff their files, to determine why 11 of 14 simpleFoam rows in the shipped suite share initial residuals with a row at a different declared Mach.",
+ "stl": "biplane.stl",
+ "grid": 16,
+ "reynolds": 100000.0,
+ "domain_scale": 2.0,
+ "speed_of_sound": 343.0,
+ "note": "The shipped case directories were never committed, so this rebuilds the case files from the same constructor the suite used. It tests the constructor, not the shipped solve.",
+ "pairs": [
+  {
+   "mach_a": 0.05,
+   "mach_b": 0.1,
+   "ratio": 2.0,
+   "speed_a": 17.150000000000002,
+   "speed_b": 34.300000000000004,
+   "n_files_a": 15,
+   "n_files_b": 15,
+   "only_in_a": [
+    "constant\\triSurface\\biplane_ma0.05_simpleFoam.stl"
+   ],
+   "only_in_b": [
+    "constant\\triSurface\\biplane_ma0.1_simpleFoam.stl"
+   ],
+   "identical_files": [
+    "constant\\turbulenceProperties",
+    "system\\blockMeshDict",
+    "system\\controlDict",
+    "system\\fvSchemes",
+    "system\\fvSolution"
+   ],
+   "differing_files": [
+    "0\\T",
+    "0\\U",
+    "0\\p",
+    "0\\rho",
+    "VALIDATION_OBJECT.md",
+    "constant\\thermophysicalProperties",
+    "system\\forces",
+    "system\\snappyHexMeshDict",
+    "system\\surfaceFeatureExtractDict"
+   ],
+   "file_sets_identical": false,
+   "differences": {
+    "0\\T": [
+     "-    biplane_ma0.05_simpleFoam { type zeroGradient; }",
+     "+    biplane_ma0.1_simpleFoam { type zeroGradient; }"
+    ],
+    "0\\U": [
+     "-internalField uniform (17.15 0 0);",
+     "+internalField uniform (34.3 0 0);",
+     "-    inlet { type fixedValue; value uniform (17.15 0 0); }",
+     "-    outlet { type pressureInletOutletVelocity; value uniform (17.15 0 0); }",
+     "+    inlet { type fixedValue; value uniform (34.3 0 0); }",
+     "+    outlet { type pressureInletOutletVelocity; value uniform (34.3 0 0); }"
+    ],
+    "0\\p": [
+     "-    biplane_ma0.05_simpleFoam { type zeroGradient; }",
+     "+    biplane_ma0.1_simpleFoam { type zeroGradient; }"
+    ],
+    "0\\rho": [
+     "-    biplane_ma0.05_simpleFoam { type zeroGradient; }",
+     "+    biplane_ma0.1_simpleFoam { type zeroGradient; }"
+    ],
+    "VALIDATION_OBJECT.md": [
+     "-- **Patch name:** biplane_ma0.05_simpleFoam",
+     "+- **Patch name:** biplane_ma0.1_simpleFoam"
+    ],
+    "constant\\thermophysicalProperties": [
+     "-    transport { mu 7.96078233e-02; Pr 0.71; }",
+     "+    transport { mu 1.59215647e-01; Pr 0.71; }"
+    ]
+   }
+  },
+  {
+   "mach_a": 0.05,
+   "mach_b": 0.2,
+   "ratio": 4.0,
+   "speed_a": 17.150000000000002,
+   "speed_b": 68.60000000000001,
+   "n_files_a": 15,
+   "n_files_b": 15,
+   "only_in_a": [
+    "constant\\triSurface\\biplane_ma0.05_simpleFoam.stl"
+   ],
+   "only_in_b": [
+    "constant\\triSurface\\biplane_ma0.2_simpleFoam.stl"
+   ],
+   "identical_files": [
+    "constant\\turbulenceProperties",
+    "system\\blockMeshDict",
+    "system\\controlDict",
+    "system\\fvSchemes",
+    "system\\fvSolution"
+   ],
+   "differing_files": [
+    "0\\T",
+    "0\\U",
+    "0\\p",
+    "0\\rho",
+    "VALIDATION_OBJECT.md",
+    "constant\\thermophysicalProperties",
+    "system\\forces",
+    "system\\snappyHexMeshDict",
+    "system\\surfaceFeatureExtractDict"
+   ],
+   "file_sets_identical": false,
+   "differences": {
+    "0\\T": [
+     "-    biplane_ma0.05_simpleFoam { type zeroGradient; }",
+     "+    biplane_ma0.2_simpleFoam { type zeroGradient; }"
+    ],
+    "0\\U": [
+     "-internalField uniform (17.15 0 0);",
+     "+internalField uniform (68.6 0 0);",
+     "-    inlet { type fixedValue; value uniform (17.15 0 0); }",
+     "-    outlet { type pressureInletOutletVelocity; value uniform (17.15 0 0); }",
+     "+    inlet { type fixedValue; value uniform (68.6 0 0); }",
+     "+    outlet { type pressureInletOutletVelocity; value uniform (68.6 0 0); }"
+    ],
+    "0\\p": [
+     "-    biplane_ma0.05_simpleFoam { type zeroGradient; }",
+     "+    biplane_ma0.2_simpleFoam { type zeroGradient; }"
+    ],
+    "0\\rho": [
+     "-    biplane_ma0.05_simpleFoam { type zeroGradient; }",
+     "+    biplane_ma0.2_simpleFoam { type zeroGradient; }"
+    ],
+    "VALIDATION_OBJECT.md": [
+     "-- **Patch name:** biplane_ma0.05_simpleFoam",
+     "+- **Patch name:** biplane_ma0.2_simpleFoam"
+    ],
+    "constant\\thermophysicalProperties": [
+     "-    transport { mu 7.96078233e-02; Pr 0.71; }",
+     "+    transport { mu 3.18431293e-01; Pr 0.71; }"
+    ]
+   }
+  },
+  {
+   "mach_a": 0.15,
+   "mach_b": 0.3,
+   "ratio": 2.0,
+   "speed_a": 51.449999999999996,
+   "speed_b": 102.89999999999999,
+   "n_files_a": 15,
+   "n_files_b": 15,
+   "only_in_a": [
+    "constant\\triSurface\\biplane_ma0.15_simpleFoam.stl"
+   ],
+   "only_in_b": [
+    "constant\\triSurface\\biplane_ma0.3_simpleFoam.stl"
+   ],
+   "identical_files": [
+    "constant\\turbulenceProperties",
+    "system\\blockMeshDict",
+    "system\\controlDict",
+    "system\\fvSchemes",
+    "system\\fvSolution"
+   ],
+   "differing_files": [
+    "0\\T",
+    "0\\U",
+    "0\\p",
+    "0\\rho",
+    "VALIDATION_OBJECT.md",
+    "constant\\thermophysicalProperties",
+    "system\\forces",
+    "system\\snappyHexMeshDict",
+    "system\\surfaceFeatureExtractDict"
+   ],
+   "file_sets_identical": false,
+   "differences": {
+    "0\\T": [
+     "-    biplane_ma0.15_simpleFoam { type zeroGradient; }",
+     "+    biplane_ma0.3_simpleFoam { type zeroGradient; }"
+    ],
+    "0\\U": [
+     "-internalField uniform (51.45 0 0);",
+     "+internalField uniform (102.9 0 0);",
+     "-    inlet { type fixedValue; value uniform (51.45 0 0); }",
+     "-    outlet { type pressureInletOutletVelocity; value uniform (51.45 0 0); }",
+     "+    inlet { type fixedValue; value uniform (102.9 0 0); }",
+     "+    outlet { type pressureInletOutletVelocity; value uniform (102.9 0 0); }"
+    ],
+    "0\\p": [
+     "-    biplane_ma0.15_simpleFoam { type zeroGradient; }",
+     "+    biplane_ma0.3_simpleFoam { type zeroGradient; }"
+    ],
+    "0\\rho": [
+     "-    biplane_ma0.15_simpleFoam { type zeroGradient; }",
+     "+    biplane_ma0.3_simpleFoam { type zeroGradient; }"
+    ],
+    "VALIDATION_OBJECT.md": [
+     "-- **Patch name:** biplane_ma0.15_simpleFoam",
+     "+- **Patch name:** biplane_ma0.3_simpleFoam"
+    ],
+    "constant\\thermophysicalProperties": [
+     "-    transport { mu 2.38823470e-01; Pr 0.71; }",
+     "+    transport { mu 4.77646940e-01; Pr 0.71; }"
+    ]
+   }
+  },
+  {
+   "mach_a": 0.1,
+   "mach_b": 0.15,
+   "ratio": 1.4999999999999998,
+   "speed_a": 34.300000000000004,
+   "speed_b": 51.449999999999996,
+   "n_files_a": 15,
+   "n_files_b": 15,
+   "only_in_a": [
+    "constant\\triSurface\\biplane_ma0.1_simpleFoam.stl"
+   ],
+   "only_in_b": [
+    "constant\\triSurface\\biplane_ma0.15_simpleFoam.stl"
+   ],
+   "identical_files": [
+    "constant\\turbulenceProperties",
+    "system\\blockMeshDict",
+    "system\\controlDict",
+    "system\\fvSchemes",
+    "system\\fvSolution"
+   ],
+   "differing_files": [
+    "0\\T",
+    "0\\U",
+    "0\\p",
+    "0\\rho",
+    "VALIDATION_OBJECT.md",
+    "constant\\thermophysicalProperties",
+    "system\\forces",
+    "system\\snappyHexMeshDict",
+    "system\\surfaceFeatureExtractDict"
+   ],
+   "file_sets_identical": false,
+   "differences": {
+    "0\\T": [
+     "-    biplane_ma0.1_simpleFoam { type zeroGradient; }",
+     "+    biplane_ma0.15_simpleFoam { type zeroGradient; }"
+    ],
+    "0\\U": [
+     "-internalField uniform (34.3 0 0);",
+     "+internalField uniform (51.45 0 0);",
+     "-    inlet { type fixedValue; value uniform (34.3 0 0); }",
+     "-    outlet { type pressureInletOutletVelocity; value uniform (34.3 0 0); }",
+     "+    inlet { type fixedValue; value uniform (51.45 0 0); }",
+     "+    outlet { type pressureInletOutletVelocity; value uniform (51.45 0 0); }"
+    ],
+    "0\\p": [
+     "-    biplane_ma0.1_simpleFoam { type zeroGradient; }",
+     "+    biplane_ma0.15_simpleFoam { type zeroGradient; }"
+    ],
+    "0\\rho": [
+     "-    biplane_ma0.1_simpleFoam { type zeroGradient; }",
+     "+    biplane_ma0.15_simpleFoam { type zeroGradient; }"
+    ],
+    "VALIDATION_OBJECT.md": [
+     "-- **Patch name:** biplane_ma0.1_simpleFoam",
+     "+- **Patch name:** biplane_ma0.15_simpleFoam"
+    ],
+    "constant\\thermophysicalProperties": [
+     "-    transport { mu 1.59215647e-01; Pr 0.71; }",
+     "+    transport { mu 2.38823470e-01; Pr 0.71; }"
+    ]
+   }
+  }
+ ],
+ "summary": {
+  "n_pairs": 4,
+  "n_pairs_with_identical_file_sets": 0,
+  "n_pairs_with_byte_identical_cases": 0
+ }
+}
