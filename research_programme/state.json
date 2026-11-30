@@ -199,9 +199,9 @@
   },
   "tests": {
     "suite": "research_programme/tests/",
-    "count": 180,
+    "count": 182,
     "status": "green",
-    "last_run": "178 passed, 1 skipped in 147.65s",
+    "last_run": "180 passed, 1 skipped in 147.65s",
     "invocation": "python -m pytest research_programme/tests  (from the repo root; research_programme/conftest.py supplies sys.path)",
     "files": [
       "test_desc_topo.py",

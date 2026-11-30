@@ -69,15 +69,55 @@ def test_the_guard_refuses_when_the_estimated_cell_count_is_too_large():
     assert "cells" in str(exc.value)
 
 
-def test_the_guard_allows_a_small_run_and_reports_what_it_measured():
+def test_the_guard_allows_a_small_run_and_reports_what_it_measured(monkeypatch):
+    """The *decision* is tested against a stated memory reading, not the host's mood.
+
+    This test used to call check_can_run() directly and assert the run was allowed.
+    It therefore asserted that the machine happened to have 4 GB free at that moment,
+    and it failed whenever the rest of the suite was resident -- which is a property of
+    the test, not of the guard. The guard's job is to refuse below the floor, so a
+    correct guard FAILS this assertion on a loaded host; the test was measuring the
+    host's load and calling it a regression.
+
+    Injecting the reading tests what the test is named for: given adequate memory, a
+    small run is allowed and the evidence records what was measured. The real probe is
+    covered separately by test_host_memory_returns_the_keys_the_guard_depends_on and
+    by test_the_guard_refuses_when_the_reader_cannot_see_memory below.
+    """
+    import gd.resource_guard as rg
+
+    monkeypatch.setattr(rg, "host_memory",
+                        lambda: {"free_gb": 12.5, "total_gb": 23.2, "vmmem_mb": 900})
     evidence = check_can_run(1_000, 8, label="probe", log=lambda *_: None)
     assert evidence["allowed"] is True
     assert evidence["reasons"] == []
     assert evidence["estimated_cells"] == 8 ** 3 * 4
-    # Memory is either measured or reported as unknown -- never invented.
-    assert "free_gb" in evidence["memory"]
-    if evidence["memory"]["free_gb"] is not None:
-        assert evidence["memory"]["free_gb"] > 0
+    assert evidence["memory"]["free_gb"] == 12.5
+    assert evidence["limits"]["min_free_gb_to_start"] == 4.0
+
+
+def test_the_guard_refuses_below_the_memory_floor(monkeypatch):
+    """The floor itself must be enforced -- with a reading this test controls."""
+    import gd.resource_guard as rg
+
+    monkeypatch.setattr(rg, "host_memory",
+                        lambda: {"free_gb": 0.5, "total_gb": 23.2, "vmmem_mb": 900})
+    with pytest.raises(RuntimeError) as exc:
+        check_can_run(1_000, 8, label="probe", log=lambda *_: None)
+    msg = str(exc.value)
+    assert "0.5 GB free" in msg
+    assert "floor" in msg
+
+
+def test_the_guard_refuses_when_the_reader_cannot_see_memory(monkeypatch):
+    """An unreadable memory probe must refuse, not assume there is room."""
+    import gd.resource_guard as rg
+
+    monkeypatch.setattr(rg, "host_memory",
+                        lambda: {"free_gb": None, "total_gb": None, "vmmem_mb": None})
+    with pytest.raises(RuntimeError) as exc:
+        check_can_run(1_000, 8, label="probe", log=lambda *_: None)
+    assert "refusing to launch blind" in str(exc.value)
 
 
 def test_host_memory_returns_the_keys_the_guard_depends_on():
