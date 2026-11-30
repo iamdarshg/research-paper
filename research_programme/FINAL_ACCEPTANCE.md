@@ -220,7 +220,7 @@ was rebuilt and N2/N3/N6 were addressed. Every finding now has a disposition.
 - **Manuscript compiles** — 40 pages, clean, only hbox warnings.
 - **Artefacts organised** — `gd/`, `data/`, `figs/`, `tables/`, `manuscript/`, `tests/`,
   `literature/`.
-- **Within resource limits** — local RTX 4060 and CPU only; no paid compute; no external solver run, but `sonicFoam` was run first-hand on three grids of one fixed geometry to show the reference is not converged, and that measurement is C23.
+- **Within resource limits** — local RTX 4060 and CPU only; no paid compute. The one external solver used is the `sonicFoam` already installed in WSL2 (`Ubuntu2404`, `openfoam2406`), run first-hand on four grids of one fixed geometry to show the reference is not grid-converged; that measurement is C23, and every mesh it produced failed `checkMesh`, which is a stated limitation rather than a hidden one.
 
 ## Remaining limitations, carried openly
 
