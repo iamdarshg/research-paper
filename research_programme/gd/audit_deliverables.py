@@ -221,16 +221,40 @@ def main() -> int:
 
     # --- README must state the same counts it can state ---
     m = re.search(r"(\d+)\s+pages", rd)
-    if m and int(m.group(1)) != pages:
+    if not m:
+        problems.append("README states no page count, so the check that it is current "
+                        "cannot run")
+    elif int(m.group(1)) != pages:
         problems.append("README says %s pages, the PDF has %d" % (m.group(1), pages))
     for tm in re.finditer(r"\b(\d{2,4})\s+tests\b", rd):
         if int(tm.group(1)) != ntests:
             problems.append("README says %s tests, pytest collects %d"
                             % (tm.group(1), ntests))
-    rpm = re.search(r"pins\s+(\d+)\s+reported", rd)
-    if rpm and int(rpm.group(1)) != npins:
-        problems.append("README says %s pins, the verifier holds %d"
-                        % (rpm.group(1), npins))
+    # Fail closed, but accept a deferral. An `if m and ...` guard skips silently when the
+    # sentence it checks is reworded, which is how the README lost its pin count once: the
+    # regex stopped matching, the audit stopped checking, and nothing reported the loss.
+    #
+    # The README now defers the count instead of quoting it, which is the better design --
+    # a literal number is a hand-typed number that every new pin invalidates. A deferral is
+    # legitimate only if it names the check that measures the count, so that is what is
+    # required here. Silence, or a deferral pointing at nothing, is a failure.
+    if "verify_numbers" in rd:
+        rpm = re.search(r"pins\s+(?:all\s+)?(\d+)\s+reported", rd)
+        deferred = re.search(r"pins every reported value", rd)
+        if rpm:
+            if int(rpm.group(1)) != npins:
+                problems.append("README says %s pins, the verifier holds %d"
+                                % (rpm.group(1), npins))
+        elif deferred:
+            if "audit_deliverables.py" not in rd:
+                problems.append(
+                    "README defers the pin count to an unnamed check; name "
+                    "gd/audit_deliverables.py or state the count")
+        else:
+            problems.append(
+                "README describes gd/verify_numbers.py but neither states a pin count nor "
+                "defers it to gd/audit_deliverables.py, so the check that it is current "
+                "cannot run")
     bm = re.search(r"(\d+)\s+(?:verified\s+)?bibliography\s+entries", rd)
     if bm and int(bm.group(1)) != nent:
         problems.append("README says %s bib entries, refs.bib has %d"
