@@ -77,10 +77,11 @@ from $1.000$ to $0.008$, but we also show it is necessary rather than
 sufficient: a population of distinct, connected, novel and entirely implausible solids
 passes both arms (yield $1.000$, novelty margin
 $0.00$), which is why we report the gate with its
-counterexample rather than as a solved problem.
-quality-diversity methods is blind to the same defect \emph{by construction}: it reduces each
-shape to its largest component before measuring, so a fragmented shape and its repair receive
-identical descriptor vectors and collide in the same archive cell with probability one. The
+counterexample rather than as a solved problem. The blindness is not confined to
+accuracy-type metrics: the descriptor battery used by quality-diversity methods reduces each
+shape to its largest connected component before measuring anything, so a fragmented shape and
+its repair receive identical descriptor vectors and collide in the same archive cell with
+probability one. The
 defensible conclusion is therefore narrower
 than the failure is dramatic: the defect is real, it is present before any sampling occurs,
 it is invisible to the standard metric battery, and because it is cheap to fix, evaluation
@@ -88,6 +89,18 @@ protocols---not generators---are the thing that must change. The slit is a worst
 ran the matched control: a \emph{random} volume-matched deletion of $1.3\%$ of the object
 still takes the single-component fraction from $1.000$ to $0.953$ at an accuracy cost of
 $3.7\times10^{-4}$. The blindness is a property of the metric, not of the adversarial cut.
+Finally, we audit two validity gates the generator is expected to pass, and both fail as
+\emph{instruments} rather than as verdicts. The shipped geometric-validity screen accepts only
+$36.3\%$ of held-out real aircraft, and once each of its seventeen bounds is calibrated on the
+training split and required both to accept the corpus and to separate generated samples,
+exactly one check survives---the connected-component count---while ten of the remaining
+sixteen discriminate in the wrong direction. The external-CFD gate cannot be scored at all:
+running \texttt{sonicFoam} on this host, the reference drag coefficient falls
+$0.4366 \to 0.3932 \to 0.3334 \to 0.2642$ across four grids with the last refinement still
+moving it by $20.8\%$, four times its own $5\%$ tolerance, and the companion
+\texttt{simpleFoam} arm holds Reynolds number fixed by construction so that Mach is not a
+parameter of its problem. Neither negative result is a defect of the generator; both are
+defects of the instruments used to certify it.
 \end{abstract}
 
 \section{Introduction}

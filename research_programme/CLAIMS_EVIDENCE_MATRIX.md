@@ -275,6 +275,66 @@ sample instead of distinct ones; treating an empty volume as connected).
 
 ---
 
+## C14 — The descriptor invariance is caused by the reduction, shown by recompiling it out
+
+**Statement.** The bit-identical descriptors reported in C7 are caused by the largest-component reduction and by nothing else. `describe` is recompiled from its own source with the reduction block deleted and every other line byte-identical, so any difference in output isolates that block. With the reduction in place all 11 structural descriptors are identical in 100% of samples; with it removed all 11 move.
+
+**Evidence.** `data/descriptor_ablation.json`, over 24 arms and 3\,005 samples.
+
+| descriptor | mean \|delta\| | max \|delta\| |
+|---|---|---|
+| `rotor_r` | 1.045 | 15.954 |
+| `arm_width` | 6.144 | 134.174 |
+| `n_arms` | 0.575 | 11.000 |
+| `solidity` | 0.068 | 1.904 |
+| `sym_score` | 0.022 | 0.746 |
+| `hub_fill` | 0.051 | 1.000 |
+
+Shipped: the eleven structural descriptors are identical in every sample, while 9 of the nine pre-reduction descriptors still move --- the instrument is not frozen, the reduction is what fixes the structural half. Ablated: 11 of 11 structural descriptors move, weakest `hub_fill` (mean 0.051). Synthetic fragmentation at $32^3$ and $48^3$: all eleven move at both grids.
+
+**Why it is a separate claim from C7.** C7 says the invariance exists. This says it is *caused* by one identifiable block, which is the stronger statement and the one that licenses the word "by construction". A correlation between two facts about the same codebase would not.
+
+**Behavioural guard, not a text guard.** The ablation asserts a post-condition: on a fixed two-blob probe the shipped `describe` must be invariant under projection and the ablated one must not. Reviewer finding F16 defeated the original text-only guard three ways --- a no-op line, an inverted unrelated descriptor, and re-widening `v` after the block. All three now raise.
+
+**Correction recorded.** An earlier draft said "ten of the eleven move". That was false: the count is eleven of eleven at both grids and at every one of the 24 arms. The error came from reading one row of the ablation table and generalising it.
+
+**Raw artefact.** `data/descriptor_ablation.json`.
+
+**Regenerate.** `python gd/desc_ablation.py`.
+
+**Displayed in.** Section 6.5, the paragraph reporting the ablation.
+
+**Seed scope.** Seed-free. The ablation is a pure function of the committed arrays and the shipped source, so a second training seed cannot change it.
+
+**Status.** `verified`.
+
+## C15 — Re-selecting the occupancy threshold in-sample is worth barely anything
+
+**Statement.** The occupancy threshold in the matched-occupancy control is selected on the same samples it is evaluated on, which is optimistic. We measured the optimism directly by selecting on one half and evaluating on the other: it is +0.004 on average for reconstruction and -0.000 for the Gaussian oracle, with a worst single half of +0.029. That is far too small to account for the deficit the control reports.
+
+**Evidence.** `data/thr_heldout.json`, 128 samples per arm, split-half.
+
+| arm | in-sample | held-out | optimism (mean) | optimism (worst half) |
+|---|---|---|---|---|
+| recon | 0.715 | 0.711 | +0.004 | +0.029 |
+| gauss | 0.680 | 0.681 | -0.000 | +0.005 |
+
+The oracle's optimism is negative on average, meaning the held-out estimate is if anything *better* than the in-sample one; a selection effect cannot run the wrong way, so for that arm the control is not merely optimistic, it is unbiased to within the split noise.
+
+**Why this is a claim and not a caveat.** It is the answer to the strongest objection to the matched-occupancy control: that the control was tuned to produce its result. The magnitude is what settles that, and the magnitude is what is recorded here.
+
+**Not claimed.** That the control is exact. The threshold is still selected on data the arm generated, and the split-half bound measures only the *selection* component of the optimism, not any dependence between the two halves through the shared checkpoint.
+
+**Raw artefact.** `data/thr_heldout.json`.
+
+**Regenerate.** `python gd/thr_heldout.py`.
+
+**Displayed in.** Section 6.3 and the limitations register.
+
+**Seed scope.** Seed 0, resolution 32, one split. Reported as a bound, not an estimate.
+
+**Status.** `verified`.
+
 ## C17 — The pair of statistics is necessary but NOT sufficient, and we say which attacker survives
 
 **Statement.** Six emitters were built explicitly: a repeater (1 distinct body × 128), a held-out
@@ -626,7 +686,7 @@ The ratio is smooth and monotone in Mach, and changes by 10.4% on average across
 
 **Correction recorded.** The `R^2` is a model of a four-point series, and its fitted endpoints (3.68, 0.91) differ from the observed ones (4.04, 0.98) by enough that the observations are the numbers to quote. An earlier draft of the verdict sentence quoted the model as if it were the measurement; that was caught by re-reading the generated string against the artefact and is fixed in `gd/gate_g7_bias.py`.
 
-**Status.** `verified-negative`. The gate is closed as *unevaluable on this data*, with the reason measured and four alternative explanations refuted. **Not claimed:** that the solvers would agree at a converged reference -- that experiment requires a grid-converged `sonicFoam` solution, which is not available on this host (OpenFOAM has no runnable WSL distribution here).
+**Status.** `verified-negative`. The gate is closed as *unevaluable on this data*, with the reason measured and four alternative explanations refuted. **Not claimed:** that the solvers would agree at a converged reference -- that experiment requires a grid-converged `sonicFoam` solution, which the shipped sweep did not achieve and which the reference's own two grid columns show it did not achieve. OpenFOAM is installed and runs on this host; the gate fails on the reference's resolution, not on tool availability.
 
 ## C23 — The sonicFoam reference is not grid-converged, measured first-hand
 

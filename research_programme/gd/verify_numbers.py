@@ -1090,8 +1090,14 @@ def gate_prose_checks(flat):
         with open(os.path.join(tg_dir, "gate_g7_resolution.json"), encoding="utf-8") as f:
             ldr = json.load(f)
         cds = [r["cd"] for r in ldr["rows"]]
-        stated = re.findall(r"C_d falls monotonically, ([0-9.]+) \\to ([0-9.]+) "
-                               r"\\to ([0-9.]+) \\to ([0-9.]+)", flat)
+        # EVERY four-term chain, not only the one preceded by "falls monotonically,":
+        # the ladder is quoted in the abstract as well, and two copies of a number are
+        # two claims. Matching one of them leaves the other free to drift.
+        stated = re.findall(r"([0-9]+\.[0-9]+) \\to ([0-9]+\.[0-9]+) "
+                               r"\\to ([0-9]+\.[0-9]+) \\to ([0-9]+\.[0-9]+)", flat)
+        if not stated:
+            bad.append("no four-term coefficient ladder found in the manuscript; "
+                       "the pin cannot check what it cannot see")
         for quad in stated:
             if len(quad) != len(cds):
                 bad.append(f"prose quotes {len(quad)} ladder values; artefact has {len(cds)}")

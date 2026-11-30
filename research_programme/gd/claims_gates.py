@@ -5,6 +5,7 @@ about the generator. Every number is asserted against its artefact first.
 """
 import json
 import os
+import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROG = os.path.dirname(HERE)
@@ -216,8 +217,9 @@ def main():
       "which the reference's own two grid columns show it did not achieve. OpenFOAM is "
       "installed and runs on this host; the gate fails on the reference's resolution, not "
       "on tool availability.")
-    A("")
-    A(INSERT_BEFORE)
+    # The block must NOT re-emit the sentinel: the splice below re-attaches the
+    # original section verbatim. Emitting it here wrote a second copy of the
+    # heading before C23 and nested every later claim under it.
 
     block = "\n".join(L)
 
@@ -226,14 +228,41 @@ def main():
 
     assert INSERT_BEFORE in md, "anchor missing"
 
+    def block_end(text, start):
+        """Where the C21/C22 span stops: at the next claim heading.
+
+        Three versions of this were wrong, and each wrote a corrupted matrix. Recorded
+        because the failure is invisible without counting headings:
+
+          1. `text.index(INSERT_BEFORE, start)` stops at the sentinel. There is exactly
+             one sentinel and it sits after the LAST claim, so the span swallowed
+             C23/C24/C25. 23 claims in, 20 out.
+          2. Stopping at the next claim heading preserved them, but the generated block
+             itself emitted a copy of the sentinel, so two copies existed and C23 onward
+             was nested under the first one. 25 claims, two headings, wrong structure.
+          3. `text.rfind(INSERT_BEFORE)` - same deletion as (1), for the same reason.
+
+        The block no longer emits the sentinel, so heading-based is correct alone.
+        """
+        for m in re.finditer(r"^## (C\d+) ", text[start:], re.M):
+            if int(m.group(1)[1:]) not in (21, 22):
+                return start + m.start()
+        return len(text)
+
+
+
     if "## C21 —" in md:
         start = md.index("## C21 —")
-        end = md.index(INSERT_BEFORE, start)
-        md = md[:start] + block + md[end + len(INSERT_BEFORE):]
+        end = block_end(md, start)
+        # SEPARATORS: block does not end with a newline and md[end:] begins at the
+        # '#' of the next heading, so without these the two fuse and that heading
+        # stops matching '^## C\d+'. The text survived; the heading did not, which
+        # is why the loss was 244 bytes and still cost a claim.
+        md = md[:start] + block + ("" if block.endswith("\n") else "\n") + "\n" + md[end:]
         action = "replaced"
     else:
         i = md.index(INSERT_BEFORE)
-        md = md[:i] + block + md[i + len(INSERT_BEFORE):]
+        md = md[:i] + block + ("" if block.endswith("\n") else "\n") + "\n" + md[i + len(INSERT_BEFORE):]
         action = "inserted"
 
     with open(MD, "w", encoding="utf-8") as f:
