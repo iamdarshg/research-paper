@@ -66,11 +66,24 @@ def test_the_readme_describes_the_manuscript_it_actually_ships():
     assert int(m.group(1)) == pages, (
         f"README says {m.group(1)} pages, the built manuscript has {pages}")
 
+    # The pin count may be stated or explicitly deferred to the audit, but it may not be
+    # silently absent. Requiring a literal number here is what made this test chase its own
+    # tail: every commit that added a pin invalidated a document that had quoted the old
+    # count, and the only fix was another hand-typed number. The README now names the
+    # governing check instead, and gd/audit_deliverables.py is what holds it true.
     m2 = re.search(r"pins (\d+) reported values", text)
-    assert m2, "the README no longer states a pin count in the expected form"
-    pins = _pin_count()
-    assert int(m2.group(1)) == pins, (
-        f"README says {m2.group(1)} pinned values, gd/verify_numbers.py pins {pins}")
+    deferred = re.search(r"pins every reported value", text)
+    assert m2 or deferred, (
+        "the README neither states a pin count nor defers it to the audit; an unqualified "
+        "silence is what lets a stale number survive")
+    if m2:
+        pins = _pin_count()
+        assert int(m2.group(1)) == pins, (
+            f"README says {m2.group(1)} pinned values, gd/verify_numbers.py pins {pins}")
+    else:
+        # Deferring is only legitimate if the deferral names the thing that enforces it.
+        assert "audit_deliverables.py" in text, (
+            "the README defers the pin count without naming the check that measures it")
 
 
 def test_every_document_states_the_collected_test_count():

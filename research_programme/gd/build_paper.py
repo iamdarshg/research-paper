@@ -93,20 +93,32 @@ def main():
         print("NUMBER CHECK FAILED - fix the paper or the artefact before compiling")
         return 1
 
-    # 4. Compile.
+    # 4. Compile. BOTH documents: the supplement is generated from the same artefacts, so
+    # compiling only main.tex let supplementary.pdf fall hours behind its own .tex with
+    # nothing failing. A stale deliverable that no check compares against its source is the
+    # same defect class as a hand-typed count.
     if not TECTONIC.exists():
         print(f"ERROR tectonic missing at {TECTONIC}")
         return 1
-    r = run([str(TECTONIC), "--keep-logs", "-o", "manuscript", "manuscript/main.tex"])
-    errs = [ln for ln in (r.stdout + r.stderr).splitlines()
-            if ln.startswith("error:") or "Overfull" in ln or "Underfull" in ln]
-    print("\n".join(errs[:40]))
-    pdf = ms / "main.pdf"
-    if pdf.exists():
-        print(f"\nOK main.pdf {pdf.stat().st_size} bytes")
-        return 0
-    print("FAILED: no PDF produced")
-    return 1
+    for doc in ("main.tex", "supplementary.tex"):
+        r = run([str(TECTONIC), "--keep-logs", "-o", "manuscript",
+                 str(ms / doc)])
+        errs = [ln for ln in (r.stdout + r.stderr).splitlines()
+                if ln.startswith("error:") or "Overfull" in ln or "Underfull" in ln]
+        print("\n".join(errs[:40]))
+        out = ms / doc.replace(".tex", ".pdf")
+        if not out.exists():
+            print(f"FAILED: no PDF produced for {doc}")
+            return 1
+        print(f"OK {out.name} {out.stat().st_size} bytes")
+
+    # The supplement must be newer than the sources it is generated from, or it is showing a
+    # reader numbers the manuscript has already replaced.
+    sup_tex = ms / "supplementary.tex"
+    sup_pdf = ms / "supplementary.pdf"
+    assert sup_pdf.stat().st_mtime >= sup_tex.stat().st_mtime - 1.0, (
+        "supplementary.pdf is older than supplementary.tex; the compile did not take")
+    return 0
 
 
 if __name__ == "__main__":
