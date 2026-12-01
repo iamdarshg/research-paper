@@ -1,5 +1,6 @@
 """Deterministic manuscript build: regenerate tables/figures from recorded data, stage
-beside main.tex, compile with tectonic. No inference required; safe to re-run at any time.
+beside main.tex, compile with a LaTeX engine resolved from PATH. No inference required; safe
+to re-run at any time.
 
 Usage: python gd/build_paper.py
 """
@@ -10,7 +11,27 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TECTONIC = Path(r"D:\tmp\tectonic\tectonic.exe")
+
+
+def latex_engine():
+    """The LaTeX engine to compile with, resolved from PATH.
+
+    This was a hard-coded `Path(r"D:\\tmp\\tectonic\\tectonic.exe")`, which meant the documented
+    build command could not run on any machine but the one it was written on. A reproducibility
+    package that only builds on its author's laptop is not a reproducibility package.
+    Tectonic is preferred because it fetches packages on demand and needs one pass.
+    """
+    for name in ("tectonic", "pdflatex", "xelatex", "lualatex"):
+        found = shutil.which(name)
+        if found:
+            return found
+    # Last resort: this host keeps tectonic outside PATH. Kept as a fallback rather than the
+    # primary so a reader on any other machine still builds, which is the point of resolving.
+    local = Path.home() / "tectonic" / "tectonic.exe"
+    for cand in (Path(r"D:\tmp\tectonic\tectonic.exe"), local):
+        if cand.exists():
+            return str(cand)
+    return None
 
 # Reproducible output. Matplotlib and tectonic both stamp wall-clock creation dates into the
 # PDFs they write, so two builds of identical data differ byte-for-byte and every rebuild
@@ -69,7 +90,7 @@ def main():
     #     regenerated AFTER it or it is silently clobbered. sec_gates.py goes last
     #     for that reason.
     for g in ["sec_res48.py", "sec_blind_res.py", "sec_desc_topo.py", "sec_mechanism.py",
-         "sec_mechanism_fig.py", "sec_gates.py"]:
+         "sec_mechanism_fig.py", "sec_gates.py", "sec_g1_cluster.py"]:
         p = ROOT / "gd" / g
         if not p.exists():
             continue
@@ -97,12 +118,27 @@ def main():
     # compiling only main.tex let supplementary.pdf fall hours behind its own .tex with
     # nothing failing. A stale deliverable that no check compares against its source is the
     # same defect class as a hand-typed count.
-    if not TECTONIC.exists():
-        print(f"ERROR tectonic missing at {TECTONIC}")
+    #
+    # The engine is resolved, not hard-coded. It was `Path(r"D:\tmp\tectonic\tectonic.exe")`,
+    # which meant the documented build could not run on any machine but this one -- a
+    # reproducibility defect in a file whose whole job is reproducibility.
+    engine = latex_engine()
+    if engine is None:
+        print("ERROR no LaTeX engine found: put `tectonic` or `pdflatex` on PATH")
         return 1
+    print(f"engine: {engine}")
     for doc in ("main.tex", "supplementary.tex"):
-        r = run([str(TECTONIC), "--keep-logs", "-o", "manuscript",
-                 str(ms / doc)])
+        cmd = ([engine, "--keep-logs", "-o", "manuscript", str(ms / doc)]
+               if os.path.basename(engine).startswith("tectonic")
+               else [engine, "-interaction=nonstopmode", "-output-directory=manuscript",
+                     str(ms / doc)])
+        if not os.path.basename(engine).startswith("tectonic"):
+            # pdflatex needs two passes to resolve refs/toc, and runs from the manuscript dir
+            # so that figs/ and tables/ resolve without -output-directory games.
+            for _ in range(2):
+                r = run(cmd, cwd=str(ms))
+        else:
+            r = run(cmd)
         errs = [ln for ln in (r.stdout + r.stderr).splitlines()
                 if ln.startswith("error:") or "Overfull" in ln or "Underfull" in ln]
         print("\n".join(errs[:40]))

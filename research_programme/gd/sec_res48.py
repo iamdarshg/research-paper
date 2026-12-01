@@ -52,9 +52,12 @@ The corpus survives the refinement completely: $347$ held-out shapes, all $1.000
 single-component, at occupancy $0.0178$. Block-max pooling can only merge components, never
 split them, so a $1.000$ at $48^3$ is a stronger statement than the same number at $32^3$,
 not a weaker one. The generators do not survive it. Pooled over widths, the oracle averages
-__GAUSS48__ single-component at $48^3$ against __GAUSS32__ at $32^3$, and over its full
-re-draw distribution it reaches __O48MEAN__ $\pm$ __O48SD__ against __O32MEAN__ $\pm$
-__O32SD__. The largest configuration mean anywhere in the $48^3$ grid is __O48CELL__, and the
+__GAUSS48__ single-component at $48^3$ against __GAUSS32__ at $32^3$; those two are
+single-draw pooled means over the $12$ and $18$ configurations respectively. Over the full
+re-draw distribution, a different and better-supported statistic, the oracle reaches
+__O48MEAN__ $\pm$ __O48SD__ at $48^3$ against __O32MEAN__ $\pm$ __O32SD__ at $32^3$; those
+pairs are grand means and cluster spreads over $144$ and $432$ draws. The largest configuration
+mean anywhere in the $48^3$ grid is __O48CELL__, and the
 largest single draw __O48DRAW__; both are below the corresponding $32^3$ values
 (__O32CELL__ and __O32DRAW__) and far below $1.000$. The learned samplers fall further still:
 the raw arm averages __RAW48__ against __RAW32__ and the white arm __WH48__ against

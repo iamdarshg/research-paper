@@ -29,23 +29,17 @@ and the Standard Metrics Cannot See It}
 \author{%
   Autonomous Research Programme\thanks{%
     Manuscript produced by an autonomous research agent under a
-    principal-investigator mandate. Every reported number is produced by the committed
-    scripts in \texttt{research\_programme/}; see Appendix~\ref{app:repro}.}%
+    principal-investigator mandate. Every number in this paper is produced by the
+    committed scripts in \texttt{research\_programme/} from a committed record, and
+    124 of them are pinned by an automated check that fails the build; the pin set is
+    a sample, not a census---see Appendix~\ref{app:repro} for exactly what it covers.}%
 }
 \date{28 November 2026}
 
 \begin{document}
 \maketitle
 
-\begin{abstract}
-\noindent Generative models of three-dimensional engineering geometry are judged by per-voxel accuracy, intersection-over-union and distributional realism. We show that the members of this battery which factor through the confusion-matrix counts cannot detect the failure mode voxel generators actually exhibit---the destruction of \emph{topological integrity}---and we prove it rather than assert it (Proposition~\ref{prop:arrangement}). On 2{,}313 voxelised multirotor airframes in which \emph{every} held-out shape is a single connected component, a variational autoencoder asked to \emph{reconstruct} its own held-out inputs emits single-component geometry only $0.52$--$0.85$ of the time across the six latent
-widths, and $0.34$--$0.90$ across all eighteen (width, training-seed) combinations: $57\%$ of
-the variance is between seeds rather than between widths. A Gaussian oracle fitted to the aggregate posterior reaches $0.570 \pm 0.067$ over 432 re-draws across eighteen (width, training-seed) configurations, against a corpus reference of $1.000$; tripling the training budget moves reconstruction by at most $+0.21$ while moving the
-oracle by $+0.004$, though the gain does not persist at a further tripling---so this is a
-dissociation at matched budget, not a monotone reward for more training; refining to $48^3$
-lowers the oracle to $0.345$. The failure therefore sits in the latent/decoder representation, not the learned score model. A \emph{one-voxel} slit reduces the single-component fraction from $1.000$ to $0.000$ while per-voxel accuracy stays $0.99960$. Two further results constrain interpretation: the historical collapse claim does not reproduce at this scale, and largest-component projection repairs arm-mean connectivity to $0.96$--$1.00$ (worst single cell $0.91$) yet retains
-only $71\%$ of voxels for the raw sampler at the largest width. Connectivity alone also accepts a constant emitter, so we give our joint gate as necessary rather than sufficient. Finally, we audit two validity gates: the shipped geometric screen accepts only $36.3\%$ of held-out real aircraft and reduces to one check once calibrated, and the external-CFD comparison cannot be scored because its reference is not grid-converged. Both fail as \emph{instruments}, not as verdicts.
-\end{abstract}
+\begin{abstract}\noindent Generative models of three-dimensional engineering geometry are judged by per-voxel accuracy, IoU and distributional realism. We show that the members of this battery which factor through the confusion-matrix counts cannot detect the failure mode voxel generators exhibit---the destruction of \emph{topological integrity}---proved (Proposition~\ref{prop:arrangement}). On 2{,}313 voxelised multirotor airframes with every held-out shape singly connected, a variational autoencoder reconstructing its own held-out inputs emits single-component geometry in only $0.52$--$0.85$ of cases across six latent widths; $57\%$ of that variance is between seeds, not widths. A Gaussian oracle fitted to the aggregate posterior reaches $0.570 \pm 0.067$ over 432 re-draws across 18 configurations against a corpus reference of $1.000$; tripling the training budget moves reconstruction by at most $+0.21$ but the oracle by $+0.004$, and refining to $48^3$ lowers the oracle to $0.345$. The failure lies in the latent/decoder representation, not the score model. A \emph{one-voxel} slit reduces the single-component fraction from $1.000$ to $0.000$ while per-voxel accuracy stays $0.99960$. The historical collapse claim does not reproduce at this scale, and largest-component projection repairs arm-mean connectivity to $0.96$--$1.00$ (worst single cell $0.91$) yet retains only $71\%$ of voxels for the raw sampler at the largest width. Connectivity also accepts a constant emitter, so our joint gate is necessary, not sufficient. We audit two validity gates: the shipped geometric screen accepts $36.3\%$ of held-out real aircraft (two of its bounds do most of the rejecting) and admits one check at a discrimination threshold of $0.25$, stable from $0.15$ to $0.40$; and the external-CFD comparison cannot be scored because its reference is not grid-converged, from a ladder on a substituted geometry whose mesh failed \texttt{checkMesh} on every grid. Both fail as \emph{instruments}, not as verdicts.\end{abstract}
 
 \section{Introduction}
 
@@ -81,8 +75,10 @@ the following chain of measurements, each separately falsifiable and rendered in
   between-configuration spread over the eighteen configuration means) with no
   configuration averaging above $0.75$, against a corpus reference of $1.000$; its sample
   radii match the real latents' radii to within sampling error, and \emph{zero} eigenvalues
-  are clamped by the covariance floor. Meanwhile better training lifts reconstruction
-  connectivity from $0.58$ to $0.83$ without lifting the oracle. The constraint is
+  are clamped by the covariance floor. Meanwhile tripling the training budget moves
+  reconstruction connectivity by at most $+0.21$ from a $0.58$ base, and moves the oracle by
+  $+0.004$, while the gain does not persist at a further tripling
+  (Section~\ref{sec:capacity}). The constraint is
   representational.
 
 \item \textbf{It survives a harder grid, and gets worse.} A single resolution is the weakest
@@ -464,8 +460,9 @@ conservative reference) occupancy is $0.0303$ with $p_{05}=0.0107$, $p_{95}=0.05
 Table~\ref{tab:census} and Figure~\ref{fig:census} give the central census. The held-out
 corpus is single-component in $100\%$ of cases. The reconstruction path---the model being
 asked to reproduce an input it was trained to represent---produces a single component in
-$34$--$90\%$ of cases across the eighteen clusters (three-seed means $0.75, 0.57, 0.52, 0.56,
-0.85, 0.68$ for $k=2\dots64$, averaging $0.655$ over all eighteen), varying non-monotonically
+$52$--$85\%$ of cases across the six latent widths (three-seed means $0.75, 0.57, 0.52, 0.56,
+0.85, 0.68$ for $k=2\dots64$, averaging $0.655$ over all eighteen; the per-cluster range is
+$0.34$--$0.90$), varying non-monotonically
 with width, while per-voxel
 reconstruction accuracy sits at $0.977$--$0.990$ throughout. Voxel accuracy is therefore
 uninformative here, exactly as the sensitivity argument in Section~\ref{sec:blind} predicts.
@@ -1157,9 +1154,12 @@ The corpus survives the refinement completely: $347$ held-out shapes, all $1.000
 single-component, at occupancy $0.0178$. Block-max pooling can only merge components, never
 split them, so a $1.000$ at $48^3$ is a stronger statement than the same number at $32^3$,
 not a weaker one. The generators do not survive it. Pooled over widths, the oracle averages
-0.358 single-component at $48^3$ against 0.559 at $32^3$, and over its full
-re-draw distribution it reaches 0.345 $\pm$ 0.069 against 0.570 $\pm$
-0.077. The largest configuration mean anywhere in the $48^3$ grid is 0.510, and the
+0.358 single-component at $48^3$ against 0.559 at $32^3$; those two are
+single-draw pooled means over the $12$ and $18$ configurations respectively. Over the full
+re-draw distribution, a different and better-supported statistic, the oracle reaches
+0.345 $\pm$ 0.069 at $48^3$ against 0.570 $\pm$ 0.077 at $32^3$; those
+pairs are grand means and cluster spreads over $144$ and $432$ draws. The largest configuration
+mean anywhere in the $48^3$ grid is 0.510, and the
 largest single draw 0.562; both are below the corresponding $32^3$ values
 (0.747 and 0.805) and far below $1.000$. The learned samplers fall further still:
 the raw arm averages 0.211 against 0.401 and the white arm 0.240 against
@@ -1331,6 +1331,20 @@ Two checks account for most of the rejections: the planform-sparsity check fails
 Generated samples pass at \textbf{0.0\%} to \textbf{29.7\%}
 (best arm \texttt{res32\_k4\_s0\_white}).
 
+%BEGIN-G1-CLUSTER
+That rate spans \textbf{39 families} of the corpus, one of which supplies
+\textbf{181 shapes (60.3\%)} and the top three 84.0\%: the evaluated cohort is the
+$300$ shapes of a \emph{sorted} validation index array, not a random draw. A binomial
+interval treats those as $300$ independent trials and reads $[0.309, 0.418]$; resampling
+families instead gives an interval of $[0.131, 0.444]$, which is 2.87 times wider, so the
+cohort is worth roughly 36 independent shapes rather than $300$. The point estimate is
+unchanged---clustering inflates the uncertainty, it does not move the mean---and the
+conclusion below does not depend on the exact rate, because it rests on which checks
+survive a paired comparison of the same shapes. We report the naive binomial interval
+once, immediately above, so that a reader who would otherwise assume it can see the
+difference rather than infer the wrong one.
+%END-G1-CLUSTER
+
 A screen that fails two thirds of its own reference population cannot separate a bad
 generator from a badly drawn bound, so its verdicts on generated samples carry no
 information. Re-deriving each of the seventeen underlying bounds at its own $95\%$
@@ -1349,8 +1363,32 @@ switching most of them off.
 
 \paragraph{Required to separate, the battery collapses to one check.}
 A check earns its place only if it (i) accepts at least $95\%$ of held-out real
-aircraft and (ii) rejects the best generated arm by a useful margin. Scoring all
-seventeen on both criteria, \textbf{exactly one is admitted}:
+aircraft and (ii) rejects the best generated arm by a useful margin. That margin is a
+choice, and we state ours rather than leaving it in the script: a discrimination of
+\textbf{0.25}, meaning calibrated corpus acceptance minus the best generated arm's.
+Criterion (i) does not sieve anything once each bound is calibrated---every one of the
+seventeen accepts between $95\%$ and $100\%$ of held-out aircraft---so the admitted
+set is a monotone function of criterion (ii) alone. We therefore report the whole curve
+and not just its value at our choice:
+
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+minimum discrimination & admitted & which\\
+\midrule
+0.40 & 1 & \texttt{largest\_component\_fraction}\\
+0.25 & 1 & \texttt{largest\_component\_fraction}\\
+0.15 & 1 & \texttt{largest\_component\_fraction}\\
+0.10 & 2 & \texttt{largest\_component\_fraction}, \texttt{symmetry\_score}\\
+0.05 & 3 & \texttt{largest\_component\_fraction}, \texttt{right\_wing\_fraction}, \texttt{symmetry\_score}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Between $0.15$ and $0.40$ the answer does not change, so the collapse is stable over a
+wide band of the threshold even though it is not threshold-free; below $0.10$ the
+symmetry check joins it, and below $0.06$ the two wing-fraction checks do as well. At our
+stated $0.25$, \textbf{exactly one is admitted}:
 \texttt{largest\_component\_fraction}, which accepts \textbf{100.0\%} of held-out real aircraft and
 leaves a discrimination margin of \textbf{53.1} points over the best generated arm
 (\texttt{res32\_k4\_s0\_white}, 46.9\%).
@@ -1459,8 +1497,11 @@ Three things about this ladder are weaknesses, and we report them rather than
 leaving them in a field nobody reads. First, \texttt{checkMesh} \emph{failed} on
 every grid
 in the ladder: 4 of 4 runs carry a mesh that is not fully valid, the failure being
-concave cells produced by \texttt{snappyHexMesh} with snapping disabled (732 cells at
-the finest grid we inspected). The coefficients are still computed and the trend is
+concave cells produced by \texttt{snappyHexMesh} with snapping disabled (732 cells, quoted
+from \texttt{checkMesh}'s own log line at grid $32$ rather than from a measured field,
+because every grid returned exit code $0$ and is known to be invalid only from the log)
+---the same \texttt{tee}-masked exit status this section criticises below. The
+coefficients are still computed and the trend is
 still monotone, but this is a resolution study on a mesh we would not submit, so the
 magnitudes should be read as an indication of non-convergence rather than as values.
 Second, every run stops at the same physical time, which is easy to read as an
@@ -1821,9 +1862,16 @@ Equation~\ref{eq:topoyield} is \texttt{gd/topo\_yield.py}, and the constructed a
 whose data are absent; the sections that quote many numbers are substituted from the same
 records by \texttt{gd/sec\_res48.py} and \texttt{gd/sec\_blind\_res.py} rather than typed.
 \texttt{gd/build\_paper.py} rebuilds everything in order and then runs
-\texttt{gd/verify\_numbers.py}, which recomputes every quantitative claim from the records and
-aborts the build if any formatted value is absent from the manuscript. Splits are committed
-as arrays so every reported number is traceable to one immutable partition. The unit-test suite
+\texttt{gd/verify\_numbers.py}, which rereads 124 reported values from the records and
+aborts the build if any of them is absent from the manuscript or disagrees with its
+record. That check is a \emph{sample, not a census}, and the distinction matters:
+the manuscript contains 603 distinct decimal tokens, of which the pin set covers 94
+(15.6\%). The remaining 509 are covered only by the generator that emits them---a
+number typed into a generator is regenerated every build, but a number typed into prose
+is not, and a reader should not assume the pin set would catch the latter. We report the
+wider denominator; counting prose alone the figure is 94 of 376 (25.0\%).
+Splits are committed as arrays so every reported number is traceable to one immutable partition.
+The unit-test suite
 pins the coordinate conventions (axis $0=x$, $1=y$, $2=z$), the sampler contracts, the
 metric definitions and the leakage-free split.
 

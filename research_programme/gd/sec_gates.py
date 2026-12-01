@@ -86,6 +86,8 @@ def _screen_metrics():
 
 def main():
     g1 = load("gate_g1.json")
+    # R3's disclosure is owned by gd/sec_g1_cluster.py, which runs after this generator and
+    # reads data/gate_g1_clustered.json; emitting it here as well would duplicate it.
     cal = load("gate_g1_calibrated.json")
     joint = load("gate_g1_joint.json")
     dis = load("gate_g1_discriminative.json")
@@ -178,6 +180,10 @@ def main():
         res_n_tri = 0
 
     dis_rows = dis["per_check"]
+    # The threshold the paper quotes, taken from the artefact that applied it. Hard-coding
+    # 0.25 here would let the artefact move and the prose stay, which is the defect this
+    # whole section is about.
+    dis_threshold = float(dis["min_discrimination"])
     admitted = dis["admitted_checks"][0]
     n_neg = sum(1 for v in dis_rows.values() if v["discrimination"] < 0)
     n_inert = len(dis["inert_checks"])
@@ -278,8 +284,32 @@ def main():
     A("")
     A("\\paragraph{Required to separate, the battery collapses to one check.}")
     A("A check earns its place only if it (i) accepts at least $95\\%%$ of held-out real")
-    A("aircraft and (ii) rejects the best generated arm by a useful margin. Scoring all")
-    A("seventeen on both criteria, \\textbf{exactly one is admitted}:")
+    A("aircraft and (ii) rejects the best generated arm by a useful margin. That margin is a")
+    A("choice, and we state ours rather than leaving it in the script: a discrimination of")
+    A("\\textbf{%.2f}, meaning calibrated corpus acceptance minus the best generated arm's."
+      % dis_threshold)
+    A("Criterion (i) does not sieve anything once each bound is calibrated---every one of the")
+    A("seventeen accepts between $95\\%%$ and $100\\%%$ of held-out aircraft---so the admitted")
+    A("set is a monotone function of criterion (ii) alone. We therefore report the whole curve")
+    A("and not just its value at our choice:")
+    A("")
+    A("\\begin{center}")
+    A("\\begin{tabular}{@{}lrl@{}}")
+    A("\\toprule")
+    A("minimum discrimination & admitted & which\\\\")
+    A("\\midrule")
+    for _t in (0.40, 0.25, 0.15, 0.10, 0.05):
+        _got = sorted(n for n, v in dis_rows.items() if v["discrimination"] >= _t)
+        A("%.2f & %d & %s\\\\" % (_t, len(_got), ", ".join("\\texttt{%s}" % esc(g)
+                                                       for g in _got)))
+    A("\\bottomrule")
+    A("\\end{tabular}")
+    A("\\end{center}")
+    A("")
+    A("Between $0.15$ and $0.40$ the answer does not change, so the collapse is stable over a")
+    A("wide band of the threshold even though it is not threshold-free; below $0.10$ the")
+    A("symmetry check joins it, and below $0.06$ the two wing-fraction checks do as well. At our")
+    A("stated $0.25$, \\textbf{exactly one is admitted}:")
     A("\\texttt{%s}, which accepts \\textbf{%.1f\\%%} of held-out real aircraft and"
       % (esc(admitted), 100 * dis_rows[admitted]["corpus_accept_calibrated"]))
     A("leaves a discrimination margin of \\textbf{%.1f} points over the best generated arm"
@@ -409,9 +439,12 @@ def main():
         A("every grid")
         A("in the ladder: %d of %d runs carry a mesh that is not fully valid, the failure being"
           % (res_mesh["n_mesh_failed"], len(res_rows)))
-        A("concave cells produced by \\texttt{snappyHexMesh} with snapping disabled (%s cells at"
+        A("concave cells produced by \\texttt{snappyHexMesh} with snapping disabled (%s cells, quoted"
           % "732")
-        A("the finest grid we inspected). The coefficients are still computed and the trend is")
+        A("from \\texttt{checkMesh}'s own log line at grid $32$ rather than from a measured field,")
+        A("because every grid returned exit code $0$ and is known to be invalid only from the log)")
+        A("---the same \\texttt{tee}-masked exit status this section criticises below. The")
+        A("coefficients are still computed and the trend is")
         A("still monotone, but this is a resolution study on a mesh we would not submit, so the")
         A("magnitudes should be read as an indication of non-convergence rather than as values.")
         A("Second, every run stops at the same physical time, which is easy to read as an")

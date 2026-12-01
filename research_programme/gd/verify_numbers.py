@@ -1036,6 +1036,196 @@ def cohort_checks():
     return bad
 
 
+def g1_cluster_checks(flat):
+    """Pin the family-clustered disclosure (reviewer R3) to data/gate_g1_clustered.json.
+
+    Reads the artefact schema owned by gd/gate_g1_clustered.py. Absence of the sentence is a
+    failure, not a skip: a pin that cannot see its own subject is indistinguishable from
+    agreement, which is the defect class this package has already been corrected for twice.
+
+    The patterns deliberately contain no LaTeX backslashes. An earlier version wrote patterns
+    for the literal text "\\textbf{39 families}", where the regex engine reads \t as a TAB and
+    \b as a word boundary, so three of the seven arms could never match and the pin reported
+    "not found" for text that was visibly present. Matching on words and numbers, after
+    stripping the markup, removes that whole class of failure.
+    """
+    bad = []
+    path = os.path.join(PROG, "data", "gate_g1_clustered.json")
+    if not os.path.exists(path):
+        return ["g1 cluster artefact missing: %s" % path]
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    n_fam = d["n_families"]
+    big = d["largest_family_shapes"]
+    bigpct = 100.0 * d["largest_family_share"]
+    top3 = 100.0 * d["top_three_share"]
+    clo, chi = d["cluster_ci95"]
+    nlo, nhi = d["naive_ci95"]
+    ratio = d["width_ratio"]
+    effn = d["effective_n"]
+
+    # Normalise away the markup: drop LaTeX command names, braces and spacing commands, leaving
+    # words, digits and the numbers themselves. "\textbf{181 shapes (60.3\%)}" becomes
+    # " 181 shapes (60.3 )" and can be matched by a pattern with no escapes in it.
+    # Scope to the disclosure's own sentences. Comment markers cannot be used: main() strips
+    # every line whose first non-space character is '%', because a value inside a LaTeX comment
+    # is not a claim on the page, so a "% BEGIN ..." banner is gone before this function runs.
+    A_ = "That rate spans"
+    B_ = "rather than infer the wrong one."
+    if A_ not in flat or B_ not in flat:
+        return ["g1 cluster: the disclosure paragraph is not in the manuscript (start marker "
+                "present: %s, end marker present: %s); the pin has nothing to check"
+                % (A_ in flat, B_ in flat)]
+    body = flat[flat.index(A_):]
+    body = body[:body.index(B_) + len(B_)]
+
+    t = re.sub(r"\\[a-zA-Z]+", " ", body)
+    t = t.replace("{", " ").replace("}", " ").replace("~", " ")
+
+    m = re.search(r"\b(\d+) families\b", t)
+    if not m:
+        bad.append("g1 cluster: no family count in the manuscript; the pin cannot check what "
+                   "it cannot see")
+    elif int(m.group(1)) != n_fam:
+        bad.append("g1 cluster: prose says %s families, artefact %d" % (m.group(1), n_fam))
+
+    m = re.search(r"(\d+) shapes \(([0-9.]+)", t)
+    if not m:
+        bad.append("g1 cluster: no largest-family shape count")
+    else:
+        if int(m.group(1)) != big:
+            bad.append("g1 cluster: prose says %s shapes, artefact %d" % (m.group(1), big))
+        if abs(float(m.group(2)) - bigpct) > 0.05:
+            bad.append("g1 cluster: prose says %s%%, artefact %.1f" % (m.group(2), bigpct))
+
+    m = re.search(r"top three ([0-9.]+)", t)
+    if not m:
+        bad.append("g1 cluster: no top-three share")
+    elif abs(float(m.group(1)) - top3) > 0.05:
+        bad.append("g1 cluster: prose says %s%%, artefact %.1f" % (m.group(1), top3))
+
+    m = re.search(r"reads \[([0-9.]+), ([0-9.]+)\]", t)
+    if not m:
+        bad.append("g1 cluster: no naive interval")
+    elif abs(float(m.group(1)) - nlo) > 5e-4 or abs(float(m.group(2)) - nhi) > 5e-4:
+        bad.append("g1 cluster: prose naive [%s, %s], artefact [%.3f, %.3f]"
+                   % (m.group(1), m.group(2), nlo, nhi))
+
+    m = re.search(r"interval of \[([0-9.]+), ([0-9.]+)\]", t)
+    if not m:
+        bad.append("g1 cluster: no clustered interval")
+    elif abs(float(m.group(1)) - clo) > 5e-4 or abs(float(m.group(2)) - chi) > 5e-4:
+        bad.append("g1 cluster: prose cluster [%s, %s], artefact [%.3f, %.3f]"
+                   % (m.group(1), m.group(2), clo, chi))
+
+    m = re.search(r"which is ([0-9.]+) times wider", t)
+    if not m:
+        bad.append("g1 cluster: no width ratio")
+    elif abs(float(m.group(1)) - ratio) > 0.02:
+        bad.append("g1 cluster: prose says %sx, artefact %.2f" % (m.group(1), ratio))
+
+    m = re.search(r"worth roughly (\d+) independent shapes", t)
+    if not m:
+        bad.append("g1 cluster: no effective n")
+    elif abs(int(m.group(1)) - round(effn)) > 1:
+        bad.append("g1 cluster: prose says %s independent shapes, artefact %d"
+                   % (m.group(1), round(effn)))
+
+    # The paragraph must state the naive interval rather than disclaim it, because the point is
+    # that a reader would otherwise assume it.
+    if "we quote the naive binomial" in t.lower():
+        bad.append("g1 cluster: the paragraph disclaims the naive interval while quoting it; "
+                   "state it once and say why it is wrong")
+    return bad
+
+
+def coverage_claim_checks(flat):
+    """Recompute the pin-coverage sentence and fail if any figure in it has drifted.
+
+    Reviewer 4's R1: the verifier pins a SAMPLE of the reported numbers, and the paper claimed it
+    pinned every one. The correction states the true fraction, which makes those figures typed
+    numbers about the package itself, so they get the same treatment as any other claim.
+
+    Two measurement details, each of which produced a wrong answer once:
+      * the coverage paragraph must be EXCLUDED from the denominator, or it counts the tokens it
+        is itself reporting and the fraction moves every time the sentence is edited;
+      * read_tex_tree() inlines the tables, so the prose-only denominator has to be read from
+        manuscript/main.tex on disk, not from the tree with input lines filtered out.
+    """
+    bad = []
+    dec = re.compile(r"[0-9]+\.[0-9]+")
+    KEY = "rereads "
+    FOOT = "124 of them are pinned"
+    END = "The unit-test suite"
+
+    def strip_coverage(text):
+        i = text.find(KEY)
+        if i >= 0:
+            j = text.find(END, i)
+            if j >= 0:
+                text = text[:i] + text[j:]
+        k = text.find(FOOT)
+        if k >= 0:
+            a = text.rfind("Manuscript produced by", 0, k)
+            b = text.find("see Appendix", k)
+            if a >= 0 and b >= 0:
+                b = text.find("}", b)
+                if b >= 0:
+                    text = text[:a] + text[b + 1:]
+        return text
+
+    n_pins = len(build_checks())
+    pinned = set(dec.findall(" ".join(n for _, n in build_checks())))
+    all_tokens = set(dec.findall(strip_coverage(read_tex_tree())))
+
+    tex_path = os.path.join(PROG, "manuscript", "main.tex")
+    prose_src = strip_coverage(open(tex_path, encoding="utf-8").read())
+    prose_only = "\n".join(ln for ln in prose_src.splitlines()
+                            if not ln.lstrip().startswith("\\input{"))
+    prose_tokens = set(dec.findall(prose_only))
+
+    n_cover = len(pinned & all_tokens)
+    n_prose = len(pinned & prose_tokens)
+    pct_all = 100.0 * n_cover / max(1, len(all_tokens))
+    pct_prose = 100.0 * n_prose / max(1, len(prose_tokens))
+
+    if KEY not in flat:
+        return ["coverage claim: the appendix sentence about the pin set is absent; the claim "
+                "about what the check covers cannot be read back"]
+    bodytxt = flat[flat.index(KEY):]
+    if END in bodytxt:
+        bodytxt = bodytxt[:bodytxt.index(END)]
+
+    arms = [
+        (r"rereads ([0-9]+) reported values", [n_pins], ["pin count"], 0.5),
+        (r"contains ([0-9]+) distinct decimal tokens", [len(all_tokens)],
+         ["all-text denominator"], 0.5),
+        (r"pin set covers ([0-9]+)", [n_cover], ["covered tokens"], 0.5),
+        (r"contains [0-9]+ distinct decimal tokens, of which the pin set covers [0-9]+ "
+         r"\(([0-9.]+)\\?%\)", [pct_all], ["all-text percentage"], 0.06),
+        # The manuscript writes "%" as "\%", and main() has already stripped "$" only, so the
+        # backslash is still there. It is optional here so either rendering matches.
+        (r"counting prose alone the figure is [0-9]+ of ([0-9]+) \(([0-9.]+)\\?%\)",
+         [len(prose_tokens), pct_prose], ["prose denominator", "prose percentage"], 0.5),
+    ]
+    for pat, wants, names, tol in arms:
+        m = re.search(pat, bodytxt)
+        if not m:
+            bad.append("coverage claim: no %s in the appendix sentence" % names[0])
+            continue
+        for gi, (want, name) in enumerate(zip(wants, names), start=1):
+            got = float(m.group(gi))
+            limit = 0.06 if "percentage" in name else tol
+            if abs(got - want) > limit:
+                bad.append("coverage claim: prose says %s for the %s, recomputed %.2f"
+                           % (m.group(gi), name, want))
+
+    if FOOT in flat and n_pins != 124:
+        bad.append("coverage claim: the footnote says 124 pinned, build_checks() returns %d"
+                   % n_pins)
+    return bad
+
+
 def gate_prose_checks(flat):
     """The downstream-gate section is generated, but nothing was reading it back.
 
@@ -1273,6 +1463,18 @@ def main():
         print(f"  ok   {'gate section prose from artefacts':38s} "
               f"the non-binding, damaging-threshold and planform counts recompute")
 
+    cov_bad = coverage_claim_checks(flat)
+    cov_fail = [("coverage claim", q) for q in cov_bad]
+    if not quiet and not cov_fail:
+        print(f"  ok   {'pin coverage is a sample and says so':38s} "
+              f"the sampled fraction recomputes from the tree")
+
+    g1c_bad = g1_cluster_checks(flat)
+    g1c_fail = [("g1 cluster disclosure", q) for q in g1c_bad]
+    if not quiet and not g1c_fail:
+        print(f"  ok   {'g1 family-clustered disclosure':38s} "
+              f"the family count, largest share and both intervals recompute")
+
     relp_bad = false_relation_prose_checks()
     relp_fail = [("false relation in prose", q) for q in relp_bad]
     if not quiet and not relp_fail:
@@ -1301,10 +1503,10 @@ def main():
         for label, n in bad_pred:
             print(f"  FALSE    {label:34s} {n[:120]}")
     for label, msg in (abs_fail + id_fail + coh_fail + dup_fail + rel_fail + esc_fail
-                       + gate_fail + lab_fail + relp_fail):
+                       + gate_fail + g1c_fail + cov_fail + lab_fail + relp_fail):
         print(f"FAIL {label:34s} {msg[:140]}")
     if (bad or bad_pred or abs_fail or id_fail or coh_fail or dup_fail or rel_fail
-            or esc_fail or gate_fail or lab_fail or relp_fail):
+            or esc_fail or gate_fail or g1c_fail or cov_fail or lab_fail or relp_fail):
         return 1
     print(f"OK all {len(checks)} reported values in main.tex match their artefacts, "
           f"all {len(preds)} semantic predicates hold, "

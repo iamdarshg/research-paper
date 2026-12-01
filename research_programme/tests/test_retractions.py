@@ -416,3 +416,62 @@ def test_the_manuscript_quotes_the_spread_measured_over_the_same_arms():
         out = V.gate_prose_checks(flat.replace(old, new, 1))
         hits = [q for q in out if expect in q]
         assert hits, f"undetected drift {old!r} -> {new!r}: {out}"
+
+
+# ---------------------------------------------------------------------------------------------
+# (c) The G1 family-clustered disclosure (reviewer finding R3)
+#
+# The 300 held-out shapes are 39 families with one holding 60% of them, so every G1 rate on that
+# prefix is a clustered estimate. The paragraph that says so is generated from
+# data/gate_g1_clustered.json; these tests hold the producer to the artefact and prove the pin
+# can fail. The general defect this guards against: a rate quoted with an interval that assumes
+# independence the data does not have.
+# ---------------------------------------------------------------------------------------------
+
+def test_the_g1_cluster_artefact_records_its_own_dependence():
+    d = _load("gate_g1_clustered.json")
+    assert d["n_shapes"] == 300 and d["pass_frac"] == pytest.approx(109 / 300.0)
+    assert d["n_families"] == 39
+    assert d["largest_family_shapes"] == 181
+    assert abs(d["largest_family_share"] - 0.6033) < 5e-4
+    # The clustered interval must be wider than the naive one, or the disclosure is pointless.
+    assert d["width_ratio"] > 1.5, d["width_ratio"]
+    assert d["cluster_ci95"][0] < d["pass_frac"] < d["cluster_ci95"][1]
+    assert d["naive_ci95"][0] < d["pass_frac"] < d["naive_ci95"][1]
+    # The effective n must be consistent with the interval width: a width that grows by r
+    # needs a sample that shrinks by r^2, and a mismatch would mean the prose and the bootstrap
+    # are describing different populations.
+    assert abs(d["effective_n"] - d["n_shapes"] / d["width_ratio"] ** 2) < 0.5, d["effective_n"]
+    # The family table must cover the cohort, so per-family rates cannot be a partial view.
+    assert sum(f["shapes"] for f in d["families"]) == d["n_shapes"]
+
+
+def test_the_g1_cluster_pin_matches_the_text_and_can_fail_it():
+    from gd import verify_numbers as V
+    flat = _flat_source()
+    assert V.g1_cluster_checks(flat) == [], V.g1_cluster_checks(flat)
+    probes = [
+        ("39 families", "40 families"),
+        ("181 shapes (60.3", "183 shapes (60.3"),
+        ("and the top three 84.0", "and the top three 80.0"),
+        ("reads [0.309, 0.418]", "reads [0.300, 0.420]"),
+        ("interval of [0.131, 0.444]", "interval of [0.109, 0.418]"),
+        ("which is 2.87 times wider", "which is 1.40 times wider"),
+        ("worth roughly 36 independent", "worth roughly 120 independent"),
+        ("We report the naive binomial interval", "we quote the naive binomial interval"),
+    ]
+    for old, new in probes:
+        assert flat.count(old) == 1, "probe anchor appears %d times: %r" % (flat.count(old), old)
+        out = V.g1_cluster_checks(flat.replace(old, new, 1))
+        assert out, "undetected drift %r -> %r" % (old, new)
+
+
+def test_deleting_the_disclosure_paragraph_fails_the_pin_rather_than_passing_it():
+    """The defect class this package has been corrected for four times: absence read as agreement."""
+    from gd import verify_numbers as V
+    flat = _flat_source()
+    a = flat.index("That rate spans")
+    b = flat.index("rather than infer the wrong one.") + len("rather than infer the wrong one.")
+    assert V.g1_cluster_checks(flat[:a] + flat[b:]), (
+        "removing the paragraph must be reported; a pin that goes quiet on deletion is "
+        "indistinguishable from one that agrees")

@@ -1,0 +1,270 @@
+{
+  "purpose": "R3: the 300-shape G1 cohort is not a random sample; measure its clustering",
+  "cohort_source": "X[va][:300] where va is the sorted validation index array",
+  "n": 300,
+  "n_shapes": 300,
+  "pass": 109,
+  "accept_rate": 0.36333333333333334,
+  "n_families": 39,
+  "largest_family": 4,
+  "largest_family_shapes": 181,
+  "largest_family_share": 0.6033333333333334,
+  "top3_share": 0.84,
+  "top_three_share": 0.84,
+  "pass_frac": 0.36333333333333334,
+  "naive_ci95": [
+    0.3089076210002553,
+    0.41775904566641137
+  ],
+  "cluster_ci95": [
+    0.13094654528478059,
+    0.44355477828390816
+  ],
+  "width_ratio": 2.871880032419303,
+  "icc1": 0.10495350971463299,
+  "design_effect": 1.7023811803979285,
+  "effective_n": 36.37379933275459,
+  "kish_upper_bound_effective_n": 2.54510491488038,
+  "bootstrap": {
+    "unit": "geometry family",
+    "resamples": 4000,
+    "seed": 20261201
+  },
+  "families": [
+    {
+      "family": 4,
+      "shapes": 181,
+      "share": 0.6033333333333334,
+      "pass_frac": 0.4088397790055249
+    },
+    {
+      "family": 228,
+      "shapes": 36,
+      "share": 0.12,
+      "pass_frac": 0.5833333333333334
+    },
+    {
+      "family": 23,
+      "shapes": 35,
+      "share": 0.11666666666666667,
+      "pass_frac": 0.11428571428571428
+    },
+    {
+      "family": 151,
+      "shapes": 4,
+      "share": 0.013333333333333334,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 16,
+      "shapes": 3,
+      "share": 0.01,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 128,
+      "shapes": 2,
+      "share": 0.006666666666666667,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 182,
+      "shapes": 2,
+      "share": 0.006666666666666667,
+      "pass_frac": 0.5
+    },
+    {
+      "family": 185,
+      "shapes": 2,
+      "share": 0.006666666666666667,
+      "pass_frac": 1.0
+    },
+    {
+      "family": 535,
+      "shapes": 2,
+      "share": 0.006666666666666667,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 559,
+      "shapes": 2,
+      "share": 0.006666666666666667,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 578,
+      "shapes": 2,
+      "share": 0.006666666666666667,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 607,
+      "shapes": 2,
+      "share": 0.006666666666666667,
+      "pass_frac": 1.0
+    },
+    {
+      "family": 71,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 101,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 1.0
+    },
+    {
+      "family": 105,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 115,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 136,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 140,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 149,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 152,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 169,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 186,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 242,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 297,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 311,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 323,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 1.0
+    },
+    {
+      "family": 401,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 427,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 1.0
+    },
+    {
+      "family": 437,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 438,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 445,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 1.0
+    },
+    {
+      "family": 447,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 456,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 509,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 563,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 1.0
+    },
+    {
+      "family": 597,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 619,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 697,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    },
+    {
+      "family": 715,
+      "shapes": 1,
+      "share": 0.0033333333333333335,
+      "pass_frac": 0.0
+    }
+  ],
+  "why_this_matters": "A binomial interval treats the 300 shapes as 300 independent trials. They are not: they fall into 39 families and the largest alone supplies 181 of them, so the correlated failures inside a family are counted as independent evidence. The clustered interval is 2.87 times wider and the cohort is worth about 36 independent shapes (Kish bound from the family sizes alone: 3)."
+}
