@@ -49,3 +49,32 @@ def test_the_repair_range_groups_by_sampler_not_by_width():
     # the two groupings must remain distinguishable: if they ever coincide, the
     # sentence is ambiguous and this test should stop certifying it.
     assert abs(min(wm) - min(sm)) > 1e-3, "groupings coincide; wording is ambiguous"
+
+
+def test_the_per_configuration_span_is_the_eighteen_cell_means_not_the_pooled_draws():
+    """0.481-0.747 with sd 0.028-0.055 describes the cell means; the draws are wider."""
+    o = json.load(open(os.path.join(DATA, "oracle_ci.json"), encoding="utf-8"))
+    cm = [r["A_posterior"]["mean"] for r in o["rows"]]
+    cs = [r["A_posterior"]["sd"] for r in o["rows"]]
+    assert len(cm) == 18 and len(cs) == 18
+    assert abs(min(cm) - 0.480794) < 1e-5 and abs(max(cm) - 0.746745) < 1e-5
+    assert abs(min(cs) - 0.028307) < 1e-5 and abs(max(cs) - 0.055239) < 1e-5
+
+    # the pooled draw range is wider on both ends, so the sentence cannot be
+    # satisfied by quoting pooled statistics instead
+    pa = o["pooled_A"]
+    assert pa["min"] < min(cm) and pa["sd"] > max(cs)
+
+
+def test_the_gaussian_retention_range_covers_all_six_widths():
+    """0.999-1.000 at every width is the strongest cost claim in the repair section."""
+    rows = json.load(open(os.path.join(DATA, "repair_all.json"), encoding="utf-8"))["rows"]
+    g = [r for r in rows if r["arm"].endswith("_gauss")]
+    assert len(g) == 6, "six widths, not a sampled subset"
+    vals = [r["vol_retained_median"] for r in g]
+    assert abs(min(vals) - 0.999402) < 1e-5
+    assert abs(max(vals) - 1.0) < 1e-9
+    # and the claim is specifically about the ORACLE: the raw sampler is far worse,
+    # which is what makes the sentence a contrast rather than a blanket statement
+    raw = [r["vol_retained_median"] for r in rows if r["arm"].endswith("_raw")]
+    assert min(raw) < 0.8, "the raw sampler must be materially worse for the contrast to hold"
