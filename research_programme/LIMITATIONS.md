@@ -50,7 +50,7 @@ The per-voxel BCE has a diagonal Hessian **in logit coordinates, by algebra**: a
 per-voxel terms has no cross-partials. An autograd estimate returning exactly zero is
 therefore a check on our arithmetic, not a measurement about geometry. The same Hessian is
 **not** diagonal in the parameters the optimiser moves.
-Measured: `offdiag_share` = None, `is_diagonal` = False, over 166 parameters.
+Measured: the share of total curvature that is off-diagonal is 0.9672 (max single off-diagonal 0.1531), `is_diagonal` = False, over 166 parameters float64.
 The conclusion - that a factorised model cannot produce connected geometry - survives as a
 statement about separable *objectives*. The direct experiment, training a non-factorised
 model, was **not run**.
@@ -92,9 +92,12 @@ between-configuration spread is quoted, it is labelled as such.
 
 ### 12. Multiplicity
 
-Several rank correlations are reported at n = 6. At a Bonferroni-corrected level of 0.01
-the oracle's rho does not survive; the raw and white correlations do. The paper states the
-correction rather than reporting the raw p-values alone.
+Several rank correlations are reported at n = 6, and none of them survives a
+Bonferroni-corrected level of 0.01 once the permutation test is counted inclusively:
+the two strongest are raw and whitened at exact $p = 0.0167$, above the $0.01$ cut, and the floor of the two-sided exact test, $0.0028$, is attained only at $|\rho| = 1$.
+An earlier draft quoted strict-exceedance counts, which drop the orderings tied with the
+observed value and are therefore anti-conservative. The paper states the correction rather
+than reporting the raw p-values alone.
 
 ## Process limitations
 

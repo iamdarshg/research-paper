@@ -398,8 +398,11 @@ obj = load("objective_geometry.json")
 if obj:
     s1c = obj.get("S1c_hessian_in_parameter_space") or {}
     if s1c:
-        C(f"Measured: `offdiag_share` = {s1c.get('offdiag_share')}, `is_diagonal` = "
-          f"{s1c.get('is_diagonal')}, over {s1c.get('total_params')} parameters.")
+        C(f"Measured: the share of total curvature that is off-diagonal is "
+          f"{s1c.get('offdiagonal_share_of_total_curvature'):.4f} "
+          f"(max single off-diagonal {s1c.get('max_abs_offdiagonal'):.4f}), "
+          f"`is_diagonal` = {s1c.get('is_diagonal')}, over {s1c.get('total_params')} "
+          f"parameters {s1c.get('dtype')}.")
 C("The conclusion - that a factorised model cannot produce connected geometry - survives as a")
 C("statement about separable *objectives*. The direct experiment, training a non-factorised")
 C("model, was **not run**.\n")
@@ -439,9 +442,19 @@ C("a naive standard error over 432 samples would be about 4.6 times too narrow. 
 C("between-configuration spread is quoted, it is labelled as such.\n")
 
 C("### 12. Multiplicity\n")
-C("Several rank correlations are reported at n = 6. At a Bonferroni-corrected level of 0.01")
-C("the oracle's rho does not survive; the raw and white correlations do. The paper states the")
-C("correction rather than reporting the raw p-values alone.\n")
+C("Several rank correlations are reported at n = 6, and none of them survives a")
+C("Bonferroni-corrected level of 0.01 once the permutation test is counted inclusively:")
+perm = load("exact_perm.json")
+if perm:
+    _rows = perm.get("rows") or []
+    _by = {r.get("series"): r for r in _rows}
+    _worst = min((r["p_inclusive"], r["series"]) for r in _rows) if _rows else None
+    C(f"the two strongest are raw and whitened at exact $p = {_by['raw']['p_inclusive']:.4f}$, "
+      f"above the $0.01$ cut, and the floor of the two-sided exact test, "
+      f"${perm.get('floor_inclusive', float('nan')):.4f}$, is attained only at $|\\rho| = 1$.")
+C("An earlier draft quoted strict-exceedance counts, which drop the orderings tied with the")
+C("observed value and are therefore anti-conservative. The paper states the correction rather")
+C("than reporting the raw p-values alone.\n")
 
 C("## Process limitations\n")
 C("### 13. Retractions\n")
