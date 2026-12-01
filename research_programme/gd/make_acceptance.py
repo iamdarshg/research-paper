@@ -244,12 +244,12 @@ narrower than the first draft claimed.
 
 ## Why C and not B
 
-The previous assessment said B. Two reviewers changed that, and the change is not about
-presentation. Reviewer 1 (`REVIEWER_FINDINGS_1.md`, 4 critical findings) found that the
+The previous assessment said B. Four adversarial reviews changed that, and the change is not
+about presentation. Reviewer 1 (`REVIEWER_FINDINGS_1.md`, 4 critical findings) found that the
 oracle's ceiling was the floor of its own sampling distribution, that the validity-axis thesis
 was 2019 prior art, and that the oracle arm was not reproducible as shipped. Reviewer 2
-(`REVIEWER_FINDINGS_2.md`, 20 findings: 3 critical, 9 major, 8 minor) then found that three of
-the paper's load-bearing statistics were **not measurements at all**:
+(`REVIEWER_FINDINGS_2.md`, 20 findings) then found that three of the paper's load-bearing
+statistics were **not measurements at all**:
 
 1. **The blindness "ratio" was algebra.** The corruption can only remove voxels, so
    false positives are zero identically and `1 - accuracy = FN/N = m/N` holds exactly. Measured
@@ -267,9 +267,14 @@ the paper's load-bearing statistics were **not measurements at all**:
    two-component mass fractions.
 3. **The oracle's "ceiling" was its own floor** (this one is reviewer 1's C1). 0.680 was one
    unseeded draw from a distribution
-   that averages 0.747 in that cell. Corrected to {p32['mean']:.4f} ± {p32['sd']:.4f} over
-   {p32['n']} draws at 32³ and {p48['mean']:.4f} ± {p48['sd']:.4f} over {p48['n']} draws at 48³,
-   with no configuration mean above {m32['A_max_of_cell_means']:.4f} / {m48['A_max_of_cell_means']:.4f}.
+   that averages 0.747 in that cell. Corrected to {bc32['grand']:.3f} ± {bc32['sd']:.3f} at 32³
+   and {bc48['grand']:.3f} ± {bc48['sd']:.3f} at 48³, where the spread is the *between-configuration*
+   one over the eighteen (32³) and twelve (48³) cell means -- over all
+   {p32['n']} and {p48['n']} draws the pooled spread is wider
+   ({p32['sd']:.3f} / {p48['sd']:.3f}), and quoting that here in place of the configuration
+   spread is reviewer 3's N6, which this document records as fixed while committing it
+   itself until now. No configuration mean exceeds
+   {m32['A_max_of_cell_means']:.4f} / {m48['A_max_of_cell_means']:.4f}.
 
 A paper whose two headline empirical claims each lost their strongest form, and whose proposed
 remedy was itself withdrawn, is not a B. It is a C with an unusually well-documented correction
