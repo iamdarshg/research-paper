@@ -76,3 +76,39 @@ def test_the_gate_limitation_counts_match_the_artefact():
     assert "%d attackers are rejected" % s["attackers_rejected_by_all_three"] in sec
     assert "%d survives" % len(s["attackers_surviving_all_three"]) in sec
     assert "%d honest arms" % s["structure_floor_rejects_honest"] in sec
+
+def test_storage_sizes_are_printed_in_the_unit_they_are_computed_in():
+    """A divisor of 2**30 printed with the label GB understates by 7.4%.
+
+    The register printed 7.62 GB for 8185873536 bytes, which is 8.19 GB and 7.62 GiB;
+    and 72.3 MB for 75792512 bytes, which is 75.8 MB. README quoted the decimal
+    figures, so two generated documents disagreed about the same file. Both units are
+    now printed, so the label cannot be wrong and the numbers can be cross-checked.
+    """
+    import glob
+    doc = io.open(os.path.join(PROG, "RESOURCE_ACCOUNTING.md"), encoding="utf-8").read()
+    vox = sum(os.path.getsize(p)
+              for p in glob.glob(os.path.join(os.path.dirname(PROG),
+                                              "data", "aircraftverse_2k", "voxels", "*.npy")))
+    assert vox > 0, "the corpus is not on disk here; this test needs the measured bytes"
+    assert "%.2f GB" % (vox / 1e9) in doc
+    assert "%.2f GiB" % (vox / 2 ** 30) in doc
+    assert str(vox) in doc, "the byte count must be printed so units cannot drift"
+    for nm in ("cache32.npy", "cache48.npy"):
+        p = os.path.join(PROG, "data", nm)
+        if not os.path.exists(p):
+            continue
+        b = os.path.getsize(p)
+        assert "%.1f MB" % (b / 1e6) in doc, nm
+        assert "%.1f MiB" % (b / 2 ** 20) in doc, nm
+
+
+def test_no_generated_document_claims_a_head_that_is_itself():
+    """The provenance document printed its own parent commit as "HEAD".
+
+    A file cannot record the hash of the commit that contains it. The row now says
+    which hash it was generated at and why it therefore lags HEAD by one.
+    """
+    doc = io.open(os.path.join(PROG, "RESOURCE_ACCOUNTING.md"), encoding="utf-8").read()
+    assert "HEAD when generated" in doc
+    assert "moves by one" in doc

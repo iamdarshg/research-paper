@@ -38,10 +38,10 @@ can be trained.
 
 | artefact | size |
 | --- | ---: |
-| voxel corpus (2313 arrays at 96^3) | 7.62 GB |
-| `data/cache32.npy` | 72.3 MB |
-| `data/cache48.npy` | 243.9 MB |
-| checkpoints (60 files, 30 runs) | 139.7 MB |
+| voxel corpus (2313 arrays at 96^3) | 8.19 GB (7.62 GiB, 8185873536 bytes) |
+| `data/cache32.npy` | 75.8 MB (72.3 MiB) |
+| `data/cache48.npy` | 255.8 MB (243.9 MiB) |
+| checkpoints (60 files, 30 runs) | 139.7 MB (133.2 MiB) |
 | figures | 14 PDFs |
 
 ## External solver
@@ -56,9 +56,9 @@ evaluable, not to produce converged aerodynamics, and the paper says so.
 | item | value |
 | --- | --- |
 | branch | `research/identifiability-gap` |
-| HEAD | `d4c415e` |
-| commits on branch | 581 |
-| tracked files in `research_programme/` | 340 |
+| HEAD when generated | `516d860` (the document is committed after this hash, so HEAD moves by one) |
+| commits on branch | 616 |
+| tracked files in `research_programme/` | 451 |
 
 ## Inference accounting: what is and is not measured
 
