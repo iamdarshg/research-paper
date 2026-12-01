@@ -863,6 +863,47 @@ def semantic_predicates(flat):
 
     add("P12", p12)
 
+    def p13():
+        """The within-width share is not a seed effect, and the prose must say so.
+
+        Abstract and body both used to read "57% of that variance is between seeds,
+        not widths". The 57% is correct as the WITHIN-WIDTH share (seed main effect
+        2.2% plus width x seed interaction 55.1%), but "between seeds" names the seed
+        MAIN effect, which is 2.2% -- an order of magnitude off. No script produced
+        the original contrast; the correction that replaced it is now computed in
+        gd/seed_width_decomp.py and pinned here.
+        """
+        import json as _json
+        art = _json.load(open("data/seed_width_decomp.json", encoding="utf-8"))
+        sh_in = art["share_within_width_of_total_ss"]
+        sh_s = art["share_seed"]
+        sh_w = art["share_width"]
+        sh_i = art["share_interaction"]
+        # the decomposition must exhaust the total
+        assert abs(sh_s + sh_w + sh_i - 1.0) < 1e-6, (sh_s, sh_w, sh_i)
+        # the within-width share is the seed effect PLUS the interaction
+        assert abs((sh_s + sh_i) - sh_in) < 1e-6, (sh_s, sh_i, sh_in)
+        # and it must not be 57% by coincidence of a different arithmetic
+        assert round(100 * sh_in) == 57, sh_in
+        assert round(100 * sh_s) == 2, sh_s
+        # the prose must carry all four shares
+        want = tuple(str(round(100 * x)) for x in (sh_w, sh_in, sh_s, sh_i))
+        got = re.findall(r"width main effect is only (?:\\?\$)?([0-9]+)\\%", flat)
+        got_in = re.findall(r"while (?:\\?\$)?([0-9]+)\\% is \\emph\{within\} a width", flat)
+        got_s = re.findall(r"seed main effect is (?:\\?\$)?([0-9]+)\\%", flat)
+        got_i = re.findall(r"interaction at (?:\\?\$)?([0-9]+)\\%", flat)
+        ok = (got == [want[0]] and got_in == [want[1]]
+              and got_s == [want[2]] and got_i == [want[3]])
+        # and it must not read as a seed effect again
+        bad = bool(re.search(r"between seeds, not widths"
+                             r"|variance is between (?:training )?seeds"
+                             r"|within\} width, i\.e\.", flat))
+        return (ok and not bad,
+                f"width={got}/{want[0]} within={got_in}/{want[1]} "
+                f"seed={got_s}/{want[2]} inter={got_i}/{want[3]} misread={bad}")
+
+    add("P13", p13)
+
     add("P11 the permutation p-values are inclusive, and none of the five survives", p11)
 
     add("P10 the simpleFoam arm is explained, not blamed, and its withdrawal is kept", p10)
@@ -880,6 +921,42 @@ def strip_comment(line):
         out.append(line[i])
         i += 1
     return "".join(out)
+
+
+_DIGIT = r"0-9"
+
+
+def number_present(needle, haystack):
+    """True if `needle` occurs in `haystack` as a NUMBER, not as a digit substring.
+
+    Presence checking by plain `in` let a wrong value pass by embedding: the prose
+    said symmetry score changed by 0.023 while the artefact said 0.022493, and the
+    check passed because the string "0.022" occurs inside the unrelated
+    discrimination value "-0.022" three hundred lines away. A pin that can be
+    satisfied by part of a different number verifies nothing, so a match only
+    counts when the characters bracketing it are not digits or a decimal point.
+
+    A leading minus is excluded as well. The shipped defect was exactly a
+    sign-insensitive match: the prose said 0.023, the pin said 0.022, and the pin
+    was satisfied by the tail of "-0.022" three hundred lines away. So a pin must
+    state its sign: pin "-0.022" to guard a negative value, "0.022" to guard a
+    magnitude that appears unsigned. A caller that gets this wrong is told, by a
+    failure, which one the page actually says.
+    """
+    if not needle:
+        return False
+    start = haystack.find(needle)
+    while start >= 0:
+        before = haystack[start - 1] if start > 0 else ""
+        after_i = start + len(needle)
+        after = haystack[after_i] if after_i < len(haystack) else ""
+        # Reject embeddings: 0.022 must not match inside 10.0225, -0.022, or 0.0228.
+        left_ok = not (before and re.match(f"[{_DIGIT}.\\-]", before))
+        right_ok = not (after and re.match(f"[{_DIGIT}]", after))
+        if left_ok and right_ok:
+            return True
+        start = haystack.find(needle, start + 1)
+    return False
 
 
 def read_tex_tree():
@@ -1550,7 +1627,7 @@ def main():
     bad = []
     for label, needle in checks:
         n = re.sub(r"\s+", " ", needle.replace("$", ""))
-        if n in flat:
+        if number_present(n, flat):
             if not quiet:
                 print(f"  ok   {label:34s} {n[:58]}")
         else:

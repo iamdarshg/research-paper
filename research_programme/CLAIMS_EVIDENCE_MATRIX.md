@@ -22,10 +22,22 @@ resampling unit for every interval. `s0` means training seed 0 only.
 geometry in only 34–90% of cases, depending on latent width; per-voxel accuracy remains
 0.977–0.990 throughout.
 
-**Evidence.** `data/connectivity_all3.json` (three-seed means), `data/topology/*`.
+**Evidence.** `data/connectivity_all3.json` (three-seed means), `data/seed_width_decomp.json`
+(two-way ANOVA on the balanced 6 x 3 grid), `data/topology/*`.
 Mean over 18 clusters 0.655; per-width means 0.750 / 0.570 / 0.516 / 0.560 / 0.854 / 0.678
-at k = 2,4,8,16,32,64. 57.3% of the variance is *within* width (between training seeds), with
-seed spreads up to 0.562 at k = 4 (0.337 / 0.899 / 0.474).
+at k = 2,4,8,16,32,64; all eighteen cells span 0.337–0.904. The width main effect is
+**42.7%** of the variance and the seed main effect only **2.2%**; **55.1% is width x seed
+interaction**, i.e. the seed ordering inverts with width (seed 1 ranks first at k = 2 and
+k = 64 and third at k = 4, 16, 32). Within-width spread reaches 0.562 at k = 4
+(0.337 / 0.899 / 0.474) against an across-width range of 0.337.
+
+**Status: verified**, with a **withdrawn** component recorded here rather than deleted: this
+row previously said "57.3% of the variance is within width (**between training seeds**)".
+That 57.3% is real but it is the *within-width share*, which is interaction plus the seed
+main effect, not a seed effect. The grid never licensed a "between seeds, not widths"
+contrast, so that clause is withdrawn; see `data/seed_width_decomp.json` field
+`naive_var_ratio_seed_over_seed_plus_width` = 0.0607, documented there as "a contrast the
+grid does not licence because the interaction dominates it".
 
 **Regenerate.** `python gd/connectivity.py --res 32 --nsamp 128 --seeds 0 1 2` then
 `gd/topo_figures.py`.
@@ -70,28 +82,61 @@ contributions and results. **Status: withdrawn and corrected.**
 
 ## C3 — The defect is not prior-induced: matched-sampler ordering
 
-**Statement.** The learned samplers are strictly worse than the oracle at every width and
-degrade further with width (ρ = −0.96 raw, −0.97 white), so the defect is not what the score
-model fails to learn.
+**Statement.** The learned samplers are worse than the oracle at **five of six widths** and
+degrade further with width (exact Spearman over the six widths ρ = −0.943 for both raw and
+white, two-sided inclusive permutation p = 12/720 = 0.017), so the defect is not what the
+score model fails to learn.
 
 **Evidence.** `data/connectivity_all3.json`; per-width means raw 0.547/0.602/0.430/0.391/0.255/0.180,
-white 0.589/0.609/0.495/0.393/0.357/0.263, oracle 0.617/0.591/0.570/0.521/0.505/0.547.
+white 0.589/0.609/0.495/0.393/0.357/0.263, oracle 0.617/0.591/0.570/0.521/0.505/0.547
+at k = 2,4,8,16,32,64.
 **Regenerate.** as C1. **Displayed.** §6.2, Table 1. **Seed scope.** 18 clusters.
-**Status: verified.**
+**Status: verified**, with a **withdrawn** clause recorded rather than deleted: this row
+previously read "strictly worse than the oracle **at every width** (ρ = −0.96 raw, −0.97
+white)". Both halves were wrong about their own evidence. The ordering is not strict: at
+k = 4 raw reaches 0.6016 and white 0.6094 against the oracle's 0.5911, so **both learned
+arms exceed the oracle at one width** (+0.0104 and +0.0182). And −0.96/−0.97 are **Pearson
+on log2 k**, not Spearman: the exact Spearman over all 720 orderings of six widths is
+−0.9429, and neither 0.96 nor 0.97 is even an attainable six-point Spearman value
+(attainable |ρ| = 1 − s/35; the nearest is 0.9714). The manuscript already said "five of six
+widths" and named the k = 4 exception, so the matrix contradicted the paper it indexes.
 
 ---
 
 ## C4 — The defect survives a matched-occupancy control
 
-**Statement.** Re-selecting each arm's threshold so its occupancy equals the corpus's does not
-close the gap.
+**Statement.** Re-selecting each arm's threshold so its occupancy equals the corpus's reduces
+the gap by about a fifth and leaves the rest: the oracle still falls `0.361 [0.347, 0.375]`
+short of the corpus, over five of six widths. The control therefore does not account for most
+of the gap, but neither does it leave the gap untouched.
 
-**Evidence.** `data/robustness.json`, `data/topo_stats.json` (`matched_occupancy`).
-**Regenerate.** `python gd/robust.py`. **Displayed.** Table 2, §6.3.
-**Seed scope.** s0. **Status: verified**, with the optimism disclosed — thresholds were
-selected on the same samples they are evaluated on (Limitations item on threshold selection).
-The reviewer's split-half reliability bound (0.094 max p95 absolute deviation) is smaller than
-the oracle-vs-corpus gap (0.464 [0.430, 0.497]), so selection cannot explain the gap.
+**Evidence.** `data/repair.json` (`Q1_matched_occ`, threshold chosen per arm by
+`argmin |occ - 0.02997542288329197|` over the logit sweep) -> `data/topo_stats.json`
+(`matched_occupancy`). Ten cells: recon 0.406250/0.617188/0.617188/0.820312/0.820312 and
+gauss 0.648438/0.640625/0.664062/0.625000/0.617188 at k = 4, 8, 16, 32, 64.
+**Regenerate.** `python gd/repair.py` then `python gd/topo_stats.py` (the matched table is
+computed by `gd/topo_stats.py:197-222`, wired at `:855`; `gd/robust.py` does **not** produce
+it). **Displayed.** Table 2, §6.3. **Seed scope.** s0.
+**Status: verified**, with two corrections recorded rather than deleted.
+
+*Correction 1 — the wrong interval was being compared.* This row quoted "the oracle-vs-corpus
+gap (0.464 [0.430, 0.497])". That is the **unmatched** deficit
+(`topo_stats.connectivity.arms.gauss.deficit_vs_corpus`, n = 6 clusters). The matched control's
+deficit is `0.361 [0.347, 0.375]` (n = 5), and **the two intervals do not overlap**, so the
+matching demonstrably moved the quantity. It closed 0.1026 = **22.1%** of the gap. The honest
+sentence is therefore not "does not close the gap" but "does not account for most of it".
+
+*Correction 2 — a lower bound was used as a cap.* The optimism argument rested on the
+split-half reliability figure (0.094 max p95 absolute deviation), which the artefact itself
+labels "a LOWER bound on selection optimism, since the threshold is additionally fitted"
+(`held_out_control.what_is_reported_instead`; every row has `optimism_lower_bound: 0.0`). A
+lower bound cannot cap optimism, so that inference was invalid even though its conclusion is
+true. The valid evidence is already measured: `data/thr_heldout.json` gives a threshold
+optimism of `+0.004223` (worst cell `+0.028913`) for reconstruction and `-0.000202` (worst
+`+0.004842`) for the oracle — both far below a 0.361 deficit, which does rule out tuning
+against it. Held-out re-selection proper remains impossible here:
+`held_out_control.threshold_reselection_possible: false`, because `populations_s0.npz` stores
+binary volumes already thresholded at logit > 0 while the Q1 sweep is over logits.
 
 ---
 
@@ -623,7 +668,7 @@ differently, so that is not an arrangement with equal counts. The strong form ne
 *predictions* of equal size, both disjoint from the ground truth. Recorded because the failure is
 informative: "same counts" means same (TP, FP, FN, TN), not same number of occupied voxels.
 
-**Tests.** `tests/test_retractions.py` (23 tests) and `tests/test_objective_geometry.py`
+**Tests.** `tests/test_retractions.py` (24 tests) and `tests/test_objective_geometry.py`
 (12 tests). The witness script is itself a test: it exits non-zero on any failed check.
 
 ---

@@ -595,3 +595,35 @@ def test_p12_pins_the_convergence_percentages_and_the_caveat_that_scopes_them():
 
     assert not unreachable, f"anchors that cannot be found in the text: {unreachable}"
     assert not silent, f"mutations the predicate cannot see: {silent}"
+
+
+def test_the_seed_width_decomposition_exhausts_the_variance_and_is_not_a_seed_effect():
+    """P13's arithmetic, restated where a reader will find it next to the claim.
+
+    The 57% in the abstract is the WITHIN-WIDTH share, and the whole reason the
+    earlier wording was wrong is that "between seeds" sounds like the same thing
+    and is two percent. So this test asserts the identity that makes them
+    different (seed + interaction == within) rather than only the totals.
+    """
+    art = json.load(open(os.path.join(DATA, "seed_width_decomp.json"), encoding="utf-8"))
+    w, s_, i, within = (art["share_width"], art["share_seed"],
+                        art["share_interaction"], art["share_within_width_of_total_ss"])
+    # the two-way decomposition exhausts the total, and within is seed + interaction
+    assert abs(w + s_ + i - 1.0) < 1e-6
+    assert abs((s_ + i) - within) < 1e-6
+    # the quoted integer shares are the artefact's, not a plausible neighbour
+    assert (round(100 * w), round(100 * within), round(100 * s_), round(100 * i)) == (43, 57, 2, 55)
+    # the grid itself must be 6 x 3 and the row means must match the all3 artefact
+    assert art["grid"].__len__() == 6 and all(len(r) == 3 for r in art["grid"])
+    assert art["widths"] == [2, 4, 8, 16, 32, 64]
+    # and the seed ranking really does invert, which is what the interaction IS
+    ranks = art["seed_rank_per_width"]
+    assert min(ranks["1"]) == 1 and max(ranks["1"]) == 3
+    # a fresh decomposition must reproduce the shipped one
+    import gd.seed_width_decomp as sw
+    widths, seeds, V = sw._cells()
+    total = float(((V - V.mean()) ** 2).sum())
+    width_ss = float(V.shape[1] * ((V.mean(axis=1) - V.mean()) ** 2).sum())
+    seed_ss = float(V.shape[0] * ((V.mean(axis=0) - V.mean()) ** 2).sum())
+    assert abs(width_ss / total - w) < 1e-5
+    assert abs(seed_ss / total - s_) < 1e-5
