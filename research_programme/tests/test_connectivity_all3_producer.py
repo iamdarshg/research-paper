@@ -12,6 +12,29 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PROG = os.path.dirname(HERE)
 sys.path.insert(0, PROG)
 
+import pytest
+
+_PROG = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_NEEDS = os.path.join(_PROG, "data", "cache32.npy")
+
+
+def _why_missing():
+    """The 48-cubed feature cache is git-excluded at 76 MB; README.md has the command.
+
+    Without it the producer cannot recompute the corpus reference row, so the
+    artefact cannot be reproduced here. Skipping states that; passing would claim a
+    reproduction that did not happen.
+    """
+    if os.path.exists(_NEEDS):
+        return None
+    return ("data/cache32.npy is not in git (76 MB, see README.md); "
+            "regenerate with gd/prepare_corpus.py")
+
+
+pytestmark = pytest.mark.skipif(_why_missing() is not None, reason=str(_why_missing()))
+
+
+
 from gd import connectivity_all3 as A  # noqa: E402
 
 

@@ -20,6 +20,29 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PROG = os.path.dirname(HERE)
 sys.path.insert(0, PROG)
 
+import pytest
+
+_PROG = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_NEEDS = os.path.join(_PROG, "runs", "res32_k16_s0", "vae.pt")
+
+
+def _why_missing():
+    """These tests read the shipped checkpoints, which .gitignore keeps out of git.
+
+    README.md records the regeneration command and the size. A fresh clone therefore
+    has the manifest but not the weights, and the honest outcome there is a skip, not
+    a stack trace that reads like broken code.
+    """
+    if os.path.exists(_NEEDS):
+        return None
+    return ("shipped checkpoints are not in git (140 MB, see README.md); "
+            "regenerate with gd/stage_a.py then gd/ship_manifests.py")
+
+
+pytestmark = pytest.mark.skipif(_why_missing() is not None, reason=str(_why_missing()))
+
+
+
 from gd import verify_checkpoints as C  # noqa: E402
 
 
