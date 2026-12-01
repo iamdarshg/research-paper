@@ -145,3 +145,30 @@ def test_every_per_file_test_count_is_true():
                 stale.append(f"{doc}: says {module} has {h} tests, it has {true_n}")
 
     assert not stale, "a per-file test count has drifted:\n  " + "\n  ".join(stale)
+
+
+def test_the_acceptance_document_quotes_the_spread_the_manuscript_quotes():
+    """N6, one document higher.
+
+    The acceptance document said "0.570 +- 0.077" in the paragraph that justifies the
+    classification, while the manuscript had already been corrected to 0.570 +- 0.067
+    (between-configuration, over the eighteen cell means) and said so elsewhere in the
+    same file. Two numbers for one quantity, in the document that records the finding
+    which fixed exactly that. This pins the pairing.
+    """
+    import json
+    acc = open(os.path.join(PROG, "FINAL_ACCEPTANCE.md"), encoding="utf-8").read()
+    o = json.load(open(os.path.join(PROG, "data", "oracle_ci.json"), encoding="utf-8"))
+    cm = [r["A_posterior"]["mean"] for r in o["rows"]]
+    g = sum(cm) / len(cm)
+    sd = (sum((x - g) ** 2 for x in cm) / (len(cm) - 1)) ** 0.5
+    assert abs(sd - 0.067354) < 1e-5
+
+    why = acc[acc.index("## Why C and not B"):]
+    why = why[:why.index("\n## ") if "\n## " in why else len(why)]
+    # the configuration spread must appear at the precision it is quoted
+    assert "0.570 \u00b1 0.067" in why, "the classification paragraph lost the quoted spread"
+    # and the pooled spread must not be presented as the corrected value
+    assert "Corrected to 0.570 \u00b1 0.077" not in why, "N6 reproduced in the acceptance document"
+    # the discrepancy must be named, not hidden
+    assert "N6" in why, "the paragraph must own that it reproduced N6"

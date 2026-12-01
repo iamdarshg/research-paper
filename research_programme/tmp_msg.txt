@@ -1,38 +1,24 @@
-provenance: give the artefact every central claim rests on a producer, and check the PDF against the TeX
+C4: matching volume closes a fifth of the gap, and say so
 
-`data/connectivity_all3.json` was read by 23 modules and written by none. It
-entered git in 2457c2c with no producer, and `gd/connectivity.py` defaults its
-output to `connectivity.json`, so the six-row seed-averaged file every
-`frac_single` claim is pinned against could not be regenerated. Two defects
-turned up as soon as it could be:
+Section 6.3 said "the deficit is not a volume confound". The artefact says
+matching the occupancy threshold moves the oracle's deficit from 0.464
+[0.430, 0.497] (six clusters) to 0.361 [0.347, 0.375] (five clusters): the
+intervals do not overlap, so matching demonstrably moved the quantity, by
+0.1026 or 22.1% of the gap. "Not a confound at all" overstates what was
+measured; "closes a fifth and not most of it" is what the numbers support.
 
-  * `n` is a count, not a rate. Every cell said 128, but 0.666667 x 128 is not
-    an integer while 0.666667 x 384 is exactly 256. The producer now sums
-    `n` across seeds and averages the rates.
-  * the corpus reference was a copy. `reference.corpus_train` was byte-identical
-    to `corpus_val` except for `n`, in all three artefacts. Recomputing with
-    `gd/connectivity.py::structural_stats` and the split gives 0.030438710 for
-    train (n=1482) and 0.029975423 for val (n=831); the shipped train value was
-    the val value. No pin referenced it, so no published number moved.
+P20 pins all six endpoints plus the closure, and derives the closure FROM the
+two intervals rather than reading it out of the prose, so the difference and
+the percentage cannot drift away from the numbers they summarise. It also
+asserts the intervals stay disjoint, because the sentence "matching
+demonstrably moved the quantity" is only licensed while they are.
 
-`gd/connectivity_all3.py` verifies by default and only writes with `--write`,
-because regenerating a pinned artefact as a side effect of checking it is how a
-check quietly becomes an edit.
+Mutation-tested, four mutations, all caught: unmatched mean 0.464->0.474,
+matched mean 0.361->0.371, closure 22.1->12.1, difference 0.103->0.113.
 
-`gd/verify_pdf_matches_tex.py` closes the gap between "the source has the right
-number" and "the PDF shows it". Its first run found a real one: the prose said
-the ablated symmetry shift was 0.023 where the artefact says 0.022493, and the
-pin for 0.022 had been passing on the tail of an unrelated -0.022. Pin
-comparison is now boundary-aware (`number_present`): 0.022 no longer matches
-inside 10.0225, 70.022 or -0.022.
-
-Also here: `gd/testcount.py` is the one definition of the test count (tracked
-files only, so documents describe a tree a reader can obtain) and
-`gd/make_acceptance.py` now uses it instead of its own disk-wide collection,
-which counted two uncommitted modules and wrote 254 while the drift test
-measured 238.
-
-Tests: 9 in test_number_present.py (including the shipped defect, plus a control
-so a function that always returned False could not pass), 7 in
-test_connectivity_all3_producer.py (including per-seed agreement, so a rebuild
-that swapped two seeds cannot pass).
+Two defects in my own predicate, both found by running it rather than reading
+it: `flat` has already stripped every "$" and collapsed whitespace, so
+patterns written against LaTeX source match nothing; and the cluster count is
+captured as the word "six", so the six numbers are groups 0-2 and 4-6, not
+0-5. Tolerances are now half the last PRINTED digit (3 dp for the difference,
+1 dp for the closure); 5e-5 rejected a correctly rounded sentence.

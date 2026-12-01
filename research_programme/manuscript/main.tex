@@ -592,9 +592,13 @@ overwhelmingly negative (reconstruction $p_{01}/p_{50}/p_{99} \approx -9.6/-6.1/
 $k=4$), so it is confidently ``off'' almost everywhere. The question is whether the deficit
 is \emph{only} a threshold artifact. Table~\ref{tab:matched} answers it by matching volume:
 at the threshold where each arm's occupancy equals the corpus's, the corpus remains at
-$1.000$ while reconstruction reaches at best $0.820$ and the oracle at best $0.664$. The
-deficit is not a volume confound. (The threshold is selected on the same samples it is
-evaluated on; we quantify that optimism in Section~\ref{sec:limits} and it is $+0.004$ for
+$1.000$ while reconstruction reaches at best $0.820$ and the oracle at best $0.664$. Matching
+volume therefore closes part of the gap and not most of it, and we state both halves. The
+oracle's deficit against the corpus is $0.464$ $[0.430, 0.497]$ unmatched (six clusters) and
+$0.361$ $[0.347, 0.375]$ at matched occupancy (five clusters): the intervals do not overlap, so
+matching demonstrably moved the quantity, by $0.103$ or $22.1\%$ of the gap. (The threshold is
+selected on the same samples it is evaluated on; we quantify that optimism in
+Section~\ref{sec:limits} and it is $+0.004$ for
 reconstruction and $-0.000$ for the oracle, so it does not account for the deficit.)
 
 \subsection{A one-voxel slit is invisible to every standard metric}
@@ -1898,11 +1902,11 @@ records by \texttt{gd/sec\_res48.py} and \texttt{gd/sec\_blind\_res.py} rather t
 \texttt{gd/verify\_numbers.py}, which rereads 134 reported values from the records and
 aborts the build if any of them is absent from the manuscript or disagrees with its
 record. That check is a \emph{sample, not a census}, and the distinction matters:
-the manuscript contains 617 distinct decimal tokens, of which the pin set covers 102
-(16.5\%). The remaining 515 are covered only by the generator that emits them---a
+the manuscript contains 624 distinct decimal tokens, of which the pin set covers 102
+(16.3\%). The remaining 522 are covered only by the generator that emits them---a
 number typed into a generator is regenerated every build, but a number typed into prose
 is not, and a reader should not assume the pin set would catch the latter. We report the
-wider denominator; counting prose alone the figure is 102 of 392 (26.0\%).
+wider denominator; counting prose alone the figure is 102 of 400 (25.5\%).
 Splits are committed as arrays so every reported number is traceable to one immutable partition.
 The unit-test suite
 pins the coordinate conventions (axis $0=x$, $1=y$, $2=z$), the sampler contracts, the

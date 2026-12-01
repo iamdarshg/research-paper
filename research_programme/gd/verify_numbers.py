@@ -1102,6 +1102,59 @@ def semantic_predicates(flat):
 
     add("P19", p19)
 
+    def p20():
+        """The C4 split: what matching closes and what it leaves.
+
+        The section used to say the deficit "is not a volume confound", which the
+        artefact contradicts: matching volume closes 22.1% of the gap. Both halves
+        are now stated, so both must be pinned -- including the closure, which is
+        DERIVED here from the two intervals rather than read from the prose, so the
+        three numbers cannot drift apart from one another.
+        """
+        import json as _json
+        t = _json.load(open("data/topo_stats.json", encoding="utf-8"))
+        loose = t["connectivity"]["arms"]["gauss"]["deficit_vs_corpus"]
+        tight = t["matched_occupancy"]["in_sample_selection"]["oracle_deficit"]
+        l_mean, l_lo, l_hi = loose["mean"], loose["ci95"][0], loose["ci95"][1]
+        t_mean, t_lo, t_hi = tight["mean"], tight["ci95"][0], tight["ci95"][1]
+        closure = (l_mean - t_mean) / l_mean * 100.0
+        # The claim that the two intervals do NOT overlap is what licenses saying
+        # matching "demonstrably moved the quantity"; if they ever overlap, the
+        # sentence in the paper becomes a comparison of noise.
+        disjoint = l_lo > t_hi or t_lo > l_hi
+        # `flat` has already removed every "$" and collapsed whitespace, so these
+        # patterns are written against the bare numbers. Escaping the dollars here
+        # (which is what the source looks like) silently matches nothing.
+        m = re.findall(
+            r"deficit against the corpus is ([0-9]+\.[0-9]+) \[([0-9]+\.[0-9]+), "
+            r"([0-9]+\.[0-9]+)\] unmatched \((\w+) clusters\) and "
+            r"([0-9]+\.[0-9]+) \[([0-9]+\.[0-9]+), ([0-9]+\.[0-9]+)\] at matched",
+            flat)
+        c = re.findall(r"([0-9]+\.[0-9]+) or ([0-9]+\.[0-9]+)\\% of the gap", flat)
+        want = (l_mean, l_lo, l_hi, t_mean, t_lo, t_hi)
+        # Group 3 is the cluster-count WORD ("six"), so the six numbers are groups
+        # 0,1,2 and 4,5,6. Zipping over range(6) here silently reads "six" as the
+        # matched mean and raises on the float conversion.
+        got = None
+        if len(m) == 1:
+            g = m[0]
+            got = (float(g[0]), float(g[1]), float(g[2]),
+                   float(g[4]), float(g[5]), float(g[6]))
+        ok = (got is not None and len(c) == 1 and disjoint
+              and all(abs(got[i] - want[i]) <= 5e-4 for i in range(6))
+              # Tolerances are half the last printed digit, not machine precision:
+              # the prose prints the difference to 3 dp (0.103 vs 0.102604) and the
+              # closure to 1 dp (22.1 vs 22.1348). A 5e-5 tolerance would reject a
+              # correctly rounded sentence.
+              and abs(float(c[0][0]) - (l_mean - t_mean)) <= 5e-4
+              and abs(float(c[0][1]) - closure) <= 5e-2)
+        return ok, (
+            f"unmatched=({l_mean:.6f},{l_lo:.6f},{l_hi:.6f}) "
+            f"matched=({t_mean:.6f},{t_lo:.6f},{t_hi:.6f}) "
+            f"closure={closure:.4f}% prose={m} {c} disjoint={disjoint}")
+
+    add("P20", p20)
+
 
 
 
