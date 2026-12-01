@@ -801,6 +801,55 @@ Both share one error: treating a reference that cannot vary with the independent
 
 **Status.** `verified`.
 
+## C26 — The oracle interval is quoted under the clustering unit the design licenses, not the narrowest one
+
+**Statement.** The Gaussian oracle's single-component fraction is reported as
+`0.5704`, with a 95% interval computed over **training seed** as the unit (3 seeds, six widths pooled per seed): `[0.4926, 0.6482]`. The narrower cell-clustered interval `[0.5369, 0.6039]` over the 18 (width, seed) cells is also given, and is 2.32 times narrower, because it treats width as a random factor when width is a factor we set.
+
+**Evidence.** `data/oracle_clustered.json`, produced by `gd/oracle_clustered.py` from `data/oracle_ci.json` (the 24-draw `A_posterior` means). The decomposition over the 18 cell means gives width **41.0%** of the variance, seed **15.3%**, and interaction **43.7%**.
+
+**Regenerate.** `python gd/oracle_clustered.py` then `python gd/verify_numbers_strict.py`.
+
+**Displayed in.** Section 1 ("It is not the prior" bullet).
+
+**Seed scope.** All three training seeds, six widths, 18 cells.
+
+### Why the cell-clustered interval is the wrong default
+
+The paper's own Section 4 declares the (width, seed) configuration the
+independent unit, so an interval over cells is internally consistent with
+that sentence. It is still not the interval a claim about a *generator*
+should carry: width was assigned by us, and the decomposition above shows
+it carries more variance than seed. Treating an assigned factor as random
+is the standard way a clustered interval comes out too narrow.
+
+### The two `±` conventions, which are not the same quantity
+
+| quantity | value | what it is |
+|---|---|---|
+| standard deviation of the 18 cell means | 0.0674 | spread of the configuration means |
+| pooled standard deviation, 432 draws | 0.0772 | spread of individual draws |
+
+Both have been printed as "`±`" in different places. Every occurrence now
+says which it is. This is reviewer 3's N6, and it is a minor finding only
+because the two numbers are close; they are not interchangeable.
+
+**Correction recorded.** The draft wrote `$0.570 \pm 0.067$` and described
+it as a between-configuration spread without saying that the configuration
+was the narrower of the two available units, and the abstract carried
+`$0.570 \pm 0.067$` beside `$0.570 \pm 0.077$` in the body with no
+statement that they are different quantities.
+
+**R9 reproduced.** This module's cell-clustered interval `[0.5369, 0.6039]` and seed-clustered interval `[0.4926, 0.6482]` match the reviewer's figures to four decimals, which is why the rest of the table is trusted.
+
+**Not claimed.** That the cell-clustered interval is wrong to report — it
+is the right interval for a claim about a *width*, and is kept beside the
+seed-clustered one for that reason. Nor that three seeds is enough for a
+precise variance estimate; three seeds give a `t` interval with two
+degrees of freedom, which is why it is wide.
+
+**Status.** verified.
+
 # Claims deliberately NOT made
 
 | Not claimed | Why |

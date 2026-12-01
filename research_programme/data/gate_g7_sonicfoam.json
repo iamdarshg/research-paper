@@ -19,8 +19,8 @@
    32,
    64
   ],
-  "reference_area": 0.27734375,
-  "reference_length": 1.0,
+  "ref_cd_basis_area_NOT_applied": 0.27734375,
+  "ref_cd_basis_length_NOT_applied": 1.0,
   "lbm_steps_fixed": 1000,
   "lattice_cs": 0.5773502691896257
  },
@@ -43,22 +43,22 @@
   "lbm_steps_fixed": 1000,
   "transit_steps_by_mach": {
    "0.05": {
-    "transit_steps": 1108.5125168440816,
+    "lattice_transit_steps": 1108.5125168440816,
     "transits_run_at_32": 0.9021097956087901,
     "transits_run_at_64": 0.45105489780439506
    },
    "0.1": {
-    "transit_steps": 554.2562584220408,
+    "lattice_transit_steps": 554.2562584220408,
     "transits_run_at_32": 1.8042195912175802,
     "transits_run_at_64": 0.9021097956087901
    },
    "0.2": {
-    "transit_steps": 277.1281292110204,
+    "lattice_transit_steps": 277.1281292110204,
     "transits_run_at_32": 3.6084391824351605,
     "transits_run_at_64": 1.8042195912175802
    },
    "0.3": {
-    "transit_steps": 184.75208614068026,
+    "lattice_transit_steps": 184.75208614068026,
     "transits_run_at_32": 5.412658773652741,
     "transits_run_at_64": 2.7063293868263707
    }
@@ -126,8 +126,8 @@
    "cl_error_percent": 646.9953758417782,
    "abs_cd_delta": 1.3609831370975218,
    "abs_cl_delta": 0.1468626524676752,
-   "transit_steps": 1108.5125168440816,
-   "transits_run": 0.9021097956087901
+   "lattice_transit_steps": 1108.5125168440816,
+   "lattice_transits_run": 0.9021097956087901
   },
   {
    "mach": 0.05,
@@ -143,8 +143,8 @@
    "cl_error_percent": 1036.7675034010683,
    "abs_cd_delta": 0.9238772705921328,
    "abs_cl_delta": 0.23533773381868178,
-   "transit_steps": 2217.025033688163,
-   "transits_run": 0.45105489780439506
+   "lattice_transit_steps": 2217.025033688163,
+   "lattice_transits_run": 0.45105489780439506
   },
   {
    "mach": 0.1,
@@ -160,8 +160,8 @@
    "cl_error_percent": 431.26509365561424,
    "abs_cd_delta": 0.6804640621797415,
    "abs_cl_delta": 0.09726612213878212,
-   "transit_steps": 554.2562584220408,
-   "transits_run": 1.8042195912175802
+   "lattice_transit_steps": 554.2562584220408,
+   "lattice_transits_run": 1.8042195912175802
   },
   {
    "mach": 0.1,
@@ -177,8 +177,8 @@
    "cl_error_percent": 404.6370893555334,
    "abs_cd_delta": 0.38268481299443385,
    "abs_cl_delta": 0.09126052892786504,
-   "transit_steps": 1108.5125168440816,
-   "transits_run": 0.9021097956087901
+   "lattice_transit_steps": 1108.5125168440816,
+   "lattice_transits_run": 0.9021097956087901
   },
   {
    "mach": 0.2,
@@ -194,8 +194,8 @@
    "cl_error_percent": 367.64282825594535,
    "abs_cd_delta": 0.22671504627728634,
    "abs_cl_delta": 0.07260659873834037,
-   "transit_steps": 277.1281292110204,
-   "transits_run": 3.6084391824351605
+   "lattice_transit_steps": 277.1281292110204,
+   "lattice_transits_run": 3.6084391824351605
   },
   {
    "mach": 0.2,
@@ -211,8 +211,8 @@
    "cl_error_percent": 334.4916851567384,
    "abs_cd_delta": 0.032722852730285745,
    "abs_cl_delta": 0.06605950585435863,
-   "transit_steps": 554.2562584220408,
-   "transits_run": 1.8042195912175802
+   "lattice_transit_steps": 554.2562584220408,
+   "lattice_transits_run": 1.8042195912175802
   },
   {
    "mach": 0.3,
@@ -228,8 +228,8 @@
    "cl_error_percent": 186.12751873202689,
    "abs_cd_delta": -0.005677788686997531,
    "abs_cl_delta": 0.054385595471242505,
-   "transit_steps": 184.75208614068026,
-   "transits_run": 5.412658773652741
+   "lattice_transit_steps": 184.75208614068026,
+   "lattice_transits_run": 5.412658773652741
   },
   {
    "mach": 0.3,
@@ -245,8 +245,8 @@
    "cl_error_percent": 177.83045056716273,
    "abs_cd_delta": -0.09828419191323684,
    "abs_cl_delta": 0.051961230735250455,
-   "transit_steps": 369.5041722813605,
-   "transits_run": 2.7063293868263707
+   "lattice_transit_steps": 369.5041722813605,
+   "lattice_transits_run": 2.7063293868263707
   },
   {
    "mach": 0.05,
@@ -262,8 +262,8 @@
    "cl_error_percent": 526.7746222237612,
    "abs_cd_delta": 1.5151107820718366,
    "abs_cl_delta": 0.15325692364412472,
-   "transit_steps": 1108.5125168440816,
-   "transits_run": 0.9021097956087901
+   "lattice_transit_steps": 1108.5125168440816,
+   "lattice_transits_run": 0.9021097956087901
   },
   {
    "mach": 0.05,
@@ -279,8 +279,8 @@
    "cl_error_percent": 830.8811281269923,
    "abs_cd_delta": 1.0780049155664475,
    "abs_cl_delta": 0.24173200499513134,
-   "transit_steps": 2217.025033688163,
-   "transits_run": 0.45105489780439506
+   "lattice_transit_steps": 2217.025033688163,
+   "lattice_transits_run": 0.45105489780439506
   },
   {
    "mach": 0.1,
@@ -296,8 +296,8 @@
    "cl_error_percent": 368.33678730894053,
    "abs_cd_delta": 0.8417184785809921,
    "abs_cl_delta": 0.10255523849148451,
-   "transit_steps": 554.2562584220408,
-   "transits_run": 1.8042195912175802
+   "lattice_transit_steps": 554.2562584220408,
+   "lattice_transits_run": 1.8042195912175802
   },
   {
    "mach": 0.1,
@@ -313,8 +313,8 @@
    "cl_error_percent": 346.76713429333904,
    "abs_cd_delta": 0.5439392293956844,
    "abs_cl_delta": 0.09654964528056743,
-   "transit_steps": 1108.5125168440816,
-   "transits_run": 0.9021097956087901
+   "lattice_transit_steps": 1108.5125168440816,
+   "lattice_transits_run": 0.9021097956087901
   },
   {
    "mach": 0.2,
@@ -330,8 +330,8 @@
    "cl_error_percent": 343.8210113247715,
    "abs_cd_delta": 0.3850421466789176,
    "abs_cl_delta": 0.07453613857240074,
-   "transit_steps": 277.1281292110204,
-   "transits_run": 3.6084391824351605
+   "lattice_transit_steps": 277.1281292110204,
+   "lattice_transits_run": 3.6084391824351605
   },
   {
    "mach": 0.2,
@@ -347,8 +347,8 @@
    "cl_error_percent": 313.62051878890884,
    "abs_cd_delta": 0.19104995313191703,
    "abs_cl_delta": 0.067989045688419,
-   "transit_steps": 554.2562584220408,
-   "transits_run": 1.8042195912175802
+   "lattice_transit_steps": 554.2562584220408,
+   "lattice_transits_run": 1.8042195912175802
   },
   {
    "mach": 0.3,
@@ -364,8 +364,8 @@
    "cl_error_percent": 216.5461716396365,
    "abs_cd_delta": 0.09194471763805018,
    "abs_cl_delta": 0.0467592712374177,
-   "transit_steps": 184.75208614068026,
-   "transits_run": 5.412658773652741
+   "lattice_transit_steps": 184.75208614068026,
+   "lattice_transits_run": 5.412658773652741
   },
   {
    "mach": 0.3,
@@ -381,8 +381,8 @@
    "cl_error_percent": 205.3187318540243,
    "abs_cd_delta": -0.0006616855881891315,
    "abs_cl_delta": 0.04433490650142565,
-   "transit_steps": 369.5041722813605,
-   "transits_run": 2.7063293868263707
+   "lattice_transit_steps": 369.5041722813605,
+   "lattice_transits_run": 2.7063293868263707
   }
  ],
  "verdict": "The 5% gate fails as written, and it fails for two separable reasons: an ill-posed Cl criterion, and a constant LBM step budget that under-resolves the low-Mach cases. Neither is evidence that the solver's physics is wrong. The actionable statement is that the comparison must be re-run with a Mach-normalised step budget before any claim about high-Mach validity is made or withdrawn."

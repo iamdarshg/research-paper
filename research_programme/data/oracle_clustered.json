@@ -1,0 +1,95 @@
+{
+  "cell_clustered": {
+    "ci95": [
+      0.5368873945953331,
+      0.603882281330593
+    ],
+    "half_width": 0.03349744336762991,
+    "mean": 0.570384837962963,
+    "n": 18,
+    "sd": 0.06735432044833208,
+    "values": [
+      0.625,
+      0.578776,
+      0.673503,
+      0.511393,
+      0.746745,
+      0.604818,
+      0.602539,
+      0.595703,
+      0.538737,
+      0.503255,
+      0.534831,
+      0.592122,
+      0.496419,
+      0.575521,
+      0.54362,
+      0.480794,
+      0.558919,
+      0.504232
+    ]
+  },
+  "decomposition": {
+    "note": "Width is a factor we set, so this decomposition is the reason the cell-clustered interval is too narrow: it treats an assigned factor as a random one.",
+    "share_interaction": 0.4368719614237653,
+    "share_seed": 0.15270930395517524,
+    "share_width": 0.41041873462105943,
+    "ss_interaction": 0.03369256007818536,
+    "ss_seed": 0.011777289119767529,
+    "ss_total": 0.07712227621196228,
+    "ss_width": 0.031652427014009395
+  },
+  "n_cells": 18,
+  "purpose": "R9: measure the oracle interval under the unit the sampling design licenses, rather than under the (width, seed) cell which treats a designed factor as random.",
+  "r9_reproduced": {
+    "cell_ci": [
+      0.5369,
+      0.6039
+    ],
+    "seed_ci": [
+      0.4926,
+      0.6482
+    ]
+  },
+  "seed_clustered": {
+    "ci95": [
+      0.49255560254632325,
+      0.6482140733796026
+    ],
+    "half_width": 0.07782923541663964,
+    "mean": 0.5703848379629629,
+    "n": 3,
+    "sd": 0.031327954928156855,
+    "values": [
+      0.536567,
+      0.598416,
+      0.576172
+    ]
+  },
+  "seed_half_width_over_cell_half_width": 2.323438077422038,
+  "seed_means": [
+    0.536567,
+    0.598416,
+    0.576172
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source": "data/oracle_ci.json, A_posterior means over 24 draws per cell",
+  "two_conventions": {
+    "note": "The manuscript prints both as 'plus or minus'. They are not the same quantity and every occurrence must say which it is.",
+    "pooled_sd_over_432_draws": 0.07718397421756519,
+    "sd_of_eighteen_cell_means": 0.06735432044833208
+  },
+  "verdict": "SEED_CLUSTERED_INTERVAL_IS_THE_HONEST_ONE",
+  "widths": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ]
+}

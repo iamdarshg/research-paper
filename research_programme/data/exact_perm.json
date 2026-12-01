@@ -1,0 +1,158 @@
+{
+ "purpose": "Exact two-sided permutation p-values for the five rank correlations, by full enumeration of all 6! orderings. The inclusive count is primary; the strict-exceedance count is recorded because an earlier draft printed it as if it were the inclusive one.",
+ "n_points": 6,
+ "n_orderings": 720,
+ "n_distinct_rho": 36,
+ "definition_inclusive": "p = #{|rho_perm| >= |rho_obs|} / 6!  (ties counted in the tail)",
+ "definition_strict": "p = #{|rho_perm| >  |rho_obs|} / 6!  (ties excluded)",
+ "floor_inclusive": 0.002778,
+ "rows": [
+  {
+   "series": "gauss",
+   "values": [
+    0.617188,
+    0.591146,
+    0.570312,
+    0.520833,
+    0.505208,
+    0.546875
+   ],
+   "rho": -0.828571,
+   "rho_fraction": "-29/35",
+   "p_inclusive": 0.058333,
+   "p_inclusive_count": 42,
+   "p_strict": 0.033333,
+   "p_strict_count": 24,
+   "asymptotic_p": 0.041563
+  },
+  {
+   "series": "raw",
+   "values": [
+    0.546875,
+    0.601562,
+    0.429688,
+    0.390625,
+    0.255208,
+    0.179688
+   ],
+   "rho": -0.942857,
+   "rho_fraction": "-33/35",
+   "p_inclusive": 0.016667,
+   "p_inclusive_count": 12,
+   "p_strict": 0.002778,
+   "p_strict_count": 2,
+   "asymptotic_p": 0.004805
+  },
+  {
+   "series": "white",
+   "values": [
+    0.588542,
+    0.609375,
+    0.494792,
+    0.393229,
+    0.356771,
+    0.263021
+   ],
+   "rho": -0.942857,
+   "rho_fraction": "-33/35",
+   "p_inclusive": 0.016667,
+   "p_inclusive_count": 12,
+   "p_strict": 0.002778,
+   "p_strict_count": 2,
+   "asymptotic_p": 0.004805
+  },
+  {
+   "series": "recon_val",
+   "values": [
+    0.749699,
+    0.569996,
+    0.516245,
+    0.559968,
+    0.85359,
+    0.678299
+   ],
+   "rho": 0.142857,
+   "rho_fraction": "5/35",
+   "p_inclusive": 0.802778,
+   "p_inclusive_count": 578,
+   "p_strict": 0.713889,
+   "p_strict_count": 514,
+   "asymptotic_p": 0.787172
+  },
+  {
+   "series": "recon_train",
+   "values": [
+    0.628906,
+    0.666667,
+    0.658854,
+    0.614583,
+    0.557292,
+    0.535156
+   ],
+   "rho": -0.828571,
+   "rho_fraction": "-29/35",
+   "p_inclusive": 0.058333,
+   "p_inclusive_count": 42,
+   "p_strict": 0.033333,
+   "p_strict_count": 24,
+   "asymptotic_p": 0.041563
+  }
+ ],
+ "negative_tail": [
+  {
+   "rho": -1.0,
+   "attained": 1,
+   "count_ge": 2,
+   "p_inclusive": 0.002778
+  },
+  {
+   "rho": -0.942857,
+   "attained": 5,
+   "count_ge": 12,
+   "p_inclusive": 0.016667
+  },
+  {
+   "rho": -0.885714,
+   "attained": 6,
+   "count_ge": 24,
+   "p_inclusive": 0.033333
+  },
+  {
+   "rho": -0.828571,
+   "attained": 9,
+   "count_ge": 42,
+   "p_inclusive": 0.058333
+  },
+  {
+   "rho": -0.771429,
+   "attained": 16,
+   "count_ge": 74,
+   "p_inclusive": 0.102778
+  },
+  {
+   "rho": -0.714286,
+   "attained": 12,
+   "count_ge": 98,
+   "p_inclusive": 0.136111
+  },
+  {
+   "rho": -0.657143,
+   "attained": 14,
+   "count_ge": 126,
+   "p_inclusive": 0.175
+  },
+  {
+   "rho": -0.6,
+   "attained": 24,
+   "count_ge": 174,
+   "p_inclusive": 0.241667
+  },
+  {
+   "rho": -0.542857,
+   "attained": 20,
+   "count_ge": 214,
+   "p_inclusive": 0.297222
+  }
+ ],
+ "verdict": "Under the inclusive definition no correlation among the five survives a Bonferroni-corrected alpha of 0.01: the two strongest are raw and whitened at p = 0.0167, and gauss at p = 0.0583. The earlier draft's 0.033 and 0.0028 were strict-exceedance counts and are anti-conservative because they drop the permutations tied with the observed value."
+}

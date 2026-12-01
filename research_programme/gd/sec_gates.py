@@ -153,6 +153,23 @@ def main():
     # prose must change too, so fail loudly rather than emit a stale sentence.
     if resolution is not None:
         res_rows = [r for r in resolution["rows"] if r.get("cd") is not None]
+        # The reference basis of the ladder, held fixed across its grids (asserted below so a
+        # re-run with a different basis cannot leave the disclosure describing the old one).
+        _ra = {round(float(r["reference_area"]), 12) for r in res_rows}
+        _rl = {round(float(r["reference_length"]), 12) for r in res_rows}
+        assert len(_ra) == 1 and len(_rl) == 1, (_ra, _rl)
+        res_ref_a = float(res_rows[0]["reference_area"])
+        res_ref_l = float(res_rows[0]["reference_length"])
+        # ... and the basis of the shipped sweep it is being compared against.
+        _sw = load("gate_g7_sonicfoam.json")["sweep"]
+        # Renamed at the source (reviewer 4 R10): this basis is provenance for the shipped
+        # coefficient, not an input the analysis applies, and the field name now says so.
+        ship_ref_a = float(_sw["ref_cd_basis_area_NOT_applied"])
+        ship_ref_l = float(_sw["ref_cd_basis_length_NOT_applied"])
+        assert (res_ref_a, res_ref_l) != (ship_ref_a, ship_ref_l), (
+            "the ladder and the shipped sweep now share a reference basis (%r, %r); the "
+            "paragraph's disclosure that they differ would be false" % (res_ref_a, res_ref_l)
+        )
         res_analysis = resolution["analysis"]
         assert len(res_rows) >= 3, len(res_rows)
         assert res_analysis["monotone"] is True
@@ -416,7 +433,14 @@ def main():
         A("one Mach number ($%.2f$), one solver, %s grids. Both the reference length and the"
           % (res_mach, {2: "two", 3: "three", 4: "four", 5: "five"}.get(len(res_rows), str(len(res_rows)))))
         A("reference area are fixed once for the whole ladder, so refinement changes the flow")
-        A("and not the normalisation.")
+        A("and not the normalisation. That basis is however not the basis of the comparison")
+        A("being audited: the ladder fixes a reference area of $%.4f$ and length $%.4f$, while the"
+          % (res_ref_a, res_ref_l))
+        A("shipped sweep the gate grades records $%.4f$ and $%.3f$. The ladder therefore establishes"
+          % (ship_ref_a, ship_ref_l))
+        A("the \\emph{mechanism}---this reference is not grid-converged at the shipped step")
+        A("budget---and does not reproduce the shipped column's absolute values; the two $C_d$")
+        A("numbers above are different coefficients and are not to be subtracted from one another.")
         A("")
         A("\\begin{center}")
         A("\\begin{tabular}{rrrr}")

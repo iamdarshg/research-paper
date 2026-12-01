@@ -31,7 +31,7 @@ and the Standard Metrics Cannot See It}
     Manuscript produced by an autonomous research agent under a
     principal-investigator mandate. Every number in this paper is produced by the
     committed scripts in \texttt{research\_programme/} from a committed record, and
-    124 of them are pinned by an automated check that fails the build; the pin set is
+    131 of them are pinned by an automated check that fails the build; the pin set is
     a sample, not a census---see Appendix~\ref{app:repro} for exactly what it covers.}%
 }
 \date{28 November 2026}
@@ -39,7 +39,7 @@ and the Standard Metrics Cannot See It}
 \begin{document}
 \maketitle
 
-\begin{abstract}\noindent Generative models of three-dimensional engineering geometry are judged by per-voxel accuracy, IoU and distributional realism. We show that the members of this battery which factor through the confusion-matrix counts cannot detect the failure mode voxel generators exhibit---the destruction of \emph{topological integrity}---proved (Proposition~\ref{prop:arrangement}). On 2{,}313 voxelised multirotor airframes with every held-out shape singly connected, a variational autoencoder reconstructing its own held-out inputs emits single-component geometry in only $0.52$--$0.85$ of cases across six latent widths; $57\%$ of that variance is between seeds, not widths. A Gaussian oracle fitted to the aggregate posterior reaches $0.570 \pm 0.067$ over 432 re-draws across 18 configurations against a corpus reference of $1.000$; tripling the training budget moves reconstruction by at most $+0.21$ but the oracle by $+0.004$, and refining to $48^3$ lowers the oracle to $0.345$. The failure lies in the latent/decoder representation, not the score model. A \emph{one-voxel} slit reduces the single-component fraction from $1.000$ to $0.000$ while per-voxel accuracy stays $0.99960$. The historical collapse claim does not reproduce at this scale, and largest-component projection repairs arm-mean connectivity to $0.96$--$1.00$ (worst single cell $0.91$) yet retains only $71\%$ of voxels for the raw sampler at the largest width. Connectivity also accepts a constant emitter, so our joint gate is necessary, not sufficient. We audit two validity gates: the shipped geometric screen accepts $36.3\%$ of held-out real aircraft (two of its bounds do most of the rejecting) and admits one check at a discrimination threshold of $0.25$, stable from $0.15$ to $0.40$; and the external-CFD comparison cannot be scored because its reference is not grid-converged, from a ladder on a substituted geometry whose mesh failed \texttt{checkMesh} on every grid. Both fail as \emph{instruments}, not as verdicts.\end{abstract}
+\begin{abstract}\noindent Generative models of three-dimensional engineering geometry are judged by per-voxel accuracy, IoU and distributional realism. We show that the members of this battery which factor through the confusion-matrix counts cannot detect the failure mode voxel generators exhibit---the destruction of \emph{topological integrity}---proved (Proposition~\ref{prop:arrangement}). On 2{,}313 voxelised multirotor airframes with every held-out shape singly connected, a variational autoencoder reconstructing its own held-out inputs emits single-component geometry in only $0.52$--$0.85$ of cases across six latent widths; $57\%$ of that variance is between seeds, not widths. A Gaussian oracle fitted to the aggregate posterior reaches $0.570 \pm 0.067$ over 432 re-draws across 18 configurations against a corpus reference of $1.000$; tripling the training budget moves reconstruction by at most $+0.21$ while moving the oracle by $+0.004$, but that gain does not persist---tripling again lowers reconstruction at two of four decoder widths and the twelve-cell mean falls from $0.753$ to $0.677$---so more training is not a monotone lever and the dissociation is a matched-budget result; refining to $48^3$ lowers the oracle to $0.345$. The failure lies in the latent/decoder representation, not the score model. A \emph{one-voxel} slit reduces the single-component fraction from $1.000$ to $0.000$ while per-voxel accuracy stays $0.99960$. The historical collapse claim does not reproduce at this scale, and largest-component projection repairs arm-mean connectivity to $0.96$--$1.00$ (worst single cell $0.91$) yet retains only $71\%$ of voxels for the raw sampler at the largest width. Connectivity also accepts a constant emitter, so our joint gate is necessary, not sufficient. We audit two validity gates: the shipped geometric screen accepts $36.3\%$ of held-out real aircraft (two of its bounds do most of the rejecting) and admits one check at a discrimination threshold of $0.25$, stable from $0.15$ to $0.40$; and the external-CFD comparison cannot be scored because its reference is not grid-converged, from a ladder on a substituted geometry whose mesh failed \texttt{checkMesh} on every grid. Both fail as \emph{instruments}, not as verdicts.\end{abstract}
 
 \section{Introduction}
 
@@ -73,7 +73,17 @@ the following chain of measurements, each separately falsifiable and rendered in
   the latent's second-order statistics. Measured as a distribution over $432$ re-draws
   rather than as a single realisation, it reaches $0.570 \pm 0.067$ single-component (mean and
   between-configuration spread over the eighteen configuration means) with no
-  configuration averaging above $0.75$, against a corpus reference of $1.000$; its sample
+  configuration averaging above $0.75$, against a corpus reference of $1.000$. We state that
+  spread for the unit the design actually licenses. Clustering on the $(width, seed)$ cell
+  treats width as a random factor, but width is something we set: it contributes $41\%$ of the
+  variance against seed's $15\%$, so the cell-clustered interval $[0.5369, 0.6039]$ is narrowed
+  by a main effect we designed. Clustering on training seed alone, pooling the six widths
+  measured per seed, gives three seed means $0.537$, $0.598$, $0.576$ and an interval of
+  $[0.4926, 0.6482]$ --- $2.32$ times wider, and the honest one for a claim about a generator
+  rather than about a width. Two ``$\pm$'' conventions also appear and are not the same
+  quantity: $0.067$ is the standard deviation of the eighteen cell means, while the pooled
+  standard deviation across all $432$ draws is $0.077$; wherever the second appears we name it
+  as the pooled figure. The oracle's sample
   radii match the real latents' radii to within sampling error, and \emph{zero} eigenvalues
   are clamped by the covariance floor. Meanwhile tripling the training budget moves
   reconstruction connectivity by at most $+0.21$ from a $0.58$ base, and moves the oracle by
@@ -515,14 +525,17 @@ Trend: the oracle is the \emph{most} monotone arm in $k$, not a flat one. Its pe
 decline monotonically across the six widths of the re-draw experiment
 (\texttt{data/oracle\_ci.json} width means $0.626, 0.621, 0.579, 0.543, 0.539, 0.515$;
 Spearman $\rho = -1.000$ on those six points). On the independent three-seed census the
-same column gives $\rho = -0.83$ with \emph{exact} permutation $p = 0.033$ (asymptotic
-$p = 0.042$; with $n = 6$ the exact two-sided floor is $2/720 = 0.0028$) and endpoints $0.617$
-to $0.547$
+same column gives $\rho = -0.83$ with \emph{exact} permutation $p = 0.0583$ over all $6! = 720$
+orderings (inclusive of ties; the asymptotic approximation gives $p = 0.0416$, and counting only the orderings \emph{strictly} more extreme would give $p = 0.0333$) and endpoints $0.617$ to
+$0.547$
 (\texttt{data/connectivity\_all3.json}). We report five rank correlations against $\log_2 k$
 in this paper, each on six points, so we state the multiplicity explicitly: at a
-Bonferroni-corrected level of $0.01$ the oracle's $\rho = -0.83$ does \emph{not} survive
-($p = 0.033$), while raw and whitened both give $\rho = -0.94$ at $p = 0.0028$, the
-resolution floor of a six-point permutation test, which do.
+Bonferroni-corrected level of $0.01$ \emph{none} of the five survives: the oracle's
+$\rho = -0.83$ gives $p = 0.0583$, and raw and whitened both give $\rho = -0.94$ at $p = 0.0167$, which is above $0.01$ because the floor of the exact two-sided test,
+$2/720 = 0.0028$, is attained only at $|\rho| = 1$. An earlier draft quoted the
+strict-exceedance counts ($0.033$ and $0.0028$) as if they were the inclusive ones; they drop
+the orderings tied with the observed value, which here is nine of seven hundred and twenty,
+and they are the reason that draft could say two of the five survived.
 We therefore treat the oracle's monotonicity as suggestive rather than established and
 rely on the level comparison, which does not depend on a rank test. Reconstruction
 connectivity, by contrast, is not monotone in width at all ($\rho = +0.14$, $p=0.79$;
@@ -1470,7 +1483,12 @@ One whole-aircraft geometry (\texttt{biplane.stl}, 37,298 triangles, scaled to u
 extent so the case template's time step and reference length are dimensionally sane),
 one Mach number ($0.10$), one solver, four grids. Both the reference length and the
 reference area are fixed once for the whole ladder, so refinement changes the flow
-and not the normalisation.
+and not the normalisation. That basis is however not the basis of the comparison
+being audited: the ladder fixes a reference area of $0.1197$ and length $0.9036$, while the
+shipped sweep the gate grades records $0.2773$ and $1.000$. The ladder therefore establishes
+the \emph{mechanism}---this reference is not grid-converged at the shipped step
+budget---and does not reproduce the shipped column's absolute values; the two $C_d$
+numbers above are different coefficients and are not to be subtracted from one another.
 
 \begin{center}
 \begin{tabular}{rrrr}
@@ -1870,14 +1888,14 @@ Equation~\ref{eq:topoyield} is \texttt{gd/topo\_yield.py}, and the constructed a
 whose data are absent; the sections that quote many numbers are substituted from the same
 records by \texttt{gd/sec\_res48.py} and \texttt{gd/sec\_blind\_res.py} rather than typed.
 \texttt{gd/build\_paper.py} rebuilds everything in order and then runs
-\texttt{gd/verify\_numbers.py}, which rereads 124 reported values from the records and
+\texttt{gd/verify\_numbers.py}, which rereads 131 reported values from the records and
 aborts the build if any of them is absent from the manuscript or disagrees with its
 record. That check is a \emph{sample, not a census}, and the distinction matters:
-the manuscript contains 603 distinct decimal tokens, of which the pin set covers 94
-(15.6\%). The remaining 509 are covered only by the generator that emits them---a
+the manuscript contains 610 distinct decimal tokens, of which the pin set covers 100
+(16.4\%). The remaining 510 are covered only by the generator that emits them---a
 number typed into a generator is regenerated every build, but a number typed into prose
 is not, and a reader should not assume the pin set would catch the latter. We report the
-wider denominator; counting prose alone the figure is 94 of 376 (25.0\%).
+wider denominator; counting prose alone the figure is 100 of 384 (26.0\%).
 Splits are committed as arrays so every reported number is traceable to one immutable partition.
 The unit-test suite
 pins the coordinate conventions (axis $0=x$, $1=y$, $2=z$), the sampler contracts, the

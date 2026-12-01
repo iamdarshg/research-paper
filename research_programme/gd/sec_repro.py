@@ -89,6 +89,16 @@ if a < 0 or b < 0 or b < a:
     raise SystemExit("cannot locate the coverage paragraph (A at %d, B at %d)" % (a, b))
 out = tex_src[:a] + block + NL + tex_src[b:]
 
+# The title footnote quotes the same pin count, in a different sentence, and it drifted too: it
+# read 124 while build_checks() had grown to 131. Same measurement, so same owner -- otherwise
+# the two places drift independently and only one of them is checked.
+_foot = re.search(r"(\d+) of them are pinned", out)
+if not _foot:
+    raise SystemExit("cannot find the title footnote's pin count; refusing to leave it unowned")
+if int(_foot.group(1)) != n_pins:
+    out = out[:_foot.start(1)] + str(n_pins) + out[_foot.end(1):]
+    print("title footnote pin count %s -> %d" % (_foot.group(1), n_pins))
+
 io.open(TEX, "w", encoding="utf-8", newline="").write(out)
 print("coverage paragraph emitted: %d pins, %d/%d tokens (%.1f%%), prose %d/%d (%.1f%%)"
       % (n_pins, n_cover, len(all_tokens), pct_all, n_prose, len(prose_tokens), pct_prose))

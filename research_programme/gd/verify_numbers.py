@@ -429,6 +429,41 @@ def build_checks():
         )
         checks.append(("C25 widest shared group cd spread", _sci(wide["cd_rel_spread"])))
 
+    # --- C26: the oracle interval under the unit the design licenses ------------
+    # R9: the (width, seed) cell treats width, a factor we SET, as random, which
+    # narrows the interval. Pin both intervals and both "plus or minus"
+    # conventions so a later edit cannot quietly quote the narrow one alone.
+    try:
+        oc = load("oracle_clustered.json")
+    except FileNotFoundError:
+        oc = None
+    if oc:
+        cell = oc["cell_clustered"]
+        seed = oc["seed_clustered"]
+        assert cell["n"] == 18 and seed["n"] == 3, (cell["n"], seed["n"])
+        assert seed["half_width"] > 1.5 * cell["half_width"], (
+            "the seed-clustered interval is no longer materially wider than the "
+            "cell-clustered one, so the R9 disclosure has nothing to disclose")
+        checks.append(("C26 cell-clustered ci", "$[%.4f, %.4f]$"
+                       % tuple(cell["ci95"])))
+        checks.append(("C26 seed-clustered ci", "$[%.4f, %.4f]$"
+                       % tuple(seed["ci95"])))
+        checks.append(("C26 seed over cell half width",
+                       "$%.2f$" % oc["seed_half_width_over_cell_half_width"]))
+        checks.append(("C26 width variance share",
+                       "$%d\\%%$" % round(100 * oc["decomposition"]["share_width"])))
+        checks.append(("C26 seed variance share",
+                       "$%d\\%%$" % round(100 * oc["decomposition"]["share_seed"])))
+        checks.append(("C26 sd of cell means",
+                       "$%.3f$" % oc["two_conventions"]["sd_of_eighteen_cell_means"]))
+        checks.append(("C26 pooled sd over draws",
+                       "$%.3f$" % oc["two_conventions"]["pooled_sd_over_432_draws"]))
+        # The three per-seed means are quoted as text in Section 1 ("$0.537$, $0.598$,
+        # $0.576$"). Pin each, because they are the numbers the interval is derived
+        # from and a stale one would silently contradict the interval beside it.
+        for i, m in enumerate(oc["seed_means"], 1):
+            checks.append(("C26 seed %d mean" % i, "$%.3f$" % m))
+
     return checks
 
 

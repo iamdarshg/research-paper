@@ -63,7 +63,13 @@ def load():
 
 
 def transit_steps(mach, grid):
-    """Lattice steps for the free stream to cross one body length."""
+    """Lattice steps for the free stream to cross one LATTICE length.
+
+    This is a lattice transit, `grid / (M c_s)`, and it is NOT the paper's other "transit"
+    quantity, which is a physical body transit derived from `reference_length` and the
+    dimensional freestream speed. The two differ by a factor of about 0.90/1.0 in this case and
+    are not interchangeable; the summary field says which one it holds.
+    """
     u = mach * CS              # lattice velocity of the free stream
     return grid / u
 
@@ -91,8 +97,8 @@ def main():
             "cl_error_percent": c["cl_error_percent"],
             "abs_cd_delta": c["lbm_cd"] - c["openfoam_cd"],
             "abs_cl_delta": c["lbm_cl"] - c["openfoam_cl"],
-            "transit_steps": t,
-            "transits_run": LBM_STEPS / t,
+            "lattice_transit_steps": t,
+            "lattice_transits_run": LBM_STEPS / t,
         })
 
     # P1 -- recompute the pass counts instead of quoting them.
@@ -110,7 +116,7 @@ def main():
         rs = by_mach[m]
         mach_trend.append({
             "mach": m,
-            "mean_transits_run": sum(r["transits_run"] for r in rs) / len(rs),
+            "mean_transits_run": sum(r["lattice_transits_run"] for r in rs) / len(rs),
             "mean_cd_error_percent": sum(r["cd_error_percent"] for r in rs) / len(rs),
             "mean_abs_cd_delta": sum(abs(r["abs_cd_delta"]) for r in rs) / len(rs),
             "mean_abs_cl_delta": sum(abs(r["abs_cl_delta"]) for r in rs) / len(rs),
@@ -118,7 +124,7 @@ def main():
 
     # Correlate transits_run with cd error across matched-grid rows.
     import math
-    xs = [math.log10(r["transits_run"]) for r in matched]
+    xs = [math.log10(r["lattice_transits_run"]) for r in matched]
     ys = [math.log10(max(r["cd_error_percent"], 1e-3)) for r in matched]
     n = len(xs)
     mx, my = sum(xs) / n, sum(ys) / n
@@ -146,8 +152,11 @@ def main():
             "mach_values": sorted({r["mach"] for r in rows}),
             "openfoam_grids": sorted({r["of_grid"] for r in rows}),
             "lbm_grids": sorted({r["lbm_grid"] for r in rows}),
-            "reference_area": ref_area,
-            "reference_length": ref_len,
+            # Provenance, not input. OpenFOAM produced openfoam_cd/openfoam_cl against this
+            # basis; this analysis never applies it. Recorded so the coefficient is traceable,
+            # and named so nobody reads the field as something that was computed with.
+            "ref_cd_basis_area_NOT_applied": ref_area,
+            "ref_cd_basis_length_NOT_applied": ref_len,
             "lbm_steps_fixed": LBM_STEPS,
             "lattice_cs": CS,
         },
@@ -179,7 +188,7 @@ def main():
             "lbm_steps_fixed": LBM_STEPS,
             "transit_steps_by_mach": {
                 str(m): {
-                    "transit_steps": next(transit_steps(m, g) for g in sorted({r["lbm_grid"] for r in rows}) if g == 32),
+                    "lattice_transit_steps": next(transit_steps(m, g) for g in sorted({r["lbm_grid"] for r in rows}) if g == 32),
                     "transits_run_at_32": LBM_STEPS / transit_steps(m, 32),
                     "transits_run_at_64": LBM_STEPS / transit_steps(m, 64),
                 } for m in sorted({r["mach"] for r in rows})
