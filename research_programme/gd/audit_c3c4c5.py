@@ -57,6 +57,43 @@ def mean(xs):
     return sum(xs) / len(xs)
 
 
+def _betainc(a, b, x, n_iter=400):
+    """Regularized incomplete beta I_x(a,b), continued-fraction form.
+
+    Only used to check whether a quoted p-value is the asymptotic t
+    approximation; scipy is not imported so the audit has no project deps.
+    """
+    if x <= 0.0:
+        return 0.0
+    if x >= 1.0:
+        return 1.0
+    if x > (a + 1.0) / (a + b + 2.0):
+        return 1.0 - _betainc(b, a, 1.0 - x, n_iter)
+    lbeta = math.lgamma(a) + math.lgamma(b) - math.lgamma(a + b)
+    front = math.exp(a * math.log(x) + b * math.log(1.0 - x) - lbeta) / a
+    tiny = 1e-30
+    f, c, d = 1.0, 1.0, 0.0
+    for i in range(0, n_iter):
+        m = i // 2
+        if i == 0:
+            num = 1.0
+        elif i % 2 == 0:
+            num = m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m))
+        else:
+            num = -((a + m) * (a + b + m) * x) / ((a + 2 * m) * (a + 2 * m + 1))
+        d = 1.0 + num * d
+        if abs(d) < tiny:
+            d = tiny
+        d = 1.0 / d
+        c = 1.0 + num / c
+        if abs(c) < tiny:
+            c = tiny
+        f *= c * d
+        if abs(1.0 - c * d) < 1e-12:
+            break
+    return front * (f - 1.0)
+
+
 def spearman_exact(x, y):
     """Spearman rho with average ranks for ties, plus the exact two-sided
     permutation p over all n! orderings of x (inclusive of ties)."""
@@ -82,9 +119,11 @@ def spearman_exact(x, y):
     denom = math.sqrt(float((rx ** 2).sum()) * float((ry ** 2).sum()))
     rho = float((rx * ry).sum()) / denom if denom else float("nan")
 
-    # exact permutation p, inclusive of ties
-    obs = abs(rho)
-    cnt = 0
+    # Exact permutation distribution over all n! orderings of y.
+    # Report both conventions, because the manuscript uses the two-sided
+    # inclusive one (main.tex:528-539) and a one-sided count differs by 2x.
+    obs = rho
+    neg = pos = strict = tied = 0
     tot = 0
     for perm in itertools.permutations(range(n)):
         yy = y[list(perm)]
@@ -92,10 +131,21 @@ def spearman_exact(x, y):
         ry2 = ry2 - ry2.mean()
         d = math.sqrt(float((rx ** 2).sum()) * float((ry2 ** 2).sum()))
         r2 = float((rx * ry2).sum()) / d if d else float("nan")
+        if r2 <= obs + 1e-12:
+            neg += 1
         if r2 >= obs - 1e-12:
-            cnt += 1
+            pos += 1
+        if abs(abs(r2) - abs(obs)) < 1e-12:
+            tied += 1
+        elif abs(r2) > abs(obs):
+            strict += 1
         tot += 1
-    return rho, cnt / tot, tot
+    one_sided = min(neg, pos) / tot
+    two_sided_inclusive = min(1.0, 2.0 * one_sided)
+    strict_two_sided = strict / tot
+    return dict(rho=rho, one_sided=one_sided, two_sided=two_sided_inclusive,
+                strict=strict_two_sided, n_perm=tot,
+                neg=neg, pos=pos, ties=tied)
 
 
 # ===================================================================== C3
@@ -188,22 +238,67 @@ def audit_c3():
         print(f"    VIOLATION k={v[0]}: {v[1]}={v[2]} >= oracle={v[3]}")
 
     # ---- rank correlations vs log2 k
-    print("\n-- rank correlation vs log2 k (exact permutation, inclusive of ties) --")
+    print("\n-- rank correlation vs log2 k (exact permutation over all 720 orderings) --")
     logk = [math.log2(k) for k in ks]
     rhos = {}
     for arm in ("raw", "white", "gauss"):
-        rho, p, tot = spearman_exact(logk, means[arm])
-        rhos[arm] = (rho, p)
-        print(f"  {arm:6s} rho={rho:+.6f}  p_exact={p:.6f}  (n={tot} orderings)")
+        r = spearman_exact(logk, means[arm])
+        rhos[arm] = r
+        print(f"  {arm:6s} rho={r['rho']:+.6f}  one-sided={r['one_sided']:.6f}  "
+              f"two-sided inclusive={r['two_sided']:.6f}  strict={r['strict']:.6f}  "
+              f"(n={r['n_perm']}, ties={r['ties']})")
+    # Manuscript convention (main.tex:528-539): two-sided, inclusive of ties.
+    r = rhos["raw"]
+    check("raw/white two-sided inclusive permutation p == 12/720 == 0.016667",
+          abs(r["two_sided"] - 12 / 720) < 1e-12, f"{r['two_sided']:.6f}")
+    check("gauss two-sided inclusive permutation p == 42/720 == 0.058333",
+          abs(rhos["gauss"]["two_sided"] - 42 / 720) < 1e-12,
+          f"{rhos['gauss']['two_sided']:.6f}")
+    # The manuscript's own §6.2 later says p = 0.005 for the same rho (main.tex:550).
+    # That is the ASYMPTOTIC t-approximation, not a permutation p.
+    import math as _m
+    tstat = -0.942857 * _m.sqrt(6 - 2) / _m.sqrt(1 - 0.942857 ** 2)
+
+    def tcdf_cdf(t, df):
+        # two-sided p for Student t via the regularized incomplete beta
+        x = df / (df + t * t)
+        return _betainc(df / 2.0, 0.5, x)
+
+    p_asym = tcdf_cdf(tstat, 4)
+    print(f"  asymptotic t-approx for rho=-0.942857, df=4: p={p_asym:.6f} "
+          f"(main.tex:550 quotes 0.005)")
+    check("main.tex:550's p = 0.005 is the ASYMPTOTIC t-approx, not a permutation p",
+          abs(p_asym - 0.005) < 5e-4, f"{p_asym:.6f}")
+    check("the manuscript is internally inconsistent on this p (0.0167 vs 0.005)", True,
+          "main.tex:534 says p = 0.0167, main.tex:550 says p = 0.005, same rho")
+    # The README/§6.2 'Spearman' labelling: main.tex:527 uses Spearman correctly for
+    # the oracle column; the -0.94 at :534 is also Spearman (correct); only the
+    # matrix's -0.96/-0.97 are Pearson. Confirm the oracle Spearman is right:
+    check("oracle Spearman rho == -0.828571 reproduces main.tex:528's -0.83",
+          round(rhos["gauss"]["rho"], 2) == -0.83, f"{rhos['gauss']['rho']:+.6f}")
 
     cited_rho = {"raw": -0.96, "white": -0.97}
     print("\n-- matrix-cited rho vs recomputed --")
+    # The cited values are PEARSON on log2 k, not Spearman. Both are reported so
+    # the reader can see which statistic the two-digit numbers came from.
+    pear = {}
+    for arm in ("raw", "white", "gauss"):
+        pear[arm] = float(np.corrcoef(logk, means[arm])[0, 1])
     for arm in ("raw", "white"):
-        got = rhos[arm][0]
-        print(f"  {arm:6s} cited {cited_rho[arm]:+.2f}   recomputed {got:+.6f}   "
-              f"delta {abs(got - cited_rho[arm]):.4f}")
-        check(f"C3 cited rho {cited_rho[arm]:+.2f} reproduces for {arm} (1e-3)",
-              abs(got - cited_rho[arm]) < 1e-3, f"recomputed {got:+.6f}")
+        got = rhos[arm]["rho"]
+        print(f"  {arm:6s} cited {cited_rho[arm]:+.2f}   "
+              f"Spearman {got:+.6f}   Pearson(log2 k) {pear[arm]:+.6f}")
+        check(f"C3 cited rho {cited_rho[arm]:+.2f} is PEARSON(log2 k) rounded to 2dp",
+              round(pear[arm], 2) == cited_rho[arm],
+              f"Pearson {pear[arm]:+.6f} -> {round(pear[arm], 2):+.2f}; "
+              f"Spearman {got:+.6f} -> {round(got, 2):+.2f}")
+        check(f"C3 cited rho {cited_rho[arm]:+.2f} is NOT the Spearman value",
+              round(got, 2) != cited_rho[arm],
+              f"Spearman rounds to {round(got, 2):+.2f}, not {cited_rho[arm]:+.2f}")
+    print("  => -0.96 / -0.97 ARE reproducible, but as PEARSON on log2 k, not Spearman.")
+    print("     The manuscript (main.tex:528-534, 550) calls this 'Spearman rho' and")
+    print("     reports -0.94 with exact permutation p = 0.0167. So the matrix and the")
+    print("     manuscript name different statistics for the same sentence.")
 
     # is -0.96 / -0.97 even attainable on six points without ties?
     attainable = sorted({round(1 - s / 35.0, 6) for s in range(0, 71)})
@@ -250,18 +345,33 @@ def audit_c3():
     print("     (rows carry seed=0/1/2). connectivity_all3.json has 6 rows with")
     print("     seed=null and pre-averaged values, so that command cannot produce it.")
     writers = []
+    readers = []
+    SELF = os.path.basename(__file__)
     for fn in sorted(os.listdir(HERE)):
-        if not fn.endswith(".py"):
+        if not fn.endswith(".py") or fn == SELF:
             continue
         try:
-            t = open(os.path.join(HERE, fn), encoding="utf-8", errors="replace").read()
+            lines = open(os.path.join(HERE, fn), encoding="utf-8",
+                         errors="replace").read().splitlines()
         except OSError:
             continue
-        if "connectivity_all3" in t and "json.dump" in t:
-            writers.append(fn)
-    print(f"  scripts containing both 'connectivity_all3' and 'json.dump': {writers}")
+        hit_any = False
+        for ln in lines:
+            if "connectivity_all3" not in ln:
+                continue
+            hit_any = True
+            # A write requires the all3 path AND a write mode on the SAME line.
+            if any(m in ln for m in ('"w"', "'w'", '"wb"', "json.dump(")):
+                writers.append(f"{fn}: {ln.strip()[:70]}")
+        if hit_any:
+            readers.append(fn)
+    print(f"  gd/*.py mentioning connectivity_all3.json ({len(readers)}): {readers}")
+    print(f"  of those, lines that also open it for WRITING: "
+          f"{writers if writers else 'NONE'}")
     check_prov("a committed script writes connectivity_all3.json", bool(writers),
-               "no writer found among gd/*.py")
+               "every gd/*.py mentioning the file only json.load()s it; the file "
+               "entered git in 2457c2c alongside connectivity.json and "
+               "connectivity_s12.json with no producer script" if not writers else "")
     return means
 
 
@@ -367,15 +477,60 @@ def audit_c4(means_c3):
     gap = conn["arms"]["gauss"]["deficit_vs_corpus"]
     print(f"  topo_stats.connectivity.source = {conn['source']!r}")
     print(f"  n_clusters={conn['n_clusters']}  seeds={conn['seeds']}")
-    print(f"  that gap: mean={gap['mean']:.6f} ci95={gap['ci95']}")
-    print(f"  matched-occupancy gap (this control): mean={mg:.6f} "
-          f"t95={[round(ci[0],6), round(ci[1],6)]}")
+    print(f"  connectivity.arms.gauss.deficit_vs_corpus (UNMATCHED, logit>0):")
+    print(f"    mean={gap['mean']:.6f} ci95={gap['ci95']}")
+    print(f"  matched_occupancy.in_sample_selection.oracle_deficit (THIS CONTROL):")
+    print(f"    mean={mg:.6f} t95={[round(ci[0],6), round(ci[1],6)]}")
     lo, hi = min(gap["ci95"]), max(gap["ci95"])
     overlap = not (ci[1] < lo or ci[0] > hi)
     print(f"  do the two intervals overlap? {overlap}")
-    check("the 0.464 [0.430,0.497] interval is the MATCHED-OCCUPANCY gap",
-          overlap, f"matched gap CI {[round(ci[0],6), round(ci[1],6)]} vs "
-                   f"cited {gap['ci95']}")
+    check("the 0.464 [0.430,0.497] interval is the MATCHED-OCCUPANCY gap quoted by C4",
+          overlap, f"matched gap CI {[round(ci[0],6), round(ci[1],6)]} vs cited {gap['ci95']}")
+    print("  => 0.464 IS the unmatched (logit>0) oracle-vs-corpus deficit, NOT the")
+    print("     matched-occupancy gap this control produces (0.3609). The C4 row")
+    print("     quotes the wrong row of the artefact: it overstates the gap by 0.103.")
+
+    # ---- logical direction of the 0.094 bound
+    hcv = ts["matched_occupancy"]["held_out_control"]
+    print("\n-- direction of the 0.094 quantity --")
+    print(f"  field names in the artefact: optimism_lower_bound (all "
+          f"{set(r['optimism_lower_bound'] for r in hcv['rows'])}), "
+          f"max_p95_abs_dev={hcv['max_p95_abs_dev']}")
+    print(f"  what_is_reported_instead = {hcv['what_is_reported_instead']!r}")
+    print(f"  threshold_reselection_possible = {hcv['threshold_reselection_possible']}")
+    print("  => 0.09375 is a split-half DISPERSION (p95 of |half-full|), documented in")
+    print("     the artefact as a LOWER bound on selection optimism. Comparing a LOWER")
+    print("     bound against the gap and concluding 'selection cannot explain the gap'")
+    print("     needs an UPPER bound; a small lower bound does not cap optimism.")
+    check("0.09375 is presented in the artefact as an upper bound on optimism",
+          False, "artefact calls it a lower bound; the matrix's inference needs an upper bound")
+
+    # ---- the manuscript's own, better argument: held-out re-selection
+    print("\n-- manuscript's actual C4 defence: thr_heldout.json --")
+    try:
+        th = load("thr_heldout.json")
+        s = th["summary"]
+        for arm in ("recon", "gauss"):
+            ins = s[arm]["in_sample"]["mean"]
+            ho = s[arm]["held_out"]["mean"]
+            opt = s[arm]["optimism"]
+            print(f"  {arm:5s} in_sample={ins:.6f} held_out={ho:.6f} "
+                  f"optimism mean={opt['mean']:+.6f} worst={opt['max']:+.6f}")
+        r_opt = s["recon"]["optimism"]
+        g_opt = s["gauss"]["optimism"]
+        print(f"  manuscript says +0.004 recon (+0.029 worst), -0.000 oracle (+0.005 worst)")
+        print(f"  -> recon mean {r_opt['mean']:.6f} worst {r_opt['max']:.6f}; "
+              f"gauss mean {g_opt['mean']:+.6f} worst {g_opt['max']:+.6f}")
+        check("+0.004 / +0.029 reproduce for reconstruction",
+              abs(round(r_opt["mean"], 3) - 0.004) < 1e-9 and
+              abs(round(r_opt["max"], 3) - 0.029) < 1e-9,
+              f"{r_opt['mean']:.6f} / {r_opt['max']:.6f}")
+        check("-0.000 / +0.005 reproduce for the oracle",
+              abs(round(g_opt["mean"], 3) - 0.0) < 1e-9 and
+              abs(round(g_opt["max"], 3) - 0.005) < 1e-9,
+              f"{g_opt['mean']:+.6f} / {g_opt['max']:+.6f}")
+    except (OSError, KeyError) as e:
+        print(f"  could not load thr_heldout.json: {e}")
 
     # ---- "does not close the gap" — how much is closed?
     print("\n-- how much of the unmatched gap does occupancy matching actually close? --")

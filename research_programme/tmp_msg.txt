@@ -1,0 +1,31 @@
+audit: ship the two independent claim audits and retire the scratch probes
+
+Two independent auditors each took a disjoint set of claims -- C3/C4/C5 and
+C7/C9/C10 -- and tried to break them against the artefacts. Verdicts:
+
+  C5  survives
+  C10 survives, one presentational defect (a cell-mean range presented as an
+      arm range)
+  C3  overreaches: "every width" is five of six, and the quoted rho were
+      Pearson on log2 k, not the Spearman -0.943 the test reports
+  C4  overreaches twice: the wrong interval was compared, and a LOWER bound on
+      optimism was used as a cap on it
+  C7  overreaches: coverage is 558 of 768 samples, and the quoted control
+      appears in neither named artefact
+  C9  overreaches three ways: n was a rate where it is a count, "four of six
+      widths" is two of six on the cohort the other artefacts use, and the
+      "one repeated volume" is in 4/10/2/2 pieces at four of the six widths
+
+Every verdict was recomputed here rather than accepted; the corrections are in
+CLAIMS_EVIDENCE_MATRIX.md and the manuscript. The two withdrawn claims are kept
+in the matrix as withdrawn, not deleted.
+
+`gd/_redgreen_c3c4c5.py` mutation-tests the auditors' own checks (3/3 caught),
+and `gd/_proposed_test_audit_c3c4c5.py` holds six tests the auditor did not
+install, because installing them would move the collected-test count that the
+count gates police -- recorded rather than silently dropped.
+
+The `_probe_*.py` files were single-question scratch scripts written while
+chasing each verdict. Their answers are in the audit reports; leaving twenty-odd
+of them in the tree would make the reproduction path unreadable. Two are kept
+because the reports cite them by name.
