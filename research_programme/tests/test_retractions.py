@@ -627,3 +627,65 @@ def test_the_seed_width_decomposition_exhausts_the_variance_and_is_not_a_seed_ef
     seed_ss = float(V.shape[0] * ((V.mean(axis=0) - V.mean()) ** 2).sum())
     assert abs(width_ss / total - w) < 1e-5
     assert abs(seed_ss / total - s_) < 1e-5
+
+
+def test_the_epoch_gain_is_printed_at_a_precision_the_artefact_supports():
+    """P14's arithmetic, restated next to the claim it protects.
+
+    The manuscript once printed +0.21 and +0.004 for gains of +0.204861 and
+    +0.003472 -- both rounded up past the measurement. The check that matters is
+    not "does the string appear" (it does, as a prefix) but "does the printed
+    value, at the precision it is printed at, round from the measured value".
+    """
+    art = json.load(open(os.path.join(DATA, "capacity_all3.json"), encoding="utf-8"))
+    cells = {(c["base"], c["epochs"]): c for c in art["cells"]}
+    a, b = cells[(12, 25)], cells[(12, 75)]
+    gain_r = b["recon_single_mean"] - a["recon_single_mean"]
+    gain_o = b["oracle_single_mean"] - a["oracle_single_mean"]
+    assert abs(gain_r - 0.204861) < 1e-5
+    assert abs(gain_o - 0.003472) < 1e-5
+    assert abs(a["recon_single_mean"] - 0.576389) < 1e-5
+
+    def ok_round(printed, actual):
+        dp = len(printed.split(".")[1])
+        return abs(float(printed) - actual) <= 0.5 * 10 ** (-dp) + 1e-12
+
+    # the two values the manuscript now carries, and the two it withdrew
+    assert ok_round("0.205", gain_r) and ok_round("0.003", gain_o)
+    assert ok_round("0.0035", gain_o) and ok_round("0.2049", gain_r)
+    assert not ok_round("0.21", gain_r), "0.21 is not a rounding of 0.204861"
+    assert not ok_round("0.004", gain_o), "0.004 is not a rounding of 0.003472"
+    # no unit anywhere in the artefact yields 0.21 at width 12
+    for s in ("s0", "s1", "s2"):
+        g = b["seed"][s]["recon_single"] - a["seed"][s]["recon_single"]
+        assert not ok_round("0.21", g), (s, g)
+
+
+def test_the_two_connectivity_spans_come_from_different_populations():
+    """P15 protects two percentages that look interchangeable and are not.
+
+    The abstract says reconstruction connectivity is 0.52-0.85 across six widths
+    and 0.34-0.90 across all eighteen (width, seed) cells. The first is the span
+    of the three-seed MEANS per width; the second is the span of individual
+    cells. seed 0 alone spans 0.3369-0.8953, which is neither. A pin that read
+    grid[row][0] would agree with the wrong sentence, so the distinction is
+    asserted here as well.
+    """
+    dec = json.load(open(os.path.join(DATA, "seed_width_decomp.json"), encoding="utf-8"))
+    wm = dec["width_means"]
+    assert abs(min(wm) - 0.516245) < 1e-5 and abs(max(wm) - 0.85359) < 1e-5
+    assert abs(dec["cell_min"] - 0.336943) < 1e-5
+    assert abs(dec["cell_max"] - 0.90373) < 1e-5
+
+    seed0 = [row[0] for row in dec["grid"]]
+    assert abs(min(seed0) - 0.336943) < 1e-5, "seed 0 has the same minimum as the cells"
+    assert max(seed0) < dec["cell_max"], "seed 0 is not the eighteen-cell population"
+    assert abs(max(seed0) - 0.895307) < 1e-5
+    # The three populations are genuinely distinct, and only one pair coincides:
+    # the cell minimum IS seed 0's minimum (the same k=4 cell), while the width-mean
+    # minimum is 0.5162 -- so reading width_means for the eighteen-cell span, or
+    # grid[row][0] for the six-width span, both give a wrong endpoint.
+    # cell_min is stored to six decimals, so compare at that precision
+    assert abs(min(seed0) - dec["cell_min"]) < 1e-5, "cell min is seed 0 min"
+    assert round(min(wm), 4) != round(min(seed0), 4), "the low ends differ"
+    assert len({round(max(wm), 4), round(max(seed0), 4), round(dec["cell_max"], 4)}) == 3

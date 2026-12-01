@@ -210,11 +210,33 @@ archive collides them with probability 1.0.
 **Evidence.** `data/topo_stats.json` (`descriptor_invariance_audit`,
 `qd_cell_collision_rate` = 1.0, `instrument_verdict` = `BLIND_BY_CONSTRUCTION`,
 `peek_before_measuring_verified` = true); `gd/descriptors.py` lines 124–128;
-`data/descriptor_ablation.json` (`gd/desc_ablation.py`).
-Verified over every sample of all six white arms: the number of structural descriptors
-differing between describe(x) and describe(Π(x)) is exactly 0. Control showing the instrument
-is not inert: when a detached component is the largest part, descriptors do move
-(arm count 12→8, rotor radius 2.12→6.40).
+`data/descriptor_ablation.json` (`gd/desc_ablation.py`);
+`data/desc_control_sample.json` (`gd/desc_control_sample.py`).
+
+**Coverage (measured, not asserted).** The invariance census in `topo_stats.json` covers
+**558 samples over twelve arms** (six widths × {gauss, white}), 43–48 samples per arm — a
+subsample of each arm, not every sample. In all 558 the eight structural descriptors are
+unchanged. The ablation covers a different and larger set: **24 arms / 3,005 samples**.
+Those 24 are four samplers × six widths (gauss, mean, raw, white ×
+k = 2, 4, 8, 16, 32, 64), **all at 32^3 — one resolution, not two**; an earlier version
+of this sentence said “12 arms × two resolutions”, which
+`data/descriptor_ablation.json` contradicts, since every one of its 24 `per_arm` keys
+begins `res32_`. The two instruments are therefore reported separately rather than
+summed: 558 samples for the invariance census and 3,005 for the ablation, the census
+arms being a wide subsample of two of the ablation's four samplers.
+**Neither covers "every sample of all six white arms"**, and an earlier draft of this
+row said so. Corrected.
+
+**Control (per sample, re-derivable).** `data/desc_control_sample.json` records six volumes
+from `populations_s0.npz` on which the projection deletes real mass. On
+`res32_k16_s0_gauss[8]` (123 → 120 voxels) the shipped suite reports **0 of 11** descriptors
+changing while the no-reduction build reports **11 of 11**; `n_arms` is 11 shipped against
+1 → 11 without the reduction, and `rotor_r` 4.749 against 10.164 → 4.749. The other five
+samples behave the same way at 8–10 of 11. This replaces the earlier "arm count 12→8, rotor
+radius 2.12→6.40", **which appears in neither named artefact and is withdrawn**. It matters
+that the control moves a quantity the shipped code would otherwise hide: a control that only
+moved `n_comp_top` would be testing the connected-component count, which is not a design
+descriptor.
 **Ablation (the load-bearing evidence).** `describe` is recompiled from its own source with the
 largest-component block deleted and every other line byte-identical, so a difference in output
 isolates the reduction. Over 24 arms / 3,005 samples: shipped code gives **11/11** post-reduction
@@ -273,12 +295,33 @@ create mass. Empty fractions reach 8.6% in the worst arm and are now reported.
 ## C9 — The proposed axis does not on its own reject a constant emitter
 
 **Statement.** The constant arm scores 1.000 single-component at k = 2 — exactly the corpus
-value — and 0.667 at k = 4, 32, 64, beating the oracle at four of six widths while emitting one
-repeated volume with distinct-array fraction 0.008 (1/128 distinct at every width).
+value — and 0.667 at k = 4, 32, 64 as a three-seed mean, emitting one repeated volume with
+distinct-array fraction 0.008 (1/128 distinct at every width). Against the oracle **on the
+matched cohort** it wins at two of six widths, not four: on seed 0, which is the cohort
+`populations_s0.npz`, `repair_all.json` and C10 all use, the constant arm reads
+1, 1, 0, 0, 0, 0 against the oracle's 0.594, 0.531, 0.578, 0.547, 0.477, 0.492, so it beats the
+oracle at k = 2 and k = 4. It is "four of six" only on the three-seed mean, and that mean is
+not a per-width statement about any seed.
 
-**Evidence.** `data/connectivity_all3.json` (`gen.mean`), `data/repair_all.json`.
-**Regenerate.** as C1, C8. **Displayed.** §6.5, Table 5, Limitations.
+**Evidence.** `data/connectivity_all3.json` (`gen.mean`, now with `n = 384` per cell — the
+three-seed mean of three proportions over 128 draws each, so 0.667 × 384 = 256 exactly),
+`data/connectivity.json` and `data/connectivity_s12.json` for the per-seed values,
+`data/repair_all.json`.
+**Regenerate.** `python gd/connectivity_all3.py` (verifies the pooling, exits non-zero on any
+mismatch; `--write` regenerates). **Displayed.** §6.5, Table 5, Limitations.
 **Status: verified-negative** — a negative result about our own proposed remedy.
+
+Three defects were found in this row by an independent audit and are recorded rather than
+quietly fixed. (1) The `n` field said 128 for every cell while the statistic was a mean over
+384 shapes; the artefact now pools counts and averages rates, so the denominator is reported
+honestly. (2) "Beating the oracle at four of six widths" mixed a three-seed-mean rank
+statement with a per-width claim; the seed-matched answer is two of six, and both are now
+stated. (3) The repeated volume is **not** a single body at four of six widths: its component
+counts are 1.0, 1.0, **4.0, 10.0, 2.0, 2.0** at k = 2, 4, 8, 16, 32, 64 (`repair_all.json`,
+`rows[].before.ncomp_mean`, seed 0), so at those widths it inherits a score of zero rather
+than a high one. The rhetorical point — a generator that repeats one volume inherits
+whatever that volume scores — survives, but it is carried by k = 2 and k = 4, where the
+inherited score is 1.0.
 
 This is the same trap we criticise elsewhere in the paper (a marginal statistic ranking a
 degenerate emitter above a real generator), and we walked into it. Connectivity must be
@@ -668,7 +711,7 @@ differently, so that is not an arrangement with equal counts. The strong form ne
 *predictions* of equal size, both disjoint from the ground truth. Recorded because the failure is
 informative: "same counts" means same (TP, FP, FN, TN), not same number of occupied voxels.
 
-**Tests.** `tests/test_retractions.py` (24 tests) and `tests/test_objective_geometry.py`
+**Tests.** `tests/test_retractions.py` (26 tests) and `tests/test_objective_geometry.py`
 (12 tests). The witness script is itself a test: it exits non-zero on any failed check.
 
 ---

@@ -903,6 +903,103 @@ def semantic_predicates(flat):
                 f"seed={got_s}/{want[2]} inter={got_i}/{want[3]} misread={bad}")
 
     add("P13", p13)
+    def p14():
+        """The 25->75 epoch pair is printed at a precision the artefact supports.
+
+        Both printed digits were once rounded up past the measurement: +0.21 for
+        +0.204861 and +0.004 for +0.003472. A presence pin cannot see that, because
+        "+0.21" is a prefix of "+0.205". So compare numerically at the precision the
+        page uses, in both the abstract and the results body.
+        """
+        import json as _json
+        art = _json.load(open("data/capacity_all3.json", encoding="utf-8"))
+        cells = {(c["base"], c["epochs"]): c for c in art["cells"]}
+        a, b = cells[(12, 25)], cells[(12, 75)]
+        gain_r = b["recon_single_mean"] - a["recon_single_mean"]
+        gain_o = b["oracle_single_mean"] - a["oracle_single_mean"]
+        base_r = a["recon_single_mean"]
+        # the artefact values this predicate is about, so a change upstream is loud
+        assert abs(gain_r - 0.204861) < 1e-5, gain_r
+        assert abs(gain_o - 0.003472) < 1e-5, gain_o
+        assert abs(base_r - 0.576389) < 1e-5, base_r
+
+        def printed_value(text, dp):
+            """The value a printed decimal denotes, or None if it is not one.
+
+            Deliberately not a regex: a doubled backslash in a generated raw string
+            silently turns \\d into "literal backslash then d" and every parse then
+            returns None, which reads as "the page is wrong" when the page is right.
+            """
+            t = text.strip()
+            sign = 1.0
+            if t[:1] in ("+", "-"):
+                sign = -1.0 if t[0] == "-" else 1.0
+                t = t[1:]
+            if "." not in t:
+                return None
+            whole, _, frac = t.partition(".")
+            if len(frac) != dp or not frac.isdigit() or not whole.isdigit():
+                return None
+            return sign * float(whole + "." + frac)
+
+        def matches(text, actual, dp):
+            v = printed_value(text, dp)
+            return v is not None and abs(v - actual) < 0.5 * 10 ** (-dp) + 1e-12
+
+        # every printed reconstruction gain in the abstract and the results body
+        gm = re.findall(r"moves reconstruction by at most ([+-]?[0-9.]+)", flat)
+        om = re.findall(r"moving the oracle by ([+-]?[0-9.]+)", flat)
+        body = re.findall(r"moves the oracle by ([+-]?[0-9.]+) while moving reconstruction by ([+-]?[0-9.]+)", flat)
+        base = re.findall(r"from a ([0-9.]+) base", flat)
+
+        ok_g = all(matches(t, gain_r, len(t.split(".")[1])) for t in gm) if gm else False
+        ok_o = all(matches(t, gain_o, len(t.split(".")[1])) for t in om) if om else False
+        ok_base = all(matches(t, base_r, len(t.split(".")[1])) for t in base) if base else False
+        ok_body = (len(body) == 1
+                   and matches(body[0][0], gain_o, len(body[0][0].split(".")[1]))
+                   and matches(body[0][1], gain_r, len(body[0][1].split(".")[1])))
+        ok = bool(gm) and bool(om) and ok_g and ok_o and ok_base and ok_body
+        return (ok, f"abstract recon={gm} oracle={om} body={body} base={base} "
+                    f"g_ok={ok_g} o_ok={ok_o} base_ok={ok_base} body_ok={ok_body}")
+
+    add("P14", p14)
+    def p15():
+        """The two connectivity spans are the artefact's spans, at their precision.
+
+        The abstract quotes 0.52-0.85 across the six widths (three-seed means) and 0.34-0.90
+        across all eighteen (width, seed) cells. The spans come from different
+        populations and are easy to swap, so both endpoints of both are recomputed
+        from data/seed_width_decomp.json here.
+        """
+        import json as _json
+        dec = _json.load(open("data/seed_width_decomp.json", encoding="utf-8"))
+        lo, hi = dec["cell_min"], dec["cell_max"]
+        # grid is [width][seed]; the abstract's six-width span is over the
+        # three-seed means per width (width_means), NOT over seed 0
+        # (range_6_widths_seed0 is 0.3369-0.8953 and is a different population).
+        wm = dec["width_means"]
+        lo6, hi6 = min(wm), max(wm)
+
+        def rounds_to(printed, true_value):
+            """Printed decimal equals true value rounded at the printed precision."""
+            if "." not in printed:
+                return abs(float(printed) - true_value) <= 0.5 + 1e-12
+            dp = len(printed.split(".")[1])
+            return abs(float(printed) - true_value) <= 0.5 * (10 ** -dp) + 1e-12
+
+        m18 = re.findall(r"eighteen \(width, seed\) cells spans ([0-9]+\.[0-9]+)--([0-9]+\.[0-9]+)\.", flat)
+        m6 = re.findall(r"only ([0-9]+\.[0-9]+)--([0-9]+\.[0-9]+) of cases", flat)
+        ok18 = (len(m18) == 1
+                and rounds_to(m18[0][0], lo) and rounds_to(m18[0][1], hi))
+        ok6 = (len(m6) == 1
+               and rounds_to(m6[0][0], lo6) and rounds_to(m6[0][1], hi6))
+        return (ok18 and ok6,
+                "18-cell=%s want=(%.6f,%.6f) ok=%s; 6-width=%s want=(%.6f,%.6f) ok=%s"
+                % (m18, lo, hi, ok18, m6, lo6, hi6, ok6))
+
+    add("P15", p15)
+
+
 
     add("P11 the permutation p-values are inclusive, and none of the five survives", p11)
 
