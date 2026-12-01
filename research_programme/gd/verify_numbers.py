@@ -998,6 +998,67 @@ def semantic_predicates(flat):
                 % (m18, lo, hi, ok18, m6, lo6, hi6, ok6))
 
     add("P15", p15)
+    def p16():
+        """The oracle's mean and between-configuration spread, recomputed.
+
+        0.570 +- 0.067 is the mean and standard deviation over the eighteen cell
+        means in data/oracle_ci.json -- NOT the pooled spread over 432 draws, which
+        is a different and wider quantity. P7 forbids calling 0.067 a standard
+        error; this recomputes it, because the mutation probe showed 0.067 could
+        be changed with nothing objecting.
+        """
+        import json as _json
+        o = _json.load(open("data/oracle_ci.json", encoding="utf-8"))
+        cm = [r["A_posterior"]["mean"] for r in o["rows"]]
+        g = sum(cm) / len(cm)
+        sd = (sum((x - g) ** 2 for x in cm) / (len(cm) - 1)) ** 0.5
+        n = len(cm)
+        assert abs(g - 0.570385) < 1e-5 and abs(sd - 0.067354) < 1e-5
+        m = re.findall(r"reaches ([0-9]+\.[0-9]+) \\pm ([0-9]+\.[0-9]+) over 432", flat)
+        ok = (len(m) == 1
+              and abs(float(m[0][0]) - g) <= 5e-4
+              and abs(float(m[0][1]) - sd) <= 5e-4)
+        return ok, f"spread={m} want=({g:.6f},{sd:.6f}) over n={n}"
+
+    add("P16", p16)
+
+    def p17():
+        """The repair range and its worst cell, from data/repair_all.json.
+
+        Largest-component projection is reported as repairing arm-mean connectivity
+        to 0.96-1.00 with a worst single cell of 0.91. Both endpoints are means over
+        widths per arm, and the worst cell is a single row; all three are recomputed
+        here rather than quoted.
+        """
+        import json as _json
+        # "arm-mean" here groups the 24 (width, sampler) cells BY SAMPLER and
+        # averages over widths. Grouping by width instead gives 0.9414..0.9941 --
+        # a genuinely different range over the same 24 numbers -- and neither the
+        # sentence nor an eyeball distinguishes them, so both are computed and the
+        # one the sentence means is the one asserted.
+        import json as _json
+        rr = _json.load(open("data/repair_all.json", encoding="utf-8"))["rows"]
+        by_s, by_w = {}, {}
+        for x in rr:
+            parts = x["arm"].split("_")
+            by_s.setdefault(parts[-1], []).append(x["after"]["frac_single"])
+            by_w.setdefault(parts[1], []).append(x["after"]["frac_single"])
+        sm = [sum(v) / len(v) for v in by_s.values()]
+        wm = [sum(v) / len(v) for v in by_w.values()]
+        lo, hi = min(sm), max(sm)
+        worst = min(x["after"]["frac_single"] for x in rr)
+        m = re.findall(
+            r"repairs arm-mean connectivity to ([0-9]+\.[0-9]+)--([0-9]+\.[0-9]+) "
+            r"\(worst single cell ([0-9]+\.[0-9]+)\)", flat)
+        ok = (len(m) == 1
+              and abs(float(m[0][0]) - lo) <= 5e-3
+              and abs(float(m[0][1]) - hi) <= 5e-3
+              and abs(float(m[0][2]) - worst) <= 5e-3)
+        return ok, (f"repair={m} want sampler-grouped=({lo:.6f},{hi:.6f},{worst:.6f}) "
+                    f"width-grouped=({min(wm):.6f},{max(wm):.6f})")
+
+    add("P17", p17)
+
 
 
 

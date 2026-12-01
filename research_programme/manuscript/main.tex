@@ -544,7 +544,8 @@ oracle is flat" but the stronger and simpler one: \emph{reconstruction connectiv
 seed-dominated and unpredictable, the oracle's is stable and reproducibly far below the
 corpus, and neither moves toward $1.000$ with width.} The learned samplers are worse than
 the oracle at five of six widths and degrade monotonically with width ($\rho = -0.94$ for raw
-and for white, $p = 0.005$), which is the ordering the matched-sampler design was built to
+and for white, $p = 0.0167$ on the same exact permutation test), which is the ordering the
+matched-sampler design was built to
 expose. The exception is $k=4$, where raw reaches $0.602$ and white $0.609$ against the
 oracle's $0.591$; the margins are one to two hundredths and we do not read anything into
 them, but the ordering is not universal and we state it as measured.
@@ -1063,7 +1064,8 @@ and on this evidence we do not have one.
 \subsection{The historical collapse narrative does not reproduce}
 
 Across $k \in \{2,\dots,64\}$ and three seeds, distinct-array fractions for legitimate
-samplers span $0.875$--$1.000$, mean pairwise IoU spans $0.074$--$0.242$, and the constant
+samplers span $0.875$--$1.000$, mean pairwise IoU spans $0.074$--$0.242$ across the $22$
+three-seed cell means ($0.061$--$0.256$ across the $66$ individual arms), and the constant
 emitter is cleanly rejected ($\text{distinct}\approx0.008$, pairwise IoU $1.000$). A
 pre-registered collapse criterion saturates: every legitimate arm at every analysable
 cluster has $C<0.10$ (maximum $0.016$ over all $54$ arms, standard deviation $0.0030$ over
@@ -1896,11 +1898,11 @@ records by \texttt{gd/sec\_res48.py} and \texttt{gd/sec\_blind\_res.py} rather t
 \texttt{gd/verify\_numbers.py}, which rereads 134 reported values from the records and
 aborts the build if any of them is absent from the manuscript or disagrees with its
 record. That check is a \emph{sample, not a census}, and the distinction matters:
-the manuscript contains 616 distinct decimal tokens, of which the pin set covers 102
-(16.6\%). The remaining 514 are covered only by the generator that emits them---a
+the manuscript contains 617 distinct decimal tokens, of which the pin set covers 102
+(16.5\%). The remaining 515 are covered only by the generator that emits them---a
 number typed into a generator is regenerated every build, but a number typed into prose
 is not, and a reader should not assume the pin set would catch the latter. We report the
-wider denominator; counting prose alone the figure is 102 of 390 (26.2\%).
+wider denominator; counting prose alone the figure is 102 of 392 (26.0\%).
 Splits are committed as arrays so every reported number is traceable to one immutable partition.
 The unit-test suite
 pins the coordinate conventions (axis $0=x$, $1=y$, $2=z$), the sampler contracts, the
