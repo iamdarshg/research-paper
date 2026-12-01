@@ -27,6 +27,10 @@ TEX = os.path.join(PROG, "manuscript", "main.tex")
 KS = (2, 4, 8, 16, 32, 64)
 
 
+
+# A literal backslash, so patterns can be built without counting them.
+BS = chr(92)
+
 def load(name):
     with open(os.path.join(DATA, name)) as f:
         return json.load(f)
@@ -742,6 +746,102 @@ def semantic_predicates(flat):
             f"mechanism={mechanism_stated} re_fixed={re_fixed} reuse_withdrawn={reuse_withdrawn} "
             f"negated_blame={negated} mach_blind_claim={mach_blind_claim}",
         )
+
+    # --- P11 (R13): exact permutation p-values are INCLUSIVE, and nothing survives 0.01 ----
+    # The prose used strict-exceedance counts (permutations strictly more extreme than the
+    # observed value, dropping the ties) and printed them as if they were exact p-values. That
+    # made rho = -0.94 read as p = 0.0028 when the inclusive value is 0.0167, and let the paper
+    # claim two of five correlations survived a Bonferroni-corrected 0.01. This predicate
+    # recomputes both counts from the enumerated distribution and requires the prose to state the
+    # inclusive one.
+    def p11():
+        ep = load("exact_perm.json")
+        g = [r for r in ep["rows"] if r["series"] == "gauss"][0]
+        w = [r for r in ep["rows"] if r["series"] == "white"][0]
+        assert ep["n_orderings"] == 720, ep["n_orderings"]
+        assert abs(g["rho"] + 29.0 / 35.0) < 1e-6, g["rho"]
+        assert abs(w["rho"] + 33.0 / 35.0) < 1e-6, w["rho"]
+        assert g["p_inclusive_count"] == 42, g["p_inclusive_count"]
+        assert g["p_strict_count"] == 24, g["p_strict_count"]
+        assert w["p_inclusive_count"] == 12, w["p_inclusive_count"]
+        assert w["p_strict_count"] == 2, w["p_strict_count"]
+        assert abs(ep["floor_inclusive"] - 2.0 / 720.0) < 1e-5, ep["floor_inclusive"]
+
+        # Scope: the survival question is raised in one passage, and only there.
+        lo = flat.find("state the multiplicity explicitly")
+        hi = flat.find("We therefore treat the oracle", lo + 1)
+        mult = flat[lo:hi] if (lo >= 0 and hi > lo) else ""
+
+        # Read the two assigned p-values BY POSITION. A global "does the string appear
+        # anywhere" test passed a mutant that replaced this sentence's value with the strict
+        # one, because the correct number also occurs elsewhere in the paper.
+        mg = re.search(r"= -0\.83 gives p = ([0-9.]+)", mult)
+        mw = re.search(r"= -0\.94 at p = ([0-9.]+)", mult)
+        gauss_p = mg.group(1) if mg else None
+        white_p = mw.group(1) if mw else None
+        want_g = "%.4f" % g["p_inclusive"]
+        want_w = "%.4f" % w["p_inclusive"]
+        gauss_right = gauss_p == want_g
+        white_right = white_p == want_w
+
+        # The verdict must be the corrected one. Detect affirmation by the words, not by a
+        # `[^.]{0,N}` window: "$p = 0.0167$" contains periods, so any window that excludes
+        # them can never reach the verdict and the check is dead.
+        none_survives = bool(re.search(r"none\}?\s+of the five survives", mult, re.I))
+        survival_affirmed = bool(re.search(r"\bwhich do\b|\band they do\b", mult, re.I))
+
+        # The floor sentence must be present and must not be recast as a per-test resolution.
+        floor_honest = bool(re.search(r"floor of the exact two-sided test", mult, re.I))
+        floor_recalled_as_per_test = bool(re.search(r"resolution floor", mult, re.I))
+
+        ok = (
+            bool(mult)
+            and gauss_right
+            and white_right
+            and none_survives
+            and not survival_affirmed
+            and floor_honest
+            and not floor_recalled_as_per_test
+        )
+        return (
+            ok,
+            f"span={len(mult)} gauss_p={gauss_p}(want {want_g}) "
+            f"white_p={white_p}(want {want_w}) none={none_survives} "
+            f"affirmed={survival_affirmed} floor_ok={floor_honest} "
+            f"floor_recast={floor_recalled_as_per_test}",
+        )
+
+    # P12 -- R8: the two convergence percentages, and the caveat that keeps them a mechanism.
+    # The prose says the shipped budget "converged there to 1.3%, and at M=0.10 to 0.2%", from
+    # relative_error_of_shipped 0.012566 and 0.002333. Neither number was read back, and both
+    # occur elsewhere in the paper, so drift here was invisible. The paragraph also states that
+    # the test ran on a substituted box because the comparison STL was never committed; a pin
+    # checking only the numbers would accept a manuscript that dropped that sentence and thereby
+    # upgraded a mechanism check into an absolute-value claim.
+    def p12():
+        art = load("gate_g7_convergence_reopened.json")
+        rows = {round(float(r["mach"]), 3): r for r in art["rows"]}
+        lo = rows[0.05]["relative_error_of_shipped"] * 100.0
+        hi = rows[0.10]["relative_error_of_shipped"] * 100.0
+        want_lo = "%.1f" % lo
+        want_hi = "%.1f" % hi
+        m = re.search(
+            'converged there to ([0-9.]+).{1,2}%,\\s*and\\s*at\\s*M\\s*=\\s*0[.]10\\s*to\\s*([0-9.]+).{1,2}%', flat)
+        got = m.groups() if m else None
+        caveat = ("substituted box" in flat and "comparison STL" in flat
+                  and "does not reproduce the shipped" in flat)
+        # The refutation must remain a refutation: the artefact records zero under-converged rows
+        # and the prose must not read as though under-convergence explains the discrepancy.
+        assert art["n_under_converged"] == 0, art["n_under_converged"]
+        misread = bool(re.search(r"under-convergence (?:does|could) produce an error of this size",
+                                 flat))
+        ok = (got == (want_lo, want_hi)) and caveat and not misread
+        return (ok, f"percentages={got} want=({want_lo}, {want_hi}) caveat={caveat} "
+                    f"misread={misread}")
+
+    add("P12", p12)
+
+    add("P11 the permutation p-values are inclusive, and none of the five survives", p11)
 
     add("P10 the simpleFoam arm is explained, not blamed, and its withdrawal is kept", p10)
 

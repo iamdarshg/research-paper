@@ -68,7 +68,15 @@ manuscript/    main.tex, refs.bib, staged figs/tables, main.pdf, supplementary.p
 tests/         the review-driven ones are mutation-verified; the count is measured by
                `gd/audit_deliverables.py`, not written down here
 runs/          UNTRACKED. 30 run directories, 60 checkpoints (18 at 32³ = 6 widths × 3 seeds;
-               12 at 48³ = 6 widths × 2 seeds), each holding vae.pt and diff_white.pt
+               12 at 48³ = 6 widths × 2 seeds), each holding vae.pt and diff_white.pt.
+               The weights are not committed, so `data/checkpoint_manifest.json` carries a
+               SHA-256 and a byte count for each one. That manifest is checked, not asserted:
+               `python gd/verify_checkpoints.py` re-hashes all 139,705,884 bytes against it and
+               exits non-zero on any mismatch, so a substituted or truncated checkpoint fails
+               loudly rather than silently changing what the reported numbers mean.
+               It establishes that the manifest matches this disk. It does not establish that
+               these weights produced the reported populations — that needs a generation
+               re-run, which is the expensive path and is not claimed.
 literature/    141 verified bibliography entries and the novelty audit
 ```
 

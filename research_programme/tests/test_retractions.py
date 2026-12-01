@@ -475,3 +475,123 @@ def test_deleting_the_disclosure_paragraph_fails_the_pin_rather_than_passing_it(
     assert V.g1_cluster_checks(flat[:a] + flat[b:]), (
         "removing the paragraph must be reported; a pin that goes quiet on deletion is "
         "indistinguishable from one that agrees")
+
+
+def test_p11_reads_the_p_values_it_assigns_rather_than_finding_them_anywhere():
+    """Three of P11's six mutation probes were missed by its first version, all one defect.
+
+    The predicate asked whether the correct numbers appeared *anywhere* in the paper, so replacing
+    the multiplicity sentence's 0.0583 with the strict 0.0333 passed: 0.0583 occurs elsewhere. It
+    also used a `[^.]{0,80}` window to reach the verdict words, which can never cross
+    `p = 0.0167` because decimals contain periods, so that arm was dead from the moment it was
+    written. Both are the same mistake in different clothes: a check on the neighbourhood of a
+    number, written against imagined text instead of the text that exists.
+
+    P11 now extracts the two assigned p-values by position from the multiplicity span and compares
+    each to the artefact. Each case below must be complained about, exercised through the shipped
+    predicate, so that "matches" and "can fail" are both demonstrated. The anchors are copied from
+    a dump of the flattened text, in which `$` is stripped and a macro is a single backslash; an
+    earlier version of this test wrote them with dollar signs and doubled backslashes and four of
+    the six were unfindable.
+    """
+    from gd.verify_numbers import semantic_predicates
+
+    def p11(flat_text):
+        for name, ok, msg in semantic_predicates(flat_text):
+            if name.startswith("P11"):
+                return ok, msg
+        raise AssertionError("P11 is not registered in semantic_predicates")
+
+    flat_text = _flat_tex()
+    ok, msg = p11(flat_text)
+    assert ok, msg
+
+    cases = [
+        ('drop the none-survives verdict',
+         "\\emph{none} of the five survives: the oracle's",
+         "the oracle's"),
+        ('affirm survival for raw/white',
+         'which is above 0.01 because the floor of the exact two-sided test,',
+         'and they do, because the floor of the exact two-sided test,'),
+        ('recast the floor as a per-test resolution',
+         'floor of the exact two-sided test',
+         'resolution floor of a six-point permutation test'),
+        ('stale strict p beside a correct verdict',
+         'both give \\rho = -0.94 at p = 0.0167',
+         'both give \\rho = -0.94 at p = 0.0028'),
+        ('gauss p assigned its strict value',
+         '\\rho = -0.83 gives p = 0.0583',
+         '\\rho = -0.83 gives p = 0.0333'),
+        ("restore the 'which do' clause",
+         'which is above 0.01 because the floor',
+         'which do, because the floor'),
+    ]
+    unreachable, silent = [], []
+    for label, anchor, planted in cases:
+        if flat_text.count(anchor) != 1:
+            unreachable.append("%s (anchor x%d)" % (label, flat_text.count(anchor)))
+            continue
+        ok2, _ = p11(flat_text.replace(anchor, planted, 1))
+        if ok2:
+            silent.append(label)
+    assert not unreachable, f"anchors that cannot be found in the text: {unreachable}"
+    assert not silent, f"mutations the predicate cannot see: {silent}"
+
+
+
+
+def test_p12_pins_the_convergence_percentages_and_the_caveat_that_scopes_them():
+    r"""R8's two percentages were unread, and the caveat beside them is load-bearing.
+
+    The paragraph says the shipped budget "converged there to 1.3%, and at M=0.10 to 0.2%", from
+    relative_error_of_shipped 0.012566 and 0.002333. Both numbers occur elsewhere in the paper, so
+    a drift here would have been invisible -- the same defect as P11. The paragraph also records
+    that the test ran on a substituted box because the comparison STL was never committed, which
+    is what keeps it a mechanism check rather than a claim about the shipped column's values; a
+    numbers-only pin would accept a manuscript that dropped that sentence.
+
+    Anchors are sliced out of the file rather than composed, because the source writes
+    `$1.3\%$` and wraps the caveat across CRLF line breaks. An earlier probe wrote the anchors
+    without the macros and reported three unrun cases instead of three catches.
+    """
+    from gd.verify_numbers import semantic_predicates
+
+    def p12(flat_text):
+        for name, ok, msg in semantic_predicates(flat_text):
+            if name.startswith("P12"):
+                return ok, msg
+        raise AssertionError("P12 is not registered in semantic_predicates")
+
+    flat_text = _flat_tex()
+    ok, msg = p12(flat_text)
+    assert ok, msg
+
+    # The caveat must exist before its deletion can be tested.
+    assert "substituted box" in flat_text, "caveat already absent; the deletion case would be vacuous"
+    assert "does not reproduce the shipped" in flat_text
+
+    cases = [
+        ("drift the low-Mach percentage",
+         "converged there to 1.3", "converged there to 2.9"),
+        ("drift the M=0.10 percentage",
+         "at M=0.10 to 0.2", "at M=0.10 to 0.6"),
+    ]
+    unreachable, silent = [], []
+    for label, anchor, planted in cases:
+        # In the flattened text the macro spacing differs, so match on the plain numerals.
+        if flat_text.count(anchor) != 1:
+            unreachable.append("%s (x%d)" % (label, flat_text.count(anchor)))
+            continue
+        ok2, _ = p12(flat_text.replace(anchor, planted, 1))
+        if ok2:
+            silent.append(label)
+
+    # Deleting the caveat must be caught too.
+    a = flat_text.index("That test is run on a substituted box")
+    b = flat_text.index("does not reproduce the shipped", a) + len("does not reproduce the shipped")
+    ok3, _ = p12(flat_text[:a] + flat_text[b:])
+    if ok3:
+        silent.append("delete the substituted-box caveat")
+
+    assert not unreachable, f"anchors that cannot be found in the text: {unreachable}"
+    assert not silent, f"mutations the predicate cannot see: {silent}"

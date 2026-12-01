@@ -31,7 +31,7 @@ and the Standard Metrics Cannot See It}
     Manuscript produced by an autonomous research agent under a
     principal-investigator mandate. Every number in this paper is produced by the
     committed scripts in \texttt{research\_programme/} from a committed record, and
-    131 of them are pinned by an automated check that fails the build; the pin set is
+    134 of them are pinned by an automated check that fails the build; the pin set is
     a sample, not a census---see Appendix~\ref{app:repro} for exactly what it covers.}%
 }
 \date{28 November 2026}
@@ -1888,14 +1888,14 @@ Equation~\ref{eq:topoyield} is \texttt{gd/topo\_yield.py}, and the constructed a
 whose data are absent; the sections that quote many numbers are substituted from the same
 records by \texttt{gd/sec\_res48.py} and \texttt{gd/sec\_blind\_res.py} rather than typed.
 \texttt{gd/build\_paper.py} rebuilds everything in order and then runs
-\texttt{gd/verify\_numbers.py}, which rereads 131 reported values from the records and
+\texttt{gd/verify\_numbers.py}, which rereads 134 reported values from the records and
 aborts the build if any of them is absent from the manuscript or disagrees with its
 record. That check is a \emph{sample, not a census}, and the distinction matters:
-the manuscript contains 610 distinct decimal tokens, of which the pin set covers 100
-(16.4\%). The remaining 510 are covered only by the generator that emits them---a
+the manuscript contains 613 distinct decimal tokens, of which the pin set covers 102
+(16.6\%). The remaining 511 are covered only by the generator that emits them---a
 number typed into a generator is regenerated every build, but a number typed into prose
 is not, and a reader should not assume the pin set would catch the latter. We report the
-wider denominator; counting prose alone the figure is 100 of 384 (26.0\%).
+wider denominator; counting prose alone the figure is 102 of 387 (26.4\%).
 Splits are committed as arrays so every reported number is traceable to one immutable partition.
 The unit-test suite
 pins the coordinate conventions (axis $0=x$, $1=y$, $2=z$), the sampler contracts, the

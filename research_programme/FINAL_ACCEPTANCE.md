@@ -166,7 +166,7 @@ that was lost. Reviewer 1's four findings were what reopened the classification 
 | F17 | minor | §6.8 mixes three aggregations | **Fixed.** Single-draw pooled vs 144-draw means separated |
 | F18 | minor | Witness weaker than the proposition | **Fixed.** Permutation witness added; both proofs now have witnesses |
 | F19 | minor | "1–2% volume cost" contradicts "up to 29%" | **Fixed.** One range, cross-referenced |
-| F20 | minor | Suite is 81 tests, not 71; fails to collect from repo root | **Fixed.** 216 tests, and `tests/test_documented_counts.py` now compares the documented count against the collected one; `research_programme/conftest.py` makes the root invocation work |
+| F20 | minor | Suite is 81 tests, not 71; fails to collect from repo root | **Fixed.** 226 tests, and `tests/test_documented_counts.py` now compares the documented count against the collected one; `research_programme/conftest.py` makes the root invocation work |
 
 
 ## Reviewer 3 findings: disposition
@@ -186,7 +186,7 @@ was rebuilt and N2/N3/N6 were addressed. Every finding now has a disposition.
 | N7 | minor | Two operators both called "the slit"; the control's provenance is not the paper's | **Fixed.** Three copies existed and one had diverged. Both others delegate to `blindness.sever`, equality is asserted at every width, and every control number in the paper was regenerated (0.941/3.95e-04 against 0.000/4.03e-04 at 32^3) |
 | N8 | minor | The paper's own ellipsoid attacker is 4.25x corpus occupancy | **Fixed.** Radii are now solved for the target volume rather than retried until close: 992.20 against a 991.96 target. It still passes both arms, so the attack never depended on the volume error |
 | N9 | minor | The "at matched occupancy" claim holds at one occupancy and is read as scale-free | **Fixed.** The sweep ships: 0.920 at the corpus occupancy down to 0.000 at 0.6%, with the null flat at 0.0000 throughout. The paragraph states that the separation stops being decisive near one percent, where a thinned aircraft is no longer a body |
-| N10 | minor | Suite is 105, documents say 104 | **Fixed.** README, acceptance and claims matrix all read 216 tests at this commit |
+| N10 | minor | Suite is 105, documents say 104 | **Fixed.** README, acceptance and claims matrix all read 226 tests at this commit |
 
 ## Reviewer 4 findings: disposition
 
@@ -206,7 +206,7 @@ A fourth adversarial review of the built manuscript (15 findings, six of them cr
 | R10 | MAJOR | Two different quantities are both called a transit, and `reference_area` is stored but never used | **Fixed at the source.** `gd/gate_g7_sonicfoam.py` read `reference_area` and `reference_length` and only echoed them; they are now named `ref_cd_basis_*_NOT_applied` to say they are provenance for the coefficient rather than inputs, and `transit_steps()` is documented and keyed as a *lattice* transit (`lattice_transit_steps`), distinct from the physical body transit the paper derives from `reference_length`. `gd/check_r10_keys.py` asserts the emitted artefact's schema and the values, so a later refactor cannot silently redefine either |
 | R11 | MAJOR | Two different 32^3 oracle numbers in adjacent clauses | **Fixed.** The two conventions are named where they meet: 0.559/0.358 are single-draw pooled means over 18 and 12 configurations, while 0.570/0.345 are grand means with cluster spreads over the full re-draw distribution. Recomputed from `data/oracle_ci.json` (`pooled_A.mean` 0.5704) and `data/census48.json` (`vs_32.gauss.res32_pooled` 0.5586) |
 | R12 | MINOR | `mesh_quality` is hand-typed, says "finest grid" while the artefact says grid 32, and cannot be read from exit codes | **Fixed by disclosure.** The prose now says the 732 is quoted from `checkMesh`'s own log line at grid 32 rather than from a measured field, because every grid returned exit code 0 and is known to be invalid only from the log -- the same tee-masked status the paper diagnoses for `sonicFoam`. The "finest grid" claim is gone |
-| R13 | MINOR | The multiplicity p-values are asymptotic on n = 6 | **Fixed.** Exact permutation p-values now replace the asymptotic ones: 0.0333 for rho = -0.83 (not 0.042) and 0.0028 for rho = -0.94, and the paper states that 2/720 = 0.0028 is the floor of a six-point two-sided test, so a p of 0.0028 is not a precise value. Recomputed over all 720 orderings |
+| R13 | MINOR | The multiplicity p-values are asymptotic on n = 6 | **Fixed, after a second correction.** Replacing the asymptotic p-values with exact permutation p-values was right; the counts used were wrong. The first reply enumerated all 720 orderings but took the *strict-exceedance* count, which drops the orderings tied with the observed value, and so printed 0.0333 for rho = -0.83 and 0.0028 for rho = -0.94. The inclusive exact test gives 42/720 = 0.0583 and 12/720 = 0.0167, and 2/720 = 0.0028 is attained only at |rho| = 1. The difference is not cosmetic: under the inclusive values none of the five correlations survives a Bonferroni-corrected 0.01, whereas the strict counts made it look as though raw and whitened did. The manuscript now reports the inclusive values, names the strict counts as what an earlier draft printed, and withdraws the survival claim. `data/exact_perm.json` holds both counts for all five series, and semantic predicate P11 recomputes them and reads the two assigned values out of the sentence by position, so the strict numbers cannot return |
 | R14 | MINOR | The abstract's repair range 0.96-1.00 hides the worst single cell | **Fixed.** The abstract says "repairs arm-mean connectivity to 0.96-1.00 (worst single cell 0.91)" and the body gives the worst cell (0.9141, `res32_k2_s0_white`) from `data/repair_all.json` `after.frac_single` |
 | R15 | MINOR | "63.7% rejected" is really two badly drawn bounds | **Fixed.** Recomputed from `data/gate_g1.json` `rows[0].failed_check_counts`: `planform_sparsity` 148 and `grounded_occupancy_envelope` 73 carry 221 of the 300+ rejections between them, and the abstract now says "two of its bounds do most of the rejecting" |
 
@@ -245,7 +245,7 @@ id range it covers.
   disposition tables above, not typed.
 - **Statistical design matches** — 18 clusters at 32³, 12 at 48³, cluster-level intervals,
   variance decomposition, binomial reference for the oracle.
-- **Tests green** — all 216 collected tests pass on this host except those the suite itself marks skipped for host reasons; the per-test split is printed by `python -m pytest tests/ -q -rs`, not restated here
+- **Tests green** — all 226 collected tests pass on this host except those the suite itself marks skipped for host reasons; the per-test split is printed by `python -m pytest tests/ -q -rs`, not restated here
   (`tests/test_g7_resolution.py:66`, "per-axis cap is the binding constraint on this host").
   The suite runs from the repository root. We state the collected count rather than the
   passed count in the documents, because that is the number `tests/test_documented_counts.py`
