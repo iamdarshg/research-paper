@@ -60,6 +60,9 @@ CASES = [
     ("C6 'while raw and whitened ... which do'",
      "which is above $0.01$ because the floor",
      "which do, because the floor"),
+    ("C7 tie count said nine instead of eighteen",
+     "eighteen of seven hundred and twenty here, nine at the observed",
+     "one of seven hundred and twenty here, nine at the observed"),
 ]
 
 caught = 0

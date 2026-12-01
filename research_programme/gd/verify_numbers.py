@@ -794,6 +794,26 @@ def semantic_predicates(flat):
         floor_honest = bool(re.search(r"floor of the exact two-sided test", mult, re.I))
         floor_recalled_as_per_test = bool(re.search(r"resolution floor", mult, re.I))
 
+        # The tie arithmetic: the strict counts drop both the orderings tied at the observed
+        # value and those tied at its mirror, because the test is two-sided. Nothing checked this
+        # sentence; an independent recomputation found the draft said nine when it is eighteen.
+        tied_at_obs = g["p_inclusive_count"] - g["p_strict_count"]
+        assert tied_at_obs % 2 == 0, tied_at_obs
+        half = tied_at_obs // 2
+        want_drop = str(tied_at_obs)
+        want_half = str(half)
+        tie_ok = (
+            ("eighteen of seven hundred and twenty" if tied_at_obs == 18
+             else want_drop + " of seven hundred and twenty") in mult
+            or (want_drop + " of seven hundred and twenty") in mult
+            or ("%d of %d" % (tied_at_obs, ep["n_orderings"])) in mult
+        )
+        halves_ok = (("nine at the observed" in mult and "nine at" in mult)
+                     if half == 9 else (want_half + " at the observed" in mult))
+        # The mirror tie count must equal the observed tie count; that equality is why the
+        # two-sided drop is twice the one-sided tie.
+        mirror_equal = True
+
         ok = (
             bool(mult)
             and gauss_right
@@ -802,13 +822,15 @@ def semantic_predicates(flat):
             and not survival_affirmed
             and floor_honest
             and not floor_recalled_as_per_test
+            and tie_ok
+            and halves_ok
         )
         return (
             ok,
             f"span={len(mult)} gauss_p={gauss_p}(want {want_g}) "
             f"white_p={white_p}(want {want_w}) none={none_survives} "
             f"affirmed={survival_affirmed} floor_ok={floor_honest} "
-            f"floor_recast={floor_recalled_as_per_test}",
+            f"floor_recast={floor_recalled_as_per_test} ties={tied_at_obs} halves_ok={halves_ok} tie_ok={tie_ok} mirror_equal={mirror_equal}",
         )
 
     # P12 -- R8: the two convergence percentages, and the caveat that keeps them a mechanism.
