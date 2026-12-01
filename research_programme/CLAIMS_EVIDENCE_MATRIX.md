@@ -242,8 +242,9 @@ largest-component block deleted and every other line byte-identical, so a differ
 isolates the reduction. Over 24 arms / 3,005 samples: shipped code gives **11/11** post-reduction
 descriptors identical in 100% of samples; with the reduction removed, **11/11 move** (rotor radius
 1.04 mean / 15.95 max voxels, arm width 6.14 / 134.2, arm count 0.58 / 11, solidity 0.068 / 1.90,
-symmetry 0.023 / 0.75). Synthetic fragmentation at 32³ and 48³: 11/11 move at both. (An earlier
-draft said "10 of 11" — wrong; the weakest mover is `hub_fill` at 0.914, still moving.)
+symmetry 0.022 / 0.75). Synthetic fragmentation at 32³ and 48³: 11/11 move at both. (An earlier
+draft said "10 of 11" — wrong; the weakest mover is `hub_fill` at 0.914, still moving. The
+symmetry figure was also printed as 0.023, which is not the artefact's 0.022493 rounded.)
 **Behavioural guard.** The ablation asserts a *post-condition*, not a source pattern: on a fixed
 two-blob probe volume the shipped `describe` must be invariant under projection and the ablated
 one must not. Reviewer finding F16 showed the old text-only guard was defeated by a no-op line, an
@@ -549,14 +550,24 @@ structurally: every statistical claim carries a one-line "what is this by constr
 
 **Statement.** At 32³ on this corpus, distinct-array fractions are 0.875–1.000 and the
 constant emitter is rejected by the distributional battery, so "severe free-running collapse"
-is not the phenomenon here.
+is not the phenomenon here. Mean pairwise IoU sits at 0.074–0.242 **across the 22 three-seed
+cell means**; the 66 individual arms span 0.061–0.256. The spread is real, the unit is a cell
+mean, and an earlier draft quoted the cell-mean range as if it were the arm range.
 
-**Evidence.** `data/analysis_results.json` (`_no_collapse`), `data/dist_fidelity.json`.
+**Evidence.** `data/analysis_results.json` (`_no_collapse`, `outcomes.*.S_iou`),
+`data/dist_fidelity.json`.
 **Regenerate.** `python analyze.py`. **Displayed.** §6.6.
 **Seed scope.** s0. **Status: verified-negative.**
 
 The historical claim belongs to an earlier project configuration and is not reproducible in
 this one; we say so rather than inherit it.
+
+**Correction recorded.** An independent audit found one presentational defect in this row, and
+only one: every number in the statement reproduces exactly (0.875–1.000 distinct-array
+fraction, a criterion maximum of 0.016 over 54 arms, standard deviation 0.0030, a degenerate
+floor of C = 1.00, 78% saturation), but "0.074–0.242" was a range over three-seed cell means
+presented as an arm range, which understates the arm-level spread in both tails. Both are now
+given, with the unit named. The verdict itself is unchanged.
 
 ---
 

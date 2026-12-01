@@ -1058,6 +1058,50 @@ def semantic_predicates(flat):
                     f"width-grouped=({min(wm):.6f},{max(wm):.6f})")
 
     add("P17", p17)
+    def p18():
+        """The oracle's per-configuration span and sd, both endpoints.
+
+        0.481--0.747 and 0.028--0.055 describe the eighteen cell means and their
+        standard deviations, not the pooled draw spread (which is 0.077). Nothing
+        read either range back before this pin.
+        """
+        import json as _json
+        o = _json.load(open("data/oracle_ci.json", encoding="utf-8"))
+        cm = [r["A_posterior"]["mean"] for r in o["rows"]]
+        cs = [r["A_posterior"]["sd"] for r in o["rows"]]
+        m = re.findall(
+            r"per-configuration means spanning ([0-9]+\.[0-9]+) to ([0-9]+\.[0-9]+) "
+            r"and per-configuration sd of ([0-9]+\.[0-9]+)--([0-9]+\.[0-9]+)", flat)
+        ok = (len(m) == 1
+              and abs(float(m[0][0]) - min(cm)) <= 5e-4
+              and abs(float(m[0][1]) - max(cm)) <= 5e-4
+              and abs(float(m[0][2]) - min(cs)) <= 5e-4
+              and abs(float(m[0][3]) - max(cs)) <= 5e-4)
+        return ok, (f"span={m} want=({min(cm):.6f},{max(cm):.6f},"
+                    f"{min(cs):.6f},{max(cs):.6f}) over n={len(cm)}")
+
+    add("P18", p18)
+
+    def p19():
+        """Median volume retention for the Gaussian oracle, all six widths.
+
+        Pinned because "0.999--1.000" is the strongest cost claim in the repair
+        section and no script compared it to data/repair_all.json.
+        """
+        import json as _json
+        rep = _json.load(open("data/repair_all.json", encoding="utf-8"))["rows"]
+        g = [x for x in rep if x["arm"].endswith("_gauss")]
+        vals = [x["vol_retained_median"] for x in g]
+        m = re.findall(
+            r"median volume retention is ([0-9]+\.[0-9]+)--([0-9]+\.[0-9]+) at every width",
+            flat)
+        ok = (len(m) == 1
+              and abs(float(m[0][0]) - min(vals)) <= 5e-4
+              and abs(float(m[0][1]) - max(vals)) <= 5e-4)
+        return ok, f"retention={m} want=({min(vals):.6f},{max(vals):.6f}) over {len(vals)} widths"
+
+    add("P19", p19)
+
 
 
 

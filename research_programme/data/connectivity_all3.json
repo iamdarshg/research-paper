@@ -13,7 +13,7 @@
    "largest_frac_p05": 1.0,
    "frac_largest_lt_0p9": 0.0,
    "debris_per_sample": 0.0,
-   "occ_mean": 0.029975,
+   "occ_mean": 0.030438710159940114,
    "empty_frac": 0.0
   },
   "corpus_val": {
@@ -27,7 +27,7 @@
    "largest_frac_p05": 1.0,
    "frac_largest_lt_0p9": 0.0,
    "debris_per_sample": 0.0,
-   "occ_mean": 0.029975,
+   "occ_mean": 0.02997542288329197,
    "empty_frac": 0.0
   }
  },
@@ -42,7 +42,7 @@
    "seed": null,
    "gen": {
     "mean": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 1.0,
      "ncomp_median": 1.0,
      "ncomp_p90": 1.0,
@@ -57,7 +57,7 @@
      "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
     },
     "gauss": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 1.5598958333333333,
      "ncomp_median": 1.0,
      "ncomp_p90": 3.3333333333333335,
@@ -72,7 +72,7 @@
      "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
     },
     "raw": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 2.2135416666666665,
      "ncomp_median": 1.0,
      "ncomp_p90": 5.666666666666667,
@@ -87,13 +87,13 @@
      "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
     },
     "white": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 1.9348958333333333,
      "ncomp_median": 1.0,
      "ncomp_p90": 4.099999999999999,
      "frac_single_component": 0.5885416666666666,
      "frac_ncomp_gt1": 0.3177083333333333,
-     "largest_frac_mean": 0.8746307735322603,
+     "largest_frac_mean": 0.8746307735322604,
      "largest_frac_p05": 0.038888888888888945,
      "frac_largest_lt_0p9": 0.1796875,
      "debris_per_sample": 0.8125,
@@ -103,12 +103,12 @@
     }
    },
    "recon_val": {
-    "n": 831.0,
+    "n": 2493,
     "ncomp_mean": 1.3810669875651824,
     "ncomp_median": 1.3333333333333333,
     "ncomp_p90": 1.6666666666666667,
     "frac_single_component": 0.7496991576413959,
-    "frac_ncomp_gt1": 0.22583233052547136,
+    "frac_ncomp_gt1": 0.22583233052547133,
     "largest_frac_mean": 0.9723164339914637,
     "largest_frac_p05": 0.9911268341103249,
     "frac_largest_lt_0p9": 0.030084235860409148,
@@ -118,7 +118,7 @@
     "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
    },
    "recon_train": {
-    "n": 256.0,
+    "n": 768,
     "ncomp_mean": 1.5924479166666667,
     "ncomp_median": 1.0,
     "ncomp_p90": 3.1666666666666665,
@@ -138,7 +138,7 @@
    "seed": null,
    "gen": {
     "mean": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 2.3333333333333335,
      "ncomp_median": 2.3333333333333335,
      "ncomp_p90": 2.3333333333333335,
@@ -153,7 +153,7 @@
      "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
     },
     "gauss": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 2.75,
      "ncomp_median": 1.0,
      "ncomp_p90": 7.533333333333331,
@@ -168,14 +168,14 @@
      "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
     },
     "raw": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 2.640625,
      "ncomp_median": 1.0,
      "ncomp_p90": 6.333333333333333,
      "frac_single_component": 0.6015625,
      "frac_ncomp_gt1": 0.3515625,
-     "largest_frac_mean": 0.9135535971344262,
-     "largest_frac_p05": 0.31334459235514905,
+     "largest_frac_mean": 0.9135535971344263,
+     "largest_frac_p05": 0.3133445923551491,
      "frac_largest_lt_0p9": 0.15885416666666666,
      "debris_per_sample": 1.2786458333333333,
      "occ_mean": 0.029783248901367188,
@@ -183,7 +183,7 @@
      "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
     },
     "white": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 2.7083333333333335,
      "ncomp_median": 1.0,
      "ncomp_p90": 6.766666666666666,
@@ -199,7 +199,7 @@
     }
    },
    "recon_val": {
-    "n": 831.0,
+    "n": 2493,
     "ncomp_mean": 4.918973124749297,
     "ncomp_median": 3.0,
     "ncomp_p90": 11.333333333333334,
@@ -210,11 +210,11 @@
     "frac_largest_lt_0p9": 0.023666265543521862,
     "debris_per_sample": 3.8676293622141995,
     "occ_mean": 0.021481290190658846,
-    "empty_frac": 0.01604492579221821,
+    "empty_frac": 0.016044925792218213,
     "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
    },
    "recon_train": {
-    "n": 256.0,
+    "n": 768,
     "ncomp_mean": 2.0247395833333335,
     "ncomp_median": 1.0,
     "ncomp_p90": 4.0,
@@ -234,7 +234,7 @@
    "seed": null,
    "gen": {
     "mean": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 5.333333333333333,
      "ncomp_median": 5.333333333333333,
      "ncomp_p90": 5.333333333333333,
@@ -249,7 +249,7 @@
      "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
     },
     "gauss": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 2.3697916666666665,
      "ncomp_median": 1.0,
      "ncomp_p90": 5.333333333333333,
@@ -264,7 +264,7 @@
      "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
     },
     "raw": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 3.2760416666666665,
      "ncomp_median": 2.0,
      "ncomp_p90": 7.433333333333333,
@@ -279,14 +279,14 @@
      "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
     },
     "white": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 2.7109375,
      "ncomp_median": 1.6666666666666667,
      "ncomp_p90": 6.099999999999999,
      "frac_single_component": 0.4947916666666667,
      "frac_ncomp_gt1": 0.4973958333333333,
      "largest_frac_mean": 0.8980714339099257,
-     "largest_frac_p05": 0.48745470841514377,
+     "largest_frac_p05": 0.4874547084151439,
      "frac_largest_lt_0p9": 0.2682291666666667,
      "debris_per_sample": 0.8645833333333334,
      "occ_mean": 0.033461968104044594,
@@ -295,22 +295,22 @@
     }
    },
    "recon_val": {
-    "n": 831.0,
+    "n": 2493,
     "ncomp_mean": 2.5110308864821502,
     "ncomp_median": 1.6666666666666667,
     "ncomp_p90": 5.333333333333333,
-    "frac_single_component": 0.5162454873646208,
+    "frac_single_component": 0.516245487364621,
     "frac_ncomp_gt1": 0.4789410348977136,
     "largest_frac_mean": 0.9858010572581404,
     "largest_frac_p05": 0.9609070518243676,
     "frac_largest_lt_0p9": 0.024067388688327317,
     "debris_per_sample": 1.4075411151223427,
-    "occ_mean": 0.023193983681652378,
+    "occ_mean": 0.023193983681652375,
     "empty_frac": 0.0048134777376654635,
     "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
    },
    "recon_train": {
-    "n": 256.0,
+    "n": 768,
     "ncomp_mean": 2.0572916666666665,
     "ncomp_median": 1.0,
     "ncomp_p90": 4.666666666666667,
@@ -330,7 +330,7 @@
    "seed": null,
    "gen": {
     "mean": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 10.0,
      "ncomp_median": 10.0,
      "ncomp_p90": 10.0,
@@ -345,14 +345,14 @@
      "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
     },
     "gauss": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 2.5104166666666665,
      "ncomp_median": 1.3333333333333333,
      "ncomp_p90": 6.099999999999999,
      "frac_single_component": 0.5208333333333334,
      "frac_ncomp_gt1": 0.4505208333333333,
      "largest_frac_mean": 0.9255825535238179,
-     "largest_frac_p05": 0.47018963702349104,
+     "largest_frac_p05": 0.4701896370234911,
      "frac_largest_lt_0p9": 0.14583333333333334,
      "debris_per_sample": 1.0598958333333333,
      "occ_mean": 0.021415551503499348,
@@ -360,7 +360,7 @@
      "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
     },
     "raw": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 3.2786458333333335,
      "ncomp_median": 2.0,
      "ncomp_p90": 7.199999999999998,
@@ -375,7 +375,7 @@
      "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
     },
     "white": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 3.1510416666666665,
      "ncomp_median": 2.0,
      "ncomp_p90": 6.666666666666667,
@@ -391,7 +391,7 @@
     }
    },
    "recon_val": {
-    "n": 831.0,
+    "n": 2493,
     "ncomp_mean": 2.8110709987966302,
     "ncomp_median": 1.3333333333333333,
     "ncomp_p90": 6.666666666666667,
@@ -406,7 +406,7 @@
     "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
    },
    "recon_train": {
-    "n": 256.0,
+    "n": 768,
     "ncomp_mean": 2.4635416666666665,
     "ncomp_median": 1.0,
     "ncomp_p90": 6.333333333333333,
@@ -426,7 +426,7 @@
    "seed": null,
    "gen": {
     "mean": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 1.3333333333333333,
      "ncomp_median": 1.3333333333333333,
      "ncomp_p90": 1.3333333333333333,
@@ -441,14 +441,14 @@
      "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
     },
     "gauss": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 2.5104166666666665,
      "ncomp_median": 1.1666666666666667,
      "ncomp_p90": 5.766666666666666,
      "frac_single_component": 0.5052083333333334,
      "frac_ncomp_gt1": 0.4817708333333333,
      "largest_frac_mean": 0.9165949665552803,
-     "largest_frac_p05": 0.4806029735562758,
+     "largest_frac_p05": 0.48060297355627574,
      "frac_largest_lt_0p9": 0.21354166666666666,
      "debris_per_sample": 0.8046875,
      "occ_mean": 0.023493528366088867,
@@ -456,7 +456,7 @@
      "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
     },
     "raw": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 4.171875,
      "ncomp_median": 3.1666666666666665,
      "ncomp_p90": 8.533333333333331,
@@ -471,13 +471,13 @@
      "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
     },
     "white": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 3.4322916666666665,
      "ncomp_median": 2.5,
      "ncomp_p90": 7.099999999999999,
      "frac_single_component": 0.3567708333333333,
      "frac_ncomp_gt1": 0.6380208333333334,
-     "largest_frac_mean": 0.8645153154179853,
+     "largest_frac_mean": 0.8645153154179854,
      "largest_frac_p05": 0.4052431548913133,
      "frac_largest_lt_0p9": 0.3385416666666667,
      "debris_per_sample": 1.1848958333333333,
@@ -487,22 +487,22 @@
     }
    },
    "recon_val": {
-    "n": 831.0,
+    "n": 2493,
     "ncomp_mean": 1.4227837946249497,
     "ncomp_median": 1.0,
     "ncomp_p90": 2.0,
     "frac_single_component": 0.8535900521460088,
     "frac_ncomp_gt1": 0.14560770156438027,
     "largest_frac_mean": 0.9816095726919958,
-    "largest_frac_p05": 0.8784477550413575,
+    "largest_frac_p05": 0.8784477550413577,
     "frac_largest_lt_0p9": 0.06137184115523466,
     "debris_per_sample": 0.23184917769755317,
-    "occ_mean": 0.027171110848657493,
+    "occ_mean": 0.02717111084865749,
     "empty_frac": 0.0008022462896109106,
     "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
    },
    "recon_train": {
-    "n": 256.0,
+    "n": 768,
     "ncomp_mean": 2.7330729166666665,
     "ncomp_median": 1.0,
     "ncomp_p90": 6.333333333333333,
@@ -522,7 +522,7 @@
    "seed": null,
    "gen": {
     "mean": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 1.3333333333333333,
      "ncomp_median": 1.3333333333333333,
      "ncomp_p90": 1.3333333333333333,
@@ -537,7 +537,7 @@
      "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
     },
     "gauss": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 2.3203125,
      "ncomp_median": 1.0,
      "ncomp_p90": 5.099999999999999,
@@ -552,7 +552,7 @@
      "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
     },
     "raw": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 7.684895833333333,
      "ncomp_median": 5.333333333333333,
      "ncomp_p90": 17.2,
@@ -567,7 +567,7 @@
      "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
     },
     "white": {
-     "n": 128.0,
+     "n": 384,
      "ncomp_mean": 4.2890625,
      "ncomp_median": 3.3333333333333335,
      "ncomp_p90": 8.199999999999998,
@@ -583,12 +583,12 @@
     }
    },
    "recon_val": {
-    "n": 831.0,
+    "n": 2493,
     "ncomp_mean": 1.8251103088648215,
     "ncomp_median": 1.0,
     "ncomp_p90": 3.6666666666666665,
     "frac_single_component": 0.678299237866025,
-    "frac_ncomp_gt1": 0.32129963898916963,
+    "frac_ncomp_gt1": 0.3212996389891697,
     "largest_frac_mean": 0.9797024913634468,
     "largest_frac_p05": 0.8422013675696057,
     "frac_largest_lt_0p9": 0.06979542719614922,
@@ -598,7 +598,7 @@
     "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
    },
    "recon_train": {
-    "n": 256.0,
+    "n": 768,
     "ncomp_mean": 2.6041666666666665,
     "ncomp_median": 1.0,
     "ncomp_p90": 6.333333333333333,
@@ -613,5 +613,15 @@
     "_occ_mean_units": "fraction (patched from voxel count; reviewer M1/M9)"
    }
   }
- ]
+ ],
+ "_provenance": {
+  "producer": "gd/connectivity_all3.py",
+  "sources": [
+   "data/connectivity.json",
+   "data/connectivity_s12.json"
+  ],
+  "method": "arithmetic mean over the three per-seed rows, per k, arm and field; `n` and every other count pool by summing rather than averaging",
+  "seed": null,
+  "note": "rows are means, so `seed` is null by construction; the resampling unit is the 18 (width, seed) cells, not these six rows"
+ }
 }

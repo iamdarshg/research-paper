@@ -35,6 +35,14 @@ def pages():
 
 
 def tests():
+    # One definition, shared with the acceptance generator and the drift test:
+    # the tests git TRACKS. Collecting the whole directory let two untracked
+    # modules inflate the number a shipped document quoted.
+    sys.path.insert(0, HERE)
+    from testcount import collected_tests
+    n, _src = collected_tests(PROG, strict=True)
+    return n
+    # unreachable fallback retained for reference only:
     proc = subprocess.run(
         [sys.executable, "-m", "pytest", "tests/", "--collect-only", "-q"],
         cwd=PROG, capture_output=True, text=True, encoding="utf-8",

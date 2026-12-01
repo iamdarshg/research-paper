@@ -46,15 +46,18 @@ def pdf_pages():
 
 
 def collected_tests():
-    """Ask pytest, do not count files or guess."""
-    proc = subprocess.run(
-        [sys.executable, "-m", "pytest", "tests/", "--collect-only", "-q"],
-        cwd=PROG, capture_output=True, text=True, encoding="utf-8",
-    )
-    m = re.search(r"(\d+)\s+tests?\s+collected", proc.stdout or "")
-    if not m:
-        raise SystemExit("could not collect the suite; refusing to report a test count")
-    return int(m.group(1))
+    """How many tests the package ships, from the one shared definition.
+
+    "Ships" means git tracks it: an untracked module is not part of the deliverable,
+    so a document that counts it describes a tree no reader can obtain. Four copies
+    of the collection command is exactly how the three-way disagreement started, so
+    this delegates to gd/testcount.py like the other consumers.
+    """
+    if os.path.join(PROG, "gd") not in sys.path:
+        sys.path.insert(0, os.path.join(PROG, "gd"))
+    from testcount import collected_tests as _count
+    n, _src = _count(PROG, strict=True)
+    return n
 
 
 def pin_count():

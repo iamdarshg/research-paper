@@ -21,27 +21,19 @@ DATA = os.path.join(HERE, "data")
 def _collected_tests() -> int:
     """Count what pytest collects, so this document cannot state a stale number.
 
-    Runs in a subprocess: collecting inside this process would see a half-built
-    session. Falls back to a clearly-marked value rather than silently inventing one,
-    and the caller asserts the result is plausible.
+    Delegates to `gd/testcount.py`, the one definition shared with
+    `gd/update_state2.py` and `tests/test_documented_counts.py`: the tests git TRACKS.
+    This module used to run its own collection over `tests/`, which counted UNTRACKED
+    modules -- with two uncommitted files on disk it wrote 254 while the drift test
+    measured 238. A document describing tests that are not in the commit describes a
+    tree no reader can obtain, so there is deliberately no disk-count fallback here:
+    the untracked number was the wrong answer, and a fallback to it is how the wrong
+    answer comes back.
     """
-    import re
-    import subprocess
+    sys.path.insert(0, os.path.join(HERE, "gd"))
+    from testcount import collected_tests
 
-    try:
-        out = subprocess.run(
-            [sys.executable, "-m", "pytest", "tests/", "--collect-only", "-q"],
-            cwd=HERE, capture_output=True, text=True, timeout=900,
-        )
-        m = re.search(r"(\d+) tests? collected", out.stdout or "")
-        if m:
-            return int(m.group(1))
-    except Exception:
-        pass
-    raise SystemExit(
-        "could not count the suite; refusing to write an acceptance document with a "
-        "test count this script did not measure"
-    )
+    return collected_tests(HERE, strict=True)[0]
 
 
 def load(name):

@@ -31,13 +31,13 @@ CLAIM_SITES = [
 def _collected():
     """Ask pytest how many tests the suite collects, in a subprocess so this test's own
     collection state cannot affect the answer."""
-    out = subprocess.run(
-        [sys.executable, "-m", "pytest", "tests/", "--collect-only", "-q"],
-        cwd=PROG, capture_output=True, text=True, timeout=900,
-    )
-    m = re.search(r"(\d+) tests? collected", out.stdout or "")
-    assert m, f"could not parse a collection count from pytest:\n{out.stdout[-2000:]}"
-    return int(m.group(1))
+# Tracked-only: the documents describe the committed tree, and collecting the
+    # whole directory let two untracked modules make them claim tests no reader
+    # can obtain. gd/testcount.py is the single definition.
+    sys.path.insert(0, os.path.join(PROG, "gd"))
+    from testcount import collected_tests
+    n, _src = collected_tests(PROG, strict=True)
+    return n
 
 
 def _pdf_pages():
