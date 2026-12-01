@@ -218,6 +218,18 @@ def main():
     g1_arm = {r["tag"]: r["pass_frac"] for r in g1["rows"] if not r["tag"].startswith("corpus")}
     g1_best = max(g1_arm, key=g1_arm.get)
 
+    _reop = load("gate_g7_convergence_reopened.json")
+    # The guard exists so the sentence citing this caveat cannot describe something the
+    # artefact does not say. It must therefore test the FACT the sentence relies on -- that the
+    # shipped geometry is absent and a substitute was used -- and not one exact phrase. An
+    # earlier version demanded the words "never committed", which the artefact has never
+    # contained (it says "absent from this repository"), so the guard could only ever fail.
+    _cav = _reop["geometry_caveat"].lower()
+    assert ("absent" in _cav or "never committed" in _cav) and "substitut" in _cav, (
+        "the convergence caveat no longer says the shipped geometry is missing and a "
+        "substitute was used, so the sentence that cites it would be describing something "
+        "the artefact does not say: %r" % _reop["geometry_caveat"][:160]
+    )
     ref_rows = ref["reference_self_convergence"]
     lbm_rows = ref["lbm_self_convergence"]
     ratio_rows = bias["rows"]
@@ -449,7 +461,9 @@ def main():
         A("magnitudes should be read as an indication of non-convergence rather than as values.")
         A("Second, every run stops at the same physical time, which is easy to read as an")
         A("early exit. It is the prescription rather than a step budget that ran out: three")
-        A("body transits at $M=%.2f$ with a reference length of $%.4f$ give $%.4f$\\,s, and"
+        A("\\emph{physical} body transits---each one body length at the freestream")
+        A("speed, which is a different unit from the lattice transits counted below---at")
+        A("$M=%.2f$ with a reference length of $%.4f$ give $%.4f$\\,s, and"
           % (res_mach, res_time["reference_length"], res_time["expected_end_time"]))
         A("every grid reached it to within $%.1f\\%%$."
           % (100 * res_time["worst_relative_deviation_from_prescription"]))
@@ -565,10 +579,16 @@ def main():
     A("")
     A("\\paragraph{Four numerical explanations were tested and refuted.}")
     A("Before concluding that the reference was at fault we tried to explain the discrepancy")
-    A("as a defect in our own solver, and each hypothesis was killed by its own test. Transit")
-    A("count: the shipped budget of $1000$ steps is $0.90$ transits at $M=0.05$ but the run is")
+    A("as a defect in our own solver, and each hypothesis was killed by its own test.")
+    A("Lattice transit count, where one lattice transit is $N/(M c_s)$ steps---so unlike")
+    A("the physical transits above, this unit is a step count in disguise: the shipped")
+    A("budget of $1000$ steps is $0.90$ lattice transits at $M=0.05$ but the run is")
     A("converged there to $1.3\\%%$, and at $M=0.10$ to $0.2\\%%$, so under-convergence cannot")
-    A("produce an error of this size. Reynolds number: holding the \\emph{achieved} lattice")
+    A("produce an error of this size. That test is run on a substituted box, not the")
+    A("shipped geometry---the comparison STL was never committed---so it establishes the")
+    A("convergence \\emph{mechanism} at a fixed budget and does not reproduce the shipped")
+    A("column's absolute values; the caveat is carried in the artefact it came from.")
+    A("Reynolds number: holding the \\emph{achieved} lattice")
     A("Reynolds number fixed across $(M,N)=(0.05,64)$, $(0.10,32)$, $(0.20,16)$ leaves a")
     A("$47\\%%$ spread, barely below the $52\\%%$ at fixed grid. Grid convergence of our own")
     A("solver: at fixed Mach, $C_d$ moves by $0.6\\%%$ and $0.8\\%%$ over $32^3 \\rightarrow")

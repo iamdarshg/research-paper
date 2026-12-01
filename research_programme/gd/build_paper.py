@@ -90,7 +90,7 @@ def main():
     #     regenerated AFTER it or it is silently clobbered. sec_gates.py goes last
     #     for that reason.
     for g in ["sec_res48.py", "sec_blind_res.py", "sec_desc_topo.py", "sec_mechanism.py",
-         "sec_mechanism_fig.py", "sec_gates.py", "sec_g1_cluster.py"]:
+         "sec_mechanism_fig.py", "sec_gates.py", "sec_g1_cluster.py", "sec_repro.py"]:
         p = ROOT / "gd" / g
         if not p.exists():
             continue
