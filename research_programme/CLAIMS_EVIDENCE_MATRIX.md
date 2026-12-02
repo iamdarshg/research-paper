@@ -399,14 +399,16 @@ Shipped: the eleven structural descriptors are identical in every sample, while 
 
 ## C15 — Re-selecting the occupancy threshold in-sample is worth barely anything
 
-**Statement.** The occupancy threshold in the matched-occupancy control is selected on the same samples it is evaluated on, which is optimistic. We measured the optimism directly by selecting on one half and evaluating on the other: it is +0.004 on average for reconstruction and -0.000 for the Gaussian oracle, with a worst single half of +0.029. That is far too small to account for the deficit the control reports.
+**Statement.** The occupancy threshold in the matched-occupancy control is selected on the same samples it is evaluated on, which is optimistic. We measured the optimism directly by selecting on one half and evaluating on the other: it is +0.004 on average for reconstruction and -0.000 for the Gaussian oracle. The worst single half is +0.055 for reconstruction and +0.031 for the oracle; the worst *arm mean* (which averages the two split directions and so cancels part of the selection error) is +0.029 and +0.005 respectively. That is far too small to account for the deficit the control reports.
 
 **Evidence.** `data/thr_heldout.json`, 128 samples per arm, split-half.
 
-| arm | in-sample | held-out | optimism (mean) | optimism (worst half) |
-|---|---|---|---|---|
-| recon | 0.715 | 0.711 | +0.004 | +0.029 |
-| gauss | 0.680 | 0.681 | -0.000 | +0.005 |
+| arm | in-sample | held-out | optimism (mean) | worst arm mean | worst single half |
+|---|---|---|---|---|---|
+| recon | 0.715 | 0.711 | +0.004 | +0.029 | **+0.055** |
+| gauss | 0.680 | 0.681 | -0.000 | +0.005 | **+0.031** |
+
+**Correction — the column was mislabelled and the figure understated.** The row previously carried a single column headed "optimism (worst half)" giving +0.029/+0.005. Those are the maxima of the six per-arm means, not per-half values. Recomputing `in - ho` per half from `rows[].halves` gives extremes of +0.055422 at `k=64` half A for reconstruction and +0.031250 at `k=64` half B for the oracle — roughly 1.9× and 6× larger. Both columns are now published. The qualitative conclusion survives: even +0.055 is an order of magnitude below the 0.361 deficit the control reports.
 
 The oracle's optimism is negative on average, meaning the held-out estimate is if anything *better* than the in-sample one; a selection effect cannot run the wrong way, so for that arm the control is not merely optimistic, it is unbiased to within the split noise.
 
@@ -426,19 +428,34 @@ The oracle's optimism is negative on average, meaning the held-out estimate is i
 
 ## C17 — The pair of statistics is necessary but NOT sufficient, and we say which attacker survives
 
-**Statement.** Six emitters were built explicitly: a repeater (1 distinct body × 128), a held-out
+**Statement.** Nine emitters were built explicitly: a repeater (1 distinct body × 128), a held-out
 memoriser (128 distinct held-out shapes), a train memoriser (128 distinct train shapes), a
-novel-but-fragmented scatter matched to corpus occupancy, **128 distinct occupancy-matched solid
-ellipsoids**, and a **50/50 blend of memorised shapes and ellipsoids**. The pair (topology,
-novelty) rejects **five of the six**. Yield alone rejects 2, novelty alone rejects 4, and the pair
-rejects 5. **`ellipsoid_solid128` survives both arms**: distinct (1.000), connected (1.000), novel
-(max nn-val IoU 0.316, fraction above 0.95 = 0.00), and obviously not an aircraft. Neither
-statistic rejects an honest arm: the 18 learned arms span yield 0.117–0.586 with zero rejected.
+novel-but-fragmented scatter matched to corpus occupancy, **128 distinct solid
+ellipsoids**, **128 occupancy-matched solid ellipsoids**, three memorised/ellipsoid blends
+(64/64, 62/66, 63/65), and four boundary-thickened camouflage populations. The pair (topology,
+novelty) rejects **seven of the nine**. Yield alone rejects 2, novelty alone rejects 6, the pair
+rejects 7, and the structure floor rejects 5. **Two attackers survive both arms**:
+`ellipsoid_solid128` (nn-val IoU 0.316) and `ellipsoid_volmatched128` (nn-val IoU 0.318), both
+distinct (1.000), connected (1.000), novel (fraction above 0.95 = 0.00), and obviously not an
+aircraft. The four camouflage populations also pass both arms, by construction: they are
+corpus-derived and thickened only, so the yield arm does not fire. Neither statistic rejects an
+honest arm: the 18 learned arms span yield 0.117–0.586 with zero rejected.
+
+**Correction — the counts were stale by two revisions.** This row previously said six emitters
+with novelty rejecting 4, the pair rejecting 5, and exactly one survivor
+(`ellipsoid_solid128`). `data/topo_gate.json`'s `summary` reads `n_attackers 9`,
+`attackers_rejected_by_novelty 6`, `attackers_rejected_by_pair 7`, and two ellipsoid families
+with `rejected_by_pair: false`. The qualitative conclusion is unchanged (the pair is necessary,
+not sufficient, and a solid ellipsoid survives both arms) but three counts were wrong and the
+survivor set was a proper subset. **Status: withdrawn, corrected.**
 
 **Evidence.** `data/topo_gate.json` — per-emitter `topo_yield`, `frac_single`, `distinct_frac`,
 `nn_val_frac_gt_095_ge`, `rejected_by_topo_yield`, `rejected_by_novelty`, `rejected_by_pair`,
 `bbox_fill_mean`; `summary` carries the counts, the honest band, the calibration population, and
-the structure-floor verdict.
+the structure-floor verdict. The nine attackers are the non-`arm_` entries of `emitters`; the
+28 `arm_…` entries are the honest population. Note the file has 37 emitters total, of which 13
+are non-arm, and 9 of those 13 carry a `rejected_by_*` triple — the four `camo_thick*` rows are
+the camouflage population reported separately under `summary.camouflage`.
 **Regenerate.** `python gd/topo_gate.py` (needs `data/cache32.npy`).
 **Displayed.** §6.5, abstract, Limitations, Conclusion.
 **Seed scope.** Deterministic given the corpus and split; one RNG seed for the attacker
@@ -659,16 +676,33 @@ which annotates the sub-zero widths explicitly so a reader can check us.
 ## C19 — Projection deletes part-like mass in a third of the samples it repairs
 
 **Statement.** The largest-component operator is not cosmetic. A component carrying ≥ 2% of the
-object's voxels is deleted in **3.4%** of samples at k = 2 rising to **33.6%** at k = 16, with a
-mean deleted mass of **6.2%** of the object and per-arm means from 1.4% to 12.1%. The deleted
-components are disc-like: median bounding-box fill 0.67–0.71 against 0.785 for a disc inscribed
-in its box, and roundness 0.50–0.83.
+object's voxels is deleted in **3.4% to 33.6%** of samples depending on the arm, with a **mean
+across arms of 21.1%**; per-arm mean deleted mass runs **1.4% to 12.1%** of the object (mean over
+arms **6.2%**). The deleted components have a per-arm median bounding-box fill of **0.62–1.00**
+(mean 0.73) against 0.785 for a disc inscribed in its box, and median roundness **0.50–0.83**
+(mean 0.70).
 
-**Evidence.** `data/topo_stats.json` (`projection_verdict`, including the retained
-`verdict_v1_circular` with its `why_wrong` note), computed by `gd/topo_stats.py`.
+**Correction 1 — the headline was one cell.** The row previously quoted 33.6% as if it were the
+population figure. `33.59375%` is exactly `res32_k16_s0_white` (86/256). There is no aggregate in
+`projection_deletion.per_arm`; each of the 12 arms carries its own `frac_with_ge1_substantial`.
+The paper now gives the range and the mean across arms.
+
+**Correction 2 — "rising to 33.6% at k=16" was not a trend.** 3.4% is `gauss` at k=2 and 33.6% is
+`white` at k=16, so the sentence crossed arms and then stopped rising: k=32 is 0.320/0.331 and
+k=64 is 0.192/0.320. The claim of monotone progression is withdrawn; the per-arm table is quoted
+instead.
+
+**Correction 3 — the bbox-fill range contradicted its own artefact.** The row said "0.67–0.71",
+but 0.7331 is the *mean* `deleted_component_disc_likeness` in the same file, and the per-arm
+medians actually span 0.615 to 1.000. Range and mean are now both stated.
+
+**Evidence.** `data/topo_stats.json` (`projection_verdict` for the five scalars;
+`projection_deletion.per_arm` for the 12-arm decomposition), computed by `gd/topo_stats.py`.
+Note `per_arm` lives under `projection_deletion`, not under `projection_verdict`.
 **Regenerate.** `python gd/topo_stats.py`.
 **Displayed.** §6.5, the paragraph following the descriptor retraction.
-**Seed scope.** Seed 0, 32³, 24 arms (the recorded populations).
+**Seed scope.** Seed 0, 32³, 12 arms for the decomposition; the five scalars in
+`projection_verdict` are computed over the pooled 24-arm populations.
 **Status: verified**, with the "disc-like ⇒ rotors" reading held as **conjecture**.
 
 **Why this replaces a descriptor-based argument.** The claim that projection is harmless was

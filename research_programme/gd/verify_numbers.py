@@ -1163,6 +1163,320 @@ def semantic_predicates(flat):
 
     add("P10 the simpleFoam arm is explained, not blamed, and its withdrawal is kept", p10)
 
+    # P21 -- the capacity means are averaged over the FOUR decoder widths at
+    # one epoch budget, not over the twelve cells (which would be 0.706). Both the
+    # abstract and the Table 4 caption said "twelve-cell" until this was caught.
+    def p21():
+        cap = load("capacity_all3.json")
+        cells = cap["cells"]
+        by = {}
+        for r in cells:
+            by.setdefault(r["epochs"], []).append(r["recon_single_mean"])
+        pe = {k: sum(v) / len(v) for k, v in by.items()}
+        twelve = sum(r["recon_single_mean"] for r in cells) / len(cells)
+        if len(cells) != 12:
+            return False, "P21: expected 12 capacity cells, found %d" % len(cells)
+        if abs(pe[25] - 0.752604) > 1e-6:
+            return False, "P21: 25-epoch four-width mean moved to %.6f" % pe[25]
+        if abs(pe[150] - 0.677083) > 1e-6:
+            return False, "P21: 150-epoch four-width mean moved to %.6f" % pe[150]
+        if abs(twelve - 0.706308) > 1e-6:
+            return False, "P21: twelve-cell mean moved to %.6f" % twelve
+        # 0.706 appears three times in the tree: the caption parenthesis, a body
+        # sentence, and a table footer. Testing the bare token therefore passes
+        # even when the caption parenthesis is deleted -- measured, not assumed.
+        # Anchor on the parenthetical itself.
+        for w in ("0.753", "0.677"):
+            if w not in flat:
+                return False, "P21: %s is no longer quoted" % w
+        if not re.search(r"over all twelve cells it is 0\.706", flat):
+            return False, ("P21: the caption no longer gives the twelve-cell mean "
+                           "beside the four-width means")
+        if "twelve-cell mean falls" in flat:
+            return False, ("P21: the abstract calls a four-width mean a "
+                           "twelve-cell mean again")
+        if "aggregated over the twelve cells" in flat:
+            return False, ("P21: the table caption calls the four-width means "
+                           "twelve-cell means again")
+        if "mean over the four widths falls" not in flat:
+            return False, "P21: the abstract no longer names the four-width mean"
+        return True, "ok"
+
+    add("P21", p21)
+
+    def p22():
+        """Four quoted statistics that each belonged to a SUBPOPULATION, not the population.
+
+        One theme, four instances, all found by recomputing rather than reading:
+
+        (a) The G7 prose said "2 of 8 pass ... the lift coefficient never does". True of the
+            drag-only count; false of the well-posed absolute-lift criterion, where lift passes
+            once on matched rows. Every pass sits at M=0.30, which the bias section now explains.
+        (b) The C19 headline said 33.6% of samples lose a substantial component and called it a
+            trend 3.4% -> 33.6%. 33.6% is exactly ONE arm (white, k=16); no aggregate exists in
+            the artefact. The bbox-fill range 0.67--0.71 was the MEAN (0.7331) printed as a
+            range, and the per-arm medians actually span 0.615--1.000.
+        (c) C15's "worst half" column held the max of six per-arm MEANS. The true worst single
+            half is +0.055 (recon) and +0.031 (oracle), 1.9x and 6x larger.
+        (d) C17's counts were stale: nine attackers, novelty 6, pair 7, two survivors.
+
+        Each of these is recomputed from its artefact here, so a document that quotes a
+        subpopulation as the population fails instead of passing on a substring.
+        """
+        import json as _json
+
+        # --- (a) G7 pass set, per criterion -------------------------------------------
+        g7 = _json.load(open("data/gate_g7_sonicfoam.json", encoding="utf-8"))
+        rows = g7["rows"]
+        mt = [r for r in rows if r["matched_grid"]]
+        cd_only = sum(1 for r in mt if r["cd_error_percent"] <= 5.0)
+        joint_5 = sum(1 for r in rows if r["cd_error_percent"] <= 5.0
+                      and r["cl_error_percent"] <= 5.0)
+        joint_5_mt = sum(1 for r in mt if r["cd_error_percent"] <= 5.0
+                         and r["cl_error_percent"] <= 5.0)
+        wellposed_mt = sum(1 for r in mt if r["cd_error_percent"] <= 5.0
+                           and r["abs_cl_delta"] <= 0.05)
+        cl_abs_mt = sum(1 for r in mt if r["abs_cl_delta"] <= 0.05)
+        if len(rows) != 16 or len(mt) != 8:
+            return False, "P22a: G7 rows are %d total / %d matched" % (len(rows), len(mt))
+        if not (cd_only == 2 and joint_5 == 0 and joint_5_mt == 0
+                and wellposed_mt == 1 and cl_abs_mt == 1):
+            return False, ("P22a: pass set moved -- cd %d, joint16 %d, joint8 %d, "
+                           "wellposed8 %d, clabs8 %d"
+                           % (cd_only, joint_5, joint_5_mt, wellposed_mt, cl_abs_mt))
+        # Every pass must sit at one Mach; the prose now says so and explains it.
+        pass_machs = {r["mach"] for r in rows
+                      if r["cd_error_percent"] <= 5.0 or r["abs_cl_delta"] <= 0.05}
+        if pass_machs != {0.3}:
+            return False, "P22a: passes no longer confined to M=0.30: %s" % sorted(pass_machs)
+        if "never does" in flat:
+            return False, "P22a: the page again says lift never passes the gate"
+        for want in ("2 of 8", "0 of 16", "1 of 8"):
+            if number_present(want, flat) is False and want not in flat:
+                return False, "P22a: the pass count %r is no longer quoted" % want
+
+        # --- (a2) the bias crossing, and the fit that disagrees with the pass count -----
+        # A sibling agent reverted this paragraph twice without any other predicate
+        # objecting, so the interpretation of the pass set -- not merely its arithmetic --
+        # is pinned here. Three separable parts, each recomputed from its own artefact:
+        #   i.   the log-linear fit's ratio crosses unity at a Mach number, quoted on the page;
+        #   ii.  evaluated AT the passing Mach, the fit does NOT reproduce the measured
+        #        error (it predicts ~8.7%, the measurement is 1.6%/0.3%), so the page must
+        #        not present the fit as predicting the gate outcome;
+        #   iii. dropping either endpoint of the ladder moves the crossing, so it is
+        #        located to about +-0.02 and not to three figures.
+        import math as _math
+        bias = _json.load(open("data/gate_g7_bias.json", encoding="utf-8"))
+        rm = bias["ratio_model"]
+        slope, icept = rm["slope_per_mach"], rm["intercept"]
+        if slope >= 0:
+            return False, ("P22a2: the ratio no longer falls in Mach (slope %r), so the "
+                           "crossing argument has no premise" % slope)
+        crossing = -icept / slope
+        if "%.3f" % crossing not in flat:
+            return False, ("P22a2: the bias-unity crossing (%.3f) is no longer quoted; the "
+                           "page must say WHY every pass sits at one Mach" % crossing)
+        # Ratios are not stored; derive them, on the grid the fit used.
+        g_used = rm["grid_used"]
+        grp = {}
+        for r in mt:
+            if r["lbm_grid"] == g_used or r["of_grid"] == g_used:
+                grp.setdefault(r["mach"], []).append(r["lbm_cd"] / r["ref_cd"])
+        if len(grp) < 3:
+            return False, "P22a2: cannot derive ratios on grid %r (%d Mach groups)" % (g_used, len(grp))
+        xs = sorted(grp)
+        ys = [sum(grp[m]) / len(grp[m]) for m in xs]
+        # ii. the fit, evaluated at the passing Mach, against the measured error there.
+        pass_mach = sorted(pass_machs)[0]
+        pred = _math.exp(icept + slope * pass_mach)
+        meas = max(abs(r["cd_error_percent"]) / 100.0 for r in mt if r["mach"] == pass_mach)
+        if not (abs(pred - 1.0) > 2.0 * meas):
+            return False, ("P22a2: the fit no longer contradicts the measurement at M=%.2f "
+                           "(fit %.4f vs measured %.4f) -- the disclosure is moot and the "
+                           "paragraph should be removed rather than left standing"
+                           % (pass_mach, abs(pred - 1.0), meas))
+        if "%.1f" % (abs(pred - 1.0) * 100) not in flat:
+            return False, ("P22a2: the fit's %.1f%% error at M=%.2f is no longer disclosed"
+                           % (abs(pred - 1.0) * 100, pass_mach))
+        # iii. drop-one-endpoint sensitivity of the crossing.
+        def _cross(px, py):
+            n = len(px)
+            sx, sy = sum(px), sum(py)
+            sxx = sum(m * m for m in px)
+            sxy = sum(m * y for m, y in zip(px, py))
+            den = n * sxx - sx * sx
+            if abs(den) < 1e-12:
+                return None
+            sl = (n * sxy - sx * sy) / den
+            ic = (sy - sl * sx) / n
+            return None if sl >= 0 else -ic / sl
+
+        ly = [_math.log(y) for y in ys]
+        for drop in (0, len(xs) - 1):
+            px = [m for i, m in enumerate(xs) if i != drop]
+            py = [y for i, y in enumerate(ly) if i != drop]
+            c = _cross(px, py)
+            if c is None:
+                return False, "P22a2: endpoint-drop refit failed (sign or degenerate)"
+            if "%.3f" % c not in flat:
+                return False, ("P22a2: the drop-endpoint crossing %.3f is not on the page; "
+                               "the location of the crossing is not stated as approximate" % c)
+        # The interpretation itself must survive: the passes are not agreement.
+        if not re.search(r"errors\s+nearly\s+cancel", flat):
+            return False, ("P22a2: the page no longer says the passing rows are where the "
+                           "two solvers' errors cancel")
+        if "does not predict the" not in flat and "not predict the" not in flat:
+            return False, ("P22a2: the page no longer denies that the fit predicts the "
+                           "gate outcome")
+
+        # --- (b) C19 per-arm decomposition --------------------------------------------
+        ts = _json.load(open("data/topo_stats.json", encoding="utf-8"))
+        pa = ts["projection_deletion"]["per_arm"]
+        if len(pa) != 12:
+            return False, "P22b: expected 12 projection arms, found %d" % len(pa)
+
+        def span(field):
+            v = [r[field] for r in pa.values()]
+            return min(v), max(v), sum(v) / len(v)
+
+        l_lo, l_hi, l_mean = span("frac_with_ge1_substantial")
+        m_lo, m_hi, m_mean = span("mean_deleted_frac")
+        b_lo, b_hi, b_mean = span("second_component_median_bbox_fill")
+        r_lo, r_hi, r_mean = span("second_component_median_roundness")
+        # The five scalars in projection_verdict must be the one cell they were read from.
+        pv = ts["projection_verdict"]
+        if abs(pv["frac_samples_with_substantial_deletion"] - 0.3359375) > 1e-9:
+            return False, "P22b: the headline cell is no longer 86/256"
+        if not (l_hi > l_mean > l_lo):
+            return False, "P22b: a range collapsed onto its mean"
+        # Printed to one decimal place, so half the last digit is the tolerance.
+        for needle, value in (("%.1f\\%%" % (l_lo * 100), l_lo),
+                              ("%.1f\\%%" % (l_hi * 100), l_hi),
+                              ("%.1f\\%%" % (l_mean * 100), l_mean),
+                              ("%.1f\\%%" % (m_lo * 100), m_lo),
+                              ("%.1f\\%%" % (m_hi * 100), m_hi),
+                              ("%.1f\\%%" % (m_mean * 100), m_mean)):
+            if needle not in flat:
+                return False, "P22b: %s is no longer quoted (recomputed from %r)" % (needle, value)
+        # The bbox-fill range must span the artefact, not the mean.
+        if "0.62--1.00" not in flat:
+            return False, "P22b: the bbox-fill range is not the per-arm span"
+        if abs(b_hi - 1.0) > 1e-6 or abs(b_lo - 0.615) > 5e-4:
+            return False, "P22b: bbox-fill span moved to %.4f--%.4f" % (b_lo, b_hi)
+        if abs(b_mean - pv["deleted_component_disc_likeness"]) > 1e-9:
+            return False, "P22b: the artefact's disc-likeness is not the arm mean"
+        if "0.67--0.71" in flat:
+            return False, "P22b: the mean is being printed as a range again"
+        if "rising to" in flat and "stops rising" not in flat:
+            return False, "P22b: the withdrawn monotone-progression phrasing is back"
+
+        # --- (c) C15 worst-half vs worst-arm-mean --------------------------------------
+        th = _json.load(open("data/thr_heldout.json", encoding="utf-8"))
+        worst_half = {}
+        for arm in ("recon", "gauss"):
+            vals = []
+            for row in th["rows"]:
+                for h in ("A", "B"):
+                    hh = row[arm]["halves"][h]
+                    vals.append(hh["frac_single_in"] - hh["frac_single_ho"])
+            worst_half[arm] = max(vals)
+        if abs(worst_half["recon"] - 0.055422) > 5e-5:
+            return False, "P22c: recon worst half moved to %.6f" % worst_half["recon"]
+        if abs(worst_half["gauss"] - 0.031250) > 5e-5:
+            return False, "P22c: gauss worst half moved to %.6f" % worst_half["gauss"]
+        arm_mean = {a: max(th["summary"][a]["optimism"]["values"]) for a in ("recon", "gauss")}
+        # The two must be distinguishable, or the correction is unfalsifiable.
+        if not worst_half["recon"] > arm_mean["recon"]:
+            return False, "P22c: worst half is not larger than the worst arm mean"
+        for want in ("+0.055", "+0.031", "+0.029", "+0.005"):
+            if want not in flat:
+                return False, "P22c: %s is no longer quoted" % want
+        # `flat` still carries \emph{...} markup, so match the words not the phrase.
+        if not re.search(r"worst\s+(?:\\emph\{)?single half", flat):
+            return False, "P22c: the page no longer distinguishes the two figures"
+        if not re.search(r"worst\s+(?:\\emph\{)?arm mean", flat):
+            return False, "P22c: the page no longer names the arm-mean figure"
+
+        # --- (d) C17 attacker counts ----------------------------------------------------
+        tg = _json.load(open("data/topo_gate.json", encoding="utf-8"))
+        s = tg["summary"]
+        want = {"n_attackers": 9, "attackers_rejected_by_topo_yield": 2,
+                "attackers_rejected_by_novelty": 6, "attackers_rejected_by_pair": 7,
+                "attackers_rejected_by_structure": 5, "n_honest": 18,
+                "honest_rejected_by_pair": 0}
+        for k, v in want.items():
+            if s.get(k) != v:
+                return False, "P22d: %s moved to %r (expected %r)" % (k, s.get(k), v)
+        survivors = [e["emitter"] for e in tg["emitters"]
+                     if not e["emitter"].startswith("arm_")
+                     and not e["emitter"].startswith("camo_")
+                     and e.get("rejected_by_pair") is False]
+        if sorted(survivors) != ["ellipsoid_solid128", "ellipsoid_volmatched128"]:
+            return False, "P22d: the pair's survivor set is now %s" % sorted(survivors)
+        # The four camouflage populations are reported separately and also survive the
+        # pair by construction (corpus-derived, thickened only, so yield never fires).
+        # `n_attackers == 9` counts the non-camouflage attackers, so the survivor check
+        # above must exclude them or it silently reports 6 survivors.
+        camo = [e["emitter"] for e in tg["emitters"] if e["emitter"].startswith("camo_")]
+        if len(camo) != 4:
+            return False, "P22d: expected 4 camouflage emitters, found %d" % len(camo)
+        attackers = [e for e in tg["emitters"]
+                     if not e["emitter"].startswith("arm_")
+                     and not e["emitter"].startswith("camo_")]
+        if len(attackers) != 9:
+            return False, "P22d: expected 9 non-camouflage attackers, found %d" % len(attackers)
+        _flatns = flat.replace(" ", "")
+        for want_txt in ("rejects seven", "novelty alone rejects six",
+                         "yield alone rejects two"):
+            if want_txt.replace(" ", "") not in _flatns:
+                return False, "P22d: %r is no longer stated" % want_txt
+
+        # --- (e) the G7 artefact must not blame the LBM step budget ----------------
+        # `data/gate_g7_sonicfoam.json` used to assert, as fact, that a constant
+        # 1000-step budget under-resolves the low-Mach cases. That was tested
+        # directly and refuted (n_under_converged = 0, 1.26% error at M=0.05, where
+        # the shipped budget is only 0.90 transits), so the assertion was a stale
+        # verdict sitting in an artefact whose own companion file contradicted it.
+        # It is now stated only inside a refutation, and the remedy no longer
+        # prescribes a Mach-normalised step budget.
+        sf = _json.load(open("data/gate_g7_sonicfoam.json", encoding="utf-8"))
+        blob = _json.dumps(sf)
+        blame = "under-resolves the low-Mach cases"
+        n_blame = blob.count(blame)
+        if n_blame == 0:
+            return False, "P22e: the refuted step-budget hypothesis is no longer named at all"
+        # Every mention must sit inside a refutation, or the file is blaming again.
+        for m in re.finditer(re.escape(blame), blob):
+            ctx = blob[max(0, m.start() - 200):m.end() + 200]
+            if not any(w in ctx for w in ("REFUTED", "refuted", "hypothesis",
+                                          "tested directly", "no longer draws")):
+                return False, "P22e: the step-budget blame stands unrefuted at offset %d" % m.start()
+        if "must be re-run with a Mach-normalised step budget before any claim" in blob:
+            return False, "P22e: the retracted remedy is back in the verdict"
+        if "restated in terms of a converged reference" not in blob:
+            return False, "P22e: the replacement remedy is missing"
+        # The refutation's own numbers, recomputed from the artefact it cites.
+        reopened = _json.load(open("data/gate_g7_convergence_reopened.json", encoding="utf-8"))
+        if reopened["n_under_converged"] != 0:
+            return False, ("P22e: the under-convergence hypothesis is no longer refuted "
+                           "(n_under_converged = %r), so the verdict text is now wrong "
+                           "in the other direction" % reopened["n_under_converged"])
+        worst = max(r["relative_error_of_shipped"] for r in reopened["rows"])
+        if "%.2f%%" % (worst * 100) not in blob:
+            return False, "P22e: the verdict no longer quotes the measured %.2f%% error" % (worst * 100)
+        # And the two gradings must still disagree, or the pass-set paragraph is moot.
+        wg = sf["well_posed_gate"]
+        if not (wg["cd_pass"] == 2 and wg["cl_abs_pass"] == 2
+                and sf["as_graded"]["both_within_5pct"] == 0):
+            return False, ("P22e: the two gradings no longer differ "
+                           "(cd %r, cl_abs %r, joint %r) -- the pass-set paragraph "
+                           "would become a non-sequitur"
+                           % (wg["cd_pass"], wg["cl_abs_pass"],
+                              sf["as_graded"]["both_within_5pct"]))
+        return True, "ok"
+
+    add("P22", p22)
+
     return out
 
 

@@ -140,6 +140,13 @@ def main():
     cd_pass = [r for r in rows if r["cd_error_percent"] <= 5.0]
     cl_abs_pass = [r for r in rows if abs(r["abs_cl_delta"]) <= CL_ABS_TOL]
 
+    # Verdict-and-statement interpolations, computed before the literal that uses
+    # them: the dict cannot refer to itself while it is being built.
+    REF_CL_MIN = min(abs(r["ref_cl"]) for r in rows)
+    REF_CL_MAX = max(abs(r["ref_cl"]) for r in rows)
+    REF_CD_MEAN = sum(r["ref_cd"] for r in rows) / len(rows)
+    BIAS_UNITY_MACH = 0.284   # from data/gate_g7_bias.json; pinned by gd/verify_numbers.py P22a
+
     out = {
         "purpose": (
             "Recompute the sonicFoam comparison pass counts from the shipped rows and "
@@ -199,10 +206,17 @@ def main():
             "n_matched": len(matched),
             "statement": (
                 "A fixed 1000-step budget is less than one body transit at M=0.05 and about "
-                "five transits at M=0.30. The Cd error tracks that deficit, so the low-Mach "
-                "failures are an under-convergence artifact of a constant step budget rather "
-                "than a demonstration that the low-Mach physics is wrong. That is a fixable "
-                "defect: the denominator is the step count, not the solver."
+                "five transits at M=0.30, and the Cd error is monotone in the transit count "
+                "(log-log slope %.2f, correlation %.2f over %d matched rows). That association "
+                "is NOT evidence of under-convergence, and this file no longer draws that "
+                "conclusion. Error and transit count are both monotone in Mach, so they "
+                "correlate whichever of them is the cause, or if neither is. The discriminating "
+                "experiment was run and reported in data/gate_g7_convergence_reopened.json: "
+                "holding the geometry and grid fixed and raising the step count converges Cd "
+                "to within 1.26%% at M=0.05 (0.90 shipped transits) and 0.23%% at M=0.10, with "
+                "n_under_converged = 0. A budget that is converged to about one percent cannot "
+                "produce a 300%% discrepancy, so the shared cause of both trends is Mach, not "
+                "the step count." % (slope, corr, len(matched))
             ),
         },
         "well_posed_gate": {
@@ -219,12 +233,27 @@ def main():
         },
         "rows": rows,
         "verdict": (
-            "The 5% gate fails as written, and it fails for two separable reasons: an "
-            "ill-posed Cl criterion, and a constant LBM step budget that under-resolves the "
-            "low-Mach cases. Neither is evidence that the solver's physics is wrong. The "
-            "actionable statement is that the comparison must be re-run with a "
-            "Mach-normalised step budget before any claim about high-Mach validity is made "
-            "or withdrawn."
+            "The 5%% gate fails as written, and the failure is a property of the instruments "
+            "rather than of the solvers' physics. Two independent defects were isolated. First, "
+            "the Cl criterion is ill-posed: reference lift is %.4f to %.4f against a mean "
+            "reference Cd of %.4f, so a relative-error gate on lift grades its denominator. "
+            "Second, the reference itself is not grid-converged, moving 27%% to 38%% between "
+            "its own two grids against a 5%% tolerance, so a pass count is a statement about "
+            "which grid was picked. The hypothesis that a constant LBM step budget "
+            "under-resolves the low-Mach cases was tested directly and REFUTED (see "
+            "data/gate_g7_convergence_reopened.json: n_under_converged = 0, relative error "
+            "1.26%% at M=0.05). The surviving positive finding is a multiplicative bias in "
+            "Mach: the ratio of the two solvers is smooth, monotone and nearly grid-independent, "
+            "crossing unity near M = %.3f, which is where every passing row sits. The actionable "
+            "statement is therefore that the gate must be restated in terms of a converged "
+            "reference and an absolute Cl tolerance, not that the comparison must be re-run "
+            "with a Mach-normalised step budget."
+            % (
+                REF_CL_MIN,
+                REF_CL_MAX,
+                REF_CD_MEAN,
+                BIAS_UNITY_MACH,
+            )
         ),
     }
 

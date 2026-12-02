@@ -253,6 +253,113 @@ def main():
     grids = bias["grids"]
     g0, g1_ = str(grids[0]), str(grids[1])
 
+    # The pass set is graded under two criteria and the artefact carries both: a relative
+    # one that cannot grade lift (reference Cl is ~2% of Cd) and a well-posed one with an
+    # absolute Cl tolerance. The prose used to quote only the relative count and conclude
+    # "lift never passes", which is true of the ill-posed criterion and false of the other.
+    # Every number below is recomputed from the artefact, so the sentence cannot drift.
+    _g7s = load("gate_g7_sonicfoam.json")
+    _srows = _g7s["rows"]
+    _smt = [r for r in _srows if r["matched_grid"]]
+    _cd, _joint_all, _well_mt = set(), set(), set()
+    for _r in _srows:
+        if _r["cd_error_percent"] <= 5.0:
+            _cd.add(round(_r["mach"], 6))
+        if _r["cd_error_percent"] <= 5.0 and _r["cl_error_percent"] <= 5.0:
+            _joint_all.add(round(_r["mach"], 6))
+        if _r["cd_error_percent"] <= 5.0 and _r["abs_cl_delta"] <= 0.05:
+            _well_mt.add(round(_r["mach"], 6))
+    _sp = {
+        "n_all": len(_srows),
+        "n_matched": len(_smt),
+        "joint_5_all": sum(1 for r in _srows
+                           if r["cd_error_percent"] <= 5.0 and r["cl_error_percent"] <= 5.0),
+        "wellposed_mt": sum(1 for r in _smt
+                            if r["cd_error_percent"] <= 5.0 and r["abs_cl_delta"] <= 0.05),
+    }
+    _passes = _cd | _well_mt
+    assert len(_passes) == 1, (
+        "the prose claims every pass sits at one Mach number; passes found at %s" % sorted(_passes))
+    _sp["pass_mach"] = sorted(_passes)[0]
+    _other = " (the absolute-lift pass is the same row)" if _well_mt <= _cd else ""
+    _sp["pass_mach_phrase"] = _other
+
+    # The equal-Reynolds test is the one partial refutation in the chain: the study asks for
+    # Re=1e5 and the lattice clamps to ~2.8e2. Disclosing that is the difference between
+    # "the Reynolds hypothesis is refuted" and "one version of it is".
+    _eq_re = load("gate_g7_equal_re.json")
+    _re_vals = [float(r["re_turbulent"]) for r in _eq_re["rows"]]
+    all_re_clamped = all(bool(r.get("re_clamped")) for r in _eq_re["rows"])
+    assert len(_re_vals) == 3, _re_vals
+
+    # Bias-unity crossing and its fragility. The manuscript claims (a) every passing row sits
+    # where the ratio crosses 1, and (b) the log-linear fit does NOT predict that, so the fit
+    # is a trend description only. Both are recomputed; if the fit ever started predicting the
+    # gate, the disclosure paragraph would be moot and must come out rather than stand.
+    import math as _math
+    _bias = load("gate_g7_bias.json")
+    _rm = _bias["ratio_model"]
+    _slope, _icept = float(_rm["slope_per_mach"]), float(_rm["intercept"])
+    _grid = str(_rm["grid_used"])
+    _pts = sorted(((float(r["mach"]), float(r["ratio"][_grid])) for r in _bias["rows"]),
+                  key=lambda x: x[0])
+    assert len(_pts) == 4, _pts
+    # The fitted model is ln r = intercept + slope*M, so everything below is in log space and
+    # only exponentiates at the point of quoting a ratio. Getting this wrong is how the first
+    # version printed a predicted ratio of -0.091.
+    _logr = [_math.log(r) for _, r in _pts]
+    _pred_log = [_icept + _slope * m for m, _ in _pts]
+    _resid = [lr - pl for lr, pl in zip(_logr, _pred_log)]
+
+    def _cross(px, py):
+        n = len(px)
+        mx, my = sum(px) / n, sum(py) / n
+        sxx = sum((x - mx) ** 2 for x in px)
+        sxy = sum((x - mx) * (y - my) for x, y in zip(px, py))
+        s = sxy / sxx
+        return -((my - s * mx)) / s
+
+    # The two drag-relative errors at the passing Mach are the numbers the gate actually
+    # measured; the ratio's own distance from unity is a different quantity.
+    _meas = [float(r["cd_error_percent"]) / 100.0
+             for r in _g7s["rows"]
+             if r["matched_grid"] and abs(round(float(r["mach"]), 6) - sorted(_passes)[0]) < 1e-9]
+    assert len(_meas) == 2, _meas
+
+    _machs = [m for m, _ in _pts]
+    _bc = {
+        "mach": -_icept / _slope,
+        "seq": [r for _, r in _pts],
+        "mach_last": _machs[-1],
+        "pred_at_last": _math.exp(_pred_log[-1]),
+        "resid": _resid,
+        "meas_pct": _meas,
+        "cross_drop_hi": _cross(_machs[:-1], _logr[:-1]),
+        "cross_drop_lo": _cross(_machs[1:], _logr[1:]),
+    }
+    assert 0.0 < _bc["mach"] < 1.0, _bc["mach"]
+    assert _bc["mach"] <= _machs[-1], "the crossing must lie at or below the top Mach"
+    assert abs(_bc["pred_at_last"] - 1.0) > 2.0 * max(_meas), (
+        "the fit now predicts the gate, so the 'it does not predict' paragraph is moot: %r"
+        % (_bc,))
+
+    _gc = None
+    try:
+        _g7g = load("gate_g7_grid.json")
+        _sd = _g7g["successive_differences"]
+        _gc = {
+            "tail": [s["rel"] for s in _sd[-2:]],
+            "last_signed": float(_g7g["last_rel_change"]),
+            "order": float(_g7g["observed_order"]),
+        }
+        assert len(_sd) == 4, _sd
+        assert _gc["last_signed"] > 0, (
+            "the prose says the last refinement step rises; it now falls: %r" % (_gc,))
+    except AssertionError:
+        raise
+    except Exception as _e:                                     # noqa: BLE001
+        raise SystemExit("the grid artefact is unreadable: %s" % _e)
+
     lines = []
     A = lines.append
 
@@ -375,13 +482,25 @@ def main():
     A("\\subsection{The external-CFD gate is unevaluable, and the real defect is a bias}")
     A("\\label{sec:gates:cfd}")
     A("")
+    _l1 = ("into sixteen rows. How many rows pass depends on which criterion is applied, "
+           "because the artefact carries two. Graded at $5\\%%$ relative on both "
+           "coefficients, \\textbf{%d of %d} matched rows pass and \\textbf{%d of %d} of all "
+           "rows do, both on drag alone."
+           % (ref["n_within_gate"], ref["n_matched"], _sp["joint_5_all"], _sp["n_all"]))
+    _l2 = ("Graded at $5\\%%$ relative on drag with an \\emph{absolute} $0.05$ tolerance on "
+           "lift---the well-posed criterion, and the one this section argues for---"
+           "\\textbf{%d of %d} matched rows pass, on the same Mach number as the drag "
+           "passes%s."
+           % (_sp["wellposed_mt"], _sp["n_matched"], _sp["pass_mach_phrase"]))
+    _l3 = ("Lift is therefore not never-passing---it passes once under a criterion that can "
+           "grade it---and \\emph{every} pass sits at a single Mach number, $%.2f$."
+           % _sp["pass_mach"])
     A("The project's run book requires agreement with \\texttt{sonicFoam} within $5\\%%$")
     A("before any aerodynamic claim. The shipped comparison comprises eight \\texttt{sonicFoam}")
     A("cases (four Mach numbers by two grids) and eight internal-LBM cases, cross-producted")
-    A("into sixteen rows. Graded at $5\\%%$ on both coefficients, \\textbf{%d of %d} rows pass"
-      % (ref["n_within_gate"], ref["n_matched"]))
-    A("on matched grids. The drag coefficient clears the gate twice; the lift coefficient")
-    A("never does.")
+    A(_l1)
+    A(_l2)
+    A(_l3)
     A("")
     A("Two things are wrong with that accounting, and neither is the solvers' fault.")
     A("First, the lift criterion is ill-posed: reference lift is $0.0197$ to $0.0292$ against")
@@ -601,9 +720,11 @@ def main():
     A("problem. Neither finding depends on the other, so the gate fails on both arms for two")
     A("different reasons.")
     A("")
-    A("\\paragraph{Four numerical explanations were tested and refuted.}")
+    A("\\paragraph{Four numerical explanations were tested; three are refuted outright.}")
     A("Before concluding that the reference was at fault we tried to explain the discrepancy")
-    A("as a defect in our own solver, and each hypothesis was killed by its own test.")
+    A("as a defect in our own solver. Three hypotheses are killed by their own tests; the")
+    A("Reynolds one survives only in the limited form the test could reach, and is labelled")
+    A("as a partial refutation rather than counted as a clean kill.")
     A("Lattice transit count, where one lattice transit is $N/(M c_s)$ steps---so unlike")
     A("the physical transits above, this unit is a step count in disguise: the shipped")
     A("budget of $1000$ steps is $0.90$ lattice transits at $M=0.05$ but the run is")
@@ -614,13 +735,29 @@ def main():
     A("column's absolute values; the caveat is carried in the artefact it came from.")
     A("Reynolds number: holding the \\emph{achieved} lattice")
     A("Reynolds number fixed across $(M,N)=(0.05,64)$, $(0.10,32)$, $(0.20,16)$ leaves a")
-    A("$47\\%%$ spread, barely below the $52\\%%$ at fixed grid. Grid convergence of our own")
-    A("solver: at fixed Mach, $C_d$ moves by $0.6\\%%$ and $0.8\\%%$ over $32^3 \\rightarrow")
-    A("48^3 \\rightarrow 64^3$, so it is converged above $32^3$. And the coefficient")
+    A("$47\\%%$ spread, barely below the $52\\%%$ at fixed grid. That test is weaker than it")
+    A("looks, and the artefact says why: all three rows carry %s, while the study requests"
+      % ("a clamp flag" if all_re_clamped else "no clamp flag"))
+    A("$\\mathrm{Re} = %d$ and the lattice delivers about $%.0f$, $%.0f$ and $%.0f$."
+      % (int(_eq_re["requested_re"]), _re_vals[0], _re_vals[1], _re_vals[2]))
+    A("What is held fixed is therefore a value three orders of magnitude below the request,")
+    A("and the test kills a version of the Reynolds hypothesis rather than the hypothesis")
+    A("itself: it shows the discrepancy is not caused by Reynolds number varying at")
+    A("$\\mathrm{Re}\\approx %.0f$, where the flow is not turbulent at all. A Reynolds"
+      % _re_vals[0])
+    A("explanation at the requested $\\mathrm{Re}$ is untouched by it. Grid convergence of our own")
+    A("solver: at fixed Mach, $C_d$ changes by $%.1f\\%%$ and $%.1f\\%%$ over"
+      % tuple(100 * abs(x) for x in _gc["tail"]))
+    A("$32^3 \\rightarrow 48^3 \\rightarrow 64^3$, so by magnitude it is converged above")
+    A("$32^3$ even though the refinement is not orderly: the last step is a $%+.2f\\%%$"
+      % (100 * _gc["last_signed"]))
+    A("\\emph{rise} rather than a fall, and the observed order of accuracy comes out at")
+    A("$%.2f$ rather than the $2$ a smooth second-order scheme would give. The coefficient"
+      % _gc["order"])
     A("substitution the solver performs internally---replacing the raw coefficient with a")
     A("training-table value---never enters this comparison, because the study reads the raw")
-    A("field. Four refuted explanations are retained in the artefacts rather than deleted,")
-    A("because the chain is what makes the final statement credible.")
+    A("field. All four tests are retained in the artefacts rather than deleted, because the")
+    A("chain is what makes the final statement credible.")
     A("")
     A("\\paragraph{What the data does support: a smooth multiplicative bias in Mach.}")
     A("The ratio of the two solvers is informative where the pointwise difference is not.")
@@ -657,6 +794,30 @@ def main():
          bias["ratio_model"]["ratio_at_mach_0p30"],
          ratio_rows[0]["ratio"][g0], ratio_rows[-1]["ratio"][g0]))
     A("the observations are the numbers to quote.")
+    A("")
+    A("\\paragraph{This is also the answer to the pass count.}")
+    A("Fit the ratio as a straight line in Mach and it crosses unity at $M = %.3f$, which is"
+      % _bc["mach"])
+    A("where the passing rows sit. The crossing is visible without any fit: the ratio falls")
+    A("$%.2f \\rightarrow %.2f \\rightarrow %.2f \\rightarrow %.2f$ across the four Mach"
+      % (_bc["seq"][0], _bc["seq"][1], _bc["seq"][2], _bc["seq"][3]))
+    A("numbers, so it must pass through unity inside the last interval, and $M=%.2f$ is the"
+      % _bc["mach_last"])
+    A("only ladder point there. \\textbf{The rows that pass the $5\\%%$ gate are the rows where")
+    A("the two solvers' errors nearly cancel}, which is a statement about the error structure")
+    A("and not about agreement.")
+    A("")
+    A("This also exposes a limit of the fit, which we state rather than smooth over. The")
+    A("log-linear law and the observed pass count are mutually inconsistent: evaluated at the")
+    A("passing Mach the law puts the ratio at $%.3f$, an $%.1f\\%%$ disagreement, while the"
+      % (_bc["pred_at_last"], 100 * abs(_bc["pred_at_last"] - 1.0)))
+    A("measured disagreements there are $%.2f\\%%$ and $%.2f\\%%$. The residuals alternate in"
+      % (100 * _bc["meas_pct"][0], 100 * _bc["meas_pct"][1]))
+    A("sign in log space ($%+.3f$, $%+.3f$, $%+.3f$, $%+.3f$), an S-shaped misfit rather"
+      % tuple(_bc["resid"]))
+    A("than scatter, and dropping either end moves the crossing to $%.3f$ or $%.3f$."
+      % (_bc["cross_drop_hi"], _bc["cross_drop_lo"]))
+    A("\\emph{The log-linear law describes the trend; it does not predict the gate outcome.}")
     A("")
     A("\\paragraph{Both gates reduce to the same statistic, and neither was built to measure it.}")
     A("The validity screen, calibrated fairly, is a component count. The CFD gate, made")

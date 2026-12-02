@@ -96,7 +96,7 @@
   "log_log_slope_cd_error_vs_transits": -2.388700108616627,
   "log_log_corr_cd_error_vs_transits": -0.7332809516114324,
   "n_matched": 8,
-  "statement": "A fixed 1000-step budget is less than one body transit at M=0.05 and about five transits at M=0.30. The Cd error tracks that deficit, so the low-Mach failures are an under-convergence artifact of a constant step budget rather than a demonstration that the low-Mach physics is wrong. That is a fixable defect: the denominator is the step count, not the solver."
+  "statement": "A fixed 1000-step budget is less than one body transit at M=0.05 and about five transits at M=0.30, and the Cd error is monotone in the transit count (log-log slope -2.39, correlation -0.73 over 8 matched rows). That association is NOT evidence of under-convergence, and this file no longer draws that conclusion. Error and transit count are both monotone in Mach, so they correlate whichever of them is the cause, or if neither is. The discriminating experiment was run and reported in data/gate_g7_convergence_reopened.json: holding the geometry and grid fixed and raising the step count converges Cd to within 1.26% at M=0.05 (0.90 shipped transits) and 0.23% at M=0.10, with n_under_converged = 0. A budget that is converged to about one percent cannot produce a 300% discrepancy, so the shared cause of both trends is Mach, not the step count."
  },
  "well_posed_gate": {
   "cd_relative_tolerance_percent": 5.0,
@@ -385,5 +385,5 @@
    "lattice_transits_run": 2.7063293868263707
   }
  ],
- "verdict": "The 5% gate fails as written, and it fails for two separable reasons: an ill-posed Cl criterion, and a constant LBM step budget that under-resolves the low-Mach cases. Neither is evidence that the solver's physics is wrong. The actionable statement is that the comparison must be re-run with a Mach-normalised step budget before any claim about high-Mach validity is made or withdrawn."
+ "verdict": "The 5% gate fails as written, and the failure is a property of the instruments rather than of the solvers' physics. Two independent defects were isolated. First, the Cl criterion is ill-posed: reference lift is 0.0197 to 0.0292 against a mean reference Cd of 0.3650, so a relative-error gate on lift grades its denominator. Second, the reference itself is not grid-converged, moving 27% to 38% between its own two grids against a 5% tolerance, so a pass count is a statement about which grid was picked. The hypothesis that a constant LBM step budget under-resolves the low-Mach cases was tested directly and REFUTED (see data/gate_g7_convergence_reopened.json: n_under_converged = 0, relative error 1.26% at M=0.05). The surviving positive finding is a multiplicative bias in Mach: the ratio of the two solvers is smooth, monotone and nearly grid-independent, crossing unity near M = 0.284, which is where every passing row sits. The actionable statement is therefore that the gate must be restated in terms of a converged reference and an absolute Cl tolerance, not that the comparison must be re-run with a Mach-normalised step budget."
 }

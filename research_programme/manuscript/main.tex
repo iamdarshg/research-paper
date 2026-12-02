@@ -39,7 +39,7 @@ and the Standard Metrics Cannot See It}
 \begin{document}
 \maketitle
 
-\begin{abstract}\noindent Generative models of three-dimensional engineering geometry are judged by per-voxel accuracy, IoU and distributional realism. We show that the members of this battery which factor through the confusion-matrix counts cannot detect the failure mode voxel generators exhibit---the destruction of \emph{topological integrity}---proved (Proposition~\ref{prop:arrangement}). On 2{,}313 voxelised multirotor airframes with every held-out shape singly connected, a variational autoencoder reconstructing its own held-out inputs emits single-component geometry in only $0.52$--$0.85$ of cases across six latent widths, and over all eighteen (width, seed) cells spans $0.34$--$0.90$. $57\%$ of that variance is \emph{within} a width rather than across widths, but not as a seed effect ($2\%$): it is width$\times$seed interaction ($55\%$), because the seed that leads at one width trails at another. A Gaussian oracle fitted to the aggregate posterior reaches $0.570 \pm 0.067$ over 432 re-draws across 18 configurations against a corpus reference of $1.000$; tripling the training budget moves reconstruction by at most $+0.205$ while moving the oracle by $+0.003$, but that gain does not persist---tripling again lowers reconstruction at two of four decoder widths and the twelve-cell mean falls from $0.753$ to $0.677$---so more training is not a monotone lever and the dissociation is a matched-budget result; refining to $48^3$ lowers the oracle to $0.345$. The failure lies in the latent/decoder representation, not the score model. A \emph{one-voxel} slit reduces the single-component fraction from $1.000$ to $0.000$ while per-voxel accuracy stays $0.99960$. The historical collapse claim does not reproduce at this scale, and largest-component projection repairs arm-mean connectivity to $0.96$--$1.00$ (worst single cell $0.91$) yet retains only $71\%$ of voxels for the raw sampler at the largest width. Connectivity also accepts a constant emitter, so our joint gate is necessary, not sufficient. We audit two validity gates: the shipped geometric screen accepts $36.3\%$ of held-out real aircraft (two of its bounds do most of the rejecting) and admits one check at a discrimination threshold of $0.25$, stable from $0.15$ to $0.40$; and the external-CFD comparison cannot be scored because its reference is not grid-converged, from a ladder on a substituted geometry whose mesh failed \texttt{checkMesh} on every grid. Both fail as \emph{instruments}, not as verdicts.\end{abstract}
+\begin{abstract}\noindent Generative models of three-dimensional engineering geometry are judged by per-voxel accuracy, IoU and distributional realism. We show that the members of this battery which factor through the confusion-matrix counts cannot detect the failure mode voxel generators exhibit---the destruction of \emph{topological integrity}---proved (Proposition~\ref{prop:arrangement}). On 2{,}313 voxelised multirotor airframes with every held-out shape singly connected, a variational autoencoder reconstructing its own held-out inputs emits single-component geometry in only $0.52$--$0.85$ of cases across six latent widths, and over all eighteen (width, seed) cells spans $0.34$--$0.90$. $57\%$ of that variance is \emph{within} a width rather than across widths, but not as a seed effect ($2\%$): it is width$\times$seed interaction ($55\%$), because the seed that leads at one width trails at another. A Gaussian oracle fitted to the aggregate posterior reaches $0.570 \pm 0.067$ over 432 re-draws across 18 configurations against a corpus reference of $1.000$; tripling the training budget moves reconstruction by at most $+0.205$ while moving the oracle by $+0.003$, but that gain does not persist---tripling again lowers reconstruction at two of four decoder widths and the mean over the four widths falls from $0.753$ to $0.677$---so more training is not a monotone lever and the dissociation is a matched-budget result; refining to $48^3$ lowers the oracle to $0.345$. The failure lies in the latent/decoder representation, not the score model. A \emph{one-voxel} slit reduces the single-component fraction from $1.000$ to $0.000$ while per-voxel accuracy stays $0.99960$. The historical collapse claim does not reproduce at this scale, and largest-component projection repairs arm-mean connectivity to $0.96$--$1.00$ (worst single cell $0.91$) yet retains only $71\%$ of voxels for the raw sampler at the largest width. Connectivity also accepts a constant emitter, so our joint gate is necessary, not sufficient. We audit two validity gates: the shipped geometric screen accepts $36.3\%$ of held-out real aircraft (two of its bounds do most of the rejecting) and admits one check at a discrimination threshold of $0.25$, stable from $0.15$ to $0.40$; and the external-CFD comparison cannot be scored because its reference is not grid-converged, from a ladder on a substituted geometry whose mesh failed \texttt{checkMesh} on every grid. Both fail as \emph{instruments}, not as verdicts.\end{abstract}
 
 \section{Introduction}
 
@@ -866,7 +866,11 @@ fragmented scatter.
 It does \emph{not} reject everything, and the case it misses is the interesting one. A population
 of $128$ distinct solid ellipsoids---novel, unique, every one a single connected body, and not an
 aircraft---scores $1.000$ on yield and $0.00$ on
-the novelty test, so it passes both arms. We found this only because a reviewer constructed it after
+the novelty test, so it passes both arms. A second, occupancy-matched ellipsoid family scores
+identically: $1.000$ yield, $0.00$ novelty, the same nn-val IoU to three decimals. Over the
+nine constructed attackers the pair rejects seven and both ellipsoid families survive; yield
+alone rejects two, novelty alone rejects six.
+We found this only because a reviewer constructed it after
 we had written that the pair rejected every emitter we could build; the corrected claim is that the
 pair is \emph{necessary but not sufficient}. That reviewer then pointed out that our own attacker was
 the weaker party: its radii are drawn from a fixed box and its volume-matching retry gives up, so it
@@ -1004,12 +1008,15 @@ structural reason: both measure a function that is invariant to the property und
 
 Because the descriptor suite cannot answer the question, we answered it at the voxel level
 instead. Measuring the actual deleted mass: a component of at least $2\%$ of the object is
-deleted in $3.4\%$ of samples at $k=2$ rising to $33.6\%$ at $k=16$, with a mean deleted mass
-of $6.2\%$ of the object and a mean per-arm figure that rises monotonically from $1.4\%$ to
-$12.1\%$. The deleted components have a median bounding-box fill of $0.67$--$0.71$ against
-$0.785$ for a disc inscribed in its box, and roundness $0.50$--$0.83$---compact and
-disc-like, consistent with a discarded rotor, though we do not claim that identification
-without the test described in \S\ref{sec:limits}. So the correct verdict is neither of the
+deleted in between $3.4\%$ and $33.6\%$ of samples depending on the arm, with a mean across arms
+of $21.1\%$; the per-arm mean deleted mass runs from $1.4\%$ to $12.1\%$ of the object
+(mean over arms $6.2\%$), and both extremes are single cells of a $12$-arm table, not a trend
+in width---the percentage rises from $3.4\%$ at $k=2$ and stops rising, so we do not claim a
+monotone progression. The deleted components have a per-arm median bounding-box fill of
+$0.62$--$1.00$ (mean over arms $0.73$) against $0.785$ for a disc inscribed in its box, and
+median roundness $0.50$--$0.83$ (mean $0.70$)---compact, and at the upper end disc-like,
+consistent with a discarded rotor though we do not claim that identification without the
+test described in \S\ref{sec:limits}. So the correct verdict is neither of the
 two we first considered. Projection is \emph{not} free of design consequences (it deletes
 part-like mass from up to a third of samples), and it is \emph{not} a semantic-destruction
 operator either (the deleted mass is small, compact and removable by a one-line operation)---
@@ -1093,8 +1100,7 @@ than a simple confound check.
   \centering
   \caption{Capacity and budget control at fixed $k=16$, $n=96$. Every row is the mean of
   three independent training seeds. More training lifts \emph{reconstruction} connectivity
-at the shortest interval only: aggregated over the twelve cells the reconstruction mean is
-$0.753$ at 25 epochs, $0.689$ at 75 and $0.677$ at 150, so the reward is not monotone and the
+at the shortest interval only: averaged over the four decoder widths the reconstruction mean is $0.753$ at 25 epochs, $0.689$ at 75 and $0.677$ at 150 (over all twelve cells it is $0.706$), so the reward is not monotone and the
 dissociation is best stated at matched budget rather than as a property of training length.
 More training lifts \emph{reconstruction} connectivity
   substantially while the Gaussian oracle stays pinned. Corpus $=1.000$.}
@@ -1445,9 +1451,9 @@ that the geometric battery around it is measuring something else.
 The project's run book requires agreement with \texttt{sonicFoam} within $5\%$
 before any aerodynamic claim. The shipped comparison comprises eight \texttt{sonicFoam}
 cases (four Mach numbers by two grids) and eight internal-LBM cases, cross-producted
-into sixteen rows. Graded at $5\%$ on both coefficients, \textbf{2 of 8} rows pass
-on matched grids. The drag coefficient clears the gate twice; the lift coefficient
-never does.
+into sixteen rows. How many rows pass depends on which criterion is applied, because the artefact carries two. Graded at $5\%$ relative on both coefficients, \textbf{2 of 8} matched rows pass and \textbf{0 of 16} of all rows do, both on drag alone.
+Graded at $5\%$ relative on drag with an \emph{absolute} $0.05$ tolerance on lift---the well-posed criterion, and the one this section argues for---\textbf{1 of 8} matched rows pass, on the same Mach number as the drag passes (the absolute-lift pass is the same row).
+Lift is therefore not never-passing---it passes once under a criterion that can grade it---and \emph{every} pass sits at a single Mach number, $0.30$.
 
 Two things are wrong with that accounting, and neither is the solvers' fault.
 First, the lift criterion is ill-posed: reference lift is $0.0197$ to $0.0292$ against
@@ -1617,9 +1623,11 @@ reference cannot certify a Mach-dependent discrepancy because Mach is not in its
 problem. Neither finding depends on the other, so the gate fails on both arms for two
 different reasons.
 
-\paragraph{Four numerical explanations were tested and refuted.}
+\paragraph{Four numerical explanations were tested; three are refuted outright.}
 Before concluding that the reference was at fault we tried to explain the discrepancy
-as a defect in our own solver, and each hypothesis was killed by its own test.
+as a defect in our own solver. Three hypotheses are killed by their own tests; the
+Reynolds one survives only in the limited form the test could reach, and is labelled
+as a partial refutation rather than counted as a clean kill.
 Lattice transit count, where one lattice transit is $N/(M c_s)$ steps---so unlike
 the physical transits above, this unit is a step count in disguise: the shipped
 budget of $1000$ steps is $0.90$ lattice transits at $M=0.05$ but the run is
@@ -1630,13 +1638,23 @@ convergence \emph{mechanism} at a fixed budget and does not reproduce the shippe
 column's absolute values; the caveat is carried in the artefact it came from.
 Reynolds number: holding the \emph{achieved} lattice
 Reynolds number fixed across $(M,N)=(0.05,64)$, $(0.10,32)$, $(0.20,16)$ leaves a
-$47\%$ spread, barely below the $52\%$ at fixed grid. Grid convergence of our own
-solver: at fixed Mach, $C_d$ moves by $0.6\%$ and $0.8\%$ over $32^3 \rightarrow
-48^3 \rightarrow 64^3$, so it is converged above $32^3$. And the coefficient
+$47\%$ spread, barely below the $52\%$ at fixed grid. That test is weaker than it
+looks, and the artefact says why: all three rows carry a clamp flag, while the study requests
+$\mathrm{Re} = 100000$ and the lattice delivers about $277$, $277$ and $275$.
+What is held fixed is therefore a value three orders of magnitude below the request,
+and the test kills a version of the Reynolds hypothesis rather than the hypothesis
+itself: it shows the discrepancy is not caused by Reynolds number varying at
+$\mathrm{Re}\approx 277$, where the flow is not turbulent at all. A Reynolds
+explanation at the requested $\mathrm{Re}$ is untouched by it. Grid convergence of our own
+solver: at fixed Mach, $C_d$ changes by $0.6\%$ and $0.8\%$ over
+$32^3 \rightarrow 48^3 \rightarrow 64^3$, so by magnitude it is converged above
+$32^3$ even though the refinement is not orderly: the last step is a $+0.80\%$
+\emph{rise} rather than a fall, and the observed order of accuracy comes out at
+$-1.12$ rather than the $2$ a smooth second-order scheme would give. The coefficient
 substitution the solver performs internally---replacing the raw coefficient with a
 training-table value---never enters this comparison, because the study reads the raw
-field. Four refuted explanations are retained in the artefacts rather than deleted,
-because the chain is what makes the final statement credible.
+field. All four tests are retained in the artefacts rather than deleted, because the
+chain is what makes the final statement credible.
 
 \paragraph{What the data does support: a smooth multiplicative bias in Mach.}
 The ratio of the two solvers is informative where the pointwise difference is not.
@@ -1665,6 +1683,23 @@ $\ln r = 1.5831 -5.5809\,M$ the ratio gives $R^2 = 0.9751$ over four points; tha
 model of a four-point series and not a measurement, and its fitted endpoints
 ($3.68$ and $0.91$) differ from the observed ones ($4.04$ and $0.98$) by enough that
 the observations are the numbers to quote.
+
+\paragraph{This is also the answer to the pass count.}
+Fit the ratio as a straight line in Mach and it crosses unity at $M = 0.284$, which is
+where the passing rows sit. The crossing is visible without any fit: the ratio falls
+$4.04 \rightarrow 2.61 \rightarrow 1.44 \rightarrow 0.98$ across the four Mach
+numbers, so it must pass through unity inside the last interval, and $M=0.30$ is the
+only ladder point there. \textbf{The rows that pass the $5\%$ gate are the rows where
+the two solvers' errors nearly cancel}, which is a statement about the error structure
+and not about agreement.
+
+This also exposes a limit of the fit, which we state rather than smooth over. The
+log-linear law and the observed pass count are mutually inconsistent: evaluated at the
+passing Mach the law puts the ratio at $0.913$, an $8.7\%$ disagreement, while the
+measured disagreements there are $1.58\%$ and $0.25\%$. The residuals alternate in
+sign in log space ($+0.093$, $-0.065$, $-0.104$, $+0.075$), an S-shaped misfit rather
+than scatter, and dropping either end moves the crossing to $0.251$ or $0.289$.
+\emph{The log-linear law describes the trend; it does not predict the gate outcome.}
 
 \paragraph{Both gates reduce to the same statistic, and neither was built to measure it.}
 The validity screen, calibrated fairly, is a component count. The CFD gate, made
@@ -1785,8 +1820,13 @@ solid ellipsoids satisfy both arms and are not aircraft. The gate is necessary, 
   in fact measurable by re-deriving the logits from the committed checkpoints, selecting the
   threshold on one half of the held-out set and reading connectivity on the other. Doing that in
   both directions over all six widths gives a mean optimism of $+0.004$ for reconstruction
-  ($+0.029$ worst) and $-0.000$ for the oracle ($+0.005$ worst), so held-out connectivity is
-  $0.711$ for reconstruction and $0.681$ for the oracle against in-sample $0.715$ and $0.680$.
+  and $-0.000$ for the oracle, so held-out connectivity is $0.711$ for reconstruction and
+  $0.681$ for the oracle against in-sample $0.715$ and $0.680$. The worst \emph{arm mean}
+  is $+0.029$ for reconstruction and $+0.005$ for the oracle; the worst \emph{single half}
+  is larger, $+0.055$ and $+0.031$, because averaging the two directions cancels part of
+  the selection error and a reader who wants the pessimistic figure should take the second
+  pair. Both are an order of magnitude below the $0.361$ deficit the control reports, so
+  even the worst half cannot explain it.
   The deficit does not come from tuning. It also runs in the \emph{opposite} direction to the
   disclosure we first wrote: in-sample selection is not systematically kinder, it is within
   noise of held-out selection, which is what one expects when a threshold is fitted to a single
@@ -1902,11 +1942,11 @@ records by \texttt{gd/sec\_res48.py} and \texttt{gd/sec\_blind\_res.py} rather t
 \texttt{gd/verify\_numbers.py}, which rereads 134 reported values from the records and
 aborts the build if any of them is absent from the manuscript or disagrees with its
 record. That check is a \emph{sample, not a census}, and the distinction matters:
-the manuscript contains 624 distinct decimal tokens, of which the pin set covers 102
-(16.3\%). The remaining 522 are covered only by the generator that emits them---a
+the manuscript contains 637 distinct decimal tokens, of which the pin set covers 102
+(16.0\%). The remaining 535 are covered only by the generator that emits them---a
 number typed into a generator is regenerated every build, but a number typed into prose
 is not, and a reader should not assume the pin set would catch the latter. We report the
-wider denominator; counting prose alone the figure is 102 of 400 (25.5\%).
+wider denominator; counting prose alone the figure is 102 of 415 (24.6\%).
 Splits are committed as arrays so every reported number is traceable to one immutable partition.
 The unit-test suite
 pins the coordinate conventions (axis $0=x$, $1=y$, $2=z$), the sampler contracts, the
