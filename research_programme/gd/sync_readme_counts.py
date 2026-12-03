@@ -61,6 +61,26 @@ def data_file_census():
     return tracked, total
 
 
+def commits_ahead():
+    """How far the candidate branch is ahead of main, from git.
+
+    The README said "121 commits ahead of main" and the number became 128 as work continued. A
+    reader uses that number to size the change; a stale one misleads about how much there is to
+    review, which is the opposite of what the sentence is for.
+    """
+    import subprocess
+    r = subprocess.run([r"D:\Git\cmd\git.exe", "-C", PROG, "rev-list", "--count",
+                        "origin/main..HEAD"], capture_output=True, text=True)
+    if r.returncode != 0 or not r.stdout.strip().isdigit():
+        raise SystemExit("ERROR: cannot count commits ahead of origin/main: %s"
+                         % (r.stderr or r.stdout).strip())
+    n = int(r.stdout.strip())
+    if n <= 0:
+        raise SystemExit("ERROR: HEAD is not ahead of origin/main, so the branch is either "
+                         "merged or the remote is stale; refusing to write a candidate claim")
+    return n
+
+
 def sync():
     npages = pymupdf.open(os.path.join(MS, "main.pdf")).page_count
     if npages <= 0:
@@ -108,7 +128,16 @@ def _sync_data_census(rd):
     if out != rd:
         io.open(README, "w", encoding="utf-8", newline="\n").write(out)
         print("README data census updated: %d of %d tracked" % (tracked, total))
-    return out
+    rd = out
+    n_ahead = commits_ahead()
+    pat_c = re.compile(r"is \d+ commits ahead of")
+    if not pat_c.search(rd):
+        raise SystemExit("ERROR: the README no longer says how far ahead of main the branch is")
+    out2 = pat_c.sub("is %d commits ahead of" % n_ahead, rd)
+    if out2 != rd:
+        io.open(README, "w", encoding="utf-8", newline="\n").write(out2)
+        print("README commit distance updated: %d" % n_ahead)
+    return out2
 
 
 if __name__ == "__main__":

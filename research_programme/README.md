@@ -12,7 +12,7 @@ Everything quantitative in the manuscript is produced by the scripts here and tr
 
 ## Release status
 
-**This branch, `research/identifiability-gap`, is the candidate.** It is 121 commits ahead of
+**This branch, `research/identifiability-gap`, is the candidate.** It is 128 commits ahead of
 `main` and is not merged to it. Nothing here has been submitted to a venue, and no order to
 publish has been placed.
 

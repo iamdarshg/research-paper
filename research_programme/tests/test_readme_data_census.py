@@ -49,3 +49,22 @@ def test_the_sync_script_writes_the_same_census_the_test_measures():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     assert mod.data_file_census() == _census()
+    assert mod.commits_ahead() == _commits_ahead()
+
+
+def _commits_ahead():
+    r = subprocess.run([r"D:\Git\cmd\git.exe", "-C", PROG, "rev-list", "--count",
+                        "origin/main..HEAD"], capture_output=True, text=True)
+    return int(r.stdout.strip())
+
+
+def test_the_stated_distance_from_main_matches_git():
+    """A stale distance misleads a reviewer about how much there is to review."""
+    import io
+    import re
+    rd = io.open(os.path.join(PROG, "README.md"), encoding="utf-8").read()
+    m = re.search(r"is (\d+) commits ahead of", rd)
+    assert m, "the README no longer says how far ahead of main the branch is"
+    assert int(m.group(1)) == _commits_ahead(), (
+        "README says %s commits ahead of main; git says %d"
+        % (m.group(1), _commits_ahead()))
