@@ -29,7 +29,7 @@ import os
 import re
 
 PROG = r"D:\CodeProjects\research-paper\research_programme"
-LOG = r"D:\tmp\freshclone3_run.log"
+LOG = r"D:\tmp\freshclone4_run.log"
 OUT = os.path.join(PROG, "FRESH_CLONE.md")
 
 
@@ -51,6 +51,11 @@ def main():
     if not pytest_line:
         raise SystemExit("ERROR: the log does not record a pass/skip count")
     n_pass, n_skip = int(pytest_line.group(1)), int(pytest_line.group(2))
+
+    files = re.search(r"files in tree: (\d+)", log)
+    if not files:
+        raise SystemExit("ERROR: the log does not record the size of the checkout")
+    n_files = int(files.group(1))
 
     selftest = re.search(r"SELFTEST RESULT: (\d+)/(\d+) passed", log)
     if not selftest:
@@ -87,7 +92,7 @@ from what the commands are expected to print.
 | commit | `{sha}` |
 | branch | `research/identifiability-gap` |
 | local modifications | none (`git status --porcelain` empty) |
-| files in tree | 909 |
+| files in tree | {n_files} |
 | `runs/` present | **no** --- 60 checkpoint files, 139,705,884 bytes, excluded by `.gitignore` |
 | `data/cache32.npy` present | **no** --- the voxel caches are excluded too |
 
@@ -144,8 +149,13 @@ reports these as audited instruments whose findings are negative, not as reprodu
 One checkout, one machine, one dependency set, on the date recorded in the commit. It shows
 the commands pass from a clean tree. It does not show that they pass on another platform, and
 it does not show that the PDF is byte-reproducible.
+
+**On the commit hash.** The clone was made at `{sha}` and this record was committed afterwards,
+so the commit that carries this file is a child of the one it names. A file cannot contain the
+hash of the commit that adds it. The difference between the two is this file and the generator
+that writes it; nothing the record describes was changed by committing it.
 """.format(sha=sha, py=py, np_=np_, torch=torch, n_pass=n_pass, n_skip=n_skip,
-           st_pass=st_pass, st_total=st_total)
+           st_pass=st_pass, st_total=st_total, n_files=n_files)
 
     io.open(OUT, "w", encoding="utf-8", newline="\n").write(doc)
     print("wrote FRESH_CLONE.md: %s, %d passed / %d skipped, %d/%d selftest"

@@ -7,10 +7,10 @@ from what the commands are expected to print.
 
 | | |
 |---|---|
-| commit | `a8fb0144823922e40097c239ab047378cd1db25d` |
+| commit | `02f534bb73c39a6ff5a81b3dc230194b2f8e01b3` |
 | branch | `research/identifiability-gap` |
 | local modifications | none (`git status --porcelain` empty) |
-| files in tree | 909 |
+| files in tree | 911 |
 | `runs/` present | **no** --- 60 checkpoint files, 139,705,884 bytes, excluded by `.gitignore` |
 | `data/cache32.npy` present | **no** --- the voxel caches are excluded too |
 
@@ -67,3 +67,8 @@ reports these as audited instruments whose findings are negative, not as reprodu
 One checkout, one machine, one dependency set, on the date recorded in the commit. It shows
 the commands pass from a clean tree. It does not show that they pass on another platform, and
 it does not show that the PDF is byte-reproducible.
+
+**On the commit hash.** The clone was made at `02f534bb73c39a6ff5a81b3dc230194b2f8e01b3` and this record was committed afterwards,
+so the commit that carries this file is a child of the one it names. A file cannot contain the
+hash of the commit that adds it. The difference between the two is this file and the generator
+that writes it; nothing the record describes was changed by committing it.
