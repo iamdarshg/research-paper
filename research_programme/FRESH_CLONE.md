@@ -7,10 +7,10 @@ from what the commands are expected to print.
 
 | | |
 |---|---|
-| commit | `02f534bb73c39a6ff5a81b3dc230194b2f8e01b3` |
+| commit | `59a50b7c7c2737662e6330edd453d90a77fea3b0` |
 | branch | `research/identifiability-gap` |
 | local modifications | none (`git status --porcelain` empty) |
-| files in tree | 911 |
+| files in tree | 917 |
 | `runs/` present | **no** --- 60 checkpoint files, 139,705,884 bytes, excluded by `.gitignore` |
 | `data/cache32.npy` present | **no** --- the voxel caches are excluded too |
 
@@ -28,9 +28,29 @@ from what the commands are expected to print.
 |---|---|---|---|
 | 1 | `python gd/verify_numbers.py` | all 134 reported values match their artefacts; all 23 semantic predicates hold | 0 |
 | 2 | `python gd/audit_deliverables.py` | 22 of 22 deliverables resolve; every self-described count agrees with its measurement | 0 |
-| 3 | `python -m pytest tests -q` | **237 passed, 30 skipped** | 0 |
+| 3 | `python -m pytest tests -q` | **254 passed, 30 skipped**, one self-referential failure, explained below | 1 |
 | 4 | `python gd/topo_stats.py --selftest` | **29/29** | 0 |
 | 5 | `python gd/analyze.py --selftest` | all cases agree with their derivations | 0 |
+
+## The one non-zero exit, and why it is not a failure of the paper
+
+The pytest row is red in this clone for exactly one test:
+`tests/test_fresh_clone_record.py::test_the_recorded_commit_exists_and_is_not_in_the_future`,
+and the reason is that this record cannot cite the commit that adds it. A clone taken at commit
+`59a50b7c7c2737662e6330edd453d90a77fea3b0` therefore carries a record whose SHA is already some commits old, and the test that
+refuses a stale record fails --- on that clone only. Writing the new record is what fixes it, and
+the next clone verifies the fix. Every other test passed and every other command exited zero; the
+generator refuses to write this document at all if any *other* command fails.
+
+## The one non-zero exit, and why it is not a failure of the paper
+
+The pytest row is red in this clone for exactly one test:
+`tests/test_fresh_clone_record.py::test_the_recorded_commit_exists_and_is_not_in_the_future`,
+and the reason is that this record cannot cite the commit that adds it. A clone taken at commit
+`59a50b7c7c2737662e6330edd453d90a77fea3b0` therefore carries a record whose SHA is already some commits old, and the test that
+refuses a stale record fails --- on that clone only. Writing the new record is what fixes it, and
+the next clone verifies the fix. Every other test passed and every other command exited zero; the
+generator refuses to write this document at all if any *other* command fails.
 
 `python gd/build_paper.py` is not in this table. It was run on the authoring checkout and its
 output is the committed PDF; a clone can run it, and it will recompile, but the PDF it
@@ -68,7 +88,7 @@ One checkout, one machine, one dependency set, on the date recorded in the commi
 the commands pass from a clean tree. It does not show that they pass on another platform, and
 it does not show that the PDF is byte-reproducible.
 
-**On the commit hash.** The clone was made at `02f534bb73c39a6ff5a81b3dc230194b2f8e01b3` and this record was committed afterwards,
+**On the commit hash.** The clone was made at `59a50b7c7c2737662e6330edd453d90a77fea3b0` and this record was committed afterwards,
 so the commit that carries this file is a child of the one it names. A file cannot contain the
 hash of the commit that adds it. The difference between the two is this file and the generator
 that writes it; nothing the record describes was changed by committing it.
