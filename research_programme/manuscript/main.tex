@@ -654,29 +654,26 @@ What that proof does not by itself tell us is how the blindness behaves as the g
 that part we do measure. Repeating the one-voxel slit over the whole $48^3$ held-out cohort
 ($n=347$) leaves the single-component fraction at $0.000$ exactly as at $32^3$, while the removed
 fraction drops from $4.03\times10^{-4}$ to $1.03\times10^{-4}$ and the accuracy loss drops with it, from $4.03\times10^{-4}$ to
-$1.03\times10^{-4}$ (accuracy 0.99960 and 0.99990 respectively). The topological signal, being a
-component count, does not shrink at all. The ratio of the two therefore falls from
-$2.5\times10^{3}$ at $32^3$ to $9.7\times10^{3}$ at $48^3$: refining the grid makes the blindness \emph{worse},
-because the same cut is a smaller fraction of a larger grid while the component count changes by
-exactly one either way. This is the one part of the story that could not have been read off
-Equation~\ref{eq:blindidentity}, and it is the part a practitioner should carry away: at higher
-resolution, per-voxel metrics become \emph{less} able to see a topological defect, not more.
+$1.03\times10^{-4}$ (accuracy 0.99960 and 0.99990 respectively). The drop in the single-component
+fraction is one on both grids. Its ratio to the accuracy loss therefore rises from
+$2.5\times10^{3}$ at $32^3$ to $9.7\times10^{3}$ at $48^3$. In these held-out cohorts, the one-voxel slit removes
+a smaller fraction of the finer grid without reducing the observed drop in connectivity. This
+is a two-grid comparison for this corruption protocol, not an asymptotic claim about grid
+resolution or a claim about all per-voxel metrics.
 
 The matched random control behaves the same way and bounds the adversarial advantage. At $48^3$ a
 random volume-matched deletion of 0.60\% of the object takes single-component fraction
 only to 0.952 at an accuracy cost of $1.01\times10^{-4}$ (ratio $4.8\times10^{2}$), against
-the slit's $0.000$ at the same cost ($9.7\times10^{3}$). The separation is again about a factor of
-$20$, so the adversarial advantage is a constant of the corruption geometry, not of the
-resolution---and the non-adversarial case is already a ratio of over a hundred.
+the slit's $0.000$ at a similar cost ($9.7\times10^{3}$). The measured separation is again about
+a factor of $20$; the two observations do not establish resolution independence.
 
 \begin{table}[t]
   \centering
-  \caption{The blindness law at two resolutions, from one record per grid
+  \caption{The one-voxel slit at two tested resolutions, from one record per grid
   (\texttt{data/blind\_identity.json}), each carrying its own cohort size, occupancy and
   confusion counts. The accuracy loss equals the removed cell fraction exactly---Equation
   \ref{eq:blindidentity}---because the slit only removes voxels and therefore yields no false
-  positives. The topological signal, being a component count, does not shrink at all, so
-  refining the grid increases the ratio of signal to cost.}
+  positives. For this protocol, the signal-to-cost ratio is larger on the finer of the two grids.}
   \label{tab:blind_res}
   \begin{tabular}{lrr}
     \toprule
