@@ -2227,9 +2227,16 @@ solid ellipsoids satisfy both arms and are not aircraft. The gate is necessary, 
   G7 ladder in Section~\ref{sec:gates:cfd} \emph{is} a \texttt{sonicFoam} run on this
   host---four grids of one whole-aircraft geometry, with per-grid wall-clock times and a
   memory guard recorded in \texttt{data/gate\_g7\_resolution.json}---and the Courant and
-  mesh audits are local runs too. What those runs show is that the reference is not
+  mesh audits are local runs too. Two caveats travel with that ladder because the artefacts
+  record them, and they bound what it can support: the geometry is a \emph{substituted} one,
+  since the STL that the shipped summary names was never committed, so the ladder tests the
+  resolution behaviour of the reference solver rather than reproducing the shipped column;
+  and \texttt{checkMesh} \emph{failed} on all four grids, on concave cells from
+  \texttt{snappyHexMesh} with snapping disabled, so it is a resolution study on a mesh this
+  paper says it would not submit. What those runs show is that the reference is not
   grid-converged and that one ladder arm never reached its Mach; they are audits of an
-  instrument, not measurements of a design. The distinction matters because a reader who
+  instrument, not measurements of a design, and their magnitudes are an indication rather
+  than values. The distinction matters because a reader who
   takes ``no CFD was run'' at face value would conclude the unevaluability finding was
   inherited from shipped artefacts, when in fact we tested it and it held. The corpus is
   multirotor UAV geometry, not fixed-wing aircraft, and no solver in this paper models a
