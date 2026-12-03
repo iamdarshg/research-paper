@@ -12,9 +12,12 @@ Everything quantitative in the manuscript is produced by the scripts here and tr
 
 ## Release status
 
-**This branch, `research/identifiability-gap`, is the candidate.** It is 128 commits ahead of
-`main` and is not merged to it. Nothing here has been submitted to a venue, and no order to
-publish has been placed.
+**This branch, `research/identifiability-gap`, is the candidate.** It is ahead of `main` and is
+not merged to it; `git rev-list --count origin/main..HEAD` prints how far. (This sentence used to
+carry the number itself, which was 121, then 128, then 129, and was wrong every time it was
+committed: the commit that writes the number changes it. A count that cannot be stored correctly
+should be stated as the command that measures it.) Nothing here has been submitted to a venue,
+and no order to publish has been placed.
 
 | What | Where |
 |---|---|

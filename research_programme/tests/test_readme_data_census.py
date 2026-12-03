@@ -58,13 +58,18 @@ def _commits_ahead():
     return int(r.stdout.strip())
 
 
-def test_the_stated_distance_from_main_matches_git():
-    """A stale distance misleads a reviewer about how much there is to review."""
+def test_the_stated_distance_from_main_is_a_command_not_a_number():
+    """A committed literal is stale by construction: writing it is a commit, which changes it.
+
+    It was 121, then 128, then 129, wrong each time it was committed. The record must therefore
+    state the command that measures it, and must not regress to a number.
+    """
     import io
     import re
     rd = io.open(os.path.join(PROG, "README.md"), encoding="utf-8").read()
     m = re.search(r"is (\d+) commits ahead of", rd)
-    assert m, "the README no longer says how far ahead of main the branch is"
-    assert int(m.group(1)) == _commits_ahead(), (
-        "README says %s commits ahead of main; git says %d"
-        % (m.group(1), _commits_ahead()))
+    assert not m, (
+        "the README states the distance as the literal %s; committing that number changes it, "
+        "so it cannot be correct" % m.group(1))
+    assert "git rev-list --count origin/main..HEAD" in rd, (
+        "the README does not tell a reader how to measure how far ahead of main it is")

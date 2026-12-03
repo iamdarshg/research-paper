@@ -129,15 +129,22 @@ def _sync_data_census(rd):
         io.open(README, "w", encoding="utf-8", newline="\n").write(out)
         print("README data census updated: %d of %d tracked" % (tracked, total))
     rd = out
+    # The commit distance is deliberately NOT written as a number. A committed literal is stale
+    # by construction -- writing it is a commit, which changes it -- so it was 121, then 128,
+    # then 129, wrong every time. The README now states the command that measures it, and all
+    # this function does is check that the sentence has not regressed to a number.
     n_ahead = commits_ahead()
     pat_c = re.compile(r"is \d+ commits ahead of")
-    if not pat_c.search(rd):
-        raise SystemExit("ERROR: the README no longer says how far ahead of main the branch is")
-    out2 = pat_c.sub("is %d commits ahead of" % n_ahead, rd)
-    if out2 != rd:
-        io.open(README, "w", encoding="utf-8", newline="\n").write(out2)
-        print("README commit distance updated: %d" % n_ahead)
-    return out2
+    if pat_c.search(rd):
+        raise SystemExit(
+            "ERROR: the README states the commit distance as a literal (%r). It cannot be "
+            "correct: committing the number changes it. State the command "
+            "`git rev-list --count origin/main..HEAD` instead." % pat_c.search(rd).group(0))
+    if "git rev-list --count origin/main..HEAD" not in rd:
+        raise SystemExit("ERROR: the README no longer tells a reader how to measure how far "
+                         "ahead of main the branch is")
+    print("README commit distance is stated as a command (%d at this moment)" % n_ahead)
+    return rd
 
 
 if __name__ == "__main__":

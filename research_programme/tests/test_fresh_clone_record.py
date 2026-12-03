@@ -56,12 +56,18 @@ def test_the_recorded_commit_exists_and_is_not_in_the_future():
         "does not exist is not evidence" % (sha[:8], head[:8]))
 
     # Not the same commit as HEAD, because a file cannot contain the hash of the commit adding
-    # it; and the difference must be small, or the record is describing an old tree.
+    # it. What matters is not the *number* of commits since, but whether the tree the record
+    # exercised has changed in a way that invalidates its counts: if code or tests changed after
+    # the recorded commit, its "255 passed" describes a suite that no longer exists.
     if sha != head:
-        gap = _git("rev-list", "--count", "%s..%s" % (sha, head)).stdout.strip()
-        assert gap.isdigit() and int(gap) <= 3, (
-            "the record cites %s, which is %s commits behind HEAD; it is describing an older "
-            "tree than the one being shipped" % (sha[:8], gap))
+        changed = _git("diff", "--name-only", "%s..%s" % (sha, head),
+                       "--", "research_programme/gd", "research_programme/tests").stdout
+        touched = [l.strip() for l in changed.splitlines() if l.strip()]
+        assert not touched, (
+            "the record cites %s, but %d code/test file(s) changed after it (%s); its pass and "
+            "skip counts describe a suite that no longer exists -- regenerate it with "
+            "python gd/fresh_clone_record.py against a fresh clone"
+            % (sha[:8], len(touched), ", ".join(touched[:4])))
 
 
 def test_the_record_states_skips_and_never_a_false_full_green():
