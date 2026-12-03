@@ -4,14 +4,37 @@ This directory is the reproducibility package for the paper
 
 > **Voxel Generators Fail Topological Integrity, and the Standard Metrics Cannot See It**
 > `manuscript/main.pdf` — 50 pages, 10 tables, 8 figures.
+> Retained for continuity: the `.tex` title of record is still `Toward Generative Design of
+> Aircraft-Like Structures with Diffusion Models and CFD-Informed Evaluation`, which the author
+> is keeping until he decides between them. Both name the same paper; neither is a second draft.
 
 Everything quantitative in the manuscript is produced by the scripts here and traced to a committed JSON/JSONL artefact. `gd/verify_numbers.py` pins every reported value to those artefacts, and `gd/build_paper.py` **aborts the build** if any of the pinned values is absent or disagrees with its record. The pin count itself is measured by `gd/audit_deliverables.py` rather than restated here, because a number typed into this file goes stale every time a pin is added. The pin set is a **sample, not a census**: the manuscript carries 656 distinct decimal tokens and the pins cover 102 of them (15.5%; 102 of 437, or 23.3%, counting prose alone). What protects the rest is that they are emitted by a generator on every build rather than typed, which the pinned subset is there to keep honest. Do not read the pin count as full coverage.
+
+## Release status
+
+**This branch, `research/identifiability-gap`, is the candidate.** It is 121 commits ahead of
+`main` and is not merged to it. Nothing here has been submitted to a venue, and no order to
+publish has been placed.
+
+| What | Where |
+|---|---|
+| the paper of record | `manuscript/main.tex` → `manuscript/main.pdf` |
+| the supplement | `manuscript/supplementary.tex` → `manuscript/supplementary.pdf` |
+| rebuild it | `python gd/build_paper.py` (aborts if any pinned value disagrees) |
+| what shipped, verbatim | `FRESH_CLONE.md` — a log of a real `git clone`, not a claim about one |
+
+`main` still carries the older `paper/` draft and the November handoff material. That is a
+different document with a different framing and it is **not** an earlier version of this one; do
+not read it as the same paper, and do not merge the two.
+
+Open defect reports are issues #53, #54 and #55 on this repository. #53 and #54 are addressed in
+the commit series that ends here; #55 is this checklist. Issue #56 carries review.
 
 ## Start here
 
 | If you want to | Read |
 |---|---|
-| the claim-by-claim evidence trail (C1–C25, plus "claims deliberately NOT made") | `CLAIMS_EVIDENCE_MATRIX.md` |
+| the claim-by-claim evidence trail (C1–C26, plus "claims deliberately NOT made") | `CLAIMS_EVIDENCE_MATRIX.md` |
 | the acceptance classification and its reasoning | `FINAL_ACCEPTANCE.md` |
 | the adversarial review that forced most of the corrections | `REVIEWER_FINDINGS_1.md` |
 | the mathematics (propositions, proofs, identity results) | `MATH_NOTES.md`, `THEORY.md` |

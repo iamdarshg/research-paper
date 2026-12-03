@@ -34,6 +34,7 @@ PROG = os.path.dirname(HERE)
 TEX_PATH = os.path.join(PROG, "manuscript", "main.tex")
 README_PATH = os.path.join(PROG, "README.md")
 ACC_PATH = os.path.join(PROG, "FINAL_ACCEPTANCE.md")
+MATRIX_PATH = os.path.join(PROG, "CLAIMS_EVIDENCE_MATRIX.md")
 G7_PATH = os.path.join(PROG, "data", "gate_g7_resolution.json")
 
 
@@ -66,6 +67,11 @@ def docs():
         "limitations_item": item,
         "readme": _flat(README_PATH),
         "acceptance": _flat(ACC_PATH),
+        # The claims matrix was the fifth document and the one this test was first written
+        # without. It carried "No CFD was run. Not one solver call is in this paper" in its
+        # claims-deliberately-NOT-made table for a fortnight, contradicting the Limitations item
+        # three files away, because the first version of this fixture stopped at four documents.
+        "claims_matrix": _flat(MATRIX_PATH),
     }
 
 
@@ -102,7 +108,8 @@ def test_every_document_that_discusses_the_ladder_carries_all_three_facts(docs):
         "the Limitations section no longer has an item that names the aerodynamic claim; if it "
         "was renamed, this test needs its new name rather than being deleted")
 
-    for name in ("abstract", "limitations_item", "readme", "acceptance"):
+    for name in ("abstract", "limitations_item", "readme", "acceptance",
+                 "claims_matrix"):
         text = docs[name]
         assert text, "the %s text could not be found, so alignment cannot be checked" % name
         missing = [fact for fact, probe in FACTS.items() if not probe(text)]
@@ -128,7 +135,7 @@ def test_no_document_claims_that_cfd_was_not_run(docs):
         r"no (solver|simulation) was run",
         r"did not run any (solver|simulation)",
     ]
-    for name in ("abstract", "readme", "acceptance", "limitations_item"):
+    for name in ("abstract", "readme", "acceptance", "limitations_item", "claims_matrix"):
         for pat in forbidden:
             for m in re.finditer(pat, docs[name], re.I):
                 before = docs[name][max(0, m.start() - 90):m.start()]
@@ -144,7 +151,7 @@ def test_no_document_claims_that_cfd_was_not_run(docs):
 
 def test_no_generated_shape_is_claimed_to_have_been_evaluated(docs):
     """The narrow claim the evidence supports: the ladder is on one fixed geometry."""
-    for name in ("readme", "acceptance"):
+    for name in ("readme", "acceptance", "claims_matrix"):
         text = docs[name]
         # a sentence that puts "generated" next to an evaluation verb is what we must not have
         for m in re.finditer(r"[^.]{0,200}generated[^.]{0,200}\.", text):

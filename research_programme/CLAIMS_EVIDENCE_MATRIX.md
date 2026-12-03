@@ -987,7 +987,7 @@ degrees of freedom, which is why it is wide.
 
 | Not claimed | Why |
 |---|---|
-| Any aerodynamic property of any geometry | No CFD was run. Not one solver call is in this paper. |
+| Any aerodynamic property of any geometry | **No generated shape was evaluated aerodynamically.** This row used to read "No CFD was run. Not one solver call is in this paper", which was false: Section 7 runs `sonicFoam` on this host over four grids, and the Courant and mesh audits are local runs too (C25, and the Limitations item). What is not claimed is *aerodynamic performance* --- the ladder is an audit of the reference instrument, on a substituted geometry whose mesh failed `checkMesh` on every grid, and its magnitudes are an indication rather than values. |
 | That reconstruction is as bad as generation | Reconstruction averages 0.655, the oracle 0.570; the *ordering* is what we claim, not an equivalence. |
 | That these models suffer severe free-running collapse | C10: it does not reproduce (distinct fractions 0.875–1.000). |
 | That a constrained generator is superior | We show a one-line projection reaches connectivity; superiority would need better *conditional* structure, untested. |
@@ -1037,7 +1037,13 @@ degrees of freedom, which is why it is wide.
   our corpus is matched in provenance, not representation. 13.5% of arrays unmanifested; the
   corpus is rejection-filtered upstream at a 70% largest-component criterion, which is stated in
   the paper.
-- **L8** No physics of any kind. No CFD was run; no aerodynamic claim is made anywhere.
+- **L8** No aerodynamic evaluation of anything we generated. This entry used to read "No physics of
+  any kind. No CFD was run; no aerodynamic claim is made anywhere", which overstated an absence:
+  `sonicFoam` *was* run on this host, over four grids of one whole-aircraft geometry (C25, and the
+  manuscript's Limitations item), so solver calls are present in the paper. What is absent is any
+  aerodynamic *result*: no generated shape was scored, the ladder's geometry is a substitute whose
+  mesh failed `checkMesh` on every grid, and its magnitudes are an indication rather than values.
+  The honest statement is the narrower one, and it is the one the manuscript makes.
 - **L9** Novelty exposure: the thesis-as-observation is 2019 prior art (`behandish2019topological`
   and five others, all cited and conceded); the instrument findings are what we defend.
 - **L10** Our own proposed remedy is gameable, and we now know by how much. The joint scalar drops
