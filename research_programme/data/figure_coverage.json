@@ -1,14 +1,17 @@
 {
   "purpose": "record which generated figures the manuscript uses, so a superseded or retired figure cannot later be cited as though it were part of the argument",
-  "n_generated": 14,
-  "n_staged": 14,
-  "n_included": 5,
+  "n_generated": 17,
+  "n_staged": 17,
+  "n_included": 8,
   "included": [
     "fig_blindness",
     "fig_mechanism",
     "fig_repair_all",
     "fig_res48",
-    "fig_topo_census"
+    "fig_topo_census",
+    "fig_voxel_failure",
+    "fig_voxel_gallery",
+    "fig_voxel_subtypes"
   ],
   "orphaned": [
     "fig_capacity",
@@ -24,14 +27,14 @@
   "missing": [],
   "why": {
     "fig_capacity": "superseded by the capacity grid in tab:capacity",
-    "fig_collapse_vs_k": "retired: the collapse narrative does not reproduce in Section 6.6",
+    "fig_collapse_vs_k": "retired: the collapse narrative does not reproduce in sec:results",
     "fig_corpus": "retired: corpus statistics are reported as prose and as the census in tab:census",
     "fig_grammar_vs_latent": "retired: the grammar arm is not a claim in this paper",
-    "fig_oracle_gap": "superseded by the matched-occupancy control in tab:matched and the cluster statistics in Section 6.2",
-    "fig_spectrum": "retired: the spectrum analysis became the decoder-gain argument in Section 4.2",
+    "fig_oracle_gap": "superseded by the matched-occupancy control in tab:matched and the cluster statistics in sec:results:oracle",
+    "fig_spectrum": "retired: the spectrum analysis became the decoder-gain argument in sec:method",
     "fig_topo_repair": "superseded by the repair-by-arm panel in tab:repair",
     "fig_topo_threshold": "superseded by the corruption calibration in tab:blind and the blindness law in tab:blind_res",
-    "fig_truncation": "retired: truncation is prior art, disclaimed in Section 2"
+    "fig_truncation": "retired: truncation is prior art, disclaimed in sec:related"
   },
   "reasons_cite_labels": true,
   "unaccounted_orphans": [],

@@ -27,10 +27,10 @@ sys.path.insert(0, HERE)
 DATA = os.path.join(HERE, "data")
 TEX = os.path.join(HERE, "manuscript", "main.tex")
 
-MARKER = r"\subsection{The deficit is a property of factorisation, not of the generator}"
+MARKER = r"\subsection{The deficit tracks the factorised representation, not the training procedure}"
 LABEL = r"\label{sec:mechanism}"
 
-TEMPLATE = r"""\subsection{The deficit is a property of factorisation, not of the generator}
+TEMPLATE = r"""\subsection{The deficit tracks the factorised representation, not the training procedure}
 \label{sec:mechanism}
 
 Everything above measures \emph{which} samplers fail. It does not say why, and a

@@ -74,7 +74,8 @@ def main():
             return 1
 
     # 2. Regenerate figures/tables from JSON only.
-    for g in ["topo_figures.py", "fig_blindness2.py", "fig_res48.py", "figures.py", "fig_mechanism.py"]:
+    for g in ["topo_figures.py", "fig_blindness2.py", "fig_res48.py", "figures.py",
+              "fig_mechanism.py", "fig_voxels3d.py"]:
         p = ROOT / "gd" / g
         if not p.exists():
             continue
@@ -90,7 +91,8 @@ def main():
     #     regenerated AFTER it or it is silently clobbered. sec_gates.py goes last
     #     for that reason.
     for g in ["sec_res48.py", "sec_blind_res.py", "sec_desc_topo.py", "sec_mechanism.py",
-         "sec_mechanism_fig.py", "sec_gates.py", "sec_g1_cluster.py", "sec_repro.py"]:
+         "sec_mechanism_fig.py", "sec_gates.py", "sec_g1_cluster.py", "sec_new.py",
+         "sec_repro.py"]:
         p = ROOT / "gd" / g
         if not p.exists():
             continue
@@ -108,11 +110,35 @@ def main():
             shutil.copy2(f, ms / sub / f.name)
 
     # 3b. Cross-check every number the prose reports against the artefact it rests on.
-    r = run([sys.executable, str(ROOT / "gd" / "verify_numbers_strict.py")])
-    print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-800:])
-    if r.returncode != 0:
-        print("NUMBER CHECK FAILED - fix the paper or the artefact before compiling")
-        return 1
+    #
+    # TWO verifiers, because they answer different questions and each can fail alone:
+    #
+    #   verify_numbers_strict.py  is each curated number PRESENT, and is it a standalone
+    #                             number rather than a substring of a longer one?
+    #   verify_numbers.py         do the sentences that quote those numbers still SAY what
+    #                             the artefacts record? (22 semantic predicates: the two
+    #                             variance decompositions, the base of a gain, the retraction
+    #                             of a crossing, the coverage claim, the duplicated-value
+    #                             counts, the retracted phrasings, ...)
+    #
+    # Only the first used to run here, and that was a silent hole. A generator rewrite
+    # deleted the abstract's "$0.576$ base" and the G7 section's disclosure paragraph in
+    # one session; the build reported OK both times because a presence check cannot see a
+    # sentence that is gone. They were caught only by running the second verifier by hand.
+    for verifier, what in (("verify_numbers_strict.py", "NUMBER PRESENCE CHECK FAILED"),
+                           ("verify_numbers.py", "SEMANTIC CHECK FAILED")):
+        r = run([sys.executable, str(ROOT / "gd" / verifier)])
+        tail = (r.stdout or "").strip().splitlines()
+        print("%s: %s" % (verifier, tail[-1] if tail else (r.stderr or "")[-600:]))
+        if r.returncode != 0:
+            # Print the whole failure block, not just its last line: the last line of a
+            # failing verifier is the summary, and the summary alone does not say which
+            # predicate broke or what the artefact held.
+            for ln in tail[:-1]:
+                if ln.startswith("FAIL") or ln.strip().startswith("FALSE") or ln.strip().startswith("MISSING"):
+                    print("   ", ln.strip()[:200])
+            print("%s - fix the paper or the artefact before compiling" % what)
+            return 1
 
     # 4. Compile. BOTH documents: the supplement is generated from the same artefacts, so
     # compiling only main.tex let supplementary.pdf fall hours behind its own .tex with

@@ -47,6 +47,16 @@ research_programme/data/*.npy
 !research_programme/data/split_val.npy
 !research_programme/data/split_train_48.npy
 !research_programme/data/split_val_48.npy
+# families_32.npy is the family assignment the leakage-free split is DEFINED by: the split
+# arrays say which rows are held out, but only this array says which rows belong to the same
+# family, so without it a reader cannot check that no held-out family contributes a training
+# row. 18 KB, and a fresh clone could otherwise not verify the central split claim at all.
+!research_programme/data/families_32.npy
+!research_programme/data/families_48.npy
+# Build intermediates: sec_new.py writes these beside main.tex so \\input resolves, and each
+# build overwrites them. They are generated output, not sources.
+research_programme/manuscript/_*.tmp.tex
+research_programme/data/_tmp_*
 research_programme/data/*.log
 research_programme/data/*.err
 

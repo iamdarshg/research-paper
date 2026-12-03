@@ -109,8 +109,12 @@ def _pdf_headings(doc):
 def _source_headings(tex):
     """(number, kind, title, start, end) in source order, numbered the way LaTeX numbers them.
 
-    Sections get 1..N; subsections restart at 1 inside each section. `end` is the start of the
-    next heading, so a section's body is simply tex[start:end].
+    Sections get 1..N; subsections restart at 1 inside each section.
+
+    `end` for a SUBSECTION is the start of the next heading. `end` for a SECTION is the start
+    of the next top-level section, not of its own first subsection -- otherwise every word a
+    section's subsections contain is invisible to a "is this subject in that section" test,
+    and a reason that correctly cites Section 4 fails because the words live in 4.1-4.6.
     """
     pat = re.compile(RBS + r"(section|subsection)\*?\{([^}]*)\}")
     marks = [(m.start(), m.group(1), m.group(2)) for m in pat.finditer(tex)]
@@ -125,7 +129,14 @@ def _source_headings(tex):
         else:
             sub += 1
             num = "%d.%d" % (sec, sub)
-        nxt = marks[i + 1][0] if i + 1 < len(marks) else len(tex)
+        if kind == "section":
+            nxt = len(tex)
+            for pos2, kind2, _t2 in marks[i + 1:]:
+                if kind2 == "section":
+                    nxt = pos2
+                    break
+        else:
+            nxt = marks[i + 1][0] if i + 1 < len(marks) else len(tex)
         out.append((num, kind, title, pos, nxt))
     return out
 
@@ -140,20 +151,25 @@ def _pdf_captions(flat):
 def _source_captions(tex):
     out = {}
     for kind in ("table", "figure"):
-        open_tok = BS + "begin{" + kind + "}"
-        close_tok = BS + "end{" + kind + "}"
-        start = 0
-        while True:
-            a = tex.find(open_tok, start)
-            if a < 0:
-                break
-            b = tex.find(close_tok, a)
-            blk = tex[a:b]
-            start = b + len(close_tok)
-            lab = re.search(RBS + r"label\{((?:tab|fig):[^}]*)\}", blk)
-            cap = re.search(RBS + r"caption\{((?:[^{}]|\{[^{}]*\})*)", blk)
-            if lab and cap:
-                out[lab.group(1)] = (kind, cap.group(1))
+        # Both the plain and the starred form. `figure*` is a different token, so a loop that
+        # only looks for "\begin{figure}" reports the source as defining fewer figures than the
+        # PDF prints, and the "printed once" check then fails on a document that is correct.
+        for open_tok in (BS + "begin{" + kind + "}", BS + "begin{" + kind + "*}") :
+            start = 0
+            while True:
+                a = tex.find(open_tok, start)
+                if a < 0:
+                    break
+                close_tok = BS + "end{" + kind + "}"
+                b = tex.find(close_tok, a)
+                if b < 0:
+                    break
+                blk = tex[a:b]
+                start = b + len(close_tok)
+                lab = re.search(RBS + r"label\{((?:tab|fig):[^}]*)\}", blk)
+                cap = re.search(RBS + r"caption\{((?:[^{}]|\{[^{}]*\})*)", blk)
+                if lab and cap:
+                    out[lab.group(1)] = (kind, cap.group(1))
     return out
 
 
@@ -251,9 +267,32 @@ def main(tex_path=None, pdf_path=None) -> int:
     # --- a cited section must exist, and the subject the reason claims for it must appear in
     # that section's BODY (not its title, which need not name every topic it covers), using
     # words that are not near-universal across sections.
+    #
+    # Sections are cited by LABEL, not by printed number. The reason map used to say
+    # "Section 6.6"; inserting two sections ahead of it renumbered everything and the check
+    # kept passing because 6.6 still existed -- it just meant a different section. A label
+    # cannot drift.
     bodies = {num: " ".join(re.sub(r"[^a-z ]", " ", tex[a:b].lower()).split())
               for num, _k, _t, a, b in src_heads}
     informative = _informative_words(bodies.values())
+
+    def label_to_section(lab):
+        """The section number that owns `\\label{lab}`, or None.
+
+        The owning heading is the last one that starts before the label, which is true
+        whether the label sits on the heading line or at the end of the opening paragraph.
+        """
+        pos = tex.find(BS + "label{" + lab + "}")
+        if pos < 0:
+            return None
+        owner = None
+        for num, _kind, _title, a, _b in src_heads:
+            if a <= pos:
+                owner = num
+            else:
+                break
+        return owner
+
     for fig, reason in sorted(why.items()):
         for m in re.finditer(r"Section\s+([0-9]+(?:\.[0-9]+)?)", reason):
             sec = m.group(1)
@@ -268,6 +307,22 @@ def main(tex_path=None, pdf_path=None) -> int:
             need("%s: the subject it claims for Section %s is in that section" % (fig, sec),
                  len(hit) >= 2,
                  "Section %s (%r) contains none of %s" % (sec, title, sorted(want)))
+        for lab in re.findall(r"sec:[A-Za-z0-9_:]+", reason):
+            need("%s names an existing label %s" % (fig, lab),
+                 (BS + "label{" + lab + "}") in tex,
+                 "the reason cites a section label the manuscript does not define")
+            sec = label_to_section(lab)
+            need("%s resolves %s to a section" % (fig, lab), sec is not None,
+                 "no heading precedes that label")
+            if sec is None:
+                continue
+            body = bodies.get(sec, "")
+            want = _content_words(reason) & informative
+            hit = sorted(w for w in want if w in body)
+            need("%s: the subject it claims for %s (Section %s) is in that section"
+                 % (fig, lab, sec), len(hit) >= 2,
+                 "Section %s (%r) contains none of %s"
+                 % (sec, by_num[sec][1], sorted(want)))
 
     # --- the figures the map calls "IN USE" must be numbered, up to their own count.
     in_use = [k for k, v in why.items() if v.startswith("IN USE")]

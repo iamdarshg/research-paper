@@ -292,56 +292,74 @@ def main():
     all_re_clamped = all(bool(r.get("re_clamped")) for r in _eq_re["rows"])
     assert len(_re_vals) == 3, _re_vals
 
-    # Bias-unity crossing and its fragility. The manuscript claims (a) every passing row sits
-    # where the ratio crosses 1, and (b) the log-linear fit does NOT predict that, so the fit
-    # is a trend description only. Both are recomputed; if the fit ever started predicting the
-    # gate, the disclosure paragraph would be moot and must come out rather than stand.
+    # The M=0.30 ladder point was run at a CLAMPED lattice velocity while its coefficient
+    # was normalised by the REQUESTED speed, so it is not a fourth clean ladder point and the
+    # unity crossing computed from it is an artefact. data/gate_g7_clamp.json measures that;
+    # this block fails closed if the artefact ever stops supporting the retraction, because
+    # the prose below no longer claims a crossing and would otherwise be unbacked.
+    _clamp = load("gate_g7_clamp.json")
+    _cls = _clamp["summary"]
+    assert _cls["n_passing_raw"] == 2 and _cls["n_passing_after_correction"] == 0, _cls
+    for _g, _key in ((_clamp["grids"][0], "ratio_corrected_coarse"),
+                     (_clamp["grids"][-1], "ratio_corrected_fine")):
+        _rc = _cls[_key]
+        assert _rc, _key
+        assert not any((a - 1.0) * (b - 1.0) < 0 for a, b in zip(_rc, _rc[1:])), (
+            "the corrected ratio crosses unity on grid %s again: %r" % (_g, _rc))
+    assert _cls["top_point_realised_lattice_mach"] < _cls["top_point_requested_mach"], _cls
+    _cl_rows = [r for r in _clamp["rows"]]
+    _cl_by = {(r["mach_requested"], r["grid"]): r for r in _cl_rows}
+    assert all(r["clamped"] for r in _cl_rows
+               if r["mach_requested"] == _cls["top_point_requested_mach"])
+
+    # The log-linear fit is recomputed on the UNCLAMPED points only, per grid, so the prose
+    # quotes a law fitted to data that was run at the Mach it claims.
     import math as _math
     _bias = load("gate_g7_bias.json")
-    _rm = _bias["ratio_model"]
-    _slope, _icept = float(_rm["slope_per_mach"]), float(_rm["intercept"])
-    _grid = str(_rm["grid_used"])
-    _pts = sorted(((float(r["mach"]), float(r["ratio"][_grid])) for r in _bias["rows"]),
-                  key=lambda x: x[0])
-    assert len(_pts) == 4, _pts
-    # The fitted model is ln r = intercept + slope*M, so everything below is in log space and
-    # only exponentiates at the point of quoting a ratio. Getting this wrong is how the first
-    # version printed a predicted ratio of -0.091.
-    _logr = [_math.log(r) for _, r in _pts]
-    _pred_log = [_icept + _slope * m for m, _ in _pts]
-    _resid = [lr - pl for lr, pl in zip(_logr, _pred_log)]
-
-    def _cross(px, py):
-        n = len(px)
-        mx, my = sum(px) / n, sum(py) / n
-        sxx = sum((x - mx) ** 2 for x in px)
-        sxy = sum((x - mx) * (y - my) for x, y in zip(px, py))
-        s = sxy / sxx
-        return -((my - s * mx)) / s
-
-    # The two drag-relative errors at the passing Mach are the numbers the gate actually
-    # measured; the ratio's own distance from unity is a different quantity.
-    _meas = [float(r["cd_error_percent"]) / 100.0
-             for r in _g7s["rows"]
-             if r["matched_grid"] and abs(round(float(r["mach"]), 6) - sorted(_passes)[0]) < 1e-9]
-    assert len(_meas) == 2, _meas
-
-    _machs = [m for m, _ in _pts]
+    _gi = _bias["grid_independence"]
+    _grid_pts = {}
+    for _g in _clamp["grids"]:
+        _un = [r for r in _cl_rows if r["grid"] == _g and not r["clamped"]]
+        _xs = [r["mach_requested"] for r in _un]
+        _ys = [_math.log(r["ratio_raw"]) for r in _un]
+        _n = len(_xs)
+        _mx, _my = sum(_xs) / _n, sum(_ys) / _n
+        _sxx = sum((x - _mx) ** 2 for x in _xs)
+        _sxy = sum((x - _mx) * (y - _my) for x, y in zip(_xs, _ys))
+        _s = _sxy / _sxx
+        _b = _my - _s * _mx
+        _pred = [_b + _s * x for x in _xs]
+        _ssr = sum((y - p) ** 2 for y, p in zip(_ys, _pred))
+        _sst = sum((y - _my) ** 2 for y in _ys)
+        _grid_pts[_g] = {
+            "machs": _xs,
+            "slope": _s,
+            "intercept": _b,
+            "r2": 1.0 - _ssr / _sst,
+            "ratios": [r["ratio_raw"] for r in _un],
+        }
+    assert len(_grid_pts) == 2, list(_grid_pts)
+    for _g, _p in _grid_pts.items():
+        assert _p["slope"] < 0 and _p["r2"] > 0.90, (_g, _p)
+    _gc0 = _clamp["grids"][0]
     _bc = {
-        "mach": -_icept / _slope,
-        "seq": [r for _, r in _pts],
-        "mach_last": _machs[-1],
-        "pred_at_last": _math.exp(_pred_log[-1]),
-        "resid": _resid,
-        "meas_pct": _meas,
-        "cross_drop_hi": _cross(_machs[:-1], _logr[:-1]),
-        "cross_drop_lo": _cross(_machs[1:], _logr[1:]),
+        "grid0": _gc0,
+        "fit0": _grid_pts[_gc0],
+        "fit_last": _grid_pts[_clamp["grids"][-1]],
+        "ratio_by_grid": {
+            _g: [_cl_by[(m, _g)]["ratio_raw"] for m in _clamp["requested_machs"]]
+            for _g in _clamp["grids"]
+        },
+        "corr_by_grid": {
+            _g: [_cl_by[(m, _g)]["ratio_corrected"] for m in _clamp["requested_machs"]]
+            for _g in _clamp["grids"]
+        },
+        "realised": _cl_by[(_cls["top_point_requested_mach"], _gc0)]["lattice_mach_realised"],
+        "requested": _cls["top_point_requested_mach"],
+        "corr_factor": _cls["correction_factor"],
+        "ratio_change_mean": 100 * float(_gi["mean_abs_ratio_change_between_grids"]),
+        "solver_change_mean": 100 * float(_gi["mean_abs_solver_change_between_grids"]),
     }
-    assert 0.0 < _bc["mach"] < 1.0, _bc["mach"]
-    assert _bc["mach"] <= _machs[-1], "the crossing must lie at or below the top Mach"
-    assert abs(_bc["pred_at_last"] - 1.0) > 2.0 * max(_meas), (
-        "the fit now predicts the gate, so the 'it does not predict' paragraph is moot: %r"
-        % (_bc,))
 
     _gc = None
     try:
@@ -495,6 +513,13 @@ def main():
     _l3 = ("Lift is therefore not never-passing---it passes once under a criterion that can "
            "grade it---and \\emph{every} pass sits at a single Mach number, $%.2f$."
            % _sp["pass_mach"])
+    # The single Mach number on which every pass sits is the CLAMPED arm. Saying so here, at
+    # the point where the reader first meets the concentration, is the difference between a
+    # disclosure and a footnote nobody reaches.
+    _l3 += (" That concentration is not a coincidence the reader has to take on trust: it is the "
+            "clamped arm, and Section~\\ref{sec:gates:cfd} below retracts the interpretation "
+            "we first placed on it. We flag it here so the concentration is not read as "
+            "corroboration before the reason arrives.")
     A("The project's run book requires agreement with \\texttt{sonicFoam} within $5\\%%$")
     A("before any aerodynamic claim. The shipped comparison comprises eight \\texttt{sonicFoam}")
     A("cases (four Mach numbers by two grids) and eight internal-LBM cases, cross-producted")
@@ -658,9 +683,11 @@ def main():
         A("measurement. Improving the mesh would require a case template built for")
         A("a stair-stepped body, which is beyond what this audit can claim.")
         A("")
-        A("What survives is the bias. Across the same ladder the internal LBM and \\texttt{sonicFoam}")
-        A("maintain a ratio that is far more stable than either coefficient, which is why the")
-        A("calibration curve above is the reportable object and the pass/fail count is not.")
+        A("What survives is the bias, for the three points that were actually run at the Mach")
+        A("they claim. Across those the internal LBM and \\texttt{sonicFoam} maintain a ratio")
+        A("far more stable than either coefficient, which is why the calibration curve above is")
+        A("the reportable object and the pass/fail count is not. The top of the ladder is")
+        A("excluded from that statement, not folded into it: it never reached its Mach.")
         A("")
     _sfl = sf["viscosity_ladder"]
     _sf16 = sf["residual_groups"]["16"]
@@ -751,9 +778,15 @@ def main():
     A("$32^3 \\rightarrow 48^3 \\rightarrow 64^3$, so by magnitude it is converged above")
     A("$32^3$ even though the refinement is not orderly: the last step is a $%+.2f\\%%$"
       % (100 * _gc["last_signed"]))
-    A("\\emph{rise} rather than a fall, and the observed order of accuracy comes out at")
-    A("$%.2f$ rather than the $2$ a smooth second-order scheme would give. The coefficient"
-      % _gc["order"])
+    A("\\emph{rise} rather than a fall. That sign change has a consequence we should state")
+    A("rather than step over: a converging sequence has successive differences of one sign")
+    A("that shrink geometrically, and this sequence does not, so its observed order of")
+    A("accuracy is \\emph{not defined} here. Applying the standard Richardson formula to the")
+    _raw_order = "last two pairs anyway returns $%.2f$, which is not an order of accuracy" % _gc["order"]
+    A(_raw_order)
+    A("but a symptom: the formula takes absolute differences, so a sign change enters it as")
+    A("growth and returns a negative exponent. We report the number the formula gives, and we")
+    A("do not interpret it as a rate of convergence. The coefficient")
     A("substitution the solver performs internally---replacing the raw coefficient with a")
     A("training-table value---never enters this comparison, because the study reads the raw")
     A("field. All four tests are retained in the artefacts rather than deleted, because the")
@@ -763,61 +796,74 @@ def main():
     A("The ratio of the two solvers is informative where the pointwise difference is not.")
     A("")
     A("\\begin{center}")
-    A("\\begin{tabular}{lrrr}")
+    A("\\begin{tabular}{lrrl}")
     A("\\toprule")
-    A("Mach & $C_d^{\\mathrm{LBM}}/C_d^{\\mathrm{sonicFoam}}$ at $32^3$ & at $64^3$ & change \\\\")
+    A("Mach & $C_d^{\\mathrm{LBM}}/C_d^{\\mathrm{sonicFoam}}$ at $32^3$ & at $64^3$ & note \\\\")
     A("\\midrule")
-    for r in ratio_rows:
-        A("%.2f & %.3f & %.3f & $%+.1f\\%%$ \\\\"
-          % (r["mach"], r["ratio"][g0], r["ratio"][g1_],
-             100 * r["ratio_change_between_grids"]))
+    for _m in _clamp["requested_machs"]:
+        _r = _cl_by[(_m, _gc0)]
+        if _r["clamped"]:
+            A("%.2f & %.3f & %.3f & clamped: ran at $M=%.3f$ \\\\"
+              % (_m, _r["ratio_raw"], _cl_by[(_m, _clamp["grids"][-1])]["ratio_raw"],
+                 _r["lattice_mach_realised"]))
+        else:
+            A("%.2f & %.3f & %.3f & exact \\\\"
+              % (_m, _r["ratio_raw"], _cl_by[(_m, _clamp["grids"][-1])]["ratio_raw"]))
     A("\\bottomrule")
     A("\\end{tabular}")
     A("\\end{center}")
     A("")
-    A("Two properties matter. The ratio is \\emph{smooth and monotone} in Mach, falling from")
-    A("%.2f to %.2f on the coarse grid: a solver that were merely wrong would not produce a"
-      % (ratio_rows[0]["ratio"][g0], ratio_rows[-1]["ratio"][g0]))
-    A("smooth curve. And it is \\emph{nearly grid-independent}: it changes by")
-    A("$%.1f\\%%$ on average across refinement while each solver individually changes by"
-      % (100 * bias["grid_independence"]["mean_abs_ratio_change_between_grids"]))
-    A("$%.1f\\%%$. The two codes track each other through refinement far better than either"
-      % (100 * bias["grid_independence"]["mean_abs_solver_change_between_grids"]))
-    A("tracks its own converged value, which is the signature of a shared geometric scale and")
-    A("a Mach-dependent multiplier rather than independent numerical error. Fitted as")
-    A("$\\ln r = %.4f %+.4f\\,M$ the ratio gives $R^2 = %.4f$ over four points; that is a"
-      % (bias["ratio_model"]["intercept"], bias["ratio_model"]["slope_per_mach"],
-         bias["ratio_model"]["r2_log_linear"]))
-    A("model of a four-point series and not a measurement, and its fitted endpoints")
-    A("($%.2f$ and $%.2f$) differ from the observed ones ($%.2f$ and $%.2f$) by enough that"
-      % (bias["ratio_model"]["ratio_at_mach_0p05"],
-         bias["ratio_model"]["ratio_at_mach_0p30"],
-         ratio_rows[0]["ratio"][g0], ratio_rows[-1]["ratio"][g0]))
-    A("the observations are the numbers to quote.")
+    A("One property matters and survives, and one does not. The ratio is \\emph{smooth} across")
+    A("the three points that were run at the Mach they claim---$%.3f$, $%.3f$ and $%.3f$ on the"
+      % tuple(_bc["fit0"]["ratios"]))
+    A("coarse grid---and a log-linear law fits those three points with $R^2 = %.4f$"
+      % _bc["fit0"]["r2"])
+    A("(coarse) and $R^2 = %.4f$ (fine), so the disagreement is a calibration curve rather than"
+      % _bc["fit_last"]["r2"])
+    A("scatter. Grid-independence also survives: the ratio changes by $%.1f\\%%$ on average"
+      % _bc["ratio_change_mean"])
+    A("across refinement while each solver individually changes by $%.1f\\%%$, so the two codes"
+      % _bc["solver_change_mean"])
+    A("track each other far better than either tracks its own converged value---the signature of")
+    A("a shared geometric scale and a Mach-dependent multiplier rather than independent")
+    A("numerical error.")
     A("")
-    A("\\paragraph{This is also the answer to the pass count.}")
-    A("Fit the ratio as a straight line in Mach and it crosses unity at $M = %.3f$, which is"
-      % _bc["mach"])
-    A("where the passing rows sit. The crossing is visible without any fit: the ratio falls")
-    A("$%.2f \\rightarrow %.2f \\rightarrow %.2f \\rightarrow %.2f$ across the four Mach"
-      % (_bc["seq"][0], _bc["seq"][1], _bc["seq"][2], _bc["seq"][3]))
-    A("numbers, so it must pass through unity inside the last interval, and $M=%.2f$ is the"
-      % _bc["mach_last"])
-    A("only ladder point there. \\textbf{The rows that pass the $5\\%%$ gate are the rows where")
-    A("the two solvers' errors nearly cancel}, which is a statement about the error structure")
-    A("and not about agreement.")
+    A("What does \\emph{not} survive is the fourth row of that table. The $M=0.30$ point was")
+    A("run at a lattice freestream of $u = 0.12$, which at $c_s = 1/\\sqrt{3}$ is lattice Mach")
+    A("$%.4f$, not $%.2f$: the solver's stability envelope clipped the operating point while the"
+      % (_bc["realised"], _bc["requested"]))
+    A("coefficient was normalised by the \\emph{requested} dynamic pressure")
+    A("(\\texttt{CLI/advanced\\_lbm\\_solver.py:1556-1557} clips, \\texttt{:1874-1877}")
+    A("normalises). Drag scales as $U^2$, so that coefficient is low by a factor of")
+    A("$%.3f$. Correcting it turns the ratio sequence into $%s$ on the coarse grid---it"
+      % (_bc["corr_factor"], " \\rightarrow ".join("%.2f" % v for v in _bc["corr_by_grid"][_gc0])))
+    A("\\emph{rises} at the last point instead of falling, and the two rows that passed the")
+    A("$5\\%%$ gate become $%.0f\\%%$ and $%.0f\\%%$ errors."
+      % (100 * abs(_cl_by[(0.3, _gc0)]["cd_speed_corrected"] / _cl_by[(0.3, _gc0)]["of_cd"] - 1.0),
+         100 * abs(_cl_by[(0.3, _clamp["grids"][-1])]["cd_speed_corrected"]
+                   / _cl_by[(0.3, _clamp["grids"][-1])]["of_cd"] - 1.0)))
     A("")
-    A("This also exposes a limit of the fit, which we state rather than smooth over. The")
-    A("log-linear law and the observed pass count are mutually inconsistent: evaluated at the")
-    A("passing Mach the law puts the ratio at $%.3f$, an $%.1f\\%%$ disagreement, while the"
-      % (_bc["pred_at_last"], 100 * abs(_bc["pred_at_last"] - 1.0)))
-    A("measured disagreements there are $%.2f\\%%$ and $%.2f\\%%$. The residuals alternate in"
-      % (100 * _bc["meas_pct"][0], 100 * _bc["meas_pct"][1]))
-    A("sign in log space ($%+.3f$, $%+.3f$, $%+.3f$, $%+.3f$), an S-shaped misfit rather"
-      % tuple(_bc["resid"]))
-    A("than scatter, and dropping either end moves the crossing to $%.3f$ or $%.3f$."
-      % (_bc["cross_drop_hi"], _bc["cross_drop_lo"]))
-    A("\\emph{The log-linear law describes the trend; it does not predict the gate outcome.}")
+    A("")
+    A("\\paragraph{The pass count, and a retraction.}")
+    A("An earlier version of this section argued that the rows passing the $5\\%%$ gate are the")
+    A("rows where the two solvers' errors nearly cancel, because the ratio crosses unity at")
+    A("$M = 0.284$. \\textbf{We retract that.} The crossing was read off the ratio sequence")
+    A("$%s$, whose last entry is the clamped point. Corrected, the sequence is $%s$ and"
+      % (" \\rightarrow ".join("%.2f" % v for v in _bc["ratio_by_grid"][_gc0]),
+         " \\rightarrow ".join("%.2f" % v for v in _bc["corr_by_grid"][_gc0])))
+    A("no crossing of unity occurs on either grid: there is no interval in which the ratio")
+    A("passes through one, so there is nothing for the passing rows to sit on. The two rows")
+    A("that pass the gate pass because the same un-normalised coefficient was applied to both")
+    A("of them, which is the opposite of corroboration: a defect shared by both is invisible to")
+    A("a comparison between them.")
+    A("")
+    A("This is the third instrument in a row to fail in the same direction---a gate whose")
+    A("reference does not satisfy the criterion it applies. Here the reference is our own")
+    A("solver, the criterion is a $5\\%%$ pointwise band, and the one arm that met the band did")
+    A("so by never reaching the condition it claimed. We would rather report that than a")
+    A("crossing that a reader could have checked against the shipped artefact in an hour and")
+    A("found unbacked.")
+    A("")
     A("")
     A("\\paragraph{Both gates reduce to the same statistic, and neither was built to measure it.}")
     A("The validity screen, calibrated fairly, is a component count. The CFD gate, made")

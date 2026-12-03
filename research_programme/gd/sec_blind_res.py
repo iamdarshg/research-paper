@@ -128,8 +128,14 @@ def main():
         assert g["all_fp_zero"], f"{tag}: false positives are not zero; F1 no longer holds"
         assert g["all_identities_hold"], f"{tag}: the identity does not hold"
 
-    growth = r48["ratio_loss_over_removed"] and (r32["ratio_loss_over_removed"] /
-                                                 r48["ratio_loss_over_removed"])
+    # Direction must be read off the SAME quantity the sentence quotes. The sentence quotes
+    # __R32__ / __R48__, i.e. 1/accuracy_loss, so compare those. An earlier version derived
+    # the word from r32["ratio_loss_over_removed"] / r48["ratio_loss_over_removed"], which is
+    # exactly 1.0 by the blindness identity and therefore always yielded "falls" -- while the
+    # sentence printed 2.5e3 -> 9.7e3, a rise. The prose contradicted its own numbers.
+    r_lo = 1.0 / r32["accuracy_loss"]
+    r_hi = 1.0 / r48["accuracy_loss"]
+    growth = r_hi / r_lo if r_lo else 1.0
     c48 = json.load(open(os.path.join(DATA, "blindness_control_full_48.json"),
                          encoding="utf-8"))["random_slab"]["1"]
 

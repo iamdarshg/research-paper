@@ -33,22 +33,25 @@ MS = os.path.join(PROG, "manuscript")
 WHY = {
     "fig_capacity": "superseded by the capacity grid in tab:capacity",
     "fig_oracle_gap": "superseded by the matched-occupancy control in tab:matched and the "
-                      "cluster statistics in Section 6.2",
+                      "cluster statistics in sec:results:oracle",
     "fig_topo_repair": "superseded by the repair-by-arm panel in tab:repair",
-    "fig_topo_census": "IN USE - Figure 3",
+    "fig_topo_census": "IN USE",
     "fig_topo_threshold": "superseded by the corruption calibration in tab:blind and the "
                           "blindness law in tab:blind_res",
-    "fig_collapse_vs_k": "retired: the collapse narrative does not reproduce in Section 6.6",
+    "fig_collapse_vs_k": "retired: the collapse narrative does not reproduce in sec:results",
     "fig_grammar_vs_latent": "retired: the grammar arm is not a claim in this paper",
     "fig_spectrum": "retired: the spectrum analysis became the decoder-gain argument in "
-                    "Section 4.2",
-    "fig_truncation": "retired: truncation is prior art, disclaimed in Section 2",
+                    "sec:method",
+    "fig_truncation": "retired: truncation is prior art, disclaimed in sec:related",
     "fig_corpus": "retired: corpus statistics are reported as prose and as the census in "
                   "tab:census",
-    "fig_blindness": "IN USE - Figure 2",
-    "fig_res48": "IN USE - Figure 5",
-    "fig_repair_all": "IN USE - Figure 4",
-    "fig_mechanism": "IN USE - Figure 1",
+    "fig_blindness": "IN USE",
+    "fig_res48": "IN USE",
+    "fig_repair_all": "IN USE",
+    "fig_mechanism": "IN USE",
+    "fig_voxel_gallery": "IN USE",
+    "fig_voxel_subtypes": "IN USE",
+    "fig_voxel_failure": "IN USE",
 }
 
 

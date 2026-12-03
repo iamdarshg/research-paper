@@ -8,7 +8,7 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEX = os.path.join(HERE, "manuscript", "main.tex")
 
-SUB = r"\subsection{The deficit is a property of factorisation, not of the generator}"
+SUB = r"\subsection{The deficit tracks the factorised representation, not the training procedure}"
 FLOAT = r"""\begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figs/fig_mechanism.pdf}

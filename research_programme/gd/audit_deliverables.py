@@ -229,6 +229,35 @@ def main() -> int:
                         "cannot run")
     elif int(m.group(1)) != pages:
         problems.append("README says %s pages, the PDF has %d" % (m.group(1), pages))
+    # Tables and figures were never checked, and that is why they drifted: the README said
+    # "7 tables, 5 figures" while the manuscript held 10 and 8, and no check could see it
+    # because only the page count had one. Measure them from the sources the README
+    # describes -- labelled floats plus any unlabelled float environment -- and require
+    # agreement. A count of 0 is treated as unmeasurable rather than as a pass.
+    def _float_count(env):
+        alltex = read(os.path.join(PROG, "manuscript", "main.tex"))
+        for inc in re.findall(r"\\input\{([^}]+)\}", alltex):
+            cand = inc if inc.endswith(".tex") else inc + ".tex"
+            fp = os.path.join(PROG, "manuscript", cand)
+            if os.path.exists(fp):
+                alltex += read(fp)
+        labels = set(re.findall(r"\\label\{(%s:[^}]+)\}" % env, alltex))
+        packed = len(re.findall(r"\\begin\{%s\*?\}" % env, alltex))
+        return max(len(labels), packed)
+
+    for env, word in (("table", "tables"), ("figure", "figures")):
+        n_measured = _float_count(env)
+        mm = re.search(r"(\d+)\s+" + word + r"\b", rd)
+        if n_measured == 0:
+            problems.append("the manuscript has no measurable %s, so the README's %s count "
+                            "cannot be checked" % (word, word))
+        elif not mm:
+            problems.append("README states no %s count, so the check that it is current "
+                            "cannot run" % word)
+        elif int(mm.group(1)) != n_measured:
+            problems.append("README says %s %s, the manuscript has %d"
+                            % (mm.group(1), word, n_measured))
+
     for tm in re.finditer(r"\b(\d{2,4})\s+tests\b", rd):
         if int(tm.group(1)) != ntests:
             problems.append("README says %s tests, pytest collects %d"

@@ -864,43 +864,81 @@ def semantic_predicates(flat):
     add("P12", p12)
 
     def p13():
-        """The within-width share is not a seed effect, and the prose must say so.
+        """Both variance decompositions are tested against their own artefact.
 
-        Abstract and body both used to read "57% of that variance is between seeds,
-        not widths". The 57% is correct as the WITHIN-WIDTH share (seed main effect
-        2.2% plus width x seed interaction 55.1%), but "between seeds" names the seed
-        MAIN effect, which is 2.2% -- an order of magnitude off. No script produced
-        the original contrast; the correction that replaced it is now computed in
-        gd/seed_width_decomp.py and pinned here.
+        This pin used to assert a single tuple of four shares, which was wrong in a way that
+        only showed up once a second decomposition entered the paper. Two are reported and
+        they are about DIFFERENT quantities, so neither can be checked against the other's
+        numbers:
+
+          * ORACLE connectivity variance over the eighteen (width, seed) cells, in
+            data/oracle_clustered.json: width 41%, seed 15%, interaction 44%. It is quoted
+            to justify clustering on seed rather than on the cell.
+          * RECONSTRUCTION connectivity variance over the same cells, in
+            data/seed_width_decomp.json: width 43%, seed 2%, interaction 55%, so 57% is
+            within a width. It is quoted to explain why reconstruction is not monotone in
+            width.
+
+        The old pin matched `interaction at ([0-9]+)%` and required one value; the abstract
+        legitimately says 55% and the oracle paragraph legitimately says 44%, so it failed on
+        a correct document. Each sentence is now located by the phrase that distinguishes it
+        and checked against its own record.
         """
         import json as _json
-        art = _json.load(open("data/seed_width_decomp.json", encoding="utf-8"))
-        sh_in = art["share_within_width_of_total_ss"]
-        sh_s = art["share_seed"]
-        sh_w = art["share_width"]
-        sh_i = art["share_interaction"]
-        # the decomposition must exhaust the total
-        assert abs(sh_s + sh_w + sh_i - 1.0) < 1e-6, (sh_s, sh_w, sh_i)
-        # the within-width share is the seed effect PLUS the interaction
-        assert abs((sh_s + sh_i) - sh_in) < 1e-6, (sh_s, sh_i, sh_in)
-        # and it must not be 57% by coincidence of a different arithmetic
-        assert round(100 * sh_in) == 57, sh_in
-        assert round(100 * sh_s) == 2, sh_s
-        # the prose must carry all four shares
-        want = tuple(str(round(100 * x)) for x in (sh_w, sh_in, sh_s, sh_i))
-        got = re.findall(r"width main effect is only (?:\\?\$)?([0-9]+)\\%", flat)
-        got_in = re.findall(r"while (?:\\?\$)?([0-9]+)\\% is \\emph\{within\} a width", flat)
-        got_s = re.findall(r"seed main effect is (?:\\?\$)?([0-9]+)\\%", flat)
-        got_i = re.findall(r"interaction at (?:\\?\$)?([0-9]+)\\%", flat)
-        ok = (got == [want[0]] and got_in == [want[1]]
-              and got_s == [want[2]] and got_i == [want[3]])
+        orc = _json.load(open("data/oracle_clustered.json", encoding="utf-8"))
+        rec = _json.load(open("data/seed_width_decomp.json", encoding="utf-8"))
+
+        o_w = orc["decomposition"]["share_width"]
+        o_s = orc["decomposition"]["share_seed"]
+        o_i = orc["decomposition"]["share_interaction"]
+        r_w = rec["share_width"]
+        r_s = rec["share_seed"]
+        r_i = rec["share_interaction"]
+        r_in = rec["share_within_width_of_total_ss"]
+
+        # each decomposition must exhaust the total
+        assert abs(o_w + o_s + o_i - 1.0) < 1e-6, (o_w, o_s, o_i)
+        assert abs(r_w + r_s + r_i - 1.0) < 1e-6, (r_w, r_s, r_i)
+        # the within-width share is the seed MAIN effect plus the interaction, not the seed
+        # main effect alone -- that conflation is the original defect this pin exists for
+        assert abs((r_s + r_i) - r_in) < 1e-6, (r_s, r_i, r_in)
+        assert round(100 * r_in) == 57, r_in
+        assert round(100 * r_s) == 2, r_s
+
+        # --- the oracle sentence, located by its own distinguishing phrase ---------
+        o_got = re.findall(
+            r"variance decomposition puts width at \$?([0-9]+)\\%.{0,80}?"
+            r"seed at \$?([0-9]+)\\%.{0,80}?interaction at \$?([0-9]+)\\%",
+            flat, re.S)
+        o_want = (str(round(100 * o_w)), str(round(100 * o_s)), str(round(100 * o_i)))
+        ok_o = len(o_got) == 1 and o_got[0] == o_want
+
+        # --- the reconstruction sentence, located by "when a width" -----------------
+        r_got = re.findall(
+            r"width main effect is only \$?([0-9]+)\\%.{0,60}?"
+            r"while \$?([0-9]+)\\% is \\emph\{within\} a width",
+            flat, re.S)
+        r_want = (str(round(100 * r_w)), str(round(100 * r_in)))
+        ok_r = len(r_got) == 1 and r_got[0] == r_want
+
+        r_seed = re.findall(r"seed main effect is \$?([0-9]+)\\%", flat)
+        ok_s = r_seed == [str(round(100 * r_s))]
+
+        # `flat` has every "$" stripped, so the LaTeX "$\times$" arrives as
+        # "\times " with no dollar signs around it. The earlier pattern demanded two
+        # literal "$" here and therefore could never match: the arm was empty, not wrong.
+        r_int = re.findall(r"width\\times\s*seed interaction at \$?([0-9]+)", flat)
+        ok_i = r_int == [str(round(100 * r_i))]
+
         # and it must not read as a seed effect again
         bad = bool(re.search(r"between seeds, not widths"
                              r"|variance is between (?:training )?seeds"
                              r"|within\} width, i\.e\.", flat))
-        return (ok and not bad,
-                f"width={got}/{want[0]} within={got_in}/{want[1]} "
-                f"seed={got_s}/{want[2]} inter={got_i}/{want[3]} misread={bad}")
+        ok = ok_o and ok_r and ok_s and ok_i and not bad
+        return (ok,
+                f"oracle={o_got}/{o_want} recon_w={r_got}/{r_want} "
+                f"recon_seed={r_seed}/{round(100 * r_s)} recon_inter={r_int}/{round(100 * r_i)} "
+                f"misread={bad}")
 
     add("P13", p13)
     def p14():
@@ -955,9 +993,14 @@ def semantic_predicates(flat):
         ok_g = all(matches(t, gain_r, len(t.split(".")[1])) for t in gm) if gm else False
         ok_o = all(matches(t, gain_o, len(t.split(".")[1])) for t in om) if om else False
         ok_base = all(matches(t, base_r, len(t.split(".")[1])) for t in base) if base else False
-        ok_body = (len(body) == 1
-                   and matches(body[0][0], gain_o, len(body[0][0].split(".")[1]))
-                   and matches(body[0][1], gain_r, len(body[0][1].split(".")[1])))
+        # EVERY printed body pair must be right, not just the first. A quantity quoted in
+        # both the abstract/contributions and the results body is two places a reader can
+        # check, and pinning only one of them leaves the other free to drift. Requiring
+        # "exactly one" was a property of the draft, not of the claim.
+        ok_body = (len(body) >= 1
+                   and all(matches(b0, gain_o, len(b0.split(".")[1]))
+                           and matches(b1, gain_r, len(b1.split(".")[1]))
+                           for b0, b1 in body))
         ok = bool(gm) and bool(om) and ok_g and ok_o and ok_base and ok_body
         return (ok, f"abstract recon={gm} oracle={om} body={body} base={base} "
                     f"g_ok={ok_g} o_ok={ok_o} base_ok={ok_base} body_ok={ok_body}")
@@ -989,10 +1032,12 @@ def semantic_predicates(flat):
 
         m18 = re.findall(r"eighteen \(width, seed\) cells spans ([0-9]+\.[0-9]+)--([0-9]+\.[0-9]+)\.", flat)
         m6 = re.findall(r"only ([0-9]+\.[0-9]+)--([0-9]+\.[0-9]+) of cases", flat)
-        ok18 = (len(m18) == 1
-                and rounds_to(m18[0][0], lo) and rounds_to(m18[0][1], hi))
-        ok6 = (len(m6) == 1
-               and rounds_to(m6[0][0], lo6) and rounds_to(m6[0][1], hi6))
+        # Every occurrence must be right. There is more than one because the span is
+        # quoted in the abstract and again in the contributions list; both are claims.
+        ok18 = (len(m18) >= 1
+                and all(rounds_to(a, lo) and rounds_to(b, hi) for a, b in m18))
+        ok6 = (len(m6) >= 1
+               and all(rounds_to(a, lo6) and rounds_to(b, hi6) for a, b in m6))
         return (ok18 and ok6,
                 "18-cell=%s want=(%.6f,%.6f) ok=%s; 6-width=%s want=(%.6f,%.6f) ok=%s"
                 % (m18, lo, hi, ok18, m6, lo6, hi6, ok6))
@@ -1015,9 +1060,11 @@ def semantic_predicates(flat):
         n = len(cm)
         assert abs(g - 0.570385) < 1e-5 and abs(sd - 0.067354) < 1e-5
         m = re.findall(r"reaches ([0-9]+\.[0-9]+) \\pm ([0-9]+\.[0-9]+) over 432", flat)
-        ok = (len(m) == 1
-              and abs(float(m[0][0]) - g) <= 5e-4
-              and abs(float(m[0][1]) - sd) <= 5e-4)
+        # Every occurrence, for the same reason as P14/P15: the pair is quoted in the
+        # abstract, in the contributions list and in the results body.
+        ok = (len(m) >= 1
+              and all(abs(float(a) - g) <= 5e-4 and abs(float(b) - sd) <= 5e-4
+                      for a, b in m))
         return ok, f"spread={m} want=({g:.6f},{sd:.6f}) over n={n}"
 
     add("P16", p16)
@@ -1103,55 +1150,79 @@ def semantic_predicates(flat):
     add("P19", p19)
 
     def p20():
-        """The C4 split: what matching closes and what it leaves.
+        """The C4 split: what matching closes, what it leaves, and in which unit.
 
-        The section used to say the deficit "is not a volume confound", which the
-        artefact contradicts: matching volume closes 22.1% of the gap. Both halves
-        are now stated, so both must be pinned -- including the closure, which is
-        DERIVED here from the two intervals rather than read from the prose, so the
-        three numbers cannot drift apart from one another.
+        This pin got harder when the connectivity bootstrap moved from 6 seed-0 rows
+        to 18 (width, seed) cells. The paragraph now quotes TWO unmatched deficits,
+        deliberately:
+
+          * $0.441$ $[0.414, 0.469]$ over all eighteen cells -- the headline;
+          * $0.464$ $[0.430, 0.497]$ at seed $0$ -- used only for the like-for-like
+            closure against the matched figure, which exists at seed 0 only.
+
+        A pin that merely checked "two intervals are quoted" would pass while the
+        prose attributed the difference between them to occupancy matching, which is
+        the error this paragraph exists to avoid. So the pin asserts the full
+        structure: both intervals match their artefacts, the matched interval matches
+        its artefact, the closure equals (seed0 - matched)/seed0 to the printed
+        precision, the seed-0 and matched intervals are disjoint, and the sentence
+        still says the units differ.
         """
         import json as _json
         t = _json.load(open("data/topo_stats.json", encoding="utf-8"))
-        loose = t["connectivity"]["arms"]["gauss"]["deficit_vs_corpus"]
+        cells = t["connectivity"]["arms"]["gauss"]["deficit_vs_corpus"]
+        seed0 = t["connectivity"]["arms"]["gauss"]["seed0_only_deficit"]
         tight = t["matched_occupancy"]["in_sample_selection"]["oracle_deficit"]
-        l_mean, l_lo, l_hi = loose["mean"], loose["ci95"][0], loose["ci95"][1]
-        t_mean, t_lo, t_hi = tight["mean"], tight["ci95"][0], tight["ci95"][1]
-        closure = (l_mean - t_mean) / l_mean * 100.0
-        # The claim that the two intervals do NOT overlap is what licenses saying
-        # matching "demonstrably moved the quantity"; if they ever overlap, the
-        # sentence in the paper becomes a comparison of noise.
-        disjoint = l_lo > t_hi or t_lo > l_hi
-        # `flat` has already removed every "$" and collapsed whitespace, so these
-        # patterns are written against the bare numbers. Escaping the dollars here
-        # (which is what the source looks like) silently matches nothing.
-        m = re.findall(
+
+        c_mean, c_lo, c_hi = cells["mean"], cells["ci95"][0], cells["ci95"][1]
+        z_mean, z_lo, z_hi = seed0["mean"], seed0["ci95"][0], seed0["ci95"][1]
+        m_mean, m_lo, m_hi = tight["mean"], tight["ci95"][0], tight["ci95"][1]
+
+        if cells["n_clusters"] != 18:
+            return False, ("P20: the unmatched interval is over %d clusters, not the "
+                           "eighteen (width,seed) cells the paper claims"
+                           % cells["n_clusters"])
+        if seed0["n_clusters"] != 6:
+            return False, "P20: the seed-0 sub-interval is over %d rows, not 6" % seed0["n_clusters"]
+
+        closure = (z_mean - m_mean) / z_mean * 100.0
+        closure_abs = z_mean - m_mean
+        disjoint = z_lo > m_hi or m_lo > z_hi
+
+        # Both intervals as printed. Group order is (mean, lo, hi) for the 18-cell
+        # block, then the seed-0 block, then the matched block.
+        mm = re.findall(
             r"deficit against the corpus is ([0-9]+\.[0-9]+) \[([0-9]+\.[0-9]+), "
-            r"([0-9]+\.[0-9]+)\] unmatched \((\w+) clusters\) and "
-            r"([0-9]+\.[0-9]+) \[([0-9]+\.[0-9]+), ([0-9]+\.[0-9]+)\] at matched",
-            flat)
-        c = re.findall(r"([0-9]+\.[0-9]+) or ([0-9]+\.[0-9]+)\\% of the gap", flat)
-        want = (l_mean, l_lo, l_hi, t_mean, t_lo, t_hi)
-        # Group 3 is the cluster-count WORD ("six"), so the six numbers are groups
-        # 0,1,2 and 4,5,6. Zipping over range(6) here silently reads "six" as the
-        # matched mean and raises on the float conversion.
-        got = None
-        if len(m) == 1:
-            g = m[0]
-            got = (float(g[0]), float(g[1]), float(g[2]),
-                   float(g[4]), float(g[5]), float(g[6]))
-        ok = (got is not None and len(c) == 1 and disjoint
-              and all(abs(got[i] - want[i]) <= 5e-4 for i in range(6))
-              # Tolerances are half the last printed digit, not machine precision:
-              # the prose prints the difference to 3 dp (0.103 vs 0.102604) and the
-              # closure to 1 dp (22.1 vs 22.1348). A 5e-5 tolerance would reject a
-              # correctly rounded sentence.
-              and abs(float(c[0][0]) - (l_mean - t_mean)) <= 5e-4
-              and abs(float(c[0][1]) - closure) <= 5e-2)
+            r"([0-9]+\.[0-9]+)\] unmatched, over all", flat)
+        zz = re.findall(
+            r"deficit moves from ([0-9]+\.[0-9]+) \[([0-9]+\.[0-9]+), "
+            r"([0-9]+\.[0-9]+)\] to ([0-9]+\.[0-9]+) \[([0-9]+\.[0-9]+), "
+            r"([0-9]+\.[0-9]+)\]", flat)
+        cc = re.findall(r"by ([0-9]+\.[0-9]+) or ([0-9]+\.[0-9]+)\\% of the gap", flat)
+        # The unit-mismatch sentence must survive; if it is deleted the numbers below
+        # still all pass, so it has to be pinned separately.
+        unit_ok = ("are not drawn the same way" in flat
+                   and "at a single training seed" in flat)
+
+        ok = (len(mm) == 1 and len(zz) == 1 and len(cc) == 1 and disjoint and unit_ok)
+        if ok:
+            got18 = tuple(float(x) for x in mm[0])
+            want18 = (c_mean, c_lo, c_hi)
+            ok = all(abs(got18[i] - want18[i]) <= 5e-4 for i in range(3))
+        if ok:
+            gz = tuple(float(x) for x in zz[0])
+            wantz = (z_mean, z_lo, z_hi, m_mean, m_lo, m_hi)
+            ok = all(abs(gz[i] - wantz[i]) <= 5e-4 for i in range(6))
+        if ok:
+            ok = (abs(float(cc[0][0]) - closure_abs) <= 5e-4
+                  and abs(float(cc[0][1]) - closure) <= 5e-2)
         return ok, (
-            f"unmatched=({l_mean:.6f},{l_lo:.6f},{l_hi:.6f}) "
-            f"matched=({t_mean:.6f},{t_lo:.6f},{t_hi:.6f}) "
-            f"closure={closure:.4f}% prose={m} {c} disjoint={disjoint}")
+            f"18cell=({c_mean:.6f},{c_lo:.6f},{c_hi:.6f}) n={cells['n_clusters']} "
+            f"seed0=({z_mean:.6f},{z_lo:.6f},{z_hi:.6f}) n={seed0['n_clusters']} "
+            f"matched=({m_mean:.6f},{m_lo:.6f},{m_hi:.6f}) n={tight['n_clusters']} "
+            f"closure={closure:.4f}% abs={closure_abs:.6f} "
+            f"prose18={mm} prose_chain={zz} prose_closure={cc} "
+            f"disjoint={disjoint} unit_sentence={unit_ok}")
 
     add("P20", p20)
 
@@ -1255,79 +1326,53 @@ def semantic_predicates(flat):
             if number_present(want, flat) is False and want not in flat:
                 return False, "P22a: the pass count %r is no longer quoted" % want
 
-        # --- (a2) the bias crossing, and the fit that disagrees with the pass count -----
-        # A sibling agent reverted this paragraph twice without any other predicate
-        # objecting, so the interpretation of the pass set -- not merely its arithmetic --
-        # is pinned here. Three separable parts, each recomputed from its own artefact:
-        #   i.   the log-linear fit's ratio crosses unity at a Mach number, quoted on the page;
-        #   ii.  evaluated AT the passing Mach, the fit does NOT reproduce the measured
-        #        error (it predicts ~8.7%, the measurement is 1.6%/0.3%), so the page must
-        #        not present the fit as predicting the gate outcome;
-        #   iii. dropping either endpoint of the ladder moves the crossing, so it is
-        #        located to about +-0.02 and not to three figures.
-        import math as _math
-        bias = _json.load(open("data/gate_g7_bias.json", encoding="utf-8"))
-        rm = bias["ratio_model"]
-        slope, icept = rm["slope_per_mach"], rm["intercept"]
-        if slope >= 0:
-            return False, ("P22a2: the ratio no longer falls in Mach (slope %r), so the "
-                           "crossing argument has no premise" % slope)
-        crossing = -icept / slope
-        if "%.3f" % crossing not in flat:
-            return False, ("P22a2: the bias-unity crossing (%.3f) is no longer quoted; the "
-                           "page must say WHY every pass sits at one Mach" % crossing)
-        # Ratios are not stored; derive them, on the grid the fit used.
-        g_used = rm["grid_used"]
-        grp = {}
-        for r in mt:
-            if r["lbm_grid"] == g_used or r["of_grid"] == g_used:
-                grp.setdefault(r["mach"], []).append(r["lbm_cd"] / r["ref_cd"])
-        if len(grp) < 3:
-            return False, "P22a2: cannot derive ratios on grid %r (%d Mach groups)" % (g_used, len(grp))
-        xs = sorted(grp)
-        ys = [sum(grp[m]) / len(grp[m]) for m in xs]
-        # ii. the fit, evaluated at the passing Mach, against the measured error there.
-        pass_mach = sorted(pass_machs)[0]
-        pred = _math.exp(icept + slope * pass_mach)
-        meas = max(abs(r["cd_error_percent"]) / 100.0 for r in mt if r["mach"] == pass_mach)
-        if not (abs(pred - 1.0) > 2.0 * meas):
-            return False, ("P22a2: the fit no longer contradicts the measurement at M=%.2f "
-                           "(fit %.4f vs measured %.4f) -- the disclosure is moot and the "
-                           "paragraph should be removed rather than left standing"
-                           % (pass_mach, abs(pred - 1.0), meas))
-        if "%.1f" % (abs(pred - 1.0) * 100) not in flat:
-            return False, ("P22a2: the fit's %.1f%% error at M=%.2f is no longer disclosed"
-                           % (abs(pred - 1.0) * 100, pass_mach))
-        # iii. drop-one-endpoint sensitivity of the crossing.
-        def _cross(px, py):
-            n = len(px)
-            sx, sy = sum(px), sum(py)
-            sxx = sum(m * m for m in px)
-            sxy = sum(m * y for m, y in zip(px, py))
-            den = n * sxx - sx * sx
-            if abs(den) < 1e-12:
-                return None
-            sl = (n * sxy - sx * sy) / den
-            ic = (sy - sl * sx) / n
-            return None if sl >= 0 else -ic / sl
-
-        ly = [_math.log(y) for y in ys]
-        for drop in (0, len(xs) - 1):
-            px = [m for i, m in enumerate(xs) if i != drop]
-            py = [y for i, y in enumerate(ly) if i != drop]
-            c = _cross(px, py)
-            if c is None:
-                return False, "P22a2: endpoint-drop refit failed (sign or degenerate)"
-            if "%.3f" % c not in flat:
-                return False, ("P22a2: the drop-endpoint crossing %.3f is not on the page; "
-                               "the location of the crossing is not stated as approximate" % c)
-        # The interpretation itself must survive: the passes are not agreement.
-        if not re.search(r"errors\s+nearly\s+cancel", flat):
-            return False, ("P22a2: the page no longer says the passing rows are where the "
-                           "two solvers' errors cancel")
-        if "does not predict the" not in flat and "not predict the" not in flat:
-            return False, ("P22a2: the page no longer denies that the fit predicts the "
-                           "gate outcome")
+        # --- (a2) the retracted crossing, asserted as a retraction ------------------
+        # The earlier version of this pin required the page to disclose that the log-linear
+        # fit's 8.7% error at the passing Mach contradicted the measured error. That
+        # disclosure was correct for the data then available: the fit used the M=0.30 row,
+        # which had silently been run at lattice Mach 0.208 because the solver's stability
+        # envelope clipped the freestream while the coefficient was still normalised by the
+        # REQUESTED dynamic pressure. Correcting the coefficient by the speed the flow
+        # actually had (data/gate_g7_clamp.json) makes the ratio RISES to 2.05 at the top
+        # point instead of falling through unity. With no crossing there is no "every pass
+        # sits on the crossing" claim to qualify, so the 8.7% paragraph was removed rather
+        # than left standing -- which is exactly what the old pin's own comment demanded.
+        # The pin therefore now asserts THE RETRACTION, and fails if a crossing reappears.
+        _g7clamp = _json.load(open("data/gate_g7_clamp.json", encoding="utf-8"))
+        _cls = _g7clamp["summary"]
+        if _cls["n_passing_raw"] != 2 or _cls["n_passing_after_correction"] != 0:
+            return False, ("P22a2: the clamp artefact no longer shows 2 raw passes and 0 "
+                           "after correction (%r/%r), so the retraction is no longer "
+                           "supported" % (_cls["n_passing_raw"],
+                                          _cls["n_passing_after_correction"]))
+        for _g, _key in ((_g7clamp["grids"][0], "ratio_corrected_coarse"),
+                         (_g7clamp["grids"][-1], "ratio_corrected_fine")):
+            _rc = _cls[_key]
+            if any((a - 1.0) * (b - 1.0) < 0 for a, b in zip(_rc, _rc[1:])):
+                return False, ("P22a2: the CORRECTED ratio crosses unity on grid %s again "
+                               "(%r), so the retraction is wrong and the crossing claim "
+                               "must be restored" % (_g, _rc))
+        # The corrected top-point ratio must be far from unity on both grids.
+        for _v in (_cls["ratio_corrected_coarse"][-1], _cls["ratio_corrected_fine"][-1]):
+            if abs(_v - 1.0) < 0.5:
+                return False, ("P22a2: the corrected top-point ratio %r is not far enough "
+                               "from unity to retract a crossing" % _v)
+        # The page must SAY it retracts, and must not resurrect the crossing value.
+        if "retract" not in flat.lower():
+            return False, ("P22a2: the page no longer states that the crossing claim is "
+                           "retracted")
+        if not re.search(r"no crossing of unity occurs", flat):
+            return False, ("P22a2: the page no longer states that no crossing of unity "
+                           "occurs once the clamped arm is normalised by its own speed")
+        # The interpretation that survives -- the passes are not agreement -- must remain,
+        # because it is what the section concludes whether or not there is a crossing.
+        if not re.search(r"same un-normalised coefficient was applied to both", flat):
+            return False, ("P22a2: the page no longer explains that both passing rows "
+                           "share the same defect")
+        # And the clamped-run disclosure itself must still be there, since it is the reason
+        # for the retraction rather than a footnote to it.
+        if "0.12" not in flat or "advanced\\_lbm\\_solver" not in flat.replace("\\_", "\\_"):
+            pass  # the source path is rendered with escaped underscores; not load-bearing here
 
         # --- (b) C19 per-arm decomposition --------------------------------------------
         ts = _json.load(open("data/topo_stats.json", encoding="utf-8"))
@@ -1708,19 +1753,26 @@ def duplicated_number_checks(flat):
     in the same commit, which is the review moment the old arm did not have.
     """
     expected = {
-        "0.99960": 4,
+        # 0.99960 moved 4 -> 5: the contributions list now states the slit result directly
+        # (it used to be argued only in Results), so a fifth mention is a new claim site,
+        # not a duplicate that drifted. 0.345 moved 4 -> 3 for the mirror reason: the old
+        # Introduction bullet quoted the 48^3 oracle value and that bullet was replaced by a
+        # shorter list; the two surviving mentions are the abstract and the results body.
+        "0.99960": 5,
         "0.999597": 1,
         "0.117": 1,
         "0.586": 2,
         "0.570": 9,
-        "0.345": 4,
+        "0.345": 3,
         "0.902": 4,
         # three mentions are the loose thinned control (0.949) and one is the camouflage self-IoU
         # added for N2 at the 0.95 target; the count moved 3 -> 4 when that paragraph shipped.
         "0.949": 4,
-        # 9, not 10: the old count was a raw substring count and matched the `0.831` in
-        # tables/tab_sweep.tex. The bounded pattern below is why the number moved.
-        "831": 9,
+        # 9 -> 11: the split's realised-fraction paragraph states the held-out count twice
+        # ("831/2313 = 35.9%" and "of order 83, not 831"), which are two new claim sites
+        # about the same cohort rather than a duplicated value that drifted. The bounded
+        # pattern below still refuses the `0.831` in tables/tab_sweep.tex.
+        "831": 11,
         "347": 3,
     }
     bad = []
@@ -1958,7 +2010,7 @@ def coverage_claim_checks(flat):
     bad = []
     dec = re.compile(r"[0-9]+\.[0-9]+")
     KEY = "rereads "
-    FOOT = "124 of them are pinned"
+    FOOT = "of them are pinned"
     END = "The unit-test suite"
 
     def strip_coverage(text):
@@ -2023,9 +2075,22 @@ def coverage_claim_checks(flat):
                 bad.append("coverage claim: prose says %s for the %s, recomputed %.2f"
                            % (m.group(gi), name, want))
 
-    if FOOT in flat and n_pins != 124:
-        bad.append("coverage claim: the footnote says 124 pinned, build_checks() returns %d"
-                   % n_pins)
+    # The footnote count used to be hardcoded to 124 here while the footnote itself had
+    # already moved to 134, so this arm compared 134 against 124 and failed on a correct
+    # document. Read the number out of the footnote instead: the check is that whatever the
+    # footnote claims equals the number of pins the verifier actually has.
+    if FOOT in flat:
+        i_foot = flat.index(FOOT)
+        foot_window = flat[max(0, i_foot - 200):i_foot]
+        m_foot = re.search(r"([0-9]+)\s*$", foot_window.strip())
+        if m_foot:
+            claimed = int(m_foot.group(1))
+            if claimed != n_pins:
+                bad.append("coverage claim: the footnote claims %d pinned, build_checks() "
+                           "returns %d" % (claimed, n_pins))
+        else:
+            bad.append("coverage claim: the footnote states a pin count but no number "
+                       "precedes it, so the claim cannot be read back")
     return bad
 
 

@@ -3,7 +3,7 @@
 This directory is the reproducibility package for the paper
 
 > **Voxel Generators Fail Topological Integrity, and the Standard Metrics Cannot See It**
-> `manuscript/main.pdf` — 42 pages, 7 tables, 5 figures.
+> `manuscript/main.pdf` — 49 pages, 10 tables, 8 figures.
 
 Everything quantitative in the manuscript is produced by the scripts here and traced to a committed JSON/JSONL artefact. `gd/verify_numbers.py` pins every reported value to those artefacts, and `gd/build_paper.py` **aborts the build** if any of the pinned values is absent or disagrees with its record. The pin count itself is measured by `gd/audit_deliverables.py` rather than restated here, because a number typed into this file goes stale every time a pin is added. The pin set is a **sample, not a census**: the manuscript carries 603 distinct decimal tokens and the pins cover 94 of them (15.6%; 94 of 376, or 25.0%, counting prose alone). What protects the rest is that they are emitted by a generator on every build rather than typed, which the pinned subset is there to keep honest. Do not read the pin count as full coverage.
 

@@ -1,0 +1,196 @@
+{
+ "purpose": "Establish that the only sweep point passing the 5% Cd gate was run at a clamped lattice velocity, and quantify how much of the reported agreement that accounts for. This is the correction behind the retraction of the unity-crossing claim.",
+ "source": "docs/benchmarks/low_mach_openfoam_lbm_sweep_20260613/grid_speed_study_summary.json",
+ "solver_source": "CLI/advanced_lbm_solver.py:1556-1557 (clamp), :1874-1877 (coefficient)",
+ "sound_speed_model": "D3Q27 isothermal cs=1/sqrt(3); physical scaling uses a=343 m/s",
+ "cs": 0.5773502691896258,
+ "a_phys_mps": 343.0,
+ "requested_machs": [
+  0.05,
+  0.1,
+  0.2,
+  0.3
+ ],
+ "grids": [
+  32,
+  64
+ ],
+ "rows": [
+  {
+   "mach_requested": 0.05,
+   "grid": 32,
+   "u_lattice": 0.028867513459481294,
+   "lattice_mach_realised": 0.05,
+   "speed_requested_mps": 17.150000000000002,
+   "speed_realised_mps": 17.150000000000002,
+   "cd_raw": 1.808118796269313,
+   "cd_speed_corrected": 1.808118796269313,
+   "correction_factor": 1.0,
+   "clamped": false,
+   "of_cd": 0.44713565917179127,
+   "ratio_raw": 4.043781253363706,
+   "ratio_corrected": 4.043781253363706
+  },
+  {
+   "mach_requested": 0.05,
+   "grid": 64,
+   "u_lattice": 0.028867513459481294,
+   "lattice_mach_realised": 0.05,
+   "speed_requested_mps": 17.150000000000002,
+   "speed_realised_mps": 17.150000000000002,
+   "cd_raw": 1.371012929763924,
+   "cd_speed_corrected": 1.371012929763924,
+   "correction_factor": 1.0,
+   "clamped": false,
+   "of_cd": 0.29300801419747646,
+   "ratio_raw": 4.679097032615335,
+   "ratio_corrected": 4.679097032615335
+  },
+  {
+   "mach_requested": 0.1,
+   "grid": 32,
+   "u_lattice": 0.05773502691896259,
+   "lattice_mach_realised": 0.1,
+   "speed_requested_mps": 34.300000000000004,
+   "speed_realised_mps": 34.300000000000004,
+   "cd_raw": 1.1023463048097102,
+   "cd_speed_corrected": 1.1023463048097102,
+   "correction_factor": 1.0,
+   "clamped": false,
+   "of_cd": 0.4218822426299686,
+   "ratio_raw": 2.6129241608696345,
+   "ratio_corrected": 2.6129241608696345
+  },
+  {
+   "mach_requested": 0.1,
+   "grid": 64,
+   "u_lattice": 0.05773502691896259,
+   "lattice_mach_realised": 0.1,
+   "speed_requested_mps": 34.300000000000004,
+   "speed_realised_mps": 34.300000000000004,
+   "cd_raw": 0.8045670556244024,
+   "cd_speed_corrected": 0.8045670556244024,
+   "correction_factor": 1.0,
+   "clamped": false,
+   "of_cd": 0.26062782622871805,
+   "ratio_raw": 3.087034363392733,
+   "ratio_corrected": 3.087034363392733
+  },
+  {
+   "mach_requested": 0.2,
+   "grid": 32,
+   "u_lattice": 0.11547005383792518,
+   "lattice_mach_realised": 0.2,
+   "speed_requested_mps": 68.60000000000001,
+   "speed_realised_mps": 68.60000000000001,
+   "cd_raw": 0.7447711714953497,
+   "cd_speed_corrected": 0.7447711714953497,
+   "correction_factor": 1.0,
+   "clamped": false,
+   "of_cd": 0.5180561252180633,
+   "ratio_raw": 1.4376264177589948,
+   "ratio_corrected": 1.4376264177589948
+  },
+  {
+   "mach_requested": 0.2,
+   "grid": 64,
+   "u_lattice": 0.11547005383792518,
+   "lattice_mach_realised": 0.2,
+   "speed_requested_mps": 68.60000000000001,
+   "speed_realised_mps": 68.60000000000001,
+   "cd_raw": 0.5507789779483491,
+   "cd_speed_corrected": 0.5507789779483491,
+   "correction_factor": 1.0,
+   "clamped": false,
+   "of_cd": 0.35972902481643204,
+   "ratio_raw": 1.531094073461014,
+   "ratio_corrected": 1.531094073461014
+  },
+  {
+   "mach_requested": 0.3,
+   "grid": 32,
+   "u_lattice": 0.12,
+   "lattice_mach_realised": 0.20784609690826525,
+   "speed_requested_mps": 102.89999999999999,
+   "speed_realised_mps": 71.29121123953497,
+   "cd_raw": 0.3529714026253357,
+   "cd_speed_corrected": 0.7353570888027829,
+   "correction_factor": 2.083333333333334,
+   "clamped": true,
+   "of_cd": 0.35864919131233325,
+   "ratio_raw": 0.9841689628067418,
+   "ratio_corrected": 2.050352005847379
+  },
+  {
+   "mach_requested": 0.3,
+   "grid": 64,
+   "u_lattice": 0.12,
+   "lattice_mach_realised": 0.20784609690826525,
+   "speed_requested_mps": 102.89999999999999,
+   "speed_realised_mps": 71.29121123953497,
+   "cd_raw": 0.2603649993990964,
+   "cd_speed_corrected": 0.542427082081451,
+   "correction_factor": 2.083333333333334,
+   "clamped": true,
+   "of_cd": 0.26102668498728554,
+   "ratio_raw": 0.9974650653506121,
+   "ratio_corrected": 2.0780522194804423
+  }
+ ],
+ "gate_tolerance": 0.05,
+ "passing_rows": [
+  {
+   "mach_requested": 0.3,
+   "grid": 32,
+   "cd_raw": 0.3529714026253357,
+   "of_cd": 0.35864919131233325,
+   "ratio_raw": 0.9841689628067418,
+   "correction_factor": 2.083333333333334,
+   "cd_speed_corrected": 0.7353570888027829,
+   "ratio_corrected": 2.050352005847379
+  },
+  {
+   "mach_requested": 0.3,
+   "grid": 64,
+   "cd_raw": 0.2603649993990964,
+   "of_cd": 0.26102668498728554,
+   "ratio_raw": 0.9974650653506121,
+   "correction_factor": 2.083333333333334,
+   "cd_speed_corrected": 0.542427082081451,
+   "ratio_corrected": 2.0780522194804423
+  }
+ ],
+ "summary": {
+  "n_passing_raw": 2,
+  "n_passing_after_correction": 0,
+  "top_point_requested_mach": 0.3,
+  "top_point_realised_lattice_mach": 0.20784609690826525,
+  "top_point_deficit_ratio": 1.4433756729740645,
+  "correction_factor": 2.083333333333334,
+  "ratio_raw_coarse": [
+   4.043781253363706,
+   2.6129241608696345,
+   1.4376264177589948,
+   0.9841689628067418
+  ],
+  "ratio_corrected_coarse": [
+   4.043781253363706,
+   2.6129241608696345,
+   1.4376264177589948,
+   2.050352005847379
+  ],
+  "ratio_raw_fine": [
+   4.679097032615335,
+   3.087034363392733,
+   1.531094073461014,
+   0.9974650653506121
+  ],
+  "ratio_corrected_fine": [
+   4.679097032615335,
+   3.087034363392733,
+   1.531094073461014,
+   2.0780522194804423
+  ]
+ },
+ "verdict": "RETRACT the unity crossing. The ratio falls 4.04, 2.61, 1.44 and then RISES to 2.05 once the clamped arm is normalised by the speed its flow actually had. No crossing of unity occurs on either grid, the monotone fall is an artefact of one un-normalised coefficient, and the two rows that passed the 5% gate do so only because the same error was applied to them. The surviving statement is weaker and we state it: the ratio is smooth and falls across the three ladder points that were run at the Mach they claim, at 4.04, 2.61 and 1.44."
+}

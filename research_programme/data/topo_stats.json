@@ -1,12 +1,250 @@
 {
  "protocol_version": "1.0 (2026-11-28, appended to decisions.md D16)",
- "generated": "2026-11-28T13:07:23Z",
+ "generated": "2026-12-03T11:50:28Z",
  "unit_of_analysis": "(k, seed) configuration; 128 samples per arm are dependent draws from one checkpoint",
  "existing_artifacts": {
-  "connectivity_s12_present": false
+  "connectivity_s12_present": true
  },
  "connectivity": {
-  "source": "connectivity.json",
+  "source": [
+   "connectivity.json",
+   "connectivity_s12.json"
+  ],
+  "res": 32,
+  "nsamp": 128,
+  "corpus_frac_single": 1.0,
+  "n_clusters": 18,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "k_levels": [
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "arms": {
+   "mean": {
+    "frac_single_by_k": {
+     "2": 1.0,
+     "4": 0.6666666666666666,
+     "8": 0.0,
+     "16": 0.0,
+     "32": 0.6666666666666666,
+     "64": 0.6666666666666666
+    },
+    "mean_frac_single": 0.5,
+    "deficit_vs_corpus": {
+     "n_clusters": 18,
+     "mean": 0.5,
+     "ci95": [
+      0.2777777777777778,
+      0.7222222222222222
+     ],
+     "sd_clusters": 0.5144957554275266,
+     "boot_se": 0.11872066775295305
+    },
+    "seed0_only_deficit": {
+     "n_clusters": 6,
+     "mean": 0.6666666666666666,
+     "ci95": [
+      0.3333333333333333,
+      1.0
+     ],
+     "sd_clusters": 0.5163977794943223,
+     "boot_se": 0.19029037251095096
+    }
+   },
+   "gauss": {
+    "frac_single_by_k": {
+     "2": 0.6171875,
+     "4": 0.5911458333333334,
+     "8": 0.5703125,
+     "16": 0.5208333333333334,
+     "32": 0.5052083333333334,
+     "64": 0.546875
+    },
+    "mean_frac_single": 0.55859375,
+    "deficit_vs_corpus": {
+     "n_clusters": 18,
+     "mean": 0.44140625,
+     "ci95": [
+      0.4136284722222222,
+      0.4691840277777778
+     ],
+     "sd_clusters": 0.061588598342323546,
+     "boot_se": 0.014060841558023817
+    },
+    "seed0_only_deficit": {
+     "n_clusters": 6,
+     "mean": 0.4635416666666667,
+     "ci95": [
+      0.4296875,
+      0.4973958333333333
+     ],
+     "sd_clusters": 0.04626337081500511,
+     "boot_se": 0.017214465718614225
+    }
+   },
+   "raw": {
+    "frac_single_by_k": {
+     "2": 0.546875,
+     "4": 0.6015625,
+     "8": 0.4296875,
+     "16": 0.390625,
+     "32": 0.2552083333333333,
+     "64": 0.1796875
+    },
+    "mean_frac_single": 0.4006076388888889,
+    "deficit_vs_corpus": {
+     "n_clusters": 18,
+     "mean": 0.5993923611111112,
+     "ci95": [
+      0.5299370659722222,
+      0.6731770833333334
+     ],
+     "sd_clusters": 0.16059683291249455,
+     "boot_se": 0.03681957708728426
+    },
+    "seed0_only_deficit": {
+     "n_clusters": 6,
+     "mean": 0.6171875,
+     "ci95": [
+      0.50390625,
+      0.7395833333333334
+     ],
+     "sd_clusters": 0.1710206036564016,
+     "boot_se": 0.062477063300327235
+    }
+   },
+   "white": {
+    "frac_single_by_k": {
+     "2": 0.5885416666666666,
+     "4": 0.609375,
+     "8": 0.4947916666666667,
+     "16": 0.3932291666666667,
+     "32": 0.3567708333333333,
+     "64": 0.2630208333333333
+    },
+    "mean_frac_single": 0.4509548611111111,
+    "deficit_vs_corpus": {
+     "n_clusters": 18,
+     "mean": 0.5490451388888888,
+     "ci95": [
+      0.4848090277777778,
+      0.6163302951388889
+     ],
+     "sd_clusters": 0.14715744401748415,
+     "boot_se": 0.03365379617574524
+    },
+    "seed0_only_deficit": {
+     "n_clusters": 6,
+     "mean": 0.5625,
+     "ci95": [
+      0.5013020833333334,
+      0.6328125
+     ],
+     "sd_clusters": 0.0903011454799993,
+     "boot_se": 0.03376936303886579
+    }
+   },
+   "recon": {
+    "frac_single_by_k": {
+     "2": 0.7496991576413959,
+     "4": 0.569995988768552,
+     "8": 0.5162454873646208,
+     "16": 0.5599679101484155,
+     "32": 0.8535900521460088,
+     "64": 0.678299237866025
+    },
+    "mean_frac_single": 0.6546329723225031,
+    "deficit_vs_corpus": {
+     "n_clusters": 18,
+     "mean": 0.345367027677497,
+     "ci95": [
+      0.2621323037839283,
+      0.4262652092525739
+     ],
+     "sd_clusters": 0.1867976694289507,
+     "boot_se": 0.04236141212969994
+    },
+    "seed0_only_deficit": {
+     "n_clusters": 6,
+     "mean": 0.3810669875651826,
+     "ci95": [
+      0.22121440032089854,
+      0.5431207380665865
+     ],
+     "sd_clusters": 0.22378487331526545,
+     "boot_se": 0.08365409672039098
+    }
+   }
+  },
+  "contrasts": {
+   "gauss_minus_white": {
+    "mean_diff": 0.1076388888888889,
+    "ci95": [
+     0.05295138888888889,
+     0.16797960069444448
+    ],
+    "n_paired_clusters": 18,
+    "per_k": {
+     "2": 0.0234,
+     "4": -0.1172,
+     "8": 0.0469,
+     "16": 0.1406,
+     "32": 0.1953,
+     "64": 0.3828
+    }
+   },
+   "gauss_minus_raw": {
+    "mean_diff": 0.1579861111111111,
+    "ci95": [
+     0.0993923611111111,
+     0.22395833333333334
+    ],
+    "n_paired_clusters": 18,
+    "per_k": {
+     "2": 0.0781,
+     "4": 0.0,
+     "8": 0.0703,
+     "16": 0.1953,
+     "32": 0.2422,
+     "64": 0.2578
+    }
+   },
+   "recon_minus_gauss": {
+    "mean_diff": 0.096039222322503,
+    "ci95": [
+     0.012703721461759594,
+     0.18109997054251903
+    ],
+    "n_paired_clusters": 18,
+    "per_k": {
+     "2": 0.2475,
+     "4": -0.0884,
+     "8": 0.0476,
+     "16": 0.0085,
+     "32": 0.361,
+     "64": 0.1691
+    }
+   }
+  },
+  "oracle_headroom": {
+   "corpus": 1.0,
+   "oracle_mean": 0.55859375,
+   "oracle_gap_from_perfect": 0.44140625,
+   "interpretation": "if the oracle -- which samples the empirical aggregate posterior with no learned score model -- already loses this much, the loss is attributable to the decoder plus the off-support behaviour of the aggregate posterior, not to diffusion training"
+  }
+ },
+ "connectivity_seed0_only": {
+  "source": [
+   "connectivity.json"
+  ],
   "res": 32,
   "nsamp": 128,
   "corpus_frac_single": 1.0,
@@ -42,6 +280,16 @@
      ],
      "sd_clusters": 0.5163977794943223,
      "boot_se": 0.19029037251095096
+    },
+    "seed0_only_deficit": {
+     "n_clusters": 6,
+     "mean": 0.6666666666666666,
+     "ci95": [
+      0.3333333333333333,
+      1.0
+     ],
+     "sd_clusters": 0.5163977794943223,
+     "boot_se": 0.19029037251095096
     }
    },
    "gauss": {
@@ -55,6 +303,16 @@
     },
     "mean_frac_single": 0.5364583333333334,
     "deficit_vs_corpus": {
+     "n_clusters": 6,
+     "mean": 0.4635416666666667,
+     "ci95": [
+      0.4296875,
+      0.4973958333333333
+     ],
+     "sd_clusters": 0.04626337081500511,
+     "boot_se": 0.017214465718614225
+    },
+    "seed0_only_deficit": {
      "n_clusters": 6,
      "mean": 0.4635416666666667,
      "ci95": [
@@ -84,6 +342,16 @@
      ],
      "sd_clusters": 0.1710206036564016,
      "boot_se": 0.062477063300327235
+    },
+    "seed0_only_deficit": {
+     "n_clusters": 6,
+     "mean": 0.6171875,
+     "ci95": [
+      0.50390625,
+      0.7395833333333334
+     ],
+     "sd_clusters": 0.1710206036564016,
+     "boot_se": 0.062477063300327235
     }
    },
    "white": {
@@ -105,6 +373,16 @@
      ],
      "sd_clusters": 0.0903011454799993,
      "boot_se": 0.03376936303886579
+    },
+    "seed0_only_deficit": {
+     "n_clusters": 6,
+     "mean": 0.5625,
+     "ci95": [
+      0.5013020833333334,
+      0.6328125
+     ],
+     "sd_clusters": 0.0903011454799993,
+     "boot_se": 0.03376936303886579
     }
    },
    "recon": {
@@ -118,6 +396,16 @@
     },
     "mean_frac_single": 0.6189330124348175,
     "deficit_vs_corpus": {
+     "n_clusters": 6,
+     "mean": 0.3810669875651826,
+     "ci95": [
+      0.22121440032089854,
+      0.5431207380665865
+     ],
+     "sd_clusters": 0.22378487331526545,
+     "boot_se": 0.08365409672039098
+    },
+    "seed0_only_deficit": {
      "n_clusters": 6,
      "mean": 0.3810669875651826,
      "ci95": [
@@ -184,6 +472,48 @@
    "oracle_mean": 0.5364583333333334,
    "oracle_gap_from_perfect": 0.46354166666666663,
    "interpretation": "if the oracle -- which samples the empirical aggregate posterior with no learned score model -- already loses this much, the loss is attributable to the decoder plus the off-support behaviour of the aggregate posterior, not to diffusion training"
+  }
+ },
+ "seed_spread_by_k": {
+  "recon": {
+   "2": 0.45367027677496996,
+   "4": 0.5619735258724429,
+   "8": 0.17930204572803848,
+   "16": 0.12755716004813483,
+   "32": 0.06738868832731648,
+   "64": 0.09025270758122739
+  },
+  "mean": {
+   "2": 0.0,
+   "4": 1.0,
+   "8": 0.0,
+   "16": 0.0,
+   "32": 1.0,
+   "64": 1.0
+  },
+  "gauss": {
+   "2": 0.0625,
+   "4": 0.1484375,
+   "8": 0.0234375,
+   "16": 0.09375,
+   "32": 0.0546875,
+   "64": 0.15625
+  },
+  "raw": {
+   "2": 0.09375,
+   "4": 0.078125,
+   "8": 0.15625,
+   "16": 0.09375,
+   "32": 0.09375,
+   "64": 0.1328125
+  },
+  "white": {
+   "2": 0.109375,
+   "4": 0.15625,
+   "8": 0.0546875,
+   "16": 0.0390625,
+   "32": 0.1796875,
+   "64": 0.3046875
   }
  },
  "matched_occupancy": {

@@ -113,13 +113,77 @@ def cluster_bootstrap_mean(vals, weights=None, B=BOOT_B, seed=BOOT_SEED):
             "boot_se": float(boots.std(ddof=1))}
 
 
+def _by_k(rows, arm):
+    """Seed-mean single-component fraction at each width.
+
+    A dict comprehension would silently keep only the LAST seed at each width once
+    more than one seed is loaded -- the same class of bug as the six-cluster
+    interval itself. Averaging is the honest summary, and the spread is reported
+    separately so the average is not mistaken for agreement.
+    """
+    acc = {}
+    for r in rows:
+        v = (r["recon_val"]["frac_single_component"] if arm == "recon"
+             else r["gen"][arm]["frac_single_component"] if arm in r.get("gen", {})
+             else None)
+        if v is not None:
+            acc.setdefault(r["k"], []).append(v)
+    return {str(k): float(np.mean(v)) for k, v in sorted(acc.items())}
+
+
+def _seed_spread(rows, arm):
+    acc = {}
+    for r in rows:
+        v = (r["recon_val"]["frac_single_component"] if arm == "recon"
+             else r["gen"][arm]["frac_single_component"] if arm in r.get("gen", {})
+             else None)
+        if v is not None:
+            acc.setdefault(r["k"], []).append(v)
+    return {str(k): float(max(v) - min(v)) for k, v in sorted(acc.items())}
+
+
 # ------------------------------------------------------------------ analysis A
 def analyse_connectivity(ds_path):
-    d = json.load(open(ds_path, encoding="utf-8"))
-    rows = d["rows"]
-    ref = d["reference"]["corpus_val"]["frac_single_component"]
+    """Bootstrap over the (width, seed) CELLS, not over the seed-0 rows.
+
+    REVIEWER rev-stat, MAJOR, and correct. This function used to read exactly one
+    file -- data/connectivity.json, which holds seed 0 only -- so every interval it
+    reported was a 6-cluster interval over six latent widths with one training run
+    each, while the Limitations section said "the eighteen (width, seed)
+    configurations are the resampling unit for every interval we report". Six
+    clusters cannot be eighteen.
+
+    The seeds 1-2 census has been on disk as data/connectivity_s12.json since
+    28-11 and nothing read it for this purpose. So the two files are now pooled and
+    the resampling unit is the 18 cells, which makes the Limitations claim true.
+
+    `seed0_only` is kept deliberately. The matched-occupancy sweep (data/repair.json)
+    exists at seed 0 only, so its interval is a five-WIDTH interval over one training
+    run. Comparing an 18-cell interval against a five-width one would mix the
+    resampling units and make the closure look like a measurement when part of it is
+    a change of unit. The seed-0 sub-block is what the like-for-like comparison uses;
+    the 18-cell block is the headline.
+    """
+    paths = ds_path if isinstance(ds_path, (list, tuple)) else [ds_path]
+    first = json.load(open(paths[0], encoding="utf-8"))
+    rows = []
+    for p in paths:
+        rows.extend(json.load(open(p, encoding="utf-8"))["rows"])
+    # The same (width, seed) must not appear twice, or the bootstrap would count one
+    # training run as two independent ones -- exactly the error being repaired.
+    seen = set()
+    for r in rows:
+        key = (r["k"], r["seed"])
+        if key in seen:
+            raise SystemExit(
+                "ERROR: (k=%s, seed=%s) appears in more than one census file; the "
+                "pooled resampling unit would double-count it. Files: %s"
+                % (r["k"], r["seed"], paths))
+        seen.add(key)
+    ref = first["reference"]["corpus_val"]["frac_single_component"]
     arms = ("mean", "gauss", "raw", "white")
-    out = {"source": os.path.basename(ds_path), "res": d["res"], "nsamp": d["nsamp"],
+    out = {"source": [os.path.basename(p) for p in paths],
+           "res": first["res"], "nsamp": first["nsamp"],
            "corpus_frac_single": ref, "n_clusters": len(rows),
            "seeds": sorted({r["seed"] for r in rows}),
            "k_levels": sorted({r["k"] for r in rows}), "arms": {}}
@@ -129,18 +193,22 @@ def analyse_connectivity(ds_path):
                 if arm in r.get("gen", {})]
         dist = [ref - v for v in vals]
         out["arms"][arm] = {
-            "frac_single_by_k": {str(r["k"]): r["gen"][arm]["frac_single_component"]
-                                 for r in rows if arm in r.get("gen", {})},
+            "frac_single_by_k": _by_k(rows, arm),
             "mean_frac_single": float(np.mean(vals)) if vals else None,
             "deficit_vs_corpus": cluster_bootstrap_mean(dist),
+            "seed0_only_deficit": cluster_bootstrap_mean(
+                [ref - r["gen"][arm]["frac_single_component"] for r in rows
+                 if arm in r.get("gen", {}) and r["seed"] == 0]),
         }
     # recon (uses val aggregate posterior -> the honest reconstruction arm)
     rv = [r["recon_val"]["frac_single_component"] for r in rows]
     out["arms"]["recon"] = {
-        "frac_single_by_k": {str(r["k"]): r["recon_val"]["frac_single_component"]
-                             for r in rows},
+        "frac_single_by_k": _by_k(rows, "recon"),
         "mean_frac_single": float(np.mean(rv)),
         "deficit_vs_corpus": cluster_bootstrap_mean([ref - v for v in rv]),
+        "seed0_only_deficit": cluster_bootstrap_mean(
+            [ref - r["recon_val"]["frac_single_component"] for r in rows
+             if r["seed"] == 0]),
     }
 
     # the contrast that matters: oracle vs free-running diffusion.
@@ -843,12 +911,24 @@ def main(argv=None):
                                "dependent draws from one checkpoint",
            "existing_artifacts": {}}
 
-    conn = analyse_connectivity(os.path.join(DATA, "connectivity.json"))
-    res["connectivity"] = conn
+    s0 = os.path.join(DATA, "connectivity.json")
     s12 = os.path.join(DATA, "connectivity_s12.json")
     res["existing_artifacts"]["connectivity_s12_present"] = os.path.exists(s12)
-    if os.path.exists(s12):
-        res["connectivity_s12"] = analyse_connectivity(s12)
+    # Pool both censuses so the resampling unit is the (width, seed) cell. If the
+    # seeds 1-2 file has gone missing this must NOT silently fall back to six
+    # clusters -- that is the defect being repaired.
+    if not os.path.exists(s12):
+        raise SystemExit(
+            "ERROR: %s is missing, so the connectivity bootstrap would revert to "
+            "six seed-0 clusters while the paper claims eighteen. Refusing to "
+            "write a topo_stats.json whose intervals do not match the design." % s12)
+    conn = analyse_connectivity([s0, s12])
+    res["connectivity"] = conn
+    res["connectivity_seed0_only"] = analyse_connectivity(s0)
+    res["seed_spread_by_k"] = {a: _seed_spread(conn and
+                                              json.load(open(s0, encoding="utf-8"))["rows"]
+                                              + json.load(open(s12, encoding="utf-8"))["rows"], a)
+                               for a in ("recon", "mean", "gauss", "raw", "white")}
 
     rep = os.path.join(DATA, "repair.json")
     if os.path.exists(rep):
