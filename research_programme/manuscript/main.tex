@@ -39,7 +39,7 @@ and the Standard Metrics Cannot See It}
 \begin{document}
 \maketitle
 
-\begin{abstract}\noindent Generative models of three-dimensional engineering geometry are judged by per-voxel accuracy, IoU and distributional realism. We show that the members of this battery which factor through the confusion-matrix counts cannot detect the failure mode voxel generators exhibit---the destruction of \emph{topological integrity}---proved (Proposition~\ref{prop:arrangement}). On 2{,}313 voxelised multirotor airframes with every held-out shape singly connected, a variational autoencoder reconstructing its own held-out inputs emits single-component geometry in only $0.52$--$0.85$ of cases across six latent widths, and over all eighteen (width, seed) cells spans $0.34$--$0.90$. $57\%$ of that variance is \emph{within} a width rather than across widths, but not as a seed effect ($2\%$): it is width$\times$seed interaction ($55\%$), because the seed that leads at one width trails at another. A Gaussian oracle fitted to the aggregate posterior reaches $0.570 \pm 0.067$ over 432 re-draws across 18 configurations against a corpus reference of $1.000$; tripling the training budget moves reconstruction by at most $+0.205$ while moving the oracle by $+0.003$, but that gain does not persist---tripling again lowers reconstruction at two of four decoder widths and the mean over the four widths falls from $0.753$ to $0.677$---so more training is not a monotone lever and the dissociation is a matched-budget result; refining to $48^3$ lowers the oracle to $0.345$. The failure lies in the latent/decoder representation, not the score model. A \emph{one-voxel} slit reduces the single-component fraction from $1.000$ to $0.000$ while per-voxel accuracy stays $0.99960$. The historical collapse claim does not reproduce at this scale, and largest-component projection repairs arm-mean connectivity to $0.96$--$1.00$ (worst single cell $0.91$) yet retains only $71\%$ of voxels for the raw sampler at the largest width. Connectivity also accepts a constant emitter, so our joint gate is necessary, not sufficient. We audit two validity gates: the shipped geometric screen accepts $36.3\%$ of held-out real aircraft (two of its bounds do most of the rejecting) and admits one check at a discrimination threshold of $0.25$, stable from $0.15$ to $0.40$; and the external-CFD comparison cannot be scored because its reference is not grid-converged, from a ladder on a substituted geometry whose mesh failed \texttt{checkMesh} on every grid. Both fail as \emph{instruments}, not as verdicts.\end{abstract}
+\begin{abstract}\noindent Generative models of three-dimensional engineering geometry are judged by per-voxel accuracy, IoU and distributional realism. We show that the members of this battery which factor through the confusion-matrix counts cannot detect the failure mode voxel generators exhibit---the destruction of \emph{topological integrity}---proved (Proposition~\ref{prop:arrangement}). On 2{,}313 voxelised multirotor airframes with every held-out shape singly connected, a variational autoencoder reconstructing its own held-out inputs emits single-component geometry in only $0.52$--$0.85$ of cases across six latent widths, and over all eighteen (width, seed) cells spans $0.34$--$0.90$. $57\%$ of that variance is \emph{within} a width rather than across widths, but not as a seed effect ($2\%$): it is width$\times$seed interaction ($55\%$), because the seed that leads at one width trails at another. A Gaussian oracle fitted to the aggregate posterior reaches $0.570 \pm 0.067$ over 432 re-draws across 18 configurations against a corpus reference of $1.000$; tripling the training budget moves reconstruction by at most $+0.205$ while moving the oracle by $+0.003$, but that gain does not persist---tripling again lowers reconstruction at two of four decoder widths and the mean over the four widths falls from $0.753$ to $0.677$---so more training is not a monotone lever and the dissociation is a matched-budget result; refining to $48^3$ lowers the oracle to $0.345$. Fragmentation occurs without a learned score model in this VAE and corpus. The comparison does not isolate the decoder or rule out an additional contribution from the learned prior. A \emph{one-voxel} slit reduces the single-component fraction from $1.000$ to $0.000$ while per-voxel accuracy stays $0.99960$. The historical collapse claim does not reproduce at this scale, and largest-component projection repairs arm-mean connectivity to $0.96$--$1.00$ (worst single cell $0.91$) yet retains only $71\%$ of voxels for the raw sampler at the largest width. Connectivity also accepts a constant emitter, so our joint gate is necessary, not sufficient. We audit two validity gates: the shipped geometric screen accepts $36.3\%$ of held-out real aircraft (two of its bounds do most of the rejecting) and admits one check at a discrimination threshold of $0.25$, stable from $0.15$ to $0.40$; and the external-CFD comparison cannot be scored because its reference is not grid-converged, from a ladder on a substituted geometry whose mesh failed \texttt{checkMesh} on every grid. Both fail as \emph{instruments}, not as verdicts.\end{abstract}
 
 \section{Introduction}
 
@@ -64,13 +64,13 @@ the following chain of measurements, each separately falsifiable and rendered in
 \item \textbf{The failure precedes sampling.} We separate the corpus, the
   \emph{reconstruction} path (encode then decode a held-out input), and the
   \emph{free-running} path, on the same connectivity axis. Reconstruction already fails.
-  A model cannot generate what it cannot reconstruct, so free-running diagnostics alone
-  cannot locate this defect.
+  The reconstruction failures show that the defect does not require free-running sampling;
+  they do not set a bound on what a different sampler can generate.
 
-\item \textbf{It is not the prior.} We introduce a \emph{Gaussian oracle}: sample the latent
-  from $\mathcal{N}(\mu_{\mathrm{agg}}, \Sigma_{\mathrm{agg}})$, the exact first two moments
-  of the aggregate posterior. This oracle is the best possible prior given the decoder and
-  the latent's second-order statistics. Measured as a distribution over $432$ re-draws
+\item \textbf{Fragmentation does not require a learned score model.} We use a
+  \emph{Gaussian oracle} that matches the estimated first two moments of the aggregate
+  posterior, $\mathcal{N}(\mu_{\mathrm{agg}}, \Sigma_{\mathrm{agg}})$.
+  This is a specified control, not an optimal prior or a draw from the exact aggregate posterior. Measured as a distribution over $432$ re-draws
   rather than as a single realisation, it reaches $0.570 \pm 0.067$ single-component (mean and
   between-configuration spread over the eighteen configuration means) with no
   configuration averaging above $0.75$, against a corpus reference of $1.000$. We state that
@@ -276,9 +276,9 @@ sampler & distribution on $z$ & what it isolates \\
 
 Because all four share one checkpoint, one evaluation set and one sample count, differences
 among them cannot be attributed to capacity, data or budget. The oracle is a
-\emph{falsification instrument, not a competitor}: if a Gaussian fitted directly to the
-aggregate posterior already produces degenerate populations, prior mismatch is not the
-binding constraint.
+\emph{control, not a competitor}: fragmentation under this matched Gaussian shows that
+training a score model is not required for the defect. The fit controls only the first two
+moments and may still differ from the aggregate posterior in ways that affect connectivity.
 
 \subsection{Latent spectrum and decoder gain}
 
@@ -313,7 +313,7 @@ The spread ratio exists because of a measured defect: a constant emitter attains
 while its spread ratio is exactly $0.00$. Any evaluation reporting distance without spread
 ranks a constant above a real generator; we report both and rank on neither alone.
 
-\begin{proposition}[No confusion-matrix metric can detect topology]
+\begin{proposition}[Hard confusion-matrix counts cannot determine connectivity]
 \label{prop:arrangement}
 Let $\Phi$ be any scalar metric of a binary prediction $\hat b$ against a binary target $b$
 that factors through the confusion-matrix counts
@@ -331,15 +331,16 @@ any fixed volume there exist equal-volume configurations with $c=1$ and with $c=
 so a pair with equal counts (indeed identical predictions up to a permutation of voxel
 positions) can differ arbitrarily in $c$. Hence no such $\Phi$ separates them.
 \end{proof}
-Every member of the standard battery---accuracy, IoU, Dice, precision, recall,
-balanced accuracy and voxel-wise BCE---is of this form; the proposition is therefore a
-statement about \emph{the family}, not about a badly chosen threshold, and no reweighting of
-voxels within the family escapes it. Section~\ref{sec:results:blind} quantifies the
-consequence, and the same argument transfers verbatim to any descriptor battery that reduces
-each sample to per-sample statistics before comparing samples: such a battery can represent
-\emph{that} a shape is fragmented only if fragmentation is explicitly one of its descriptors,
-and we show in Section~\ref{sec:results:repair} that the battery in use here is not, because
-it reduces to the largest component before measuring anything at all.
+Accuracy, IoU, Dice, precision, recall, balanced accuracy and $F_1$ computed
+from the hard masks are functions of these counts. The proposition does not apply to scores
+that retain additional information. For example, two foreground probabilities above the same
+threshold give the same binary prediction; against a foreground target, their soft binary
+cross-entropy losses $-\log p$ differ when the probabilities differ. The proposition also
+does not address position-dependent weights. Section~\ref{sec:results:blind} quantifies a
+different effect: the slit changes hard counts by a small amount while breaking connectivity.
+The descriptor battery tested in Section~\ref{sec:results:repair} has a separate limitation:
+it discards all but the largest component before computing descriptors, so it cannot
+directly report the connectivity of the complete volume.
 
 \paragraph{A constructive witness, in the form the proof requires.}
 The proof is abstract, so we exhibit two witnesses at different strengths.
@@ -491,7 +492,7 @@ complete failure and success, with no monotone trend to guide the choice.
   \input{tables/tab_topo_census.tex}
 \end{table}
 
-\subsection{The failure is representational, not prior-induced}
+\subsection{Fragmentation persists without a learned score model}
 \label{sec:results:oracle}
 
 Our first version of this section reported the oracle's connectivity as a maximum over one
@@ -558,13 +559,12 @@ clamped by the covariance floor at every width. The latent is also far less anis
 the anisotropy story would suggest ($\sigma_{\max}/\sigma_{\min} = 1.17, 1.71, 2.20, 4.49$ for
 $k=4,16,32,64$).
 
-The consequence is a localisation, stated at the strength the evidence supports. A sampler
-drawing from the exactly correct second-order latent distribution emits fragmented geometry
-in roughly $4$ of every $10$ samples, at every width, with no configuration averaging better
-than $0.75$. Improving the score model cannot close that gap, because the score model is not
-what is being measured---the gap survives the best prior expressible from the first two
-latent moments. The decoder, or the latent parameterisation it is paired with, is where the
-loss sits. Section~\ref{sec:capacity} adds a training-budget dissociation, and
+A Gaussian fitted to the estimated latent moments emits fragmented geometry in roughly $4$
+of every $10$ samples, at every width, with no configuration averaging better than $0.75$.
+Together with the reconstruction results, this shows that the learned score model is not
+necessary for fragmentation in the tested VAE. It does not establish that a better prior
+could not improve free-running samples, or separate the effects of the encoder, the latent
+representation and the decoder. Section~\ref{sec:capacity} adds a training-budget dissociation, and
 Section~\ref{sec:limits} states what this does and does not say about other architecture
 families.
 
@@ -601,7 +601,7 @@ selected on the same samples it is evaluated on; we quantify that optimism in
 Section~\ref{sec:limits} and it is $+0.004$ for
 reconstruction and $-0.000$ for the oracle, so it does not account for the deficit.)
 
-\subsection{A one-voxel slit is invisible to every standard metric}
+\subsection{A one-voxel slit breaks connectivity with little loss in voxel accuracy}
 \label{sec:results:blind}
 \label{sec:blind}
 
@@ -654,29 +654,26 @@ What that proof does not by itself tell us is how the blindness behaves as the g
 that part we do measure. Repeating the one-voxel slit over the whole $48^3$ held-out cohort
 ($n=347$) leaves the single-component fraction at $0.000$ exactly as at $32^3$, while the removed
 fraction drops from $4.03\times10^{-4}$ to $1.03\times10^{-4}$ and the accuracy loss drops with it, from $4.03\times10^{-4}$ to
-$1.03\times10^{-4}$ (accuracy 0.99960 and 0.99990 respectively). The topological signal, being a
-component count, does not shrink at all. The ratio of the two therefore falls from
-$2.5\times10^{3}$ at $32^3$ to $9.7\times10^{3}$ at $48^3$: refining the grid makes the blindness \emph{worse},
-because the same cut is a smaller fraction of a larger grid while the component count changes by
-exactly one either way. This is the one part of the story that could not have been read off
-Equation~\ref{eq:blindidentity}, and it is the part a practitioner should carry away: at higher
-resolution, per-voxel metrics become \emph{less} able to see a topological defect, not more.
+$1.03\times10^{-4}$ (accuracy 0.99960 and 0.99990 respectively). The drop in the single-component
+fraction is one on both grids. Its ratio to the accuracy loss therefore rises from
+$2.5\times10^{3}$ at $32^3$ to $9.7\times10^{3}$ at $48^3$. In these held-out cohorts, the one-voxel slit removes
+a smaller fraction of the finer grid without reducing the observed drop in connectivity. This
+is a two-grid comparison for this corruption protocol, not an asymptotic claim about grid
+resolution or a claim about all per-voxel metrics.
 
 The matched random control behaves the same way and bounds the adversarial advantage. At $48^3$ a
 random volume-matched deletion of 0.60\% of the object takes single-component fraction
 only to 0.952 at an accuracy cost of $1.01\times10^{-4}$ (ratio $4.8\times10^{2}$), against
-the slit's $0.000$ at the same cost ($9.7\times10^{3}$). The separation is again about a factor of
-$20$, so the adversarial advantage is a constant of the corruption geometry, not of the
-resolution---and the non-adversarial case is already a ratio of over a hundred.
+the slit's $0.000$ at a similar cost ($9.7\times10^{3}$). The measured separation is again about
+a factor of $20$; the two observations do not establish resolution independence.
 
 \begin{table}[t]
   \centering
-  \caption{The blindness law at two resolutions, from one record per grid
+  \caption{The one-voxel slit at two tested resolutions, from one record per grid
   (\texttt{data/blind\_identity.json}), each carrying its own cohort size, occupancy and
   confusion counts. The accuracy loss equals the removed cell fraction exactly---Equation
   \ref{eq:blindidentity}---because the slit only removes voxels and therefore yields no false
-  positives. The topological signal, being a component count, does not shrink at all, so
-  refining the grid increases the ratio of signal to cost.}
+  positives. For this protocol, the signal-to-cost ratio is larger on the finer of the two grids.}
   \label{tab:blind_res}
   \begin{tabular}{lrr}
     \toprule
@@ -1113,8 +1110,7 @@ from $0.576$ at $25$ epochs to $0.781$ at $75$ epochs, and at width $8$ from $0.
 $0.830$. So part of the defect \emph{is} an optimisation deficit, and we say so rather than
 claiming the failure is purely architectural. But the oracle does not follow. Tripling training at width $12$ moves the oracle by $+0.0035$ while moving reconstruction by $+0.2049$;
 across all twelve cells the oracle spans $0.368$--$0.611$ (mean $0.515$) while reconstruction
-averages $0.706$ and reaches $0.833$, against a corpus value of $1.000$. The gap between the
-two is what a better prior could close, and it does not close: the largest oracle value
+averages $0.706$ and reaches $0.833$, against a corpus value of $1.000$. The two paths are distinct controls, and their measured gap persists: the largest oracle value
 anywhere in the grid ($0.611$) sits below the reconstruction \emph{mean} over the six census
 widths ($0.655$) and far below the corpus ($1.000$), though it is above the worst reconstruction
 width mean ($0.516$ at $k=8$)---an overlap we state rather than suppress.
@@ -1123,9 +1119,8 @@ $0.904$, so the largest oracle value sits above the worst cluster and below the 
 the two distributions overlap at the level of individual runs even though their means
 do not. What does not overlap is the comparison that matters for the claim, which is
 between the oracle's mean over configurations and the corpus. This is
-the capacity-controlled form of the representational claim: within the budget regime
-practitioners actually use, the binding constraint is neither reconstruction fidelity nor the
-score model. The ceiling on reconstruction itself---below $0.84$ even at the largest budget
+the capacity-controlled result: over the budgets tested here, improvements in reconstruction
+do not produce comparable improvements under this Gaussian control. The ceiling on reconstruction itself---below $0.84$ even at the largest budget
 measured, and non-monotone in width ($0.521$ at width $20$/75 epochs against $0.781$ at width
 $12$/75)---is a second, weaker observation pointing the same way; we do not have an
 explanation for the non-monotonicity beyond run variance.
@@ -1817,7 +1812,7 @@ solid ellipsoids satisfy both arms and are not aircraft. The gate is necessary, 
 \item \textbf{Threshold selection is optimistic, by a measured amount.} The matched-occupancy
   thresholds in Table~\ref{tab:matched} are selected on the same samples they are evaluated on,
   so the bias is favourable to our claim. We first disclosed this without quantifying it; it is
-  in fact measurable by re-deriving the logits from the committed checkpoints, selecting the
+  measurable by re-deriving the logits from separately held checkpoints, selecting the
   threshold on one half of the held-out set and reading connectivity on the other. Doing that in
   both directions over all six widths gives a mean optimism of $+0.004$ for reconstruction
   and $-0.000$ for the oracle, so held-out connectivity is $0.711$ for reconstruction and
@@ -1866,9 +1861,11 @@ solid ellipsoids satisfy both arms and are not aircraft. The gate is necessary, 
   property; that is why the matched-sampler comparison, not the raw corpus fraction, carries
   the argument.
 
-\item \textbf{No physics.} We make no aerodynamic claim of any kind. No CFD was run for this
-  paper and no generated geometry was evaluated for aerodynamic performance. The corpus is
-  multirotor UAV geometry, not fixed-wing aircraft.
+\item \textbf{No aerodynamic evaluation of generated geometry.} No generated shape was
+  evaluated for aerodynamic performance. The separate instrument audit used a substituted
+  reference geometry, not a generated sample; its meshes failed the recorded checks, so
+  that audit does not support an aerodynamic conclusion. The corpus is multirotor UAV
+  geometry, not fixed-wing aircraft.
 
 \item \textbf{Novelty exposure.} The observation that local topology matters where geometric
   error is tolerable is not ours: \citet{behandish2019topological} state it for additive
@@ -1884,13 +1881,13 @@ solid ellipsoids satisfy both arms and are not aircraft. The gate is necessary, 
 
 \section{Conclusion}
 
-Voxel-based latent generative models of engineering geometry fail at topological integrity,
-and the standard evaluation battery cannot detect it. The failure is present in
-reconstruction, survives a matched-occupancy control, and persists under a Gaussian oracle
-that supplies the exactly correct second-order latent distribution, which localises it in
-the representation rather than the prior; better training narrows the reconstruction defect
-without narrowing the oracle gap, and refining the grid to $48^3$ leaves the corpus at
-$1.000$ while lowering every generator, so the defect is not a discretisation artefact. A
+In the tested voxel VAE and corpus, reconstruction already produces fragmented shapes.
+Fragmentation survives a matched-occupancy control and persists under Gaussian sampling
+matched to the estimated first two latent moments, so a learned score model is not required
+for the failure; neither result rules out a contribution from the prior or isolates the
+decoder as its cause. Additional training can improve reconstruction without producing a
+comparable improvement in the Gaussian control. Refining the grid to $48^3$ leaves the
+corpus at $1.000$ while lowering every generator in this comparison. A
 one-voxel slit is a complete topological failure and a $0.04\%$ accuracy event---an identity
 between the accuracy loss and the removed cell fraction, measured at two resolutions, not an
 order-of-magnitude argument. The corruption is, however, cheaply repairable, and we report
@@ -1930,8 +1927,9 @@ Capacity and budget control: \texttt{gd/capacity.py} (seed $0$) and
 to pair a model with a split from a different grid. The descriptor ablation:
 \texttt{gd/desc\_ablation.py}, which recompiles \texttt{describe()} from its own source with
 the largest-component block removed, and \texttt{gd/thr\_heldout.py}, which re-derives the
-logits from the committed checkpoints to select the matching threshold on one half of the
-held-out set and read connectivity on the other. The joint topology/novelty scalar of
+logits from separately held checkpoints to select the matching threshold on one half of the
+held-out set and read connectivity on the other. The recorded results can be checked from
+the committed measurements, but the re-derivation cannot be run from Git alone. The joint topology/novelty scalar of
 Equation~\ref{eq:topoyield} is \texttt{gd/topo\_yield.py}, and the constructed attackers it must survive are
 \texttt{gd/topo\_gate.py}. Figures and tables: \texttt{gd/topo\_figures.py},
 \texttt{gd/fig\_res48.py}, \texttt{gd/fig\_repair\_all.py},

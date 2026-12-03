@@ -5,7 +5,7 @@ This directory is the reproducibility package for the paper
 > **Voxel Generators Fail Topological Integrity, and the Standard Metrics Cannot See It**
 > `manuscript/main.pdf` — 42 pages, 7 tables, 5 figures.
 
-Everything quantitative in the manuscript is produced by the scripts here and traced to a committed JSON/JSONL artefact. `gd/verify_numbers.py` pins every reported value to those artefacts, and `gd/build_paper.py` **aborts the build** if any of the pinned values is absent or disagrees with its record. The pin count itself is measured by `gd/audit_deliverables.py` rather than restated here, because a number typed into this file goes stale every time a pin is added. The pin set is a **sample, not a census**: the manuscript carries 603 distinct decimal tokens and the pins cover 94 of them (15.6%; 94 of 376, or 25.0%, counting prose alone). What protects the rest is that they are emitted by a generator on every build rather than typed, which the pinned subset is there to keep honest. Do not read the pin count as full coverage.
+Everything quantitative in the manuscript is produced by the scripts here and traced to a committed JSON/JSONL artefact. `gd/verify_numbers.py` pins every reported value to those artefacts, and `gd/build_paper.py` **aborts the build** if any of the pinned values is absent or disagrees with its record. The pin count itself is measured by `gd/audit_deliverables.py` rather than restated here, because a number typed into this file goes stale every time a pin is added. The pin set is a **sample, not a census**. Use the generated coverage paragraph in the manuscript or `gd/audit_deliverables.py` for the current denominator and the prose-only breakdown. Do not read a passing pin count as verification of every numeric token.
 
 ## Start here
 
@@ -31,9 +31,10 @@ python gd/analyze.py --selftest      # 31/31
 ```
 
 `build_paper.py` is the whole pipeline: it regenerates `tables/*.tex`, then the figures, then
-the two prose sections whose numbers are substituted from artefacts (`gd/sec_res48.py`,
-`gd/sec_blind_res.py`), then runs the verifier, then tectonic. Anything it regenerates is
-idempotent — running it twice leaves the tree byte-identical.
+the ordered prose-generation pass (including `gd/sec_res48.py` and `gd/sec_blind_res.py`),
+then runs the strict numeric verifier and the available LaTeX engine. The prose scripts are
+order-dependent; check reproducibility on the exact release checkout rather than assuming a
+byte-identical full build.
 
 **What a reader can and cannot regenerate.** Be exact about this, because an earlier version of
 this file overstated it.

@@ -50,31 +50,28 @@ What that proof does not by itself tell us is how the blindness behaves as the g
 that part we do measure. Repeating the one-voxel slit over the whole $48^3$ held-out cohort
 ($n=347$) leaves the single-component fraction at $0.000$ exactly as at $32^3$, while the removed
 fraction drops from __MFN32__ to __MFN48__ and the accuracy loss drops with it, from __LOSS32__ to
-__LOSS48__ (accuracy __ACC32__ and __ACC48__ respectively). The topological signal, being a
-component count, does not shrink at all. The ratio of the two therefore __RATIOGROWTH__ from
-__R32__ at $32^3$ to __R48__ at $48^3$: refining the grid makes the blindness \emph{worse},
-because the same cut is a smaller fraction of a larger grid while the component count changes by
-exactly one either way. This is the one part of the story that could not have been read off
-Equation~\ref{eq:blindidentity}, and it is the part a practitioner should carry away: at higher
-resolution, per-voxel metrics become \emph{less} able to see a topological defect, not more.
+__LOSS48__ (accuracy __ACC32__ and __ACC48__ respectively). The drop in the single-component
+fraction is one on both grids. Its ratio to the accuracy loss therefore __RATIOGROWTH__ from
+__R32__ at $32^3$ to __R48__ at $48^3$. In these held-out cohorts, the one-voxel slit removes
+a smaller fraction of the finer grid without reducing the observed drop in connectivity. This
+is a two-grid comparison for this corruption protocol, not an asymptotic claim about grid
+resolution or a claim about all per-voxel metrics.
 
 The matched random control behaves the same way and bounds the adversarial advantage. At $48^3$ a
 random volume-matched deletion of __RAND48_PCT__\% of the object takes single-component fraction
 only to __RAND48_SINGLE__ at an accuracy cost of __RAND48_LOSS__ (ratio __RAND48_RATIO__), against
-the slit's $0.000$ at the same cost (__SLIT48_RATIO__). The separation is again about a factor of
-$20$, so the adversarial advantage is a constant of the corruption geometry, not of the
-resolution---and the non-adversarial case is already a ratio of over a hundred.
+the slit's $0.000$ at a similar cost (__SLIT48_RATIO__). The measured separation is again about
+a factor of $20$; the two observations do not establish resolution independence.
 
 """
 
 TABLE = r"""\begin{table}[t]
   \centering
-  \caption{The blindness law at two resolutions, from one record per grid
+  \caption{The one-voxel slit at two tested resolutions, from one record per grid
   (\texttt{data/blind\_identity.json}), each carrying its own cohort size, occupancy and
   confusion counts. The accuracy loss equals the removed cell fraction exactly---Equation
   \ref{eq:blindidentity}---because the slit only removes voxels and therefore yields no false
-  positives. The topological signal, being a component count, does not shrink at all, so
-  refining the grid increases the ratio of signal to cost.}
+  positives. For this protocol, the signal-to-cost ratio is larger on the finer of the two grids.}
   \label{tab:blind_res}
   \begin{tabular}{lrr}
     \toprule
@@ -128,8 +125,10 @@ def main():
         assert g["all_fp_zero"], f"{tag}: false positives are not zero; F1 no longer holds"
         assert g["all_identities_hold"], f"{tag}: the identity does not hold"
 
-    growth = r48["ratio_loss_over_removed"] and (r32["ratio_loss_over_removed"] /
-                                                 r48["ratio_loss_over_removed"])
+    signal_cost32 = 1.0 / r32["accuracy_loss"]
+    signal_cost48 = 1.0 / r48["accuracy_loss"]
+    growth = signal_cost48 / signal_cost32
+    direction = "rises" if growth > 1 else ("falls" if growth < 1 else "is unchanged")
     c48 = json.load(open(os.path.join(DATA, "blindness_control_full_48.json"),
                          encoding="utf-8"))["random_slab"]["1"]
 
@@ -154,14 +153,14 @@ def main():
         "__CELLS48__": f"{r48['N']:,}".replace(",", "{,}"),
         "__OCC32__": f"{g32['clean_occupancy']:.5f}",
         "__OCC48__": f"{g48['clean_occupancy']:.5f}",
-        "__R32__": sci(1.0 / r32["accuracy_loss"], 1),
-        "__R48__": sci(1.0 / r48["accuracy_loss"], 1),
-        "__RATIOGROWTH__": "rises" if growth > 1 else "falls",
+        "__R32__": sci(signal_cost32, 1),
+        "__R48__": sci(signal_cost48, 1),
+        "__RATIOGROWTH__": direction,
         "__RAND48_PCT__": f"{c48['removed_frac'] * 100:.2f}",
         "__RAND48_SINGLE__": f"{c48['single']:.3f}",
         "__RAND48_LOSS__": sci(c48["acc_loss"]),
         "__RAND48_RATIO__": sci(c48["ratio"], 1),
-        "__SLIT48_RATIO__": sci(1.0 / r48["accuracy_loss"], 1),
+        "__SLIT48_RATIO__": sci(signal_cost48, 1),
     }
     block, table = TEMPLATE, TABLE
     for k, v in sub.items():
@@ -194,8 +193,8 @@ def main():
           f"m/N={r32['removed_frac']:.6e} loss={r32['accuracy_loss']:.6e}")
     print(f"  cohort 48^3 n={g48['n']} occ={g48['clean_occupancy']:.8f} "
           f"m/N={r48['removed_frac']:.6e} loss={r48['accuracy_loss']:.6e}")
-    print(f"  signal/cost ratio: {1 / r32['accuracy_loss']:.1f} -> "
-          f"{1 / r48['accuracy_loss']:.1f} ({growth:.3f}x)")
+    print(f"  signal/cost ratio: {signal_cost32:.1f} -> "
+          f"{signal_cost48:.1f} ({growth:.3f}x)")
 
 
 if __name__ == "__main__":
