@@ -172,7 +172,7 @@ that was lost. Reviewer 1's four findings were what reopened the classification 
 | F17 | minor | §6.8 mixes three aggregations | **Fixed.** Single-draw pooled vs 144-draw means separated |
 | F18 | minor | Witness weaker than the proposition | **Fixed.** Permutation witness added; both proofs now have witnesses |
 | F19 | minor | "1–2% volume cost" contradicts "up to 29%" | **Fixed.** One range, cross-referenced |
-| F20 | minor | Suite is 81 tests, not 71; fails to collect from repo root | **Fixed.** 285 tests, and `tests/test_documented_counts.py` now compares the documented count against the collected one; `research_programme/conftest.py` makes the root invocation work |
+| F20 | minor | Suite is 81 tests, not 71; fails to collect from repo root | **Fixed.** 287 tests, and `tests/test_documented_counts.py` now compares the documented count against the collected one; `research_programme/conftest.py` makes the root invocation work |
 
 
 ## Reviewer 3 findings: disposition
@@ -192,7 +192,7 @@ was rebuilt and N2/N3/N6 were addressed. Every finding now has a disposition.
 | N7 | minor | Two operators both called "the slit"; the control's provenance is not the paper's | **Fixed.** Three copies existed and one had diverged. Both others delegate to `blindness.sever`, equality is asserted at every width, and every control number in the paper was regenerated (0.941/3.95e-04 against 0.000/4.03e-04 at 32^3) |
 | N8 | minor | The paper's own ellipsoid attacker is 4.25x corpus occupancy | **Fixed.** Radii are now solved for the target volume rather than retried until close: 992.20 against a 991.96 target. It still passes both arms, so the attack never depended on the volume error |
 | N9 | minor | The "at matched occupancy" claim holds at one occupancy and is read as scale-free | **Fixed.** The sweep ships: 0.920 at the corpus occupancy down to 0.000 at 0.6%, with the null flat at 0.0000 throughout. The paragraph states that the separation stops being decisive near one percent, where a thinned aircraft is no longer a body |
-| N10 | minor | Suite is 105, documents say 104 | **Fixed.** README, acceptance and claims matrix all read 285 tests at this commit |
+| N10 | minor | Suite is 105, documents say 104 | **Fixed.** README, acceptance and claims matrix all read 287 tests at this commit |
 
 ## Reviewer 4 findings: disposition
 
@@ -251,7 +251,7 @@ id range it covers.
   disposition tables above, not typed.
 - **Statistical design matches** — 18 clusters at 32³, 12 at 48³, cluster-level intervals,
   variance decomposition, binomial reference for the oracle.
-- **Tests green** — all 285 collected tests pass on this host except those the suite itself marks skipped for host reasons; the per-test split is printed by `python -m pytest tests/ -q -rs`, not restated here
+- **Tests green** — all 287 collected tests pass on this host except those the suite itself marks skipped for host reasons; the per-test split is printed by `python -m pytest tests/ -q -rs`, not restated here
   (`tests/test_g7_resolution.py:66`, "per-axis cap is the binding constraint on this host").
   The suite runs from the repository root. We state the collected count rather than the
   passed count in the documents, because that is the number `tests/test_documented_counts.py`
