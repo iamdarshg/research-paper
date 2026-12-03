@@ -55,6 +55,21 @@ checkpoints are reproducible from the committed JSON but not re-derivable from r
 `gd/build_paper.py` resolves the LaTeX engine from `PATH` (`tectonic`, else `pdflatex`), so it
 does not assume this host's install path.
 
+**Three kinds of claim, three different kinds of verification.** They are not interchangeable and
+the paper does not treat them as such.
+
+| kind | example | checked how | reproducible in a clone? |
+|---|---|---|---|
+| build and recompute | 134 pinned values; every generated table, figure and prose substitution | re-derived from committed `data/*.json` on every build, and pinned back from the manuscript to the artefact | **yes** |
+| committed measurement | `data/populations_s0.npz`, `data/stage_a_full.jsonl`, the connectivity census | the JSON is the measurement; `data/checkpoint_manifest.json` records a SHA-256 per checkpoint | **no** --- needs the untracked weights and corpus |
+| unscored instrument audit | the `sonicFoam` ladders, the `checkMesh` and Courant audits | outcomes are recorded; the paper reports them as audits of an instrument, not as verdicts on a design | **no** --- needs OpenFOAM and hours |
+
+`FRESH_CLONE.md` is the log of a clone that was actually made and run: checkout SHA, dependency
+versions, pass/skip counts, the exit code of every documented command, and why each
+artefact-dependent step skips. It is generated from that log by `gd/fresh_clone_record.py`, so the
+SHA and the counts cannot drift from the run they describe. It does not claim byte-identical PDF
+output --- LaTeX bytes depend on the distribution, and that was not measured in either direction.
+
 ## Layout
 
 ```

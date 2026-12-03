@@ -228,7 +228,11 @@ def main():
     _audit = importlib.util.module_from_spec(_spec)
     _spec.loader.exec_module(_audit)
     n_deliv = len(_audit.DELIVERABLES)
-    assert n_deliv == 22, "the mandate lists 22 deliverables, the audit table has %d" % n_deliv
+    # The mandate enumerates 22 deliverables and tests/test_audit_can_fail.py pins that
+    # number, so the table must not grow to accommodate new evidence either: the fresh-clone
+    # record for issue #54 is evidence for the reproduction row, not a 23rd deliverable.
+    assert n_deliv == 22, ("the mandate lists 22 deliverables, the audit table has %d"
+                           % n_deliv)
     doc = f"""# Final Acceptance Assessment
 
 **Date.** 2026-11-29, revised after four adversarial reviews, each of which is a separate file with its own findings and each of which is dispositioned below. **Branch.** `research/identifiability-gap`.

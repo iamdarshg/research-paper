@@ -142,7 +142,7 @@ DELIVERABLES = [
     ("independent reviewer reports", ["REVIEWER_FINDINGS_1.md", "REVIEWER_FINDINGS_2.md",
                                       "REVIEWER_FINDINGS_3.md"]),
     ("limitations register", ["LIMITATIONS.md"]),
-    ("reproduction instructions", ["README.md"]),
+    ("reproduction instructions", ["README.md", "FRESH_CLONE.md"]),
     ("resource and latency report", ["RESOURCE_ACCOUNTING.md"]),
     ("integrated git branch", [".git"]),
     ("author-facing summary", ["FINAL_ACCEPTANCE.md"]),
