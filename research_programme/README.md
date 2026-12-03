@@ -22,6 +22,7 @@ publish has been placed.
 | the supplement | `manuscript/supplementary.tex` → `manuscript/supplementary.pdf` |
 | rebuild it | `python gd/build_paper.py` (aborts if any pinned value disagrees) |
 | what shipped, verbatim | `FRESH_CLONE.md` — a log of a real `git clone`, not a claim about one |
+| the reviewable candidate, as one document | `RELEASE_CANDIDATE.md` — the hypotheses, their dispositions, the sign-off list |
 
 `main` still carries the older `paper/` draft and the November handoff material. That is a
 different document with a different framing and it is **not** an earlier version of this one; do
@@ -35,6 +36,7 @@ the commit series that ends here; #55 is this checklist. Issue #56 carries revie
 | If you want to | Read |
 |---|---|
 | the claim-by-claim evidence trail (C1–C26, plus "claims deliberately NOT made") | `CLAIMS_EVIDENCE_MATRIX.md` |
+| the pre-registered hypotheses and what became of them, what is theorem vs measurement vs audit, and the author's sign-off list | `RELEASE_CANDIDATE.md` |
 | the acceptance classification and its reasoning | `FINAL_ACCEPTANCE.md` |
 | the adversarial review that forced most of the corrections | `REVIEWER_FINDINGS_1.md` |
 | the mathematics (propositions, proofs, identity results) | `MATH_NOTES.md`, `THEORY.md` |
@@ -64,7 +66,7 @@ this file overstated it.
 *Regenerable from the repository alone:* every table, figure and prose substitution that reads a
 committed `data/*.json` or `data/*.jsonl` artefact — which is all of them. `python
 gd/build_paper.py` rebuilds the manuscript and the supplement and aborts if a pinned value
-disagrees. 87 of the 112 files in `data/` are tracked.
+disagrees. 98 of the 138 files in `data/` are tracked.
 
 *Not regenerable from the repository alone:* anything that needs a trained checkpoint or the
 voxel corpus. `runs/` is gitignored (`.gitignore:4`) and contains **0 tracked files**, and the
@@ -97,7 +99,7 @@ output --- LaTeX bytes depend on the distribution, and that was not measured in 
 
 ```
 gd/            analysis, training, measurement and figure scripts (one owner per statistic)
-data/          committed measurements the paper cites, as JSON/JSONL (87 of 112 files tracked;
+data/          committed measurements the paper cites, as JSON/JSONL (98 of 138 files tracked;
                the .npy arrays and the 96³ corpus are not — see above)
 tables/        generated LaTeX tables (7)          figs/    generated figures (14 + PDF/PNG)
                                                      of which 5 are in the manuscript; the

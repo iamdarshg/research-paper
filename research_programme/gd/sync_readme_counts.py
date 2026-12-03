@@ -39,6 +39,28 @@ def float_count(env):
     return max(len(labels), packed)
 
 
+def data_file_census():
+    """(tracked, total) for data/, from git rather than from a number typed by hand.
+
+    The README carried "87 of the 112 files in data/ are tracked" in two places, and by the time
+    it was read the measurement was 98 of 138. Nothing checked it: the audit checks the numbers
+    the *audit* knows about, and this sentence was not one of them. Counting it here puts it in
+    the build, which is the only way a number that changes can stay true.
+    """
+    import subprocess
+    total = len([f for f in os.listdir(os.path.join(PROG, "data"))
+                 if os.path.isfile(os.path.join(PROG, "data", f))])
+    r = subprocess.run([r"D:\Git\cmd\git.exe", "-C", PROG, "ls-files", "--", "data/"],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        raise SystemExit("ERROR: git could not list tracked data files: %s" % r.stderr.strip())
+    tracked = len([l for l in r.stdout.splitlines() if l.strip()])
+    if total <= 0 or tracked <= 0 or tracked > total:
+        raise SystemExit("ERROR: data census is %d tracked of %d present, which cannot be right; "
+                         "refusing to write it" % (tracked, total))
+    return tracked, total
+
+
 def sync():
     npages = pymupdf.open(os.path.join(MS, "main.pdf")).page_count
     if npages <= 0:
@@ -60,10 +82,33 @@ def sync():
     if m.group(0) == line:
         print("README already current: %d pages, %d tables, %d figures"
               % (npages, ntab, nfig))
+        rd = _sync_data_census(rd)
         return
-    io.open(README, "w", encoding="utf-8", newline="\n").write(rd[:m.start()] + line + rd[m.end():])
+    rd = rd[:m.start()] + line + rd[m.end():]
+    rd = _sync_data_census(rd)
+    io.open(README, "w", encoding="utf-8", newline="\n").write(rd)
     print("README updated from the artefacts: %d pages, %d tables, %d figures"
           % (npages, ntab, nfig))
+
+
+def _sync_data_census(rd):
+    """Keep both data-census sentences current. Returns the (possibly rewritten) text."""
+    tracked, total = data_file_census()
+    new = "%d of the %d files in `data/` are tracked" % (tracked, total)
+    lay = "%d of %d files tracked" % (tracked, total)
+    pat_a = re.compile(r"\d+ of the \d+ files in `data/` are tracked")
+    pat_b = re.compile(r"\d+ of \d+ files tracked")
+    if not pat_a.search(rd):
+        raise SystemExit("ERROR: the README no longer states the data-file census in the "
+                         "expected form; its counts cannot be kept current")
+    if not pat_b.search(rd):
+        raise SystemExit("ERROR: the README layout block lost its data-file census")
+    out = pat_a.sub(new, rd)
+    out = pat_b.sub(lay, out)
+    if out != rd:
+        io.open(README, "w", encoding="utf-8", newline="\n").write(out)
+        print("README data census updated: %d of %d tracked" % (tracked, total))
+    return out
 
 
 if __name__ == "__main__":
