@@ -308,7 +308,8 @@ is a smooth monotone multiplicative bias in Mach (ratio {gbias["rows"][0]["ratio
 That conclusion was first inferred from the shipped artefacts. It has since been **measured on this
 host**: `sonicFoam` now runs here (2406 is installed; an earlier claim that it could not run was
 wrong, and came from `which` on an unsourced `PATH` plus a stale distribution name), and running it
-on one fixed whole-aircraft geometry at grids {", ".join(str(r["grid"]) for r in gres_ok)} gives
+on one fixed whole-aircraft geometry --- necessarily a *substituted* one, because the
+STL the shipped summary names was never committed --- at grids {", ".join(str(r["grid"]) for r in gres_ok)} gives
 $C_d$ = {", ".join(f"{r["cd"]:.4f}" for r in gres_ok)} — monotone, with the last refinement still
 moving it by {100*abs(gres["analysis"]["last_relative_change"]):.1f}% ({abs(gres["analysis"]["last_relative_change"])/0.05:.1f} times the tolerance the gate applies). The reference is
 unevaluable at 5% because it has not converged, not because two codes disagree.

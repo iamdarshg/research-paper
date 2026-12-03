@@ -8,7 +8,19 @@ us: a threshold tuned on the evaluation set can only look as good as the tuning 
 The earlier artefact recorded this as *not possible to measure* because `populations_s0.npz`
 stores binary volumes already thresholded at logit > 0, while the sweep is over logits. But the
 checkpoints and the split are both on disk, so the logits can be recomputed. This script does
-that and converts the disclosure into a number:
+that and converts the disclosure into a number.
+
+WHAT A FRESH CLONE CAN AND CANNOT DO
+------------------------------------
+The checkpoints are on disk but NOT in version control: `runs/` is excluded by .gitignore
+(30 directories, 60 .pt files, 133.2 MB). The split arrays and the held-out corpus cache ARE
+committed, so a clone has the data but not the weights. Running this script therefore requires
+first retraining the arms with `gd/stage_a.py` at the same (width, seed) cells, which takes
+hours; the committed `data/thr_heldout.json` is the measurement that was made, not something a
+clone can re-derive without that training. `data/checkpoint_manifest.json` (written by
+`gd/ship_manifests.py`) records each checkpoint file and its SHA-256, so a reader
+can at least tell WHICH weights were measured -- a digest identifies the inputs, it is not proof
+that they produced the numbers and it does not substitute for having them.
 
   select the threshold on one half of the held-out set, read connectivity on the other half,
   in both directions, and compare with selecting and reading on the same half.

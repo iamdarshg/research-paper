@@ -5,6 +5,10 @@ runs/
 checkpoints/
 checkpoints_smoke/
 checkpoint*
+# `checkpoint*` above is unanchored and was catching a source module named
+# checkpoint_manifest.py in gd/, which made it untracked and invisible in review.
+# Source files are never checkpoints.
+!research_programme/gd/*.py
 !research_programme/data/checkpoint_manifest.json
 test_checkpoints
 __pycache__/

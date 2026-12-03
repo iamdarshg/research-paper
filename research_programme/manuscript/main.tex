@@ -2164,8 +2164,7 @@ solid ellipsoids satisfy both arms and are not aircraft. The gate is necessary, 
 \item \textbf{Threshold selection is optimistic, by a measured amount.} The matched-occupancy
   thresholds in Table~\ref{tab:matched} are selected on the same samples they are evaluated on,
   so the bias is favourable to our claim. We first disclosed this without quantifying it; it is
-  in fact measurable by re-deriving the logits from the committed checkpoints, selecting the
-  threshold on one half of the held-out set and reading connectivity on the other. Doing that in
+  in fact measurable by re-deriving the logits from the trained checkpoints, selecting the threshold on one half of the held-out set and reading connectivity on the other. Those checkpoints are on disk but not in version control: \texttt{runs/} holds the thirty training directories this programme produced (sixty checkpoint files, $133.2$\,MiB) and is excluded by \texttt{.gitignore}, so a fresh clone must retrain before this check can be run. Their digests are recorded in \texttt{data/checkpoint\_manifest.json}; that record identifies the inputs, it is not proof that they produced these numbers. Doing that in
   both directions over all six widths gives a mean optimism of $+0.004$ for reconstruction
   and $-0.000$ for the oracle, so held-out connectivity is $0.711$ for reconstruction and
   $0.681$ for the oracle against in-sample $0.715$ and $0.680$. The worst \emph{arm mean}
@@ -2296,8 +2295,7 @@ Capacity and budget control: \texttt{gd/capacity.py} (seed $0$) and
 to pair a model with a split from a different grid. The descriptor ablation:
 \texttt{gd/desc\_ablation.py}, which recompiles \texttt{describe()} from its own source with
 the largest-component block removed, and \texttt{gd/thr\_heldout.py}, which re-derives the
-logits from the committed checkpoints to select the matching threshold on one half of the
-held-out set and read connectivity on the other. The joint topology/novelty scalar of
+logits from the trained checkpoints to select the matching threshold on one half of the held-out set and read connectivity on the other. The joint topology/novelty scalar of
 Equation~\ref{eq:topoyield} is \texttt{gd/topo\_yield.py}, and the constructed attackers it must survive are
 \texttt{gd/topo\_gate.py}. Figures and tables: \texttt{gd/topo\_figures.py},
 \texttt{gd/fig\_res48.py}, \texttt{gd/fig\_repair\_all.py},
@@ -2308,11 +2306,11 @@ records by \texttt{gd/sec\_res48.py} and \texttt{gd/sec\_blind\_res.py} rather t
 \texttt{gd/verify\_numbers.py}, which rereads 134 reported values from the records and
 aborts the build if any of them is absent from the manuscript or disagrees with its
 record. That check is a \emph{sample, not a census}, and the distinction matters:
-the manuscript contains 655 distinct decimal tokens, of which the pin set covers 102
-(15.6\%). The remaining 553 are covered only by the generator that emits them---a
+the manuscript contains 656 distinct decimal tokens, of which the pin set covers 102
+(15.5\%). The remaining 554 are covered only by the generator that emits them---a
 number typed into a generator is regenerated every build, but a number typed into prose
 is not, and a reader should not assume the pin set would catch the latter. We report the
-wider denominator; counting prose alone the figure is 102 of 436 (23.4\%).
+wider denominator; counting prose alone the figure is 102 of 437 (23.3\%).
 Splits are committed as arrays so every reported number is traceable to one immutable partition.
 The unit-test suite
 pins the coordinate conventions (axis $0=x$, $1=y$, $2=z$), the sampler contracts, the

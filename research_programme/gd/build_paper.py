@@ -195,6 +195,21 @@ def main():
         print("README SYNC FAILED - the README's counts could not be brought up to date")
         return 1
 
+    # 4c. The README also restates the manuscript's coverage figures (distinct decimal tokens,
+    # how many the pins cover, and the same two numbers counting prose alone). Those were typed
+    # by hand and had drifted to 603/94/376/25.0% while the manuscript said 655/102/436/23.4%.
+    # Rather than transcribe either string into the other, this reads the four numbers back out
+    # of the coverage paragraph that sec_repro.py emitted and writes them into the README, so a
+    # single measurement owns both documents. It fails closed if either sentence has moved.
+    r = run([sys.executable, str(ROOT / "gd" / "sync_readme_coverage.py")])
+    tail = (r.stdout or r.stderr).strip()
+    print(tail.splitlines()[-1] if tail else "sync_readme_coverage produced no output")
+    if r.returncode != 0:
+        print(tail)
+        print("README COVERAGE SYNC FAILED - the README and the manuscript report different "
+              "pin-coverage figures")
+        return 1
+
     # 5. Sweep the compiled deliverables for the defect classes this programme has actually
     # hit: leaked sentinels, unsubstituted placeholders, duplicated paragraphs, lost
     # subjects, retracted phrasings that survived one copy of the rewrite, and figure/table

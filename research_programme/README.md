@@ -5,7 +5,7 @@ This directory is the reproducibility package for the paper
 > **Voxel Generators Fail Topological Integrity, and the Standard Metrics Cannot See It**
 > `manuscript/main.pdf` — 50 pages, 10 tables, 8 figures.
 
-Everything quantitative in the manuscript is produced by the scripts here and traced to a committed JSON/JSONL artefact. `gd/verify_numbers.py` pins every reported value to those artefacts, and `gd/build_paper.py` **aborts the build** if any of the pinned values is absent or disagrees with its record. The pin count itself is measured by `gd/audit_deliverables.py` rather than restated here, because a number typed into this file goes stale every time a pin is added. The pin set is a **sample, not a census**: the manuscript carries 603 distinct decimal tokens and the pins cover 94 of them (15.6%; 94 of 376, or 25.0%, counting prose alone). What protects the rest is that they are emitted by a generator on every build rather than typed, which the pinned subset is there to keep honest. Do not read the pin count as full coverage.
+Everything quantitative in the manuscript is produced by the scripts here and traced to a committed JSON/JSONL artefact. `gd/verify_numbers.py` pins every reported value to those artefacts, and `gd/build_paper.py` **aborts the build** if any of the pinned values is absent or disagrees with its record. The pin count itself is measured by `gd/audit_deliverables.py` rather than restated here, because a number typed into this file goes stale every time a pin is added. The pin set is a **sample, not a census**: the manuscript carries 656 distinct decimal tokens and the pins cover 102 of them (15.5%; 102 of 437, or 23.3%, counting prose alone). What protects the rest is that they are emitted by a generator on every build rather than typed, which the pinned subset is there to keep honest. Do not read the pin count as full coverage.
 
 ## Start here
 
@@ -121,10 +121,15 @@ literature/    141 verified bibliography entries and the novelty audit
 
 No aerodynamic claim of any kind. No generated geometry was evaluated for performance, and
 the paper does not assert that any design is good. Section 7 *does* run `sonicFoam` on this
-host — but on one fixed whole-aircraft geometry, to test whether the *reference* is grid
-converged, not to evaluate a generated shape. Its finding is negative about the instrument:
-the reference moves by 20.8% on the last refinement, four times the tolerance the gate
-applies. The corpus is multirotor UAV geometry, not fixed-wing. The observation that local
+host, but on one fixed whole-aircraft geometry and not on a generated shape. Two caveats travel with
+that ladder because the artefacts record them: the geometry is a **substituted** one — the STL the
+shipped summary names was never committed, so the ladder tests the resolution
+behaviour of the reference solver rather than reproducing the shipped column — and
+`checkMesh` **failed on all four grids** (concave cells from `snappyHexMesh` with
+snapping disabled), so it is a resolution study on a mesh the paper says it would not
+submit and its magnitudes are an indication, not values. Its finding is negative about
+the instrument: the reference moves by 20.8% on the last refinement, four times the
+tolerance the gate applies. The corpus is multirotor UAV geometry, not fixed-wing. The observation that local
 topology matters is 2019 prior art (`behandish2019topological`) and is cited as such; the
 contribution is the instrument findings above. Connectivity alone is **not** a validity gate
 — a constant emitter passes it — which is why the paper recommends reporting it jointly with
