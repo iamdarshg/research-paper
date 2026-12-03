@@ -313,7 +313,7 @@ The spread ratio exists because of a measured defect: a constant emitter attains
 while its spread ratio is exactly $0.00$. Any evaluation reporting distance without spread
 ranks a constant above a real generator; we report both and rank on neither alone.
 
-\begin{proposition}[No confusion-matrix metric can detect topology]
+\begin{proposition}[Hard confusion-matrix counts cannot determine connectivity]
 \label{prop:arrangement}
 Let $\Phi$ be any scalar metric of a binary prediction $\hat b$ against a binary target $b$
 that factors through the confusion-matrix counts
@@ -331,15 +331,16 @@ any fixed volume there exist equal-volume configurations with $c=1$ and with $c=
 so a pair with equal counts (indeed identical predictions up to a permutation of voxel
 positions) can differ arbitrarily in $c$. Hence no such $\Phi$ separates them.
 \end{proof}
-Every member of the standard battery---accuracy, IoU, Dice, precision, recall,
-balanced accuracy and voxel-wise BCE---is of this form; the proposition is therefore a
-statement about \emph{the family}, not about a badly chosen threshold, and no reweighting of
-voxels within the family escapes it. Section~\ref{sec:results:blind} quantifies the
-consequence, and the same argument transfers verbatim to any descriptor battery that reduces
-each sample to per-sample statistics before comparing samples: such a battery can represent
-\emph{that} a shape is fragmented only if fragmentation is explicitly one of its descriptors,
-and we show in Section~\ref{sec:results:repair} that the battery in use here is not, because
-it reduces to the largest component before measuring anything at all.
+Accuracy, IoU, Dice, precision, recall, balanced accuracy and $F_1$ computed
+from the hard masks are functions of these counts. The proposition does not apply to scores
+that retain additional information. For example, two foreground probabilities above the same
+threshold give the same binary prediction; against a foreground target, their soft binary
+cross-entropy losses $-\log p$ differ when the probabilities differ. The proposition also
+does not address position-dependent weights. Section~\ref{sec:results:blind} quantifies a
+different effect: the slit changes hard counts by a small amount while breaking connectivity.
+The descriptor battery tested in Section~\ref{sec:results:repair} has a separate limitation:
+it discards all but the largest component before computing descriptors, so it cannot
+directly report the connectivity of the complete volume.
 
 \paragraph{A constructive witness, in the form the proof requires.}
 The proof is abstract, so we exhibit two witnesses at different strengths.
@@ -601,7 +602,7 @@ selected on the same samples it is evaluated on; we quantify that optimism in
 Section~\ref{sec:limits} and it is $+0.004$ for
 reconstruction and $-0.000$ for the oracle, so it does not account for the deficit.)
 
-\subsection{A one-voxel slit is invisible to every standard metric}
+\subsection{A one-voxel slit breaks connectivity with little loss in voxel accuracy}
 \label{sec:results:blind}
 \label{sec:blind}
 
