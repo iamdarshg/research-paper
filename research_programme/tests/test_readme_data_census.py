@@ -13,32 +13,40 @@ PROG = os.path.dirname(HERE)
 
 
 def _census():
-    total = len([f for f in os.listdir(os.path.join(PROG, "data"))
-                 if os.path.isfile(os.path.join(PROG, "data", f))])
+    """Only the tracked count is published: it is the same in the authoring tree and a clone.
+
+    A sentence of the form "T of P present" cannot hold in both trees, and it did not: the README
+    said 98 of 138 while the clone that ships it contains 98 files and no more.
+    """
     r = subprocess.run([r"D:\Git\cmd\git.exe", "-C", PROG, "ls-files", "--", "data/"],
                        capture_output=True, text=True)
     trackable = [l for l in r.stdout.splitlines() if l.strip()]
-    return len(trackable), total
+    return len(trackable)
 
 
 def test_both_data_census_sentences_match_a_fresh_count():
     import io
     import re
-    tracked, total = _census()
-    assert tracked > 0 and total > 0 and tracked <= total, (
-        "the census itself is broken: %d of %d" % (tracked, total))
+    tracked = _census()
+    assert tracked > 0, "the census itself is broken: no tracked files under data/"
     rd = io.open(os.path.join(PROG, "README.md"), encoding="utf-8").read()
 
-    a = re.findall(r"(\d+) of the (\d+) files in `data/` are tracked", rd)
-    assert a, "the README no longer states the data-file census"
-    assert a == [(str(tracked), str(total))], (
-        "README says %r tracked of present; the tree has %d of %d"
-        % (a[0], tracked, total))
+    # No sentence may state a "present on disk" denominator: it is false in one of the two trees.
+    assert not re.search(r"\d+ of the \d+ files in `data/` are tracked", rd), (
+        "the README states how many *present* files are tracked; that denominator differs "
+        "between the authoring tree and a clone, so the sentence cannot be true in both")
+    assert not re.search(r"\d+ of \d+ files tracked", rd), (
+        "the README layout block states a present-file denominator")
 
-    b = re.findall(r"(\d+) of (\d+) files tracked", rd)
+    a = re.findall(r"(\d+) files under `data/` are tracked", rd)
+    assert a, "the README no longer states the tracked data-file census"
+    assert a == [str(tracked)], (
+        "README says %r tracked files under data/; the tree has %d" % (a, tracked))
+
+    b = re.findall(r"\((\d+) files tracked", rd)
     assert b, "the README layout block lost its data-file census"
-    assert b == [(str(tracked), str(total))], (
-        "the layout block says %r; the tree has %d of %d" % (b[0], tracked, total))
+    assert b == [str(tracked)], (
+        "the layout block says %r; the tree has %d" % (b, tracked))
 
 
 def test_the_sync_script_writes_the_same_census_the_test_measures():

@@ -40,25 +40,35 @@ def float_count(env):
 
 
 def data_file_census():
-    """(tracked, total) for data/, from git rather than from a number typed by hand.
+    """How many files under data/ are tracked, from git rather than from a number typed by hand.
 
     The README carried "87 of the 112 files in data/ are tracked" in two places, and by the time
     it was read the measurement was 98 of 138. Nothing checked it: the audit checks the numbers
-    the *audit* knows about, and this sentence was not one of them. Counting it here puts it in
-    the build, which is the only way a number that changes can stay true.
+    the *audit* knows about, and this sentence was not one of them.
+
+    Only the *tracked* count is stable enough to publish. The number of files present on disk
+    differs between the authoring tree and a fresh clone -- a clone has exactly the tracked ones,
+    while the authoring tree also holds derived outputs -- so any sentence of the form "T of P
+    files are tracked" is false in one of the two trees. It was: it said 98 of 138 while the clone
+    that ships it contains 98 files and no more. The tracked count is the one a reader can check,
+    so that is the one stated.
     """
     import subprocess
-    total = len([f for f in os.listdir(os.path.join(PROG, "data"))
-                 if os.path.isfile(os.path.join(PROG, "data", f))])
     r = subprocess.run([r"D:\Git\cmd\git.exe", "-C", PROG, "ls-files", "--", "data/"],
                        capture_output=True, text=True)
     if r.returncode != 0:
         raise SystemExit("ERROR: git could not list tracked data files: %s" % r.stderr.strip())
     tracked = len([l for l in r.stdout.splitlines() if l.strip()])
-    if total <= 0 or tracked <= 0 or tracked > total:
-        raise SystemExit("ERROR: data census is %d tracked of %d present, which cannot be right; "
-                         "refusing to write it" % (tracked, total))
-    return tracked, total
+    if tracked <= 0:
+        raise SystemExit("ERROR: git reports no tracked files under data/, which cannot be right")
+    untracked_here = 0
+    for root, _dirs, files in os.walk(os.path.join(PROG, "data")):
+        untracked_here += len(files)
+    untracked_here -= tracked
+    if untracked_here < 0:
+        raise SystemExit("ERROR: the tracked census (%d) exceeds the files present (%d); the "
+                         "measurement is broken" % (tracked, tracked + untracked_here))
+    return tracked
 
 
 def commits_ahead():
@@ -112,12 +122,16 @@ def sync():
 
 
 def _sync_data_census(rd):
-    """Keep both data-census sentences current. Returns the (possibly rewritten) text."""
-    tracked, total = data_file_census()
-    new = "%d of the %d files in `data/` are tracked" % (tracked, total)
-    lay = "%d of %d files tracked" % (tracked, total)
-    pat_a = re.compile(r"\d+ of the \d+ files in `data/` are tracked")
-    pat_b = re.compile(r"\d+ of \d+ files tracked")
+    """Keep both data-census sentences current. Returns the (possibly rewritten) text.
+
+    Both sentences state the *tracked* count only. An "N of M present" sentence cannot be true in
+    both the authoring tree and a clone, and the clone is the tree a reader receives.
+    """
+    tracked = data_file_census()
+    new = "%d files under `data/` are tracked" % tracked
+    lay = "%d files tracked" % tracked
+    pat_a = re.compile(r"\d+ of the \d+ files in `data/` are tracked|\d+ files under `data/` are tracked")
+    pat_b = re.compile(r"\d+ of \d+ files tracked|\d+ files tracked")
     if not pat_a.search(rd):
         raise SystemExit("ERROR: the README no longer states the data-file census in the "
                          "expected form; its counts cannot be kept current")
@@ -127,7 +141,7 @@ def _sync_data_census(rd):
     out = pat_b.sub(lay, out)
     if out != rd:
         io.open(README, "w", encoding="utf-8", newline="\n").write(out)
-        print("README data census updated: %d of %d tracked" % (tracked, total))
+        print("README data census updated: %d tracked" % tracked)
     rd = out
     # The commit distance is deliberately NOT written as a number. A committed literal is stale
     # by construction -- writing it is a commit, which changes it -- so it was 121, then 128,

@@ -69,7 +69,7 @@ this file overstated it.
 *Regenerable from the repository alone:* every table, figure and prose substitution that reads a
 committed `data/*.json` or `data/*.jsonl` artefact — which is all of them. `python
 gd/build_paper.py` rebuilds the manuscript and the supplement and aborts if a pinned value
-disagrees. 98 of the 138 files in `data/` are tracked.
+disagrees. 98 files under `data/` are tracked.
 
 *Not regenerable from the repository alone:* anything that needs a trained checkpoint or the
 voxel corpus. `runs/` is gitignored (`.gitignore:4`) and contains **0 tracked files**, and the
@@ -102,7 +102,7 @@ output --- LaTeX bytes depend on the distribution, and that was not measured in 
 
 ```
 gd/            analysis, training, measurement and figure scripts (one owner per statistic)
-data/          committed measurements the paper cites, as JSON/JSONL (98 of 138 files tracked;
+data/          committed measurements the paper cites, as JSON/JSONL (98 files tracked;
                the .npy arrays and the 96³ corpus are not — see above)
 tables/        generated LaTeX tables (7)          figs/    generated figures (14 + PDF/PNG)
                                                      of which 5 are in the manuscript; the
