@@ -1812,7 +1812,7 @@ solid ellipsoids satisfy both arms and are not aircraft. The gate is necessary, 
 \item \textbf{Threshold selection is optimistic, by a measured amount.} The matched-occupancy
   thresholds in Table~\ref{tab:matched} are selected on the same samples they are evaluated on,
   so the bias is favourable to our claim. We first disclosed this without quantifying it; it is
-  in fact measurable by re-deriving the logits from the committed checkpoints, selecting the
+  measurable by re-deriving the logits from separately held checkpoints, selecting the
   threshold on one half of the held-out set and reading connectivity on the other. Doing that in
   both directions over all six widths gives a mean optimism of $+0.004$ for reconstruction
   and $-0.000$ for the oracle, so held-out connectivity is $0.711$ for reconstruction and
@@ -1861,9 +1861,11 @@ solid ellipsoids satisfy both arms and are not aircraft. The gate is necessary, 
   property; that is why the matched-sampler comparison, not the raw corpus fraction, carries
   the argument.
 
-\item \textbf{No physics.} We make no aerodynamic claim of any kind. No CFD was run for this
-  paper and no generated geometry was evaluated for aerodynamic performance. The corpus is
-  multirotor UAV geometry, not fixed-wing aircraft.
+\item \textbf{No aerodynamic evaluation of generated geometry.} No generated shape was
+  evaluated for aerodynamic performance. The separate instrument audit used a substituted
+  reference geometry, not a generated sample; its meshes failed the recorded checks, so
+  that audit does not support an aerodynamic conclusion. The corpus is multirotor UAV
+  geometry, not fixed-wing aircraft.
 
 \item \textbf{Novelty exposure.} The observation that local topology matters where geometric
   error is tolerable is not ours: \citet{behandish2019topological} state it for additive
@@ -1925,8 +1927,9 @@ Capacity and budget control: \texttt{gd/capacity.py} (seed $0$) and
 to pair a model with a split from a different grid. The descriptor ablation:
 \texttt{gd/desc\_ablation.py}, which recompiles \texttt{describe()} from its own source with
 the largest-component block removed, and \texttt{gd/thr\_heldout.py}, which re-derives the
-logits from the committed checkpoints to select the matching threshold on one half of the
-held-out set and read connectivity on the other. The joint topology/novelty scalar of
+logits from separately held checkpoints to select the matching threshold on one half of the
+held-out set and read connectivity on the other. The recorded results can be checked from
+the committed measurements, but the re-derivation cannot be run from Git alone. The joint topology/novelty scalar of
 Equation~\ref{eq:topoyield} is \texttt{gd/topo\_yield.py}, and the constructed attackers it must survive are
 \texttt{gd/topo\_gate.py}. Figures and tables: \texttt{gd/topo\_figures.py},
 \texttt{gd/fig\_res48.py}, \texttt{gd/fig\_repair\_all.py},
