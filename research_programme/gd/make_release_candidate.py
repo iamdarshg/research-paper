@@ -111,11 +111,24 @@ def falsifier_rows():
     return rows
 
 
+# Inputs a clean clone legitimately does not have. They are named in the claims as things a
+# *regeneration* needs, not as committed measurements, so requiring them on disk made this
+# generator fail in a fresh clone -- which is where it most needs to run. `.gitignore` excludes
+# them: the voxel caches are derived from the corpus and the checkpoints are the weights.
+EXCLUDED_INPUTS = ("data/cache32.npy", "data/cache48.npy", "runs/")
+
+
 def evidence_paths(body):
-    """Every committed file the claim names as evidence, so the table can be checked."""
+    """Every committed file the claim names as evidence, so the table can be checked.
+
+    Paths matching EXCLUDED_INPUTS are collected separately by `excluded_paths`, because they
+    are prerequisites for regenerating a measurement rather than the measurement itself.
+    """
     out = []
     for m in re.finditer(r"`(data/[A-Za-z0-9_./\-]+\.(?:json|jsonl|npz|npy))`", body):
         p = m.group(1)
+        if p in EXCLUDED_INPUTS or any(p.startswith(e) for e in EXCLUDED_INPUTS):
+            continue
         if p not in out:
             out.append(p)
     return out
