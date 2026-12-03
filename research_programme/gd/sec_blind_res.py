@@ -58,12 +58,23 @@ exactly one either way. This is the one part of the story that could not have be
 Equation~\ref{eq:blindidentity}, and it is the part a practitioner should carry away: at higher
 resolution, per-voxel metrics become \emph{less} able to see a topological defect, not more.
 
-The matched random control behaves the same way and bounds the adversarial advantage. At $48^3$ a
-random volume-matched deletion of __RAND48_PCT__\% of the object takes single-component fraction
-only to __RAND48_SINGLE__ at an accuracy cost of __RAND48_LOSS__ (ratio __RAND48_RATIO__), against
-the slit's $0.000$ at the same cost (__SLIT48_RATIO__). The separation is again about a factor of
-$20$, so the adversarial advantage is a constant of the corruption geometry, not of the
-resolution---and the non-adversarial case is already a ratio of over a hundred.
+The matched random control bounds how much of this is specific to the corruption geometry rather
+than to removing volume. At $32^3$ a volume-matched random slab deletion takes single-component
+fraction only to __RAND32_SINGLE__ at an accuracy cost of __RAND32_LOSS__ (ratio
+__RAND32_RATIO__), and at $48^3$ to __RAND48_SINGLE__ at __RAND48_LOSS__ (ratio
+__RAND48_RATIO__), against the slit's $0.000$ at comparable cost on each grid. Per unit of
+accuracy cost the slit therefore buys __ADV32__ times more topological damage than an
+equal-volume random deletion at $32^3$ and __ADV48__ times at $48^3$.
+
+That is a separation of between sixteen- and twenty-fold across the two grids tested, and it is
+worth being precise about what it does and does not establish. It does establish that the
+adversarial case is not merely a volume effect: the same amount of deletion, arranged randomly
+instead of as one cut, leaves most objects single-component. It does not establish that the factor
+is a resolution-independent constant, and we no longer say so---the two measurements differ by
+__ADV_RISE__\%, and with two grids we cannot distinguish a genuinely constant factor from one that
+varies slowly. What the pair does show is the direction, which is the useful part: the advantage
+does not shrink as the grid refines, so a practitioner cannot assume that higher resolution makes
+the adversarial case comparatively less dangerous.
 
 """
 
@@ -138,6 +149,10 @@ def main():
     growth = r_hi / r_lo if r_lo else 1.0
     c48 = json.load(open(os.path.join(DATA, "blindness_control_full_48.json"),
                          encoding="utf-8"))["random_slab"]["1"]
+    # The same control exists at 32^3 over the full cohort. It was previously unused by this
+    # generator, which is why the paragraph quoted only the 48^3 separation and called it "again".
+    c32 = json.load(open(os.path.join(DATA, "blindness_control_full.json"),
+                         encoding="utf-8"))["random_slab"]["1"]
 
     sub = {
         "__RATIO32__": f"{r32['ratio_loss_over_removed']:.9f}",
@@ -167,6 +182,18 @@ def main():
         "__RAND48_SINGLE__": f"{c48['single']:.3f}",
         "__RAND48_LOSS__": sci(c48["acc_loss"]),
         "__RAND48_RATIO__": sci(c48["ratio"], 1),
+        "__RAND32_SINGLE__": f"{c32['single']:.3f}",
+        "__RAND32_LOSS__": sci(c32["acc_loss"]),
+        "__RAND32_RATIO__": sci(c32["ratio"], 1),
+        # Computed, not typed. The advantage at each grid is (1 / slit accuracy loss) divided by
+        # (random-deletion ratio), both read from records, so a hand-typed 20 cannot drift from
+        # them. ADV_RISE is the relative gap between the two, which is what makes "constant"
+        # checkable rather than rhetorical.
+        "__ADV32__": f"{(1.0 / r32['accuracy_loss']) / c32['ratio']:.1f}",
+        "__ADV48__": f"{(1.0 / r48['accuracy_loss']) / c48['ratio']:.1f}",
+        "__ADV_RISE__": "%d" % round(
+            100.0 * abs(((1.0 / r48['accuracy_loss']) / c48['ratio'])
+                        / ((1.0 / r32['accuracy_loss']) / c32['ratio']) - 1.0)),
         "__SLIT48_RATIO__": sci(1.0 / r48["accuracy_loss"], 1),
     }
     block, table = TEMPLATE, TABLE

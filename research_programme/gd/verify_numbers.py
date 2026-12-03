@@ -1520,6 +1520,69 @@ def semantic_predicates(flat):
                               sf["as_graded"]["both_within_5pct"]))
         return True, "ok"
 
+    def p23():
+        """The adversarial advantage is a two-grid measurement, not a constant.
+
+        This pins the corrected claim in both directions. It recomputes 16.6x and 20.3x from
+        the two control records and the two identity records, requires the prose to state
+        both, and requires the retired "constant of the corruption geometry / not of the
+        resolution" phrasing to be absent. The earlier text asserted a resolution-independent
+        constant from two points that actually differ by 22%, and the word "again" implied a
+        repeated measurement that had been made at one grid.
+
+        It also checks the PREMISE the comparison rests on: that the random control really is
+        volume-matched to the slit. `blind_identity.json` records removal as a fraction of the
+        GRID (m/N) while the control records it as a fraction of the OBJECT, so the two are not
+        directly comparable and a naive check between them reads as a 33x mismatch. The
+        comparison is made within the control file, where both operators are measured the same
+        way.
+        """
+        import json as _json
+        bi = _json.load(open("data/blind_identity.json", encoding="utf-8"))
+        c32 = _json.load(open("data/blindness_control_full.json", encoding="utf-8"))
+        c48 = _json.load(open("data/blindness_control_full_48.json", encoding="utf-8"))
+
+        adv = {}
+        for tag, ctl, gkey in (("32", c32, "32"), ("48", c48, "48")):
+            slit_loss = bi["grids"][gkey]["rows"][0]["accuracy_loss"]
+            rd = ctl["random_slab"]["1"]
+            adv[tag] = (1.0 / slit_loss) / rd["ratio"]
+
+        # both advantages must recompute, and they must differ -- "constant" is what is false
+        want = {"32": 16.6, "48": 20.3}
+        for tag, w in want.items():
+            if abs(adv[tag] - w) > 0.5:
+                return False, ("P23: the %s^3 advantage recomputes to %.2f, not %.1f; the "
+                               "sentence quoting it is stale" % (tag, adv[tag], w))
+        spread = 100.0 * abs(adv["48"] / adv["32"] - 1.0)
+        if not (15.0 < spread < 30.0):
+            return False, ("P23: the two-grid spread is %.1f%%, outside the 15-30%% range the "
+                           "prose calls %.0f%%" % (spread, round(spread)))
+
+        # the prose must quote both grids and must not call the factor constant
+        for needle in ("16.6", "20.3"):
+            if needle not in flat:
+                return False, "P23: the prose no longer quotes the %s-fold advantage" % needle
+        if re.search(r"constant of the corruption geometry|not of the resolution"
+                     r"|again about a factor of", flat):
+            return False, ("P23: the retired resolution-independence claim is back in the "
+                           "manuscript")
+
+        # the volume-matching premise, measured within the control file
+        for tag, ctl in (("32", c32), ("48", c48)):
+            sl = ctl["slit"]["1"]["removed_frac"]
+            rd = ctl["random_slab"]["1"]["removed_frac"]
+            if sl <= 0:
+                return False, "P23: %s^3 control has no slit removal fraction" % tag
+            if abs(rd / sl - 1.0) > 0.05:
+                return False, ("P23: at %s^3 the control removes %.4f of the object against "
+                               "the slit's %.4f, so it is not volume-matched and the "
+                               "comparison is not what the prose says"
+                               % (tag, rd, sl))
+        return True, ("adv32=%.2f adv48=%.2f spread=%.0f%% both quoted, constant claim absent, "
+                      "volume-matched within 5%%" % (adv["32"], adv["48"], spread))
+
+    add("P23", p23)
     add("P22", p22)
 
     return out

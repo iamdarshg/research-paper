@@ -913,12 +913,23 @@ exactly one either way. This is the one part of the story that could not have be
 Equation~\ref{eq:blindidentity}, and it is the part a practitioner should carry away: at higher
 resolution, per-voxel metrics become \emph{less} able to see a topological defect, not more.
 
-The matched random control behaves the same way and bounds the adversarial advantage. At $48^3$ a
-random volume-matched deletion of 0.60\% of the object takes single-component fraction
-only to 0.952 at an accuracy cost of $1.01\times10^{-4}$ (ratio $4.8\times10^{2}$), against
-the slit's $0.000$ at the same cost ($9.7\times10^{3}$). The separation is again about a factor of
-$20$, so the adversarial advantage is a constant of the corruption geometry, not of the
-resolution---and the non-adversarial case is already a ratio of over a hundred.
+The matched random control bounds how much of this is specific to the corruption geometry rather
+than to removing volume. At $32^3$ a volume-matched random slab deletion takes single-component
+fraction only to 0.941 at an accuracy cost of $3.95\times10^{-4}$ (ratio
+$1.5\times10^{2}$), and at $48^3$ to 0.952 at $1.01\times10^{-4}$ (ratio
+$4.8\times10^{2}$), against the slit's $0.000$ at comparable cost on each grid. Per unit of
+accuracy cost the slit therefore buys 16.6 times more topological damage than an
+equal-volume random deletion at $32^3$ and 20.3 times at $48^3$.
+
+That is a separation of between sixteen- and twenty-fold across the two grids tested, and it is
+worth being precise about what it does and does not establish. It does establish that the
+adversarial case is not merely a volume effect: the same amount of deletion, arranged randomly
+instead of as one cut, leaves most objects single-component. It does not establish that the factor
+is a resolution-independent constant, and we no longer say so---the two measurements differ by
+22\%, and with two grids we cannot distinguish a genuinely constant factor from one that
+varies slowly. What the pair does show is the direction, which is the useful part: the advantage
+does not shrink as the grid refines, so a practitioner cannot assume that higher resolution makes
+the adversarial case comparatively less dangerous.
 
 \begin{table}[t]
   \centering
@@ -2297,11 +2308,11 @@ records by \texttt{gd/sec\_res48.py} and \texttt{gd/sec\_blind\_res.py} rather t
 \texttt{gd/verify\_numbers.py}, which rereads 134 reported values from the records and
 aborts the build if any of them is absent from the manuscript or disagrees with its
 record. That check is a \emph{sample, not a census}, and the distinction matters:
-the manuscript contains 653 distinct decimal tokens, of which the pin set covers 102
-(15.6\%). The remaining 551 are covered only by the generator that emits them---a
+the manuscript contains 655 distinct decimal tokens, of which the pin set covers 102
+(15.6\%). The remaining 553 are covered only by the generator that emits them---a
 number typed into a generator is regenerated every build, but a number typed into prose
 is not, and a reader should not assume the pin set would catch the latter. We report the
-wider denominator; counting prose alone the figure is 102 of 434 (23.5\%).
+wider denominator; counting prose alone the figure is 102 of 436 (23.4\%).
 Splits are committed as arrays so every reported number is traceable to one immutable partition.
 The unit-test suite
 pins the coordinate conventions (axis $0=x$, $1=y$, $2=z$), the sampler contracts, the

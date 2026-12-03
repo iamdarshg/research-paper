@@ -181,6 +181,20 @@ def main():
     assert sup_pdf.stat().st_mtime >= sup_tex.stat().st_mtime - 1.0, (
         "supplementary.pdf is older than supplementary.tex; the compile did not take")
 
+    # 4b. Keep the README's headline counts current. This is a build step and not a manual
+    # sync because the page count changes whenever a paragraph grows: during one session the
+    # PDF went 49 -> 50 pages while an unrelated fix was being made, and the README was stale
+    # again within a single build. A number that must change whenever anything changes belongs
+    # in the build. The audit still checks it independently, which is what makes the check
+    # meaningful rather than self-certifying.
+    r = run([sys.executable, str(ROOT / "gd" / "sync_readme_counts.py")])
+    tail = (r.stdout or r.stderr).strip()
+    print(tail.splitlines()[-1] if tail else "sync_readme_counts produced no output")
+    if r.returncode != 0:
+        print(tail)
+        print("README SYNC FAILED - the README's counts could not be brought up to date")
+        return 1
+
     # 5. Sweep the compiled deliverables for the defect classes this programme has actually
     # hit: leaked sentinels, unsubstituted placeholders, duplicated paragraphs, lost
     # subjects, retracted phrasings that survived one copy of the rewrite, and figure/table
