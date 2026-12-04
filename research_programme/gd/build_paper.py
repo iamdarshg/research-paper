@@ -236,6 +236,32 @@ def main():
             print(tail)
             print("FIGURE MAP FAILED - run gd/figure_coverage.py and check the reasons")
             return 1
+
+    # 7. state.json is measured from the artefacts (PDF bytes, pytest, the verifier), so it is
+    # correct only if it is written AFTER the PDF it describes exists. It was not in the build
+    # at all: the PDF grew from 883959 to 895136 bytes during one build and state.json still
+    # said the old size, which gd/audit_deliverables.py reports as INCONSISTENT and which the
+    # deliverable-audit test then fails on. A number that must change whenever anything changes
+    # belongs in the build for the same reason the README counts do.
+    r = run([sys.executable, str(ROOT / "gd" / "update_state2.py")])
+    tail = (r.stdout or r.stderr).strip()
+    print(tail.splitlines()[-1] if tail else "update_state2 produced no output")
+    if r.returncode != 0:
+        print(tail)
+        print("STATE FAILED - state.json could not be brought up to the artefacts")
+        return 1
+
+    # 8. And prove it, rather than trusting the script that just wrote it: the audit measures
+    # every count independently. Running it here means a build can no longer return success
+    # while leaving the shipped tree internally inconsistent.
+    r = run([sys.executable, str(ROOT / "gd" / "audit_deliverables.py")])
+    tail = (r.stdout or r.stderr).strip()
+    last = tail.splitlines()[-1] if tail else "audit_deliverables produced no output"
+    print(last)
+    if r.returncode != 0:
+        print(tail)
+        print("DELIVERABLE AUDIT FAILED - the tree is internally inconsistent after the build")
+        return 1
     return 0
 
 

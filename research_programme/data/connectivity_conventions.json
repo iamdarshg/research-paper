@@ -1,0 +1,102 @@
+{
+ "all": {
+  "conn26": {
+   "empty_frac": 0.0,
+   "frac_largest_lt_0p9": 0.0,
+   "frac_ncomp_gt1": 0.0,
+   "frac_single_component": 1.0,
+   "largest_frac_mean": 1.0,
+   "n": 2313,
+   "ncomp_max": 1,
+   "ncomp_mean": 1.0,
+   "occ_mean": 0.030272263239536048
+  },
+  "conn6": {
+   "empty_frac": 0.0,
+   "frac_largest_lt_0p9": 0.0,
+   "frac_ncomp_gt1": 0.00043233895373973193,
+   "frac_single_component": 0.9995676610462603,
+   "largest_frac_mean": 0.9999983561256512,
+   "n": 2313,
+   "ncomp_max": 2,
+   "ncomp_mean": 1.0004323389537397,
+   "occ_mean": 0.030272263239536048
+  }
+ },
+ "claims": {
+  "all_2313_single_under_26": true,
+  "corpus_conn26_frac_single": 1.0,
+  "corpus_conn6_frac_single": 0.9995676610462603,
+  "difference_is_an_integer_count": true,
+  "n_shapes_that_differ": 1
+ },
+ "conventions": {
+  "conn26": "26-connectivity (face, edge, corner)",
+  "conn6": "6-connectivity (face neighbours)"
+ },
+ "n_total": 2313,
+ "res": 32,
+ "single_under_26_but_split_under_6": [
+  {
+   "component_sizes_conn6": [
+    1,
+    262
+   ],
+   "in_train": false,
+   "in_val": true,
+   "index": 1504,
+   "n_voxels": 263,
+   "ncomp_conn26": 1,
+   "ncomp_conn6": 2,
+   "occupancy": 0.008026123046875
+  }
+ ],
+ "train": {
+  "conn26": {
+   "empty_frac": 0.0,
+   "frac_largest_lt_0p9": 0.0,
+   "frac_ncomp_gt1": 0.0,
+   "frac_single_component": 1.0,
+   "largest_frac_mean": 1.0,
+   "n": 1482,
+   "ncomp_max": 1,
+   "ncomp_mean": 1.0,
+   "occ_mean": 0.030438710159940114
+  },
+  "conn6": {
+   "empty_frac": 0.0,
+   "frac_largest_lt_0p9": 0.0,
+   "frac_ncomp_gt1": 0.0,
+   "frac_single_component": 1.0,
+   "largest_frac_mean": 1.0,
+   "n": 1482,
+   "ncomp_max": 1,
+   "ncomp_mean": 1.0,
+   "occ_mean": 0.030438710159940114
+  }
+ },
+ "val": {
+  "conn26": {
+   "empty_frac": 0.0,
+   "frac_largest_lt_0p9": 0.0,
+   "frac_ncomp_gt1": 0.0,
+   "frac_single_component": 1.0,
+   "largest_frac_mean": 1.0,
+   "n": 831,
+   "ncomp_max": 1,
+   "ncomp_mean": 1.0,
+   "occ_mean": 0.02997542288329197
+  },
+  "conn6": {
+   "empty_frac": 0.0,
+   "frac_largest_lt_0p9": 0.0,
+   "frac_ncomp_gt1": 0.0012033694344163659,
+   "frac_single_component": 0.9987966305655837,
+   "largest_frac_mean": 0.9999954244508197,
+   "n": 831,
+   "ncomp_max": 2,
+   "ncomp_mean": 1.0012033694344165,
+   "occ_mean": 0.02997542288329197
+  }
+ }
+}

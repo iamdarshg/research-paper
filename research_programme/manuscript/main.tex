@@ -498,7 +498,12 @@ thick along each surface.
 Two further measurement properties follow, and both bound the topology results in
 Section~\ref{sec:results}. First, connectivity depends on the structuring element: at
 $32^3$ the corpus fraction is $1.000000$ under $26$-connectivity and $0.999568$ under
-$6$-connectivity, and the two-way figure at $48^3$ moves correspondingly. Second,
+$6$-connectivity, and the difference is exactly one shape of $2{,}313$---index $1504$, a
+held-out $263$-voxel airframe in which one voxel touches the rest only at a corner, so it is
+one component under $26$-connectivity and splits into a $262$-voxel body plus a single voxel
+under $6$. We report the count rather than the proportion because the proportion invites the
+reading that $0.04\%$ of the corpus is fragmented, when the entire sensitivity rests on one
+corner contact. Second,
 $26$-connectivity merges surfaces that come within half a voxel of each other---we observe a
 gap of $0.48$ voxels yielding one component where a gap of $0.72$ yields two. So
 \texttt{frac\_single} on this corpus describes the connectivity of the rasterised

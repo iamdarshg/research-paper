@@ -13,7 +13,7 @@
    "largest_frac_p05": 1.0,
    "frac_largest_lt_0p9": 0.0,
    "debris_per_sample": 0.0,
-   "occ_mean": 0.029975,
+   "occ_mean": 0.030438710159940114,
    "empty_frac": 0.0
   },
   "corpus_val": {
@@ -27,7 +27,7 @@
    "largest_frac_p05": 1.0,
    "frac_largest_lt_0p9": 0.0,
    "debris_per_sample": 0.0,
-   "occ_mean": 0.029975,
+   "occ_mean": 0.02997542288329197,
    "empty_frac": 0.0
   }
  },
