@@ -93,6 +93,16 @@ def build_checks():
     checks.append(("C6 one-voxel IoU", f"${r1['iou']:.4f}$"))
     checks.append(("C6 one-voxel volume drop", f"{(1 - r1['vol']) * 100:.1f}\\%"))
 
+    # A PIN COLLISION, found by mutation: `0.99990` is also the 48^3 control slit's accuracy,
+    # which the page already contains for a different quantity. So setting blindness_full["1"]
+    # ["acc"] to 0.99990 left this pin satisfied by the other number -- measured, not suspected.
+    # A presence pin cannot tell two quantities apart when they format to the same string, so the
+    # pair is pinned JOINTLY as the page writes it ("accuracy 0.99960 and 0.99990 respectively").
+    # Moving either artefact now breaks the sentence.
+    r48 = {row["width"]: row for row in load("blindness_full_48.json")["slit"]}[1]
+    checks.append(("C6 32^3 and 48^3 accuracies jointly",
+                   f"accuracy {r1['acc']:.5f} and {r48['voxel_accuracy']:.5f} respectively"))
+
     # --- C6b: matched random control ---------------------------------------
     c1s = blc["slit"]["1"]
     c1r = blc["random_slab"]["1"]
@@ -1898,6 +1908,24 @@ def relation_flip_checks(flat):
     if re.search(r"margin of \$?\s*6[01]\s*\$?\s*(?:\\times\s*)?times", flat):
         bad.append("prose still asserts a 61x margin; the full-census band gives 15x")
 
+    # REVIEWER 3 (N4), second pass: the two patterns above read only the words immediately
+    # around "margin of", so a sentence that keeps the correct 15x and then asserts the
+    # retracted multiplier in a following clause passed -- measured UNDETECTED, by rewriting
+    # the sentence to "a margin of $15$ times and the cut sits $61\times$ above the repeater".
+    # Read the whole sentence the margin lives in and refuse the retracted number anywhere in
+    # it. This is the same defect class the paper criticises elsewhere: a number that is
+    # individually present and relationally false.
+    if m:
+        # the sentence, delimited by . ! or ? -- TeX has no reliable sentence token, so bound it
+        lo = max(0, flat.rfind(". ", 0, m.start()) + 2) if flat.rfind(". ", 0, m.start()) >= 0 else 0
+        hi = flat.find(". ", m.end())
+        window = flat[lo:(hi + 1 if hi >= 0 else len(flat))]
+        stale = re.search(r"\$?\s*6[01]\s*\$?\s*\\times", window)
+        if stale and not _in_retraction(window, stale.start(), stale.end()):
+            bad.append("the yield-margin sentence quotes a 6x multiple (%r) alongside the "
+                       "artefact's %.0fx; 61x held only over the six seed-0 Gaussian arms"
+                       % (window[max(0, stale.start() - 30):stale.end() + 10].strip(), sep))
+
     return bad
 
 
@@ -1940,17 +1968,57 @@ def cohort_checks():
 
     The two cohorts are fixed by the split files, not by the artefact, so pin them here and cross-read
     the split so the artefact cannot drift away from the cohort it claims to measure.
+
+    REVIEWER 3 (N4), second pass: this arm read only `blind_identity.json`, so the same
+    mutation in `connectivity.json` (which also records `corpus_train.n` and `corpus_val.n`, and
+    which the repair table's corpus row is derived from) still passed -- measured UNDETECTED. A
+    cohort is a property of the split, so every artefact that names a cohort is cross-read against
+    the split files themselves, and a mismatch anywhere is a failure. The `n` values are also
+    required to agree with each other: two records of the same cohort that disagree cannot both be
+    an observation of it.
     """
     bi = load("blind_identity.json")
+    conn = load("connectivity.json")
     exp = {"32": 831, "48": 347}
     bad = []
     for k, want in exp.items():
         g = bi["grids"][k]
         got = int(g["n"])
         if got != want:
-            bad.append(f"grid {k}: n is {got}, the val split gives {want}")
+            bad.append(f"blind_identity grid {k}: n is {got}, the val split gives {want}")
         if g["split"] != "val":
-            bad.append(f"grid {k}: split is {g['split']!r}, expected 'val'")
+            bad.append(f"blind_identity grid {k}: split is {g['split']!r}, expected 'val'")
+
+    # The split files are the authority. The val split's length IS the 32^3 cohort, and the 48^3
+    # cohort is its own file; reading them means a mutated artefact cannot invent a cohort that
+    # the repository does not contain.
+    try:
+        import numpy as _np
+        val = _np.load(os.path.join(PROG, "data", "split_val.npy"))
+        n_val = int(len(val))
+    except Exception as exc:                                   # pragma: no cover
+        bad.append(f"the val split could not be read ({exc}), so no cohort can be confirmed")
+        n_val = None
+    if n_val is not None and n_val != exp["32"]:
+        bad.append(f"data/split_val.npy holds {n_val} shapes; the paper's 32^3 cohort is "
+                   f"{exp['32']}")
+
+    # Every artefact that records a cohort, cross-read. `connectivity.json` carries both blocks;
+    # the train block is the complement of val in the full cache.
+    ref = conn.get("reference", {})
+    for block, want in (("corpus_val", exp["32"]), ("corpus_train", 1482)):
+        b = ref.get(block)
+        if not isinstance(b, dict):
+            bad.append(f"connectivity.json has no reference.{block} block")
+            continue
+        got = int(b.get("n", -1))
+        if got != want:
+            bad.append(f"connectivity.json reference.{block}.n is {got}, the split gives {want}")
+    if isinstance(ref.get("corpus_val"), dict) and isinstance(ref.get("corpus_train"), dict):
+        if ref["corpus_val"].get("n") == ref["corpus_train"].get("n"):
+            bad.append("connectivity.json records the same n for train and val; the splits are "
+                       "disjoint and unequal, so one of the two blocks is a copy of the other")
+
     return bad
 
 

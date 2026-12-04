@@ -17,6 +17,7 @@ The counting logic is deliberately identical to the audit's so the two cannot di
 import io
 import os
 import re
+import sys
 
 import pymupdf
 
@@ -112,13 +113,43 @@ def sync():
     if m.group(0) == line:
         print("README already current: %d pages, %d tables, %d figures"
               % (npages, ntab, nfig))
-        rd = _sync_data_census(rd)
+        rd = _sync_pin_count(rd)
+        _sync_data_census(rd)
         return
     rd = rd[:m.start()] + line + rd[m.end():]
-    rd = _sync_data_census(rd)
+    rd = _sync_pin_count(rd)
+    _sync_data_census(rd)
     io.open(README, "w", encoding="utf-8", newline="\n").write(rd)
     print("README updated from the artefacts: %d pages, %d tables, %d figures"
           % (npages, ntab, nfig))
+
+
+def _sync_pin_count(rd):
+    """Keep the README's pinned-value count current. Returns the (possibly rewritten) text.
+
+    Found stale at 134 while the verifier held 135, the morning after a pin was added: the
+    manuscript's footnote and `FINAL_ACCEPTANCE.md` are both generated from
+    `len(build_checks())`, and the README was the one place the number was typed. A count with
+    three owners has two that drift, so the README count is now read from the verifier as well.
+    """
+    try:
+        sys.path.insert(0, PROG)
+        from gd.verify_numbers import build_checks
+        n_pins = len(build_checks())
+    except Exception as exc:                                     # pragma: no cover
+        raise SystemExit("ERROR: the pin count could not be read from gd/verify_numbers.py "
+                         "(%s); refusing to leave the README's count unverified" % exc)
+    pat = re.compile(r"\b\d+ pinned values\b")
+    if not pat.search(rd):
+        raise SystemExit("ERROR: the README no longer states a pinned-value count, so it "
+                         "cannot be kept current")
+    out = pat.sub("%d pinned values" % n_pins, rd)
+    if out != rd:
+        io.open(README, "w", encoding="utf-8", newline="\n").write(out)
+        print("README pin count updated: %d" % n_pins)
+    else:
+        print("README pin count already current: %d" % n_pins)
+    return out
 
 
 def _sync_data_census(rd):

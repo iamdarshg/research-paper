@@ -124,7 +124,7 @@ What survives is real and verifiable:
 - **Every cell of the generated tables is pinned to its artefact.** Reviewer 2 re-derived 54
   of them by hand at the time and found zero mismatches; the tables have since grown (the three
   generated inputs now carry 217 cells between them), and `gd/verify_numbers.py` pins
-  134 reported values while `gd/build_paper.py` fails the build on any disagreement.
+  135 reported values while `gd/build_paper.py` fails the build on any disagreement.
 - **The blindness control now bounds the effect**: the matched random-deletion arm at width 1
   gives single-component 0.941 at an accuracy cost of 3.95e-04
   (ratio 149) against the slit's 0.000 at
@@ -172,7 +172,7 @@ that was lost. Reviewer 1's four findings were what reopened the classification 
 | F17 | minor | §6.8 mixes three aggregations | **Fixed.** Single-draw pooled vs 144-draw means separated |
 | F18 | minor | Witness weaker than the proposition | **Fixed.** Permutation witness added; both proofs now have witnesses |
 | F19 | minor | "1–2% volume cost" contradicts "up to 29%" | **Fixed.** One range, cross-referenced |
-| F20 | minor | Suite is 81 tests, not 71; fails to collect from repo root | **Fixed.** 302 tests, and `tests/test_documented_counts.py` now compares the documented count against the collected one; `research_programme/conftest.py` makes the root invocation work |
+| F20 | minor | Suite is 81 tests, not 71; fails to collect from repo root | **Fixed.** 304 tests, and `tests/test_documented_counts.py` now compares the documented count against the collected one; `research_programme/conftest.py` makes the root invocation work |
 
 
 ## Reviewer 3 findings: disposition
@@ -192,7 +192,7 @@ was rebuilt and N2/N3/N6 were addressed. Every finding now has a disposition.
 | N7 | minor | Two operators both called "the slit"; the control's provenance is not the paper's | **Fixed.** Three copies existed and one had diverged. Both others delegate to `blindness.sever`, equality is asserted at every width, and every control number in the paper was regenerated (0.941/3.95e-04 against 0.000/4.03e-04 at 32^3) |
 | N8 | minor | The paper's own ellipsoid attacker is 4.25x corpus occupancy | **Fixed.** Radii are now solved for the target volume rather than retried until close: 992.20 against a 991.96 target. It still passes both arms, so the attack never depended on the volume error |
 | N9 | minor | The "at matched occupancy" claim holds at one occupancy and is read as scale-free | **Fixed.** The sweep ships: 0.920 at the corpus occupancy down to 0.000 at 0.6%, with the null flat at 0.0000 throughout. The paragraph states that the separation stops being decisive near one percent, where a thinned aircraft is no longer a body |
-| N10 | minor | Suite is 105, documents say 104 | **Fixed.** README, acceptance and claims matrix all read 302 tests at this commit |
+| N10 | minor | Suite is 105, documents say 104 | **Fixed.** README, acceptance and claims matrix all read 304 tests at this commit |
 
 ## Reviewer 4 findings: disposition
 
@@ -200,7 +200,7 @@ A fourth adversarial review of the built manuscript (15 findings, six of them cr
 
 | ID | Severity | Finding | Disposition |
 |---|---|---|---|
-| R1 | CRITICAL | The verifier pins 124 of ~600 numbers, so "every number is checked" was false | **Fixed by disclosure.** Coverage is now measured and generated rather than asserted: `gd/sec_repro.py` counts the pinned set against the text and emits the paragraph, and the title footnote's count is generated from the same measurement. The paper states 134 pinned values and the two percentages that bracket what they cover, and says the pin set is a sample, not a census |
+| R1 | CRITICAL | The verifier pins 124 of ~600 numbers, so "every number is checked" was false | **Fixed by disclosure.** Coverage is now measured and generated rather than asserted: `gd/sec_repro.py` counts the pinned set against the text and emits the paragraph, and the title footnote's count is generated from the same measurement. The paper states 135 pinned values and the two percentages that bracket what they cover, and says the pin set is a sample, not a census |
 | R2 | CRITICAL | G1: "exactly one of seventeen checks survives" depends on an undisclosed threshold | **Fixed.** The threshold is stated (0.25) and the whole threshold-to-admitted table is generated: 0.40->1, 0.25->1, 0.15->1, 0.10->2, 0.05->3. Recomputed from `data/gate_g1_discriminative.json`; `MIN_DISCRIMINATION = 0.25` in `gd/gate_g1_discrim.py` |
 | R3 | CRITICAL | G1 denominator: "36.3% (109 of 300)" ignores that the 300 shapes are 39 families | **Fixed, and the reviewer is right.** Recomputed independently: 39 families of sizes [181, 36, 35, 4, 3, ...], largest 60.3%, top three 84.0%; naive CI [0.309, 0.418] against a family-bootstrap CI [0.131, 0.444], a width ratio of 2.87 and an effective n of 36.4 rather than 300. `data/gate_g1_clustered.json` is the record and `gd/sec_g1_cluster.py` owns the paragraph that reports it |
 | R4 | CRITICAL | G7: the resolution ladder is not the reference the gate grades (different geometry, different reference basis, failed mesh) | **Fixed, in three parts.** (a) The substituted geometry is now stated where the ladder is reported, not only in the artefact. (b) The reference bases are stated and compared: the ladder fixes area 0.1197 / length 0.9036 while the shipped sweep records 0.2773 / 1.000, so the ladder's coefficients are not the shipped column's and the prose now says they are not to be subtracted. (c) The mesh failure on every grid was already carried and is now quantified. Recomputed from `data/gate_g7_resolution.json` |
@@ -235,7 +235,7 @@ id range it covers.
 - **Contemporary literature investigated** — 141 verified bib entries, 72 cited, 6 added
   specifically after reviewer 1 found the thesis was 2019 prior art, all live-verified.
 - **Central claims reproducible** — every number traces to a JSON artefact with a committed
-  producer, and `gd/verify_numbers.py` pins 134 of them; `gd/build_paper.py` aborts on
+  producer, and `gd/verify_numbers.py` pins 135 of them; `gd/build_paper.py` aborts on
   disagreement.
 - **Negative findings disclosed** — C9 (our axis does not reject a constant emitter), C10 (the
   collapse narrative does not reproduce), C17 (a counterexample defeats our own gate), C18
@@ -251,7 +251,7 @@ id range it covers.
   disposition tables above, not typed.
 - **Statistical design matches** — 18 clusters at 32³, 12 at 48³, cluster-level intervals,
   variance decomposition, binomial reference for the oracle.
-- **Tests green** — all 302 collected tests pass on this host except those the suite itself marks skipped for host reasons; the per-test split is printed by `python -m pytest tests/ -q -rs`, not restated here
+- **Tests green** — all 304 collected tests pass on this host except those the suite itself marks skipped for host reasons; the per-test split is printed by `python -m pytest tests/ -q -rs`, not restated here
   (`tests/test_g7_resolution.py:66`, "per-axis cap is the binding constraint on this host").
   The suite runs from the repository root. We state the collected count rather than the
   passed count in the documents, because that is the number `tests/test_documented_counts.py`

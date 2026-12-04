@@ -81,3 +81,43 @@ def test_the_stated_distance_from_main_is_a_command_not_a_number():
         "so it cannot be correct" % m.group(1))
     assert "git rev-list --count origin/main..HEAD" in rd, (
         "the README does not tell a reader how to measure how far ahead of main it is")
+
+
+def test_the_readme_pin_count_matches_the_verifier():
+    """A count with three owners has two that drift.
+
+    The manuscript footnote and `FINAL_ACCEPTANCE.md` are both generated from
+    `len(build_checks())`; the README typed the number and said 134 while the verifier held 135.
+    Nothing failed, because no guard covered it -- the same shape as the data-file census.
+    """
+    import io
+    import re
+    import sys
+    sys.path.insert(0, PROG)
+    from gd.verify_numbers import build_checks
+
+    rd = io.open(os.path.join(PROG, "README.md"), encoding="utf-8").read()
+    stated = re.findall(r"(\d+) pinned values", rd)
+    assert stated, "the README no longer states how many values are pinned"
+    assert stated == [str(len(build_checks()))], (
+        "the README says %r pinned values; gd/verify_numbers.py builds %d"
+        % (stated, len(build_checks())))
+
+
+def test_the_sync_script_writes_the_pin_count_the_test_measures():
+    """The build owns the number: its answer and the check's must agree."""
+    import importlib.util
+    import io
+    import re
+    import sys
+    sys.path.insert(0, PROG)
+    from gd.verify_numbers import build_checks
+
+    spec = importlib.util.spec_from_file_location(
+        "readme_counts_pins", os.path.join(PROG, "gd", "sync_readme_counts.py"))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    rd = io.open(os.path.join(PROG, "README.md"), encoding="utf-8").read()
+    rewritten = mod._sync_pin_count(rd)
+    assert re.findall(r"(\d+) pinned values", rewritten) == [str(len(build_checks()))], (
+        "the sync script does not write the verifier's own pin count")
