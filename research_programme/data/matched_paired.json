@@ -1,0 +1,84 @@
+{
+  "_purpose": "paired test of the matched-occupancy effect; see module docstring",
+  "_inputs": [
+    "data/topo_stats.json",
+    "data/repair.json",
+    "data/connectivity.json"
+  ],
+  "_derivation": {
+    "matched": "per width, the Q1 sweep point whose occupancy is closest to corpus",
+    "unmatched": "data/connectivity.json, seed 0, gaussian arm, 1 - frac_single",
+    "paired": "per-width difference, Student t interval, df = n - 1 = 4"
+  },
+  "res": 32,
+  "nsamp": 128,
+  "corpus_occ": 0.02997542288329197,
+  "per_width": {
+    "k4": {
+      "unmatched_deficit": 0.46875,
+      "matched_deficit": 0.3515625,
+      "difference": 0.1171875,
+      "matched_thr": -0.5999999999999996,
+      "matched_occ": 0.030263662338256836
+    },
+    "k8": {
+      "unmatched_deficit": 0.421875,
+      "matched_deficit": 0.359375,
+      "difference": 0.0625,
+      "matched_thr": -0.5499999999999996,
+      "matched_occ": 0.029717445373535156
+    },
+    "k16": {
+      "unmatched_deficit": 0.453125,
+      "matched_deficit": 0.3359375,
+      "difference": 0.1171875,
+      "matched_thr": -0.3499999999999994,
+      "matched_occ": 0.029764890670776367
+    },
+    "k32": {
+      "unmatched_deficit": 0.5234375,
+      "matched_deficit": 0.375,
+      "difference": 0.1484375,
+      "matched_thr": -0.5999999999999996,
+      "matched_occ": 0.02967357635498047
+    },
+    "k64": {
+      "unmatched_deficit": 0.5078125,
+      "matched_deficit": 0.3828125,
+      "difference": 0.125,
+      "matched_thr": -0.4499999999999995,
+      "matched_occ": 0.029678821563720703
+    }
+  },
+  "max_abs_disagreement_with_artefact": 0.0,
+  "paired": {
+    "n": 5,
+    "mean": 0.1140625,
+    "sd": 0.03154160818466617,
+    "se": 0.014105836004115458,
+    "t": 8.086192124076986,
+    "ci95": [
+      0.07489842067165076,
+      0.15322657932834924
+    ],
+    "n_positive": 5,
+    "values": [
+      0.1171875,
+      0.0625,
+      0.1171875,
+      0.1484375,
+      0.125
+    ]
+  },
+  "seed0_six_width_mean": 0.4635416666666667,
+  "closure_abs": 0.10260416666666666,
+  "closure_pct": 22.134831460674157,
+  "interval_width_check": {
+    "mean_split_half_sd": 0.04303670592905874,
+    "between_cluster_sd": 0.018652088103614566,
+    "ratio": 2.30733983723349,
+    "interpretation": "split-half noise inside one number exceeds the spread across the five numbers when the ratio is above 1",
+    "noise_exceeds_spread": true
+  },
+  "clusters_are_one_seed": true
+}

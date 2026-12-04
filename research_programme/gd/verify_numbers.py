@@ -1285,6 +1285,92 @@ def semantic_predicates(flat):
 
     add("P21", p21)
 
+    # P24 -- the matched-occupancy effect is argued PAIRED, and the interval that
+    # previously carried it is retired in place rather than deleted. Three things
+    # can silently break: the paired numbers can drift from their artefact, the
+    # split-half-to-between-cluster ratio can be restated without its direction
+    # (noise INSIDE a number exceeding spread ACROSS numbers), and the paragraph
+    # can revert to resting the claim on interval overlap, which is what the
+    # paired test exists to replace.
+    def p24():
+        mp = load("matched_paired.json")
+        pr = mp["paired"]
+        iw = mp["interval_width_check"]
+
+        if pr["n"] != 5:
+            return False, "P24: the paired test has %d widths, not 5" % pr["n"]
+        if pr["n_positive"] != 5:
+            return False, "P24: the paired differences are not positive at all five widths"
+        # a paired test that does not exclude zero cannot support the claim
+        if not pr["ci95"][0] > 0:
+            return False, "P24: the paired interval includes zero (%r)" % (pr["ci95"],)
+        # direction of the reliability argument: noise must EXCEED spread for the
+        # sentence "noise inside each number exceeds the spread across the numbers"
+        if not iw["noise_exceeds_spread"]:
+            return False, ("P24: split-half noise no longer exceeds the between-cluster "
+                           "spread, so the sentence stating that is unsupported")
+
+        # `flat` arrives here with whitespace already collapsed to single spaces and
+        # every "$" stripped (line ~2454: re.sub(r"\s+", " ", body.replace("$", ""))).
+        # So the patterns below are written against plain prose: one space between
+        # words, no dollar signs, brackets literal.
+        got = re.findall(r"paired per-width difference[^:]*:\s+(\+?[0-9]+\.[0-9]+) with a "
+                         r"95\\% interval \[([0-9]+\.[0-9]+), ([0-9]+\.[0-9]+)\] "
+                         r"\(t\(4\)=([0-9]+\.[0-9]+)\)", flat)
+        if len(got) != 1:
+            return False, ("P24: the paired sentence is quoted %d times, expected 1"
+                           % len(got))
+        g = [float(x) for x in got[0]]
+        # Compare at printed precision, like the reliability sentence below. The prose
+        # prints the mean and CI to 3 dp and t to 2 dp ($+0.114$, $[0.075, 0.153]$,
+        # $t(4)=8.09$), so round BOTH sides to those widths. A flat 5e-3 tolerance
+        # silently accepted a drift of 0.114 -> 0.118, which is why this is explicit.
+        want = [round(pr["mean"], 3), round(pr["ci95"][0], 3),
+                round(pr["ci95"][1], 3), round(pr["t"], 2)]
+        if g != want:
+            return False, "P24: paired sentence %r != artefact %r" % (g, want)
+
+        # The count of widths the difference is positive at is itself a claim, and it
+        # is printed as a word. Pin the word AND the arithmetic it stands for: "five"
+        # must equal the artefact's n, so an edit that widens or narrows the sentence
+        # cannot survive by changing only the numeral that is not there.
+        WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six",
+                 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
+        if pr["n"] not in WORDS:
+            return False, "P24: no word form for n=%d" % pr["n"]
+        phrase = "positive at all %s widths" % WORDS[pr["n"]]
+        if phrase not in flat:
+            return False, ("P24: the sentence no longer says %r (n=%d, %d positive)"
+                           % (phrase, pr["n"], pr["n_positive"]))
+
+        # the reliability ratio as printed
+        rr = re.findall(r"averages ([0-9]+\.[0-9]+) across the five widths, which is "
+                        r"([0-9]+\.[0-9]+)\\times the between-cluster spread of "
+                        r"([0-9]+\.[0-9]+)", flat)
+        if len(rr) != 1:
+            return False, "P24: the reliability-ratio sentence is quoted %d times" % len(rr)
+        r = [float(x) for x in rr[0]]
+        # Compare at the precision each number is PRINTED to in the prose (0.043,
+        # 2.3, 0.019), not with one flat tolerance: a fixed 5e-3 rejects the ratio
+        # 2.3 against its artefact 2.3073 even though 2.3 is the correct rounding,
+        # which is a false alarm rather than a drifted number.
+        want_r = [round(iw["mean_split_half_sd"], 3),
+                  round(iw["ratio"], 1),
+                  round(iw["between_cluster_sd"], 3)]
+        if r != want_r:
+            return False, "P24: reliability sentence %r != artefact %r" % (r, want_r)
+
+        # the claim must not silently revert to resting on overlap
+        if "we no longer rest the" not in flat:
+            return False, "P24: the paragraph no longer says the overlap is not the basis"
+        if "but on the paired evidence rather than on the overlap" not in flat:
+            return False, "P24: the paragraph no longer says what the basis IS"
+        return True, ("paired %+.5f [%.5f, %.5f] t=%.2f, %d/%d positive, ratio %.2f"
+                      % (pr["mean"], pr["ci95"][0], pr["ci95"][1], pr["t"],
+                         pr["n_positive"], pr["n"], iw["ratio"]))
+
+    add("P24", p24)
+
     def p22():
         """Four quoted statistics that each belonged to a SUBPOPULATION, not the population.
 

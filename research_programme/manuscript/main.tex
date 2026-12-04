@@ -940,15 +940,26 @@ eighteen $(\text{width},\text{seed})$ cells, and $0.361$ $[0.347, 0.375]$ at mat
 occupancy. The matched figure rests on five widths at a single training seed, because the
 occupancy sweep in \texttt{data/repair.json} was run at seed $0$ only, so its interval is a
 five-width interval over one run and the two intervals are not drawn the same way. We
-therefore do not read the $0.080$ difference between them as the effect of matching. The
-like-for-like comparison holds the unit fixed at seed $0$ on both sides, and there the
-deficit moves from $0.464$ $[0.430, 0.497]$ to $0.361$ $[0.347, 0.375]$: the intervals do
-not overlap, so matching demonstrably moved the quantity, by $0.103$ or $22.1\%$ of the
-gap. Which of the two unmatched figures a reader prefers does not change either conclusion,
-since both intervals sit far above the matched one. (The threshold is selected on the same
-samples it is evaluated on; we quantify that optimism in Section~\ref{sec:limits} and it is
-$+0.004$ for reconstruction and $-0.000$ for the oracle, so it does not account for the
-deficit.)
+therefore do not read the $0.080$ difference between them as the effect of matching.
+
+For the like-for-like comparison the deficit moves from $0.464$ $[0.430, 0.497]$ to
+$0.361$ $[0.347, 0.375]$, by $0.103$ or $22.1\%$ of the gap, holding the unit fixed at
+training seed $0$ on both sides. Those intervals are disjoint, but we no longer rest the
+claim on that: both deficits are read off the \emph{same} $128$ generated samples, so they
+are dependent, and asking whether two dependent intervals overlap answers the wrong
+question. The interval is also too narrow for the job on its own terms. The split-half
+reliability of \texttt{frac\_single} at $n=128$ averages $0.043$ across the five widths,
+which is $2.3\times$ the between-cluster spread of $0.019$ the interval is built on: noise
+\emph{inside} each number exceeds the spread \emph{across} the numbers, so a percentile
+bootstrap over five clusters cannot be a test. The instrument we rely on instead is the
+paired per-width difference, which cancels the shared sampling error: $+0.114$ with a
+$95\%$ interval $[0.075, 0.153]$ ($t(4)=8.09$), positive at all five widths
+(\texttt{data/matched\_paired.json}). We therefore continue to read matching as having
+moved the quantity, but on the paired evidence rather than on the overlap. Which of the
+two unmatched figures a reader prefers does not change either conclusion, since both sit
+far above the matched one. (The threshold is selected on the same samples it is evaluated
+on; we quantify that optimism in Section~\ref{sec:limits} and it is $+0.004$ for
+reconstruction and $-0.000$ for the oracle, so it does not account for the deficit.)
 
 \subsection{A one-voxel slit is nearly invisible to the count metrics}
 \label{sec:results:blind}
@@ -2459,11 +2470,11 @@ records by \texttt{gd/sec\_res48.py} and \texttt{gd/sec\_blind\_res.py} rather t
 \texttt{gd/verify\_numbers.py}, which rereads 135 reported values from the records and
 aborts the build if any of them is absent from the manuscript or disagrees with its
 record. That check is a \emph{sample, not a census}, and the distinction matters:
-the manuscript contains 663 distinct decimal tokens, of which the pin set covers 103
-(15.5\%). The remaining 560 are covered only by the generator that emits them---a
+the manuscript contains 666 distinct decimal tokens, of which the pin set covers 103
+(15.5\%). The remaining 563 are covered only by the generator that emits them---a
 number typed into a generator is regenerated every build, but a number typed into prose
 is not, and a reader should not assume the pin set would catch the latter. We report the
-wider denominator; counting prose alone the figure is 99 of 430 (23.0\%).
+wider denominator; counting prose alone the figure is 99 of 435 (22.8\%).
 Splits are committed as arrays so every reported number is traceable to one immutable partition.
 The unit-test suite
 pins the coordinate conventions (axis $0=x$, $1=y$, $2=z$), the sampler contracts, the
