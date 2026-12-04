@@ -113,19 +113,28 @@ def main():
     #
     # TWO verifiers, because they answer different questions and each can fail alone:
     #
+    #   patch_guard.py            is the FILE structurally intact: no control bytes, no tabs,
+    #                             no bare command words, braces balanced, dollars even? This
+    #                             catches escape corruption, which both number verifiers are
+    #                             blind to by construction -- they strip whitespace and $ and
+    #                             look for numbers, so a paragraph reading "among\textbf{mean}"
+    #                             passes both while the PDF prints a tab and the word "extbf".
+    #
     #   verify_numbers_strict.py  is each curated number PRESENT, and is it a standalone
     #                             number rather than a substring of a longer one?
     #   verify_numbers.py         do the sentences that quote those numbers still SAY what
-    #                             the artefacts record? (22 semantic predicates: the two
+    #                             the artefacts record? (25 semantic predicates: the two
     #                             variance decompositions, the base of a gain, the retraction
     #                             of a crossing, the coverage claim, the duplicated-value
-    #                             counts, the retracted phrasings, ...)
+    #                             counts, the retracted phrasings, the measured amplification
+    #                             triple, ...)
     #
     # Only the first used to run here, and that was a silent hole. A generator rewrite
     # deleted the abstract's "$0.576$ base" and the G7 section's disclosure paragraph in
     # one session; the build reported OK both times because a presence check cannot see a
     # sentence that is gone. They were caught only by running the second verifier by hand.
-    for verifier, what in (("verify_numbers_strict.py", "NUMBER PRESENCE CHECK FAILED"),
+    for verifier, what in (("patch_guard.py", "PATCH GUARD FAILED"),
+                           ("verify_numbers_strict.py", "NUMBER PRESENCE CHECK FAILED"),
                            ("verify_numbers.py", "SEMANTIC CHECK FAILED")):
         r = run([sys.executable, str(ROOT / "gd" / verifier)])
         tail = (r.stdout or "").strip().splitlines()

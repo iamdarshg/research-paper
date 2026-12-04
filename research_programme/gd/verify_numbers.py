@@ -103,6 +103,36 @@ def build_checks():
     checks.append(("C6 32^3 and 48^3 accuracies jointly",
                    f"accuracy {r1['acc']:.5f} and {r48['voxel_accuracy']:.5f} respectively"))
 
+    # --- C27: what the corpus physically is (sec:physical) -------------------
+    # This subsection exists BECAUSE a reviewer caught it missing: two commit messages and the
+    # round-6 brief asserted the corpus's engineering numbers were in the manuscript while
+    # "5.331", "hover", "kilogram" and "W/kg" each occurred zero times in main.tex. A claim
+    # recorded only in a commit message is not a claim in the paper, and nothing here would
+    # have noticed its absence. So the prose is pinned to the manifest it summarises.
+    ds = load("design_subtypes.json")
+    drows = ds["rows"] if isinstance(ds, dict) and "rows" in ds else ds
+    import numpy as _np
+    _m = _np.array([r["mass"] for r in drows], dtype=float)
+    _ms = _np.array([r["max_speed"] for r in drows], dtype=float)
+    _ht = _np.array([r["hover_time"] for r in drows], dtype=float)
+    _md = _np.array([r["max_distance"] for r in drows], dtype=float)
+    _pm = _np.array([r["power_mfd"] for r in drows], dtype=float)
+    checks.append(("C27 corpus mass median", f"${_np.median(_m):.3f}$"))
+    checks.append(("C27 corpus speed median", f"${_np.median(_ms):.1f}$"))
+    checks.append(("C27 corpus hover median", f"${_np.median(_ht):.1f}$"))
+    checks.append(("C27 corpus specific power",
+                   f"${round(float(_np.median(_pm / _m)))}$"))
+    checks.append(("C27 corpus distance median",
+                   f"${int(round(float(_np.median(_md)))):,}$".replace(",", "{,}")))
+    # The unit-inference ratio is load-bearing: it is the ONLY justification the paper gives for
+    # reading the undocumented manifest columns as kg/m/s. Pin it, or the justification can drift
+    # while the numbers it justifies stay put.
+    checks.append(("C27 unit-consistency ratio",
+                   f"${float(_np.median(_md / (_ms * _ht))):.3f}$"))
+    # The row count, which the subsection's "over its 2,000 rows" rests on. Formatted with the
+    # TeX thousands separator, because that is what the sentence actually prints.
+    checks.append(("C27 manifest row count", "$%s$" % f"{len(drows):,}".replace(",", "{,}")))
+
     # --- C6b: matched random control ---------------------------------------
     c1s = blc["slit"]["1"]
     c1r = blc["random_slab"]["1"]
@@ -1370,6 +1400,78 @@ def semantic_predicates(flat):
                          pr["n_positive"], pr["n"], iw["ratio"]))
 
     add("P24", p24)
+
+    # --- P25: the amplification triple is MEASURED, and the constant is a sweep ---
+    # A round-6 reviewer caught that the paper's headline amplification triple
+    # (4.27e-4 accuracy, 1.42e-2 IoU, 33.2x) existed in NO shipped artefact: it was
+    # the closed form 14/32768 from an integer m, while the measured row is
+    # 4.03e-4 / 1.31e-2 / 32.4. Nothing pinned it, so it survived four review rounds
+    # and two of my own audits. This predicate exists so it cannot happen again: the
+    # triple is read from blindness_full.json and compared number by number, and the
+    # "constant in m" claim is checked against the six-width sweep rather than taken
+    # on trust from the single row it is illustrated with.
+    def p25():
+        bf = load("blindness_full.json")
+        rows = [bf[str(w)] for w in (1, 2, 3, 5, 8, 10)]
+        for r in rows:
+            if not {"acc", "acc_loss", "iou", "single"} <= set(r):
+                return False, "P25: blindness_full row missing fields: %s" % sorted(r)
+        r1, r10 = rows[0], rows[-1]
+        amp = [(1.0 - r["iou"]) / r["acc_loss"] for r in rows]
+        amp_lo, amp_hi = min(amp), max(amp)
+        spread = (amp_hi - amp_lo) / amp_lo
+        cost_growth = r10["acc_loss"] / r1["acc_loss"]
+
+        # the printed triple, from the one-voxel row of the sweep
+        acc_loss, iou_loss, amp1 = r1["acc_loss"], 1.0 - r1["iou"], amp[0]
+        m = re.findall(r"defect costs ([0-9]+\.[0-9]+)\\times10\^\{-4\} of accuracy "
+                       r"against ([0-9]+\.[0-9]+)\\times10\^\{-2\} of IoU, an "
+                       r"amplification of ([0-9]+\.[0-9]+)", flat)
+        if len(m) != 1:
+            return False, "P25: the amplification triple is quoted %d times" % len(m)
+        got = [float(x) for x in m[0]]
+        want = [round(acc_loss * 1e4, 2), round(iou_loss * 1e2, 2), round(amp1, 1)]
+        if got != want:
+            return False, "P25: printed triple %r != measured %r" % (got, want)
+
+        # the sweep endpoints, which are what make the constant a measurement
+        sw = re.findall(r"is ([0-9]+\.[0-9]+) at width 1 and ([0-9]+\.[0-9]+) "
+                        r"at width 10, moving by ([0-9]+\.[0-9]+)\\% while the "
+                        r"accuracy cost\s+grows by a factor of ([0-9]+)", flat)
+        if len(sw) != 1:
+            return False, "P25: the sweep endpoints are quoted %d times" % len(sw)
+        g = [float(x) for x in sw[0]]
+        want_sw = [round(amp1, 1), round(amp[-1], 1), round(spread * 100, 1),
+                   int(round(cost_growth))]
+        if g != want_sw:
+            return False, "P25: sweep sentence %r != measured %r" % (g, want_sw)
+
+        # The closed form is the ALGEBRA'S, and it must be stated as such: the paper
+        # says the corpus occupancy gives 1/occ and that the measured widths sit near
+        # it, NOT that the measured amplification equals 1/occ exactly. Those differ
+        # (32.4 measured against 33.2 from the recorded occupancy), so a sentence
+        # claiming equality would be a new falsehood.
+        cf = re.findall(r"corpus occupancy is ([0-9]+\.[0-9]+), so 1/([0-9]+\.[0-9]+)"
+                        r"=([0-9]+\.[0-9]+), and all six measured widths sit within "
+                        r"([0-9]+)\\% of it", flat)
+        if len(cf) != 1:
+            return False, "P25: the closed-form clause is quoted %d times" % len(cf)
+        occ_p, occ_q, inv, pct = float(cf[0][0]), float(cf[0][1]), float(cf[0][2]), float(cf[0][3])
+        if occ_p != occ_q:
+            return False, "P25: the clause divides by a different number than it states"
+        if abs(inv - 1.0 / occ_p) > 0.06:
+            return False, "P25: 1/%s is printed as %s" % (occ_p, inv)
+        # every measured amplification must lie within the stated distance of 1/occ
+        worst = max(abs(a - inv) / inv for a in amp)
+        if worst > pct / 100.0 + 1e-9:
+            return False, ("P25: the clause claims all six widths are within %g%% of %s, "
+                           "but the worst is %.2f%%" % (pct, inv, worst * 100))
+        return True, ("triple %.2fe-4/%.2fe-2/%.1fx, sweep %.1f->%.1f (+%.1f%%), "
+                      "1/occ=%.1f within %g%% (worst %.2f%%)"
+                      % (acc_loss * 1e4, iou_loss * 1e2, amp1, amp_lo, amp_hi,
+                         spread * 100, inv, pct, worst * 100))
+
+    add("P25", p25)
 
     def p22():
         """Four quoted statistics that each belonged to a SUBPOPULATION, not the population.

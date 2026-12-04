@@ -1,0 +1,183 @@
+{
+  "id": "B10",
+  "persona": "Generalist referee reading the PDF cold on a train, impatient, who stops at the first thing that does not make sense",
+  "verdict": "major-revision",
+  "findings": [
+    {
+      "finding_id": "A10-1",
+      "status": "PARTIAL",
+      "evidence": "The false sentence is gone: main.tex has zero occurrences of \"no rescaling\". Section 7.4 now states the correct arithmetic in place, PDF p21: \"Rescaling accuracy by the object's own volume---which is exactly what IoU, Dice and recall do---changes the constant but not the exponent... an amplification of 33.2, and that factor is 1/occupancy: constant in m, so IoU is still O(m/|B|) and still vanishes as the defect shrinks\", and \"precision and specificity are exactly 1 on this row and on every deletion... Their sensitivity to the entire failure class is zero, not small.\" That is A10's fix, executed. The residual is A10's second instruction: \"Report IoU beside accuracy in the abstract.\" The abstract (PDF p1) still reads \"a one-voxel slit severs a rotor arm while per-voxel accuracy stays at 0.99960\" and never quotes the IoU, although the body quotes 0.9870 for the same slit. A reader of the abstract alone still gets the 33x-weaker member of the family as the headline.",
+      "where": "main.tex:993-1192 (sec:blind); PDF p21; abstract PDF p1",
+      "note": "The substance is closed and the correction is well done - this is the paper's best repair. What remains is one clause in the abstract. I would not send it back for that alone."
+    },
+    {
+      "finding_id": "A10-2",
+      "status": "OPEN",
+      "evidence": "Contribution 1 (PDF p2, main.tex:114-115) still asserts a \"structured-conditioning vector routed end to end\" carrying \"22 slots covering mission, mass and component-level design intent\", while Section 6.3 (main.tex:761) still says \"We do not train that conditional model here---it is stated as the well-posed next step that this corpus supports\". No schema, no injection mechanism, no conditional-versus-unconditional comparison appears anywhere in Section 4. The contribution advertises a working conditional pipeline that the body disclaims two sections later.",
+      "where": "main.tex:114-115; main.tex:761",
+      "note": "Unchanged from round 5. This is the kind of thing an impatient reader reads as sales copy on page 2 and then resents on page 13."
+    },
+    {
+      "finding_id": "A10-3",
+      "status": "OPEN",
+      "evidence": "Table 1 (main.tex:663-692) still marks ELEVEN rows \"saturated\" (Tube, Flange, Motor, Propeller, Sensor, Battery, BatteryController, Cargo, CargoCase, UAV_Fuselage, Orient, all at 2000). Its caption still says \"Five types are placed on every airframe and two more on all but a handful\", and the body (main.tex:696-697) still says \"Five of the 17 types---Tube, Flange, Motor, Propeller, Sensor---are saturated, and two more (Para_Hub_6, Para_Hub_4) are nearly so.\" Para_Hub_6 is 1426/2000 (71%) and Para_Hub_4 is 614/2000 (31%); calling 31% \"nearly so\" is not a defensible description of the row printed directly above it.",
+      "where": "main.tex:663-697; PDF p12",
+      "note": "A cold reader hits this in the first table of the paper: the table says eleven, the caption says five, and the body says five plus two that are not saturated. The argument (component presence is non-discriminative) survives whichever count is true, which is exactly why the inconsistency is cheap to fix and expensive to leave."
+    },
+    {
+      "finding_id": "A10-4",
+      "status": "OPEN",
+      "evidence": "Every generator number is still 26-connectivity only: main.tex:819 \"26-connectivity on volumes thresholded at logit $>0$\" on Figure 3, and Table 4's caption (main.tex:844) \"a single 26-connected component\". The string \"6-connectivity\" occurs exactly once in the whole source, inside the corpus sentence (main.tex:615-619), and the paper concedes there that 26-connectivity \"merges surfaces that come within half a voxel of each other\" with a measured 0.48-voxel merge. For a corpus the paper itself establishes is a one-voxel-thick shell, half-voxel merging is the exact regime a fragmented generator occupies, so the one untested direction of the sensitivity is the one that would move the headline against the paper.",
+      "where": "main.tex:615-619; main.tex:819; main.tex:844",
+      "note": "Unchanged. One extra column on Table 4 under 6-connectivity would settle it and cost nothing at these n."
+    },
+    {
+      "finding_id": "A10-5",
+      "status": "OPEN",
+      "evidence": "In the PDF under review the abstract ends \"the external-CFD comparison cannot be scored because its reference is not grid-converged\" (PDF p1) and cites no evidence for it at all, while Limitations item 9 concedes the ladder \"tests the resolution behaviour of the reference solver rather than reproducing the shipped column\" and that its magnitudes \"are an indication rather than values\". The defensible basis A10 pointed at - the shipped sonicFoam rows disagreeing with themselves by 27.2-38.2% between two grids against a 5% tolerance (PDF p37) - is not in the abstract. The working tree has since added a longer clause (\"was run on substituted rather than shipped geometry, and its mesh failed checkMesh on every grid used\"), which leans harder on the ladder rather than moving the support to the self-disagreement.",
+      "where": "PDF p1 abstract; PDF p37-38; main.tex:69-73 (working tree)",
+      "note": "The self-disagreement percentage is the cleanest single fact in the entire CFD section and the abstract does not use it."
+    },
+    {
+      "finding_id": "A10-6",
+      "status": "OPEN",
+      "evidence": "The same figure caption still gives two values for the same first-voxel accuracy loss: main.tex:1018 \"it moves, by $6\\times10^{-4}$ at the first voxel\" and main.tex:1022 \"$4.2\\times10^{-4}$ at that same point\", four lines apart, and the surrounding text adds a third, $4.03\\times10^{-4}$ (Table 6). All three are in the PDF on p20.",
+      "where": "main.tex:1018; main.tex:1022; PDF p20",
+      "note": "This is the figure that carries the headline calibration. A reader who notices the two values has to decide which one the abstract's 0.99960 is derived from."
+    },
+    {
+      "finding_id": "A10-7",
+      "status": "OPEN",
+      "evidence": "The abstract is still a single unbroken block: main.tex:52-73 contains no blank line, so the PDF renders one 1,900-character wall on page 1 with 22 distinct numeric tokens, one 60-word parenthetical reversal about epoch curves, and no paragraph break.",
+      "where": "main.tex:52-73; PDF p1",
+      "note": "For this persona the wall is the single largest reason I cannot re-enter the paper after the first interruption."
+    },
+    {
+      "finding_id": "A7-1",
+      "status": "PARTIAL",
+      "evidence": "The abstract is shorter than round 5 and the finding now arrives in sentence 2, with the cost sentence in third position (\"A body broken in two is not printable, not meshable as one CFD domain and not a load path, yet it scores as excellent\"), which is the right order. But it still opens on boilerplate - \"Generative models of engineering geometry are judged by per-voxel accuracy, IoU and distributional realism\" - and it still carries the training-budget dissociation sentence (\"tripling the training budget moves reconstruction by at most +0.205 from a 0.576 base while moving the oracle by +0.003, but the gain does not persist---tripling again lowers reconstruction at two of four widths and the mean over the four widths falls from 0.753 to 0.677\") at 75 words and four numbers, which is the least decision-relevant result in the paper and the exact sentence A7 asked to cut.",
+      "where": "main.tex:52-73; PDF p1",
+      "note": "Real progress in sequence; the cut was not made. That sentence is also my first boredom point (see new_findings)."
+    },
+    {
+      "finding_id": "A7-2",
+      "status": "PARTIAL",
+      "evidence": "Both round-5 title objections are addressed: \"CFD-Informed\" is gone and \"Aircraft-Like Structures\" is replaced by \"voxel generative models\", so the title no longer borrows credibility the body retracts. The residual is \"Airframes\": the paper's own Section 5.1 (PDF p10, main.tex:636-640) says \"frac_single on this corpus describes the connectivity of the rasterised skin, which is not the same object as the connectivity of an airframe's structural members\" and \"the corpus supplies an airframe shell, and the occupancy array is one voxel thick along each surface\". A title that says the airframe is broken, over a body that measures a 1-voxel-thick shell of a multirotor in the few-kilogram class, is the same overpromise in a smaller package. The subtitle is also 22 words over three typeset lines and will be truncated in every citation manager.",
+      "where": "main.tex:26-28; main.tex:636-640; PDF p1, p10",
+      "note": "The direction is right and the improvement is large. On the text, \"Broken Shells That Score as Excellent\" would be exact and would lose nothing. I am judging the text, not the unratified decision."
+    },
+    {
+      "finding_id": "A7-3",
+      "status": "CLOSED",
+      "evidence": "main.tex:95-107 does what A7 asked, and it is on page 2 where an impatient reader will still be reading: the slit shape \"cannot be sliced for printing without the arm becoming a separate part with its own support structure and its own failure surface. It cannot be handed to a mesher as one domain... It cannot carry a load path: the arm's root bending moment has nowhere to go... And it cannot be assembled as specified, because the part count in the manifest no longer matches the part count in the geometry. Every one of those failures is invisible to the metric that scored it $0.9996$, and every one of them is caught by counting connected components.\"",
+      "where": "main.tex:95-107; PDF p2",
+      "note": "Closed, and it is the best paragraph in the paper. This is also what answers my question 4: the paper DOES earn the caring, on page 2 - but only after the abstract and title have already spent the word \"excellent\" and the word \"airframes\" without paying for them."
+    },
+    {
+      "finding_id": "A7-4",
+      "status": "CLOSED",
+      "evidence": "main.tex:174 \"Three of the five contributions below are negative results about evaluation instruments\" against an enumerate of five, and main.tex:2290 \"Three of our five findings are negative or null\". Consistent in both directions, and 174 is in the Scope subsection where a reader meets the count first.",
+      "where": "main.tex:174; main.tex:2290",
+      "note": "Closed."
+    },
+    {
+      "finding_id": "A7-5",
+      "status": "OPEN",
+      "evidence": "Measured on the source, not the prose: Results runs main.tex:783-1790 and contains NINE \\subsection lines (811, 852, 939, 992, 1182, 1528, 1543, 1599, 1674), while the roadmap at main.tex:795 still closes \"Each subsection is one of those steps\" over a list of six. The disbelieving reader is told a one-to-one mapping that is false, and subsection nine - the mechanism result the Discussion leans on - is advertised nowhere. The repair subsection is still 3,847 words (main.tex:1182-1527) of a 25,141-word body. The Related Work roadmap is still wrong in the same way: main.tex:216 says \"Four literatures meet in this paper\" over six subsections (213-317), omitting 2.3 and 2.6, and 2.6 is the subsection that concedes the observation is not new.",
+      "where": "main.tex:783-1790; main.tex:795; main.tex:1182-1527; main.tex:216",
+      "note": "Unchanged from round 5, and the body grew rather than shrank. Two roadmaps that misdescribe their own sections are worse than no roadmaps for a reader who trusts them - which is precisely this persona."
+    },
+    {
+      "finding_id": "A7-6",
+      "status": "OPEN",
+      "evidence": "A census of the PDF text returns 17 sentences carrying draft-history cues (earlier draft / our first version / we first reported / we retract / a retraction / that was wrong / earlier version of this / first version of this), and no \\appendix exists anywhere in main.tex (zero hits), so the correction log A7 specified still does not exist. The asides are unchanged in kind and in place.",
+      "where": "PDF passim (p7, p8, p15-16, p18, p19, p21, p23, p24, p25, p26, p28, p32, p33, p38, p39, p41)",
+      "note": "I agree with the authors on a subset and it does not change the status: the ones carrying mechanism (the logit-target pairing at 5.10 sd; the two identity columns in the repair table; the tee-masked exit status) must stay. But a reader on a train experiences them as a paper arguing with its own earlier drafts, and by the fifth one in eight pages the effect stops being candour and starts being noise."
+    },
+    {
+      "finding_id": "A7-7",
+      "status": "OPEN",
+      "evidence": "Limitations item 1 (PDF p43, main.tex:2306-2325) still runs the fresh 831-shape matched-control experiment inside the limitations list, with its own four numbers (4.0e-4, 2.5e3, 3.9e-4, 1.5e2), its own convergence series (1.3 at 17.6%, 1.03 at 58.5%) and its own two artefact pointers, duplicating the Results block at main.tex:1103-1125.",
+      "where": "main.tex:2306-2325; main.tex:1103-1125; PDF p43",
+      "note": "Still the cheapest fix in the paper and still not made."
+    },
+    {
+      "finding_id": "R5-4",
+      "status": "PARTIAL",
+      "evidence": "Substantially addressed on the two counts round 5 measured: \"CFD-Informed\" no longer appears in the title, and the corpus noun is now \"voxel generative models\". The remaining half is the noun \"Airframes\", which the body itself declines to support at main.tex:636-640 (\"the corpus supplies an airframe shell... not the same object as the connectivity of an airframe's structural members\"). The paper now says the thing that makes the title inexact, in its own words, on page 10.",
+      "where": "main.tex:26-28; main.tex:636-640",
+      "note": "Closed on what round 5 actually measured; partial on the residual the authors themselves documented."
+    },
+    {
+      "finding_id": "A1-1",
+      "status": "PARTIAL",
+      "evidence": "The concession now exists and is explicit (main.tex:636-640; also 5.1's \"What the rasterisation actually produces\" and the one-voxel-thick statement), which round 5 asked for. It still does not reach any claim that a reader meets before page 10: the abstract says \"2,313 voxelised multirotor airframes\" and never the word \"shell\"; Figure 1's caption (main.tex:645) says \"four real held-out airframes\"; the title says airframes; Table 3's headline row says \"topological integrity\" with corpus reference 1.000 without naming that the reference is a rasterised skin.",
+      "where": "main.tex:636-640; main.tex:645; PDF p1, p10, p15",
+      "note": "The concession is honest and buried. For this persona the burying is the whole problem: I formed my belief about what was measured on page 1 and I corrected it on page 10, and nothing on page 1 warned me."
+    }
+  ],
+  "new_findings": [
+    {
+      "severity": "critical",
+      "title": "The reviewed PDF is not the manuscript: the artifact I was told to read cold predates the working tree by three hours and is missing the fixes the round-6 brief claims",
+      "evidence": "main.pdf LastWriteTime 2026-12-05 01:36:32; research_programme/manuscript/main.tex LastWriteTime 2026-12-05 04:54:42 (and it is modified but uncommitted: the only unpushed diff is 33 insertions/6 deletions). The PDF text contains \"135 of them are pinned\", \"666 distinct decimal tokens\" and \"103 (15.5%)\"; the source contains 142, 679 and \"107 (15.8%)\". The PDF contains ZERO occurrences of sec:physical, \"What the corpus physically is\", 5.331, 26.0 m/s, 108.2 s, 2.246, 0.738, \"substituted rather than shipped\", or \"checkMesh on every grid used\"; every one of those is present in main.tex (L556-590 and L69-73). So BRIEF item 3's physical-scale subsection, which is the fix for exactly the objection this persona raises on page 1, is not in the document under review, and BRIEF item 4's rewritten abstract clause is not either.",
+      "where": "main.pdf (53 pp, mtime 01:36:32) vs main.tex:44, L556-590, L69-73, L2496-2508",
+      "fix": "Rebuild main.pdf from the tree the brief describes and re-issue it, or state in the brief which commit the PDF corresponds to and stop counting uncommitted work as delivered. A round that asks reviewers to read the PDF cold must ship a PDF that is the paper."
+    },
+    {
+      "severity": "major",
+      "title": "Figures 1 and 4 flatly contradict each other on whether a generated sample can be scored at all",
+      "evidence": "Figure 1's caption (main.tex:651-653, PDF p11) closes: \"the point of the panel is that the fragmentation is visible to the eye while per-voxel accuracy on the same samples reads above 0.99.\" Figure 4's caption (main.tex:1008-1013, PDF p19) closes: \"No per-voxel score is quoted for either panel, because a generated sample has no ground truth: the defect is not that these score badly, it is that no standard score is even defined for them without a target.\" Both figures show generated samples; both are captioned by the same hand; eight pages apart; one asserts a per-voxel accuracy on them and the other says none exists.",
+      "where": "main.tex:651-653 vs main.tex:1008-1013; PDF p11 vs p19",
+      "fix": "Figure 1's clause cannot be true as printed - a generated sample has no target, so per-voxel accuracy is undefined against itself. Either delete it, or replace it with the statement Section 7.4 actually supports (that the corruption calibration supplies the target, on held-out shapes, and the generated panels have none)."
+    },
+    {
+      "severity": "major",
+      "title": "Abstract sentence 4 is a grammatical fragment, and it is the first thing on page 1 that does not parse",
+      "evidence": "main.tex:58-60 and PDF p1: \"On 2{,}313 voxelised multirotor airframes, every held-out shape singly connected, a variational autoencoder reconstructing its own held-out inputs emits single-component geometry in only 0.52--0.85 of cases...\" The clause \"every held-out shape singly connected\" has no verb (\"is\" is missing) and the sentence then continues into a new subject. Read aloud it is unparseable: the appositive has no predicate and the reader cannot tell whether the 2,313 airframes are all singly connected or only the held-out subset.",
+      "where": "main.tex:58-60; PDF p1",
+      "fix": "\"every held-out shape is singly connected\" - one word. Check the rest of the abstract for the same dropped-verb class; the sentence was evidently re-welded during the rewrite that inserted the matched-occupancy numbers."
+    },
+    {
+      "severity": "major",
+      "title": "Page 1 sends the reader to \"Appendix 12\", and the document has no appendix of any number",
+      "evidence": "Page-1 footnote, PDF p1: \"the pin set is a sample, not a census---Appendix 12 states exactly what it covers.\" main.tex contains zero occurrences of \\appendix; the only target is \\label{app:repro} (main.tex:2474-2475) attached to an unnumbered \\section*{Reproducibility}. No appendix exists in the PDF either: the document ends Reproducibility, References, page 53. A reader who follows the one pointer given for the paper's reproducibility claim lands nowhere.",
+      "where": "main.tex:44, 2474-2475; PDF p1, p46",
+      "fix": "Either create the numbered appendix the footnote promises (the correction log of A7-6 is the natural occupant) or change the footnote to \\ref{app:repro} and make the Reproducibility section an appendix so the reference resolves to a section rather than a bare label."
+    },
+    {
+      "severity": "major",
+      "title": "Proposition 1's third qualification states the same claim twice, nearly verbatim, in one paragraph",
+      "evidence": "main.tex:456-464, PDF p8: \"Third, a descriptor battery is a different object again---it can carry topology if fragmentation is one of its descriptors, and Section 7.5 shows the suite in use here is not, because it reduces each sample to its largest component before measuring anything. Section 7.4 quantifies the consequence, and the same argument transfers verbatim to any descriptor battery that reduces each sample to per-sample statistics before comparing samples: such a battery can represent that a shape is fragmented only if fragmentation is explicitly one of its descriptors, and we show in Section 7.5 that the battery in use here is not, because it reduces to the largest component before measuring anything at all.\" The second half repeats the first half's claim, its section pointer and its reason.",
+      "where": "main.tex:456-464; PDF p8",
+      "fix": "Keep the first statement, add \"Section 7.4 quantifies the consequence\", delete the rest. This is the rewrite's seam showing, on the page where the paper's central proposition is defended."
+    },
+    {
+      "severity": "major",
+      "title": "Section 7.5 is a 3,847-word retraction log inside the Results, and it is where this reader stops",
+      "evidence": "main.tex:1182-1527 (subsection \"The corruption is real but cheaply repairable\") is 3,847 words against a 25,141-word body, and its spine is five successive attacks and withdrawals - the ellipsoid attacker rebuilt from 4.25x to 0.03% occupancy, the novelty cut moved from >0.5 to >= to 0.1, the 62/63-shape blend sweep, the boundary-thickening camouflage at four radii, the density statistic that rejects all 18 honest arms, and the entropy correlation reduced to arithmetic (0.9518). Each is individually correct and collectively unreadable in one pass: the subsection reports about four separate results and withdraws three of them.",
+      "where": "main.tex:1182-1527; PDF p22-28",
+      "fix": "Split it. Keep \"the corruption is cheaply repairable\" (Table 8) in Results; move the attacker-and-threshold narrative to a subsection of Section 8, where the nine attackers already live and where a reader expects a gate to be interrogated; leave the identities (frac_single = 1 - empty, IoU = retention) in a short paragraph, since they are arithmetic and need one sentence each."
+    },
+    {
+      "severity": "minor",
+      "title": "Seventy-two identical verification stamps in the bibliography",
+      "evidence": "Every one of the 72 entries in the reference list ends with the same sentence: \"Verified via arXiv API on 2026-11-28; arXiv id, title and author list read back from the API response.\" (two use Crossref: \"Verified via Crossref API on 2026-11-28; DOI, title, container and authors read back from the API response\"). That is roughly 1,000 words of boilerplate in a 53-page paper, and it is the last thing a reader sees.",
+      "where": "main.tex references; PDF p47-53",
+      "fix": "One sentence in the Reproducibility section: \"All reference metadata was read back from the arXiv or Crossref API on 2026-11-28; the per-entry stamps are in the build log.\" The current form makes the bibliography read as machine output at the exact moment the paper is asking to be trusted."
+    },
+    {
+      "severity": "minor",
+      "title": "\"Battery\" means two different things on facing pages",
+      "evidence": "Table 1 (main.tex:689-690) lists component types `Battery` (2000 airframes, 3179 instances) and `BatteryController` (2000/2000), and Section 6.3 (main.tex:762) discusses them as the corpus's fuel-storage representation, while the same pages use \"the battery\" for the metric family (\"every member of the battery which factors through the confusion-matrix counts\", abstract; \"the battery is not uniform: three of its members are small-sensitivity, two are zero-sensitivity\", main.tex:1187). Thirty-four occurrences of the token, in two unrelated senses, across twelve pages.",
+      "where": "main.tex:53, 689-690, 762, 1187; PDF p1, p12-13, p22",
+      "fix": "Rename one. \"The metric battery\" is load-bearing and can stay; the component type is a manifest field name and cannot, so gloss the metric sense once - e.g. \"metric battery\" at every first use in a section - and never write the bare word."
+    }
+  ],
+  "readability": {
+    "score_1_to_5": 2,
+    "for_aerospace_engineer": "What works: the page-2 paragraph that says what a broken body costs is the only part of the paper written for this reader, and it is excellent - print, mesh, load path, part count. Table 3 is a genuine service and the only reason I could state the claim after one pass. The CFD audit in Section 9.2 is legible to an engineer and its two findings (a reference that disagrees with itself by 27-38%, and an incompressible solver used to test a Mach-dependent one) are immediately convincing. What does not work: everything that has to be carried from a number to a table. The population unit changes under the reader three times - n=128 per arm per seed, then 831 shapes, then 18 (width, seed) clusters - and the prose switches between them without a sentence saying which denominator the number in front of me is over. The metric family is introduced as \"the battery\" and never in engineering terms; \"frac_single\", \"matched occupancy\", \"logit threshold\" and \"26-connectivity\" all arrive as vocabulary rather than as definitions, and a reader who does not already know the ML literature has no bridge from \"one voxel of a 32^3 shell\" to \"this part is not printable\". The shell concession on page 10 retroactively invalidates every mental picture formed on pages 1-9, and the paper does not warn the reader that the noun is going to change.",
+    "single_biggest_barrier": "There is no notation bridge between the engineering nouns and the machine-learning quantities: the reader is told on page 1 that the object is an airframe and a rotor arm, and on page 10 that it is a one-voxel-thick rasterised skin of a multirotor, with no glossary and no worked example that carries one number from \"a voxel\" to \"a part\", so every later number has to be re-anchored by hand and the impatient reader stops anchoring."
+  },
+  "one_sentence_verdict": "The finding is real and page 2 earns the right to it, but the object does not yet work as a finished paper: the PDF under review is three hours stale and missing its own fixes, the abstract's fourth sentence does not parse, page 1 points at a nonexistent Appendix 12, two of its hero figure captions contradict each other on whether generated samples can be scored at all, and the Results still contains a 3,847-word retraction log where an impatient reader stops."
+}

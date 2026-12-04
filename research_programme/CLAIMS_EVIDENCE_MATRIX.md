@@ -995,6 +995,34 @@ degrees of freedom, which is why it is wide.
 
 **Status.** verified.
 
+## C27 — What the corpus physically is, and why the unit convention is an inference
+
+**Statement.** The corpus is a fleet of small multirotor UAVs, not fixed-wing or
+transport-category aircraft: over the 2000 manifest rows the median mass is `5.331` kg
+(mean 5.904, range 2.246--19.17), median cruise `26.0` m/s, median hover endurance
+`108.2` s, median range `1858` m, and median specific power `264` W/kg. One voxel at
+$32^3$ over a 0.8 m object is about 2.5 cm, larger than a battery pack, so every
+topological defect the paper measures is at the scale of whole components rather than
+structural detail. The manifest does not document its units; the kg/m/s reading is an
+**inference** justified by internal consistency, `Max_Distance/(Max_Speed*Hover_Time)`
+having median `0.738`, which is order one only under that convention and would be off by
+two to three orders under g/km/h/min.
+
+**Evidence.** `data/design_subtypes.json` (`rows`, 2000 records) via `gd/verify_numbers.py`
+C27; the unit check is the same file's ratio arm. The subsection itself is `sec:physical`.
+
+**Why this claim exists.** A round-6 reviewer found that two commit messages and the review
+brief asserted these numbers were in the manuscript while `main.tex` contained `5.331`,
+`hover`, `kilogram` and `W/kg` zero times each: the subsection had never been written, and
+no verifier noticed a whole subsection's absence. It is now written and fully pinned.
+
+**Regenerate.** `python gd/verify_numbers_strict.py` and `python gd/verify_numbers.py`.
+
+**Displayed in.** Section 5.1, "What the corpus physically is".
+
+**Seed scope.** Not applicable: a census of every manifest row, not a sampled estimate.
+
+
 # Claims deliberately NOT made
 
 | Not claimed | Why |

@@ -1,0 +1,113 @@
+{
+  "id": "B7",
+  "persona": "Journal editor",
+  "verdict": "major-revision",
+  "findings": [
+    {
+      "finding_id": "A7-1",
+      "status": "PARTIAL",
+      "evidence": "The abstract is genuinely shorter. Round-5 snapshot ef03d45: 2,781 chars, 419 words (math collapsed) / 399 raw, 11 sentences, mean 36.4 words, longest 93, 102 digits, 28 inline math tokens. Working tree: 1,891 chars, 292 words collapsed / 280 raw, 8 sentences, mean 35.2, longest 75, 73 digits, 18 inline math tokens. PDF page 1 extracts to 280 words. The authors' figure of 268 reproduces under a convention that drops math entirely (my tex-stripped count: 267), so it is not inflated. But three of the four things A7 asked for did not happen. (1) It still opens on boilerplate: sentence 1 is still 'Generative models of engineering geometry are judged by per-voxel accuracy, IoU and distributional realism.' The finding does not arrive until sentence 2. (2) The number cap failed: A7 asked for six numbers, the abstract carries 22 distinct numeric tokens (0.003, 0.067, 0.205, 0.34, 0.345, 0.52, 0.570, 0.576, 0.677, 0.753, 0.85, 0.90, 0.91, 0.96, 0.99960, 1.00, 1.000, 2, 3, 313, 36.3, 48). (3) The length target missed: A7 asked for 180-200 words, and 280 is 40% over. (4) A10-7 asked for it to be split from one paragraph into readable units; the abstract block still contains zero blank lines, so it is still a single 1,850-character wall.",
+      "where": "main.tex:51-88 (abstract block); PDF page 1",
+      "note": "Real progress, and the new sequence (finding -> cost -> numbers) is the right shape. The cost sentence now exists and is the best line in the abstract: 'A body broken in two is not printable, not meshable as one CFD domain and not a load path, yet it scores as excellent.' What remains is one edit: move sentence 1 to the second half and cut the training-budget dissociation sentence (75 words, four numbers, and the least decision-relevant result in the paper) wholesale."
+    },
+    {
+      "finding_id": "A7-2",
+      "status": "PARTIAL",
+      "evidence": "The title is now 'Broken Airframes That Score as Excellent / Topological integrity, and why voxel generative models and the metrics we grade them with both miss it' (main.tex:26-28, confirmed in PDF page 1). Both round-5 objections are addressed: 'CFD-Informed Evaluation' is gone, and 'Aircraft-Like Structures' has been replaced by 'voxel generative models'. That is a genuine improvement and the subtitle now names the actual contribution. Two residual problems. First, 'Airframes' is still one notch stronger than what is measured, and the paper says so itself at main.tex:583-601: 'What the corpus supplies is therefore an airframe shell... frac_single on this corpus describes the connectivity of the rasterised skin, which is not the same object as the connectivity of an airframe's structural members.' A title that says the airframe is broken, over a body that measures a 1-voxel-thick shell, is the same class of overpromise in a smaller package. Second, the subtitle is three lines of typeset text and 27 words; it will be truncated in every citation manager and running head, which for a retitled paper is the whole point of retitling.",
+      "where": "main.tex:26-28; main.tex:583-601",
+      "note": "Direction is right, execution is 90% there. 'Broken Shells That Score as Excellent' or 'Fractured Voxel Airframes' would be exact. I note that the BRIEF states the user has not ratified this title, so I am judging the text, not the decision; on the text, this is a large improvement over the round-5 title and I would not send it back for the title alone."
+    },
+    {
+      "finding_id": "A7-3",
+      "status": "CLOSED",
+      "evidence": "A7's complaint was that the paper 'justifies the audit only by epistemic hygiene' and never says what a fragmented body costs. main.tex:95-107 now does exactly that, verbatim: 'It is worth being concrete about why a broken body is not a cosmetic defect... cannot be sliced for printing... cannot be handed to a mesher as one domain... cannot carry a load path... cannot be assembled as specified', closing 'Every one of those failures is invisible to the metric that scored it 0.9996, and every one of them is caught by counting connected components---which is the whole argument of this paper.' The same consequence now also appears in the abstract as sentence 3. This is the paragraph A7 asked for, in the place A7 asked for it.",
+      "where": "main.tex:95-107",
+      "note": "Fully resolved. This is the single best change in the revision: the paper now tells an engineer why to care before it asks them to."
+    },
+    {
+      "finding_id": "A7-4",
+      "status": "CLOSED",
+      "evidence": "main.tex:173 now reads 'Three of the five contributions below are negative results', against the enumerate of five. The Discussion agrees at main.tex:2258: 'Three of our five findings are negative or null.' No surviving instance of 'three of the four' in the manuscript.",
+      "where": "main.tex:173; main.tex:2258",
+      "note": "Closed and internally consistent in both directions."
+    },
+    {
+      "finding_id": "A7-5",
+      "status": "OPEN",
+      "evidence": "The two orienting paragraphs that were asked for exist and one of them is good, but the two structural facts A7 measured are unchanged, and the paper got longer. Body grew 19,315 -> 20,645 words (+1,330) and the PDF 50 -> 53 pages. Results 8,364 -> 8,919 words = 43.2% of body (was 42%). The repair subsection 'The corruption is real but cheaply repairable' is BYTE-IDENTICAL to round 5: 3,579 tex-stripped words in both revisions, now 40.1% of Results, 17.3% of the body, and 8.0x the entire 445-word Discussion. Run-in \\paragraph count is unchanged at 23 (12 Results, 7 gates, 3 Discussion, 1 Method) - exactly the round-5 profile. On the orienting paragraphs themselves: the Method one (main.tex:351-359, 125 words) is accurate and genuinely useful - it states the decoder-fixed design decision and then names precisely the four subsections that follow. The Related Work one (main.tex:215-223, 122 words) says 'Four literatures meet in this paper' and names four, but the section has SIX subsections; 'Generative 3D geometry' (L252) and 'Topological validity of generated 3D shapes' (L286) are named nowhere in the roadmap - and L286 is the subsection that carries the paper's own novelty disclaimer, i.e. the roadmap omits the most load-bearing part of the section it introduces. The Results one (main.tex:759-769, 157 words) declares six steps and closes 'Each subsection is one of those steps', but Results has NINE subsections: step six silently absorbs subsections 6-9 ('The historical collapse narrative does not reproduce', 'Capacity and training budget', 'The dissociation replicates at 48^3', 'The deficit tracks the factorised representation'), so the sentence is false as printed and subsection 9 - the mechanism result - is advertised nowhere.",
+      "where": "main.tex:1150-1495; main.tex:215-223; main.tex:351-359; main.tex:759-769; main.tex:756-919",
+      "note": "A7 asked for three orienting paragraphs AND for a structural demotion AND for a page reduction. The authors delivered one of the three and the paper grew by three pages. The orienting paragraphs are a real improvement in kind, but two of them misdescribe their own sections, which is worse than no roadmap for a reader who trusts it."
+    },
+    {
+      "finding_id": "A7-6",
+      "status": "OPEN",
+      "evidence": "Nothing was changed. Running one regex census (an earlier draft|our first version|we first reported|we retract|the earlier version of this|we correct it here|a reviewer showed|would be right to stop reading) against both revisions returns IDENTICAL sentence sets: 23 cue-bearing sentences, 849 words, in ef03d45 and in the working tree, with zero sentences only-in-old and zero only-in-new. Cross-checked by substring: every one of the ten assigned anchor phrases is present in both revisions ('raw files, $n=200$', 'An earlier draft printed $0.63$', 'An earlier draft quoted the', 'an earlier draft printed both quantities as', 'An earlier draft quoted $61\\times$', 'An earlier version of this section argued'). So the asides were argued about, not edited. On the measurement the authors cite: at the ten assigned anchors (which are NINE distinct paragraphs - L1193 and L1200 are the same paragraph) the hand-delimited aside sentences total 397 words, and the document-wide census totals 849. I could not reproduce 103 under any definition I tried: cue phrases alone give 46; the one literal parenthetical is 48 words; 'an earlier draft of this X' phrases give 31; the tight spans give 397; the full cue sentences give 849. Also, A7's proposed remedy was not implemented: \\appendix does not appear anywhere in main.tex, there is exactly one appendix-style label (app:repro at L2442), and no correction-log table exists.",
+      "where": "main.tex:339-346, 828-838, 840-845, 864-892, 1014-1022, 1173-1185, 1187-1203, 1225-1236, 1262-1274, 1287-1306, 1361-1372, 1456-1466, 1627-1640, 1694-1703, 1937-1942, 1975-1982, 2190-2199, 2257-2267, 2339-2353",
+      "note": "I partially agree with the authors and it does not change my verdict. The asides that carry genuine MECHANISM should stay and are well argued: L1694-1703 (the loss IS arrangement-sensitive through logit-target pairing, 5.10 sd - a technical distinction a reader needs), L1187-1203 (two repair-table columns are identities, so the table must carry 'empty' once - a reader cannot reproduce the table without this), and L1975-1982 (the OpenFOAM/'which on an unsourced PATH' lesson is reusable). The rest is narration of the draft and should move: L339-346, L828-838, L840-845, L864-892, L1014-1022, L1361-1372, L1627-1640, L2190-2199, L2257-2267, L2339-2353. That is roughly two thirds of the 849 words, and it is exactly the correction-log appendix A7 specified. Note the decisive point is not the word count: it is that the text is unchanged, so A7-6 has to be OPEN."
+    },
+    {
+      "finding_id": "A7-7",
+      "status": "OPEN",
+      "evidence": "Limitations is unchanged at 1,596 words across ten items, and item 1 is BYTE-IDENTICAL to round 5 at 286 body words. It still runs the fresh experiment inside the limitations list, and it now demonstrably duplicates Results: the item (main.tex:2273-2296) and the Results block (main.tex:1103-1125) share 17 of item 1's 20 numeric tokens (831, 1.000, 0.000, 4.0, 2.5, 3, 0.941, 3.9, 1.5, 2, 1.3, 17.6, 58.5, 1.03, 96, 4, 2) and 65 of 134 content words (49% of the item's vocabulary). Item 1 also repeats the same two artefact pointers (data/blindness_control_full.json, data/blindness_control.json) that the Results paragraph already names. So the split A7 asked for - keep the measurement in Results, reduce Limitations to a concessions table - was not performed, and the same twelve numbers now live in two places, which is a standing drift risk (the pin set currently holds, but the duplication is the mechanism by which it would stop holding).",
+      "where": "main.tex:2273-2296; main.tex:1103-1125",
+      "note": "This is the cheapest fix in the whole revision: item 1 collapses to two sentences ('The slit is placed at the narrowest cross-section by a heuristic; the matched control at 1.30% removed volume settles the question in the metric's favour. Detail in Section 9.x and data/blindness_control_full.json.') and 240 words come out with zero information lost."
+    }
+  ],
+  "new_findings": [
+    {
+      "severity": "major",
+      "title": "The Results roadmap enumerates six steps over nine subsections and asserts a one-to-one mapping that is false",
+      "evidence": "main.tex:759-769 declares 'First... Sixth...' and closes 'Each subsection is one of those steps, and Table~\\ref{tab:headline} collects the numbers a reader is most likely to want.' But Results has nine \\subsection lines: 1 Reconstruction destroys integrity, 2 representation not learned score model, 3 matched-occupancy control, 4 one-voxel slit, 5 cheaply repairable, 6 collapse narrative does not reproduce, 7 capacity/training dissociation, 8 the dissociation replicates at 48^3, 9 the deficit tracks the factorised representation. Step six absorbs subsections 6-9. The ninth is the mechanism result the Discussion leans on, and the roadmap hides it.",
+      "where": "main.tex:759-769 vs main.tex:784, 825, 912, 965, 1150, 1496, 1511, 1567, 1642",
+      "fix": "Rewrite the roadmap as nine short clauses, or explicitly say 'the last four subsections test the explanation' so the reader is not told a false count. Cheapest correct fix: change 'Each subsection is one of those steps' to 'The first five subsections are those steps; the last four test candidate explanations', which is one line and true."
+    },
+    {
+      "severity": "major",
+      "title": "The Related Work roadmap says 'Four literatures' over a section with six subsections, omitting the one that carries the novelty disclaimer",
+      "evidence": "main.tex:215-223 names four literatures (two-stage latent stack, spectral analysis, evaluation of generative engineering geometry, aircraft design practice). The section has six subsections: L225 Two-stage latent generative models, L240 Whitening/truncation, L252 Generative 3D geometry, L262 Aircraft design with learned models, L276 Validity/quality-diversity, L286 Topological validity of generated 3D shapes. 'Generative 3D geometry' and 'Topological validity' are unannounced - and L286 is where the paper explicitly concedes that its observation is not new ('that is this paper's thesis, in CAD, in 2019'). A reader who trusts the roadmap skips the subsection that most constrains the contribution claim.",
+      "where": "main.tex:215-223; main.tex:225-304",
+      "fix": "Say 'Five literatures' and add the topological-validity line, which is also the strongest rhetorical move available: it tells the editor up front that the paper knows what is not new about it."
+    },
+    {
+      "severity": "major",
+      "title": "The BRIEF's claimed physical-scale subsection does not exist in the manuscript, the PDF, or any revision",
+      "evidence": "BRIEF item 3 states a new '\\label{sec:physical}' subsection reports corpus mass median 5.331 kg, speed 26 m/s, hover 108 s. Repo-wide search for 'sec:physical' across .tex/.md/.json/.py returns zero hits; '5.331' appears only in BRIEF.md itself; 'git log --all -S sec:physical' returns nothing; the PDF contains 0 occurrences of '5.331', '26 m/s', '108 s', 'hover' or 'kilogram'. The underlying numbers are real and computable from data/design_subtypes.json (n=2000: mass median 5.3308, max_speed median 26.0000, hover_time median 108.2296), so the fix was drafted as an intention and never landed. This matters more than usual because the retitle commit message (255de84) rests its justification on 'the few-kilogram class (mass median 5.331 kg)' - i.e. the number used to defend the new title is not in the paper.",
+      "where": "BRIEF.md:63-65; main.tex (absent); data/design_subtypes.json",
+      "fix": "Either land the subsection (the three medians plus n=2000 and the field names, one short paragraph in Dataset) or withdraw the claim from the round-6 record. Do not let a reviewer-facing brief report a fix that a reviewer cannot find."
+    },
+    {
+      "severity": "minor",
+      "title": "A sentence inside subsection 9.2 points the reader to 'Section 9.2 below', which is the subsection they are already in",
+      "evidence": "main.tex:1942, inside \\subsection{The external-CFD gate is unevaluable...} (labelled sec:gates:cfd at L1934-1935), reads '...it is the clamped arm, and \\textbf{Section~\\ref{sec:gates:cfd} below} retracts the interpretation we first placed on it.' The reference resolves - the PDF renders it as 'Section 9.2 below' on page 37, which is the page whose heading is 'The external-CFD gate is unevaluable, and the real defect is a bias'. Zero unresolved references in the PDF, so the build is green; this is a reading defect, not a broken link.",
+      "where": "main.tex:1942; PDF page 37",
+      "fix": "Change to 'the retraction below' or 'the paragraph immediately below'."
+    },
+    {
+      "severity": "minor",
+      "title": "The paper is three pages longer than it was at round 5, so the length target moved the wrong way",
+      "evidence": "Round-5 PDF (ef03d45) is 50 pages; the working-tree PDF is 53 pages. Section-level body 19,315 -> 20,645 words. A7-5 asked for ~30 pages and for the 18% repair block to be demoted; the revision added 1,330 words (Introduction +528, Results +555, Method +125, Related Work +122) and demoted nothing.",
+      "where": "main.pdf (53 pp) vs ef03d45:main.pdf (50 pp)",
+      "fix": "The additions are individually defensible (the consequence paragraph earns its 528 words). The offset has to come from the 3,579-word repair block, which is the only place in the paper where 1,500 words can be removed without losing a claim."
+    },
+    {
+      "severity": "minor",
+      "title": "Seven of nineteen floats are never cited in the text",
+      "evidence": "Defined floats 19, uncited 7: fig:voxel-gallery L616 (= Figure 1, p11), tab:subtype-axes L682 (= Table 1, p12), fig:voxel-subtypes L713 (= Figure 2, p13), fig:voxel-failure L983 (= Figure 3, p14), tab:blind_res L1071 (= Table 6, p21), fig:mechanism L1656 (= Figure 7, p30), tab:attackers L1776 (= Table 11, p34). Unchanged in count from round 5 (7 of 18), so this is a pre-existing defect the revision neither fixed nor worsened.",
+      "where": "main.tex:616, 682, 713, 983, 1071, 1656, 1776",
+      "fix": "Either cite them where they belong or move them to an appendix. A float a reader is expected to find by accident is a page the editor pays for twice."
+    },
+    {
+      "severity": "minor",
+      "title": "The manuscript date was not advanced with the revision",
+      "evidence": "\\date{28 November 2026} at main.tex:29, and the PDF title block prints '28 November 2026'. The retitle and the abstract rewrite landed 2026-12-05 (commits 97f7599, 255de84), and the PDF was rebuilt at 2026-12-05 01:36. A submitted manuscript dated a week before its own revision is a copy-editing flag an editor will notice.",
+      "where": "main.tex:29; PDF page 1",
+      "fix": "Bump the date at submission and add a revision marker if the venue expects one."
+    }
+  ],
+  "readability": {
+    "score_1_to_5": 3,
+    "for_aerospace_engineer": "What works, concretely: the consequence paragraph at main.tex:95-107 is now the first thing an engineer needs and it names four gateway failures they recognise by name (slice, single CFD domain, load path, assembly spec). The Method orienting paragraph states the decoder-fixed design in 125 words and is the best-written paragraph in the paper. The headline table lands on page 15 with a caption that pre-empts the objection ('Nothing here is new to the reader who has finished the paper'). The recommendation is actionable and cheap: report component count alongside the geometric metrics, it is exact, needs no training, costs milliseconds. What does not work: the actionable recommendation is in the Discussion on page 42, after 9,000 words of Results and 3,500 of gate audit, and there is no place where an engineer can read the acceptance criterion they should adopt and the evidence for it in under four pages. Sentence-level quality is fine and actually improved - 814 sentences, mean 27.7 words, median 26, only 2.7% over 60 words, max 87 - so this is not a prose problem. It is an ordering problem: the paper is still shaped like the programme's audit trail (reconstruction, representation, matched control, slit, repair, collapse narrative, capacity, 48^3, mechanism, attackers, two gates) rather than like an argument an engineer can enter and leave.",
+    "single_biggest_barrier": "The 3,579-word repair subsection (main.tex:1150-1495) - byte-identical to round 5, 40.1% of Results, 17.3% of the body, 8.0x the Discussion - sits in the middle of the Results and is an audit of the authors' own proposed remedy, including three unnamed reviewer adversarial attacks and a running argument about a novelty threshold. A reader who wants the finding must cross it to reach the capacity result, and it is the single reason the paper reads as a lab notebook. Cut it to about 1,200 words in Results (the repair numbers, the table, and the 'empty' identity), and move the detector argument (L1384-1495, 1,196 words) and the adversarial threshold argument (L1254-1382, 1,550 words) to a Discussion subsection or an appendix."
+  },
+  "one_sentence_verdict": "The revision fixed what could be fixed with prose - the title now says the finding, the paper now says what a broken body costs an engineer in four gateway failures, and three of the nine orienting/structural items landed - but the two structural defects the editor named in round 5 were not touched at all (the 3,579-word repair block is byte-identical at 17.3% of the body, Limitations item 1 is byte-identical at 286 words and duplicates Results down to 17 of 20 numbers, and all 23 draft-history asides survive unedited at 849 words), so the paper is three pages longer than the version that was called a lab notebook, and it still reads as one."
+}
