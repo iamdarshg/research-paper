@@ -7,10 +7,10 @@ from what the commands are expected to print.
 
 | | |
 |---|---|
-| commit | `8c44e431b2c372172b58e20f0b3e35b1012796db` |
+| commit | `b4a79f343b9469402c3b177da3c5d4281ff7290c` |
 | branch | `research/identifiability-gap` |
 | local modifications | none (`git status --porcelain` empty) |
-| files in tree | 918 |
+| files in tree | 926 |
 | `runs/` present | **no** --- 60 checkpoint files, 139,705,884 bytes, excluded by `.gitignore` |
 | `data/cache32.npy` present | **no** --- the voxel caches are excluded too |
 
@@ -28,7 +28,7 @@ from what the commands are expected to print.
 |---|---|---|---|
 | 1 | `python gd/verify_numbers.py` | all 134 reported values match their artefacts; all 23 semantic predicates hold | 0 |
 | 2 | `python gd/audit_deliverables.py` | 22 of 22 deliverables resolve; every self-described count agrees with its measurement | 0 |
-| 3 | `python -m pytest tests -q` | **257 passed, 30 skipped**, one self-referential failure, explained below | 1 |
+| 3 | `python -m pytest tests -q` | **262 passed, 39 skipped**, one self-referential failure, explained below | 1 |
 | 4 | `python gd/topo_stats.py --selftest` | **29/29** | 0 |
 | 5 | `python gd/analyze.py --selftest` | all cases agree with their derivations | 0 |
 
@@ -37,7 +37,7 @@ from what the commands are expected to print.
 The pytest row is red in this clone for exactly one test:
 `tests/test_fresh_clone_record.py::test_the_recorded_commit_exists_and_is_not_in_the_future`,
 and the reason is that this record cannot cite the commit that adds it. A clone taken at commit
-`8c44e431b2c372172b58e20f0b3e35b1012796db` therefore carries a record whose SHA is already some commits old, and the test that
+`b4a79f343b9469402c3b177da3c5d4281ff7290c` therefore carries a record whose SHA is already some commits old, and the test that
 refuses a stale record fails --- on that clone only. Writing the new record is what fixes it, and
 the next clone verifies the fix. Every other test passed and every other command exited zero; the
 generator refuses to write this document at all if any *other* command fails.
@@ -47,7 +47,7 @@ generator refuses to write this document at all if any *other* command fails.
 The pytest row is red in this clone for exactly one test:
 `tests/test_fresh_clone_record.py::test_the_recorded_commit_exists_and_is_not_in_the_future`,
 and the reason is that this record cannot cite the commit that adds it. A clone taken at commit
-`8c44e431b2c372172b58e20f0b3e35b1012796db` therefore carries a record whose SHA is already some commits old, and the test that
+`b4a79f343b9469402c3b177da3c5d4281ff7290c` therefore carries a record whose SHA is already some commits old, and the test that
 refuses a stale record fails --- on that clone only. Writing the new record is what fixes it, and
 the next clone verifies the fix. Every other test passed and every other command exited zero; the
 generator refuses to write this document at all if any *other* command fails.
@@ -58,7 +58,7 @@ produces is not claimed to be byte-identical to the committed one, because LaTeX
 depends on the TeX distribution. The *numbers* are reproducible in a clone; the *bytes* of
 the PDF are not claimed to be, and are not claimed to differ either --- it was not measured.
 
-## Why 30 tests skip in a clone
+## Why 39 tests skip in a clone
 
 The skips are not suppressed failures. They are the tests whose subject matter is absent:
 everything that hashes, loads or generates from `runs/` cannot run when the weights are not
@@ -88,7 +88,7 @@ One checkout, one machine, one dependency set, on the date recorded in the commi
 the commands pass from a clean tree. It does not show that they pass on another platform, and
 it does not show that the PDF is byte-reproducible.
 
-**On the commit hash.** The clone was made at `8c44e431b2c372172b58e20f0b3e35b1012796db` and this record was committed afterwards,
+**On the commit hash.** The clone was made at `b4a79f343b9469402c3b177da3c5d4281ff7290c` and this record was committed afterwards,
 so the commit that carries this file is a child of the one it names. A file cannot contain the
 hash of the commit that adds it. The difference between the two is this file and the generator
 that writes it; nothing the record describes was changed by committing it.
