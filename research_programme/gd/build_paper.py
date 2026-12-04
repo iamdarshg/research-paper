@@ -62,7 +62,7 @@ def main():
             return 1
 
     # 1. Regenerate every table that has a generator.
-    gens = ["tab_capacity.py", "tab_res48.py"]
+    gens = ["tab_capacity.py", "tab_res48.py", "tab_repair.py"]
     for g in gens:
         p = ROOT / "gd" / g
         if not p.exists():
