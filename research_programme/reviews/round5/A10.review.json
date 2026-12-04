@@ -1,0 +1,50 @@
+{
+  "reviewer": "A10 referee two",
+  "recommendation": "major-revision",
+  "one_sentence_verdict": "The theorem and the oracle result are sound and worth publishing, but the paper's headline calibration is stated for the wrong metric family: its own numbers show IoU is about 33 times more sensitive to the slit than accuracy, which contradicts a load-bearing sentence in Section 7.4 and narrows the abstract's claim from 'the battery cannot detect this' to 'grid-normalised metrics cannot'.",
+  "top_findings": [
+    {
+      "severity": "critical",
+      "title": "IoU is ~33x more sensitive than accuracy, and the paper's 'no rescaling recovers it' sentence is false as written",
+      "evidence": "Section 7.4 reports, for the same one-voxel slit, per-voxel accuracy 0.99960 AND 'IoU versus the clean shape is 0.9870' (main.tex:883-884). With FP = 0, which Section 7.4 establishes exactly (main.tex:897-898), IoU = 1 - m/|B| = 1 - (m/N)/occupancy, so the IoU loss is the accuracy loss divided by occupancy 0.02998, i.e. 33.4x; Table 4's own row (m/N = 4.03e-4, occupancy 0.02998) gives IoU 0.9866, consistent with the quoted 0.9870. The abstract (main.tex:50) quotes only 'per-voxel accuracy stays 0.99960' and never quotes the IoU. main.tex:1009-1010 then asserts 'no rescaling of accuracy recovers the missing sensitivity' and main.tex:2092 repeats 'O(m/N)-sensitive', both of which are contradicted by dividing the accuracy loss by occupancy, which is exactly what IoU does. Proposition 1 (arrangement invariance) is unaffected; the prose that equates arrangement-invariance with practical insensitivity is what fails.",
+      "fix": "Separate the two claims throughout. Keep Proposition 1 as an arrangement-invariance result. Replace the 'no rescaling' sentence with the measured statement: for a volume-monotone defect, IoU charges m/|B| rather than m/N, an amplification of 1/occupancy = 33x at this corpus, and 33x is still not O(1). Report IoU beside accuracy in the abstract and in Figure 4, and restrict the headline to grid-normalised metrics (accuracy, per-voxel F1, and the class-averaged variants) rather than to 'the confusion-matrix family', which Proposition 1 correctly covers but the empirics do not."
+    },
+    {
+      "severity": "major",
+      "title": "Contribution 1 is a 22-slot conditioning vector and a dense/coordinate-based decoder that the paper never specifies and never uses",
+      "evidence": "The 22-slot vector appears only in the Contributions list (main.tex:75-80, 'structured-conditioning vector routed end to end ... 22 slots covering mission, mass and component-level design intent'). Section 4 Method contains no architecture, no parameter count, no training configuration, no guidance scale and no ablation for it; Related Work cites classifier-free guidance (main.tex:149-150) as 'their standard conditional mechanism' but no guidance scale is stated anywhere. Section 6 states at main.tex:646 'We do not train that conditional model here'. Grepping 'condition' returns 22 hits in 2,350 lines, none of them a method. No reported experiment conditions on anything.",
+      "fix": "Either specify the conditioning pathway to reproducibility standard (slot schema, injection mechanism, training objective, and one conditional-versus-unconditional comparison that shows it is routed end to end), or demote it out of the numbered contributions into a 'pipeline infrastructure, not evaluated' sentence in Section 4, and remove 'routed end to end' from the contribution, which currently asserts a working conditional model the paper disclaims two sections later."
+    },
+    {
+      "severity": "major",
+      "title": "Section 6 argues from a table that contradicts its own caption and body text",
+      "evidence": "Table 1 (main.tex:546-577) marks eleven rows 'saturated' (Tube, Flange, Motor, Propeller, Sensor, Battery, BatteryController, Cargo, CargoCase, UAV_Fuselage, Orient, all at 2000 airframes). Its caption (main.tex:548-551) says 'Five types are placed on every airframe and two more on all but a handful', and the body (main.tex:581-582) repeats 'Five of the 17 types ... are saturated, and two more (Para_Hub_6, Para_Hub_4) are nearly so' even though Para_Hub_6 is 1426/2000 (71%) and Para_Hub_4 is 614/2000 (31%), which is not 'nearly' anything. Table 2 (main.tex:588-607) is captioned 'Subtypes that actually partition the corpus' yet lists 'hull present 2000 (100.0%)', an axis that partitions nothing.",
+      "fix": "Recount from the committed manifest and make caption, body and status column agree; the argument that component presence is non-discriminative needs five saturated types or eleven, not both. Drop the two 'nearly saturated' claims or restate them with their actual percentages, and remove the 100%-present hull row from a table about partitioning axes."
+    },
+    {
+      "severity": "major",
+      "title": "Every generator number uses the most forgiving structuring element, and the paper measures that choice only on the corpus",
+      "evidence": "Section 5.1 (main.tex:499-509) shows connectivity is structuring-element dependent and that 26-connectivity 'merges surfaces that come within half a voxel of each other', with the corpus at 1.000000 under 26-connectivity and 0.999568 under 6-connectivity. All generated-arm connectivity (Figure 2 at main.tex:679, the 0.52-0.85 census, the 0.570 oracle, the 48^3 replication, and the repair results) is measured under 26-connectivity only. Grep finds 6-connectivity in the paper only in Section 5.1. For a corpus that Section 5.1 establishes is a one-voxel-thick shell, half-voxel merging is exactly the regime a fragmented generator would occupy, so the robust direction of this sensitivity is against the paper and is untested.",
+      "fix": "Recompute the headline census, the oracle and at least one learned arm under 6-connectivity, and report both in a two-column table. If 6-connectivity lowers the generator numbers as expected, say so and use it as the conservative headline; if it does not, that is worth reporting too. One sentence acknowledging the choice is not enough when the choice is the most permissive available."
+    },
+    {
+      "severity": "major",
+      "title": "The abstract attributes CFD unevaluability to the ladder, which Limitations concedes yields no values",
+      "evidence": "The abstract (main.tex:50) says the comparison 'cannot be scored because its reference is not grid-converged, from a ladder on a substituted geometry whose mesh failed checkMesh on every grid', and closes 'Both fail as instruments, not as verdicts'. Section 11 (main.tex:2251-2260) concedes that the ladder tests 'the resolution behaviour of the reference solver rather than reproducing the shipped column', that its magnitudes 'are an indication rather than values', and that its geometry is a substituted one whose mesh 'this paper says it would not submit'. The defensible basis for the instrument claim is the shipped sonicFoam rows, which self-disagree by 27.2-38.2% between two grids against a 5% tolerance (main.tex, Section 9.2) independently of the ladder.",
+      "fix": "Move the abstract's support to the shipped rows' 27-38% self-disagreement, which is a property of the instrument as shipped, and cite the ladder only for what Limitations says it is (a resolution study of one substituted geometry on a mesh this paper would not submit). Reserve 'fail as instruments' for the validity screen, where the evidence is the paper's own uncorrupted measurement, and state the CFD gate more weakly unless a converged reference is produced."
+    },
+    {
+      "severity": "minor",
+      "title": "Figure 4's caption gives two different values for the same first-voxel accuracy loss",
+      "evidence": "The caption at main.tex:866-868 says the accuracy curve 'moves, by 6x10^-4 at the first voxel' and two sentences later, main.tex:870-871, says 'Per-voxel accuracy (blue) registers a loss of 4.2x10^-4 at that same point'. Both values are also carried into the surrounding text and into the abstract's 0.99960, so the reconciliation matters.",
+      "fix": "Resolve to one value from the committed artefact, say which population it is over (the n=96 Figure 4 subsample or the n=831 full cohort; Section 7.4 reports 0.947 for the subsample against 0.941 for the cohort), and delete the other."
+    },
+    {
+      "severity": "minor",
+      "title": "The abstract is a single unbroken 400-word paragraph that no reader can re-enter",
+      "evidence": "main.tex:50 is one paragraph containing roughly 30 numerical claims, including three parenthetical reversals and one 60-word clause about the epoch curve, and it omits the caveats that Sections 7.3-7.5 attach to the same numbers.",
+      "fix": "Split into five sentences-led sentences: theorem, corpus, oracle result, slit calibration, gate audit. Put each caveat the body insists on (matched-occupancy interval basis, seed-clustered interval, 0.91 worst cell) into the abstract clause it qualifies rather than dropping it, and drop the epoch-curve detail, which cannot survive compression."
+    }
+  ],
+  "single_highest_impact_change": "Recast the calibration chapter around the measured amplification: report IoU beside accuracy everywhere the slit result appears, state that IoU charges the defect m/|B| (an amplification of 1/occupancy, about 33x here) rather than m/N, delete the 'no rescaling of accuracy recovers the missing sensitivity' claim, and narrow the headline from 'the confusion-matrix battery cannot detect this' to the two claims the evidence actually carries, namely that grid-normalised metrics cannot and that no confusion-matrix metric can distinguish arrangements."
+}

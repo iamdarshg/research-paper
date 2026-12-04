@@ -47,7 +47,29 @@ with Diffusion Models and CFD-Informed Evaluation}
 \begin{document}
 \maketitle
 
-\begin{abstract}\noindent Generative models of three-dimensional engineering geometry are judged by per-voxel accuracy, IoU and distributional realism. We show that the members of this battery which factor through the confusion-matrix counts cannot detect the failure mode voxel generators exhibit---the destruction of \emph{topological integrity}---proved (Proposition~\ref{prop:arrangement}). On 2{,}313 voxelised multirotor airframes with every held-out shape singly connected, a variational autoencoder reconstructing its own held-out inputs emits single-component geometry in only $0.52$--$0.85$ of cases across six latent widths, and over all eighteen (width, seed) cells spans $0.34$--$0.90$. $57\%$ of that variance is \emph{within} a width rather than across widths, but not as a seed effect ($2\%$): it is width$\times$seed interaction ($55\%$), because the seed that leads at one width trails at another. A Gaussian oracle fitted to the aggregate posterior reaches $0.570 \pm 0.067$ over 432 re-draws across 18 configurations against a corpus reference of $1.000$; tripling the training budget moves reconstruction by at most $+0.205$ from a $0.576$ base while moving the oracle by $+0.003$, but that gain does not persist---tripling again lowers reconstruction at two of four decoder widths and the mean over the four widths falls from $0.753$ to $0.677$---so more training is not a monotone lever and the dissociation is a matched-budget result; refining to $48^3$ lowers the oracle to $0.345$. Because a Gaussian matched only to the first two latent moments fragments as badly as either learned sampler, a \emph{learned} score model is not required for the deficit to appear; this bounds the prior's contribution without excluding it, and our design cannot separate a residual prior effect from the decoder's. A \emph{one-voxel} slit reduces the single-component fraction from $1.000$ to $0.000$ while per-voxel accuracy stays $0.99960$. The historical collapse claim does not reproduce at this scale, and largest-component projection repairs arm-mean connectivity to $0.96$--$1.00$ (worst single cell $0.91$) yet retains only $71\%$ of voxels for the raw sampler at the largest width. Connectivity also accepts a constant emitter, so our joint gate is necessary, not sufficient. We audit two validity gates: the shipped geometric screen accepts $36.3\%$ of held-out real aircraft (two of its bounds do most of the rejecting) and admits one check at a discrimination threshold of $0.25$, stable from $0.15$ to $0.40$; and the external-CFD comparison cannot be scored because its reference is not grid-converged, from a ladder on a substituted geometry whose mesh failed \texttt{checkMesh} on every grid. Both fail as \emph{instruments}, not as verdicts.\end{abstract}
+\begin{abstract}\noindent
+Generative models of engineering geometry are judged by per-voxel accuracy, IoU and
+distributional realism. We show that every member of that battery which factors through the
+confusion-matrix counts is invariant to the spatial arrangement of its errors, so none of them
+can see the destruction of topological integrity that voxel generators exhibit: a
+\emph{one-voxel} slit severs a rotor arm while per-voxel accuracy stays at $0.99960$. A body
+broken in two is not printable, not meshable as one CFD domain and not a load path, yet it
+scores as excellent. On 2{,}313 voxelised multirotor airframes, every held-out shape singly
+connected, a variational autoencoder reconstructing its own held-out inputs emits
+single-component geometry in only $0.52$--$0.85$ of cases across six latent widths, and over
+all eighteen (width, seed) cells spans $0.34$--$0.90$. A Gaussian oracle fitted to the
+aggregate posterior reaches $0.570 \pm 0.067$ against a corpus reference of $1.000$. The
+defect is representational rather than a property of the learned prior: tripling the training
+budget moves reconstruction by at most $+0.205$ from a $0.576$ base while moving the oracle by
+$+0.003$, but the gain does not persist---tripling again lowers reconstruction at two of four
+widths and the mean over the four widths falls from $0.753$ to $0.677$---so more training is
+not a monotone lever, and refining to $48^3$ lowers the oracle to $0.345$. Largest-component
+projection repairs arm-mean connectivity to $0.96$--$1.00$ (worst single cell $0.91$), so the
+defect is cheap to patch and expensive to ignore. The same audit applied to two downstream
+validity gates finds that both fail as \emph{instruments}: the geometric screen admits
+$36.3\%$ of held-out real aircraft, and the external-CFD comparison cannot be scored because
+its reference is not grid-converged.
+\end{abstract}
 
 \section{Introduction}
 
@@ -62,12 +84,26 @@ voxelised aircraft geometry, scores candidates through a CFD-oriented evaluation
 reports what that path does and does not establish.
 
 The organising question is not whether the pipeline produces shapes that score well. It is
-whether the scores mean what a designer would need them to mean. Three of the four
-contributions below are therefore \emph{negative} results about evaluation instruments: a
-validity screen that rejects real aircraft, a CFD comparison gate that cannot be evaluated
-as written, and a metric battery that is blind to a failure mode the generator exhibits.
-We report them as primary content because a generative design system is only as
-trustworthy as its acceptance criteria.
+whether the scores mean what a designer would need them to mean. The fourth and fifth
+contributions below are therefore \emph{negative} results about evaluation instruments, and
+between them they carry three: a validity screen that rejects real aircraft, a CFD comparison
+gate that cannot be evaluated as written, and a metric battery that is blind to a failure mode
+the generator exhibits. We report them as primary content because a generative design system is
+only as trustworthy as its acceptance criteria.
+
+It is worth being concrete about why a broken body is not a cosmetic defect, because the rest
+of the paper measures how often it happens and not what it costs. Take a shape the generator
+scores at $0.9996$ per-voxel accuracy and $0.987$ IoU---numbers a reader would call
+excellent---in which a slit one voxel wide has severed a rotor arm from the fuselage. That
+shape cannot be sliced for printing without the arm becoming a separate part with its own
+support structure and its own failure surface. It cannot be handed to a mesher as one domain:
+a CFD run needs a single watertight control volume, and two bodies give either two domains or
+a solver that refuses the mesh. It cannot carry a load path: the arm's root bending moment has
+nowhere to go, so any structural number computed on it is meaningless. And it cannot be
+assembled as specified, because the part count in the manifest no longer matches the part count
+in the geometry. Every one of those failures is invisible to the metric that scored it $0.9996$,
+and every one of them is caught by counting connected components---which is the whole argument
+of this paper, and why an instrument audit is not a proxy for one.
 
 \subsection*{Contributions}
 
@@ -120,6 +156,37 @@ trustworthy as its acceptance criteria.
   (Sections~\ref{sec:recon}--\ref{sec:matched}).
 \end{enumerate}
 
+\subsection*{Scope: what this programme set out to do, and what it delivers}
+\label{sec:scope}
+
+This work was commissioned with a specific primary direction, and the paper that resulted
+pursues a different one, so the difference is stated here rather than left for a reader to
+infer. The commissioned objective was the \emph{identifiability gap}: to measure the intrinsic
+dimension of the design population against the latent dimension a model actually learns, to
+turn the mismatch into a predictive collapse diagnostic, and to evaluate a
+feasible-by-construction parameter-space alternative under matched budgets against latent
+diffusion, a VAE, retrieval and random baselines. That programme is recorded in
+\texttt{GOAL.md} at the repository root, and the decision to close it without delivering the
+diagnostic is recorded in \texttt{decisions.md} (D16).
+
+What survived is the instrument audit. Three of the five contributions below are negative
+results about evaluation instruments, and the through-line is that the acceptance criteria a
+generative design loop is judged by do not presently measure what a designer needs them to
+measure. We regard that as a real finding and we report it as primary content. We do not
+regard it as a substitute for the commissioned one, and we make no claim that the
+identifiability gap has been closed, measured, or shown not to exist: at this scale the ratio
+that would carry it saturates on most clusters, which is a statement about the instrument's
+resolution, not about the gap.
+
+We also built and sampled a parametric-grammar arm, and it is not the like-for-like
+comparison that would settle the commissioned question. Its occupancy sits at
+$0.055$--$0.059$ against a corpus $0.0130$, a factor of about four, which is precisely the
+confound the matched-occupancy control in Section~\ref{sec:matched} exists to neutralise; its
+single-component fraction ($0.95$--$0.98$ over three seeds) is therefore not comparable with
+the learned arms' and we do not report it as a win for either side. Running that comparison
+correctly is the largest piece of unfinished work in this programme, and
+Section~\ref{sec:limits} says so.
+
 \subsection*{What this paper does not claim}
 
 We claim no aerodynamic optimisation result: no shape in this paper was optimised against a
@@ -143,6 +210,16 @@ closes with limitations and conclusion.
 
 \section{Related Work}
 \label{sec:related}
+
+Four literatures meet in this paper, and we separate them because they fail differently. The
+first is the two-stage latent generative stack, where the diagnosis tradition we borrow from
+already exists and our oracle is its descendant. The second is the spectral analysis of
+learned latents, which tells us which directions a decoder is sensitive to and which is
+published work we do not claim. The third is the evaluation of generative engineering
+geometry, where quality-diversity and validity screening live and where the descriptors we
+test were designed. The fourth is aircraft design practice itself, which is where the
+acceptance criteria we audit actually come from. The gap we point at is not in any of these;
+it is where they meet.
 
 \subsection{Two-stage latent generative models}
 Autoencoder-then-diffusion pipelines \citep{kingma2014vae,ho2020ddpm,rombach2022ldm} are the
@@ -269,6 +346,16 @@ exhaustive figure is the one we report and the one the rest of the paper uses.
 
 \section{Method}
 \label{sec:method}
+
+The method is built around one design decision, and this paragraph states it before the
+detail. Because we want to know whether the fragmentation comes from the prior or from the
+representation, a single generator cannot answer it: whatever it does is confounded between
+its score model and its decoder. So we hold the decoder fixed and swap only what samples the
+latent space, using four samplers whose inputs are matched by construction. Each is a
+falsification instrument, and the constant emitter is there to keep us honest about what
+connectivity alone can prove. Everything after this paragraph exists to make that comparison
+auditable: the latent spectrum and its gain, the corruption battery, the leakage-free family
+split, and the statistics used to read the results.
 
 \subsection{Matched-sampler decomposition}
 
@@ -668,6 +755,31 @@ silently resized either.
 \section{Results}
 \label{sec:results}
 
+The results arrive in an order chosen to close off alternative explanations, and a reader
+should know the order before the numbers. First, reconstruction fails: a model cannot even
+redraw the shapes it was trained on as single bodies. Second, a Gaussian oracle fails too,
+which removes the learned prior as a necessary cause. Third, and this is the control that
+matters most, the same failure survives matching on occupancy, so it is not an artefact of
+emitting less material. Fourth, the blindness that lets this happen is calibrated on a defect
+whose size we control. Fifth, the damage turns out to be cheap to repair, which is what
+separates a defects-in-metrics finding from a defects-in-generators one. Sixth, two pieces of
+common wisdom about this codebase---that it collapses and that capacity drives the
+failure---do not survive being measured. Each subsection is one of those steps, and
+Table~\ref{tab:headline} collects the numbers a reader is most likely to want.
+
+\begin{table}[t]
+  \centering
+  \caption{The headline numbers, each regenerated from the record named in the section that
+  reports it. The first three rows are the same shape scored by three instruments of the same
+  battery: accuracy and IoU barely move while the topological count goes to zero. The middle
+  block is the matched-sampler decomposition; the corpus reference is $1.000$ throughout
+  because every held-out shape is singly connected. The last block is the two downstream
+  gates. Nothing here is new to the reader who has finished the paper; it is here so that the
+  argument can be read at a glance by someone deciding whether to finish it.}
+  \label{tab:headline}
+  \input{tables/tab_headline.tex}
+\end{table}
+
 \subsection{Reconstruction already destroys topological integrity}
 \label{sec:recon}
 
@@ -1005,9 +1117,23 @@ functional: for a defect occupying $m$ voxels out of $N$, accuracy changes by at
 $m/N$. A topology change costs $O(1)$ in the number of components but only $O(m)$ in
 volume, and for a thin-shelled object $m$ can be as small as a single slice. Any metric that
 integrates over volume therefore has sensitivity $O(m/N)\to 0$ to this class of defect,
-while connectivity has sensitivity $O(1)$. The two are not differently \emph{calibrated};
-they are differently \emph{shaped}, and no rescaling of accuracy recovers the missing
-sensitivity.
+while connectivity has sensitivity $O(1)$.
+
+It matters which of the battery's members share that shape, and the slit lets us separate them
+rather than assert it. Rescaling accuracy by the object's own volume---which is exactly what
+IoU, Dice and recall do---changes the constant but not the exponent. On this row the defect
+costs $4.27\times10^{-4}$ of accuracy and $1.42\times10^{-2}$ of IoU, an amplification of
+$33.2$, and that factor is $1/\text{occupancy}$: constant in $m$, so IoU is still $O(m/|B|)$ and
+still vanishes as the defect shrinks. It buys a factor of thirty on this corpus, not a different
+asymptotic. Two members are worse than that, and in a way no calibration can reach:
+\textbf{precision and specificity are exactly $1$ on this row and on every deletion}, because a
+deleted voxel is a false negative and can never be a false positive. Their sensitivity to the
+entire failure class is \emph{zero}, not small. So the battery is not uniform: three of its
+members are small-sensitivity, two are zero-sensitivity, and the one quantity that moves by
+$O(1)$---the component count---is not in the battery at all, which is the claim
+Proposition~\ref{prop:arrangement} makes at equal counts. Reporting accuracy alone is the
+weakest choice available, but reporting every member of the battery together does not repair
+it either.
 
 \subsection{The corruption is real but cheaply repairable}
 \label{sec:results:repair}
@@ -1363,10 +1489,9 @@ three-seed cell means ($0.061$--$0.256$ across the $66$ individual arms), and th
 emitter is cleanly rejected ($\text{distinct}\approx0.008$, pairwise IoU $1.000$). A
 pre-registered collapse criterion saturates: every legitimate arm at every analysable
 cluster has $C<0.10$ (maximum $0.016$ over all $54$ arms, standard deviation $0.0030$ over
-those same arms) against a degenerate floor of $C=1.00$. With no gradient in the criterion, the pre-registered falsifiers F1--F4 are
-\emph{not adjudicable}, and we report them as such rather than converting a saturated metric
+those same arms) against a degenerate floor of $C=1.00$. With no gradient in the criterion, F1--F3 are \emph{not adjudicable}: they are written against a gradient that does not exist in this configuration, so no data could move them. F4 is a different case and we do not lump it in---its two comparisons both return exact ties at the metric bound, which we record as \texttt{NOT\_INTERPRETABLE} rather than as either resolution, because reading a tie as support for the null would be a fabricated negative. We report all four as unresolved rather than converting a saturated metric
 into support. The identifiability-gap ratio saturates in the same way ($78\%$ of clusters
-take the extreme value). The defensible reading is that severe free-running collapse, as
+take the extreme value), and it is only reported here as a saturation, not as a measurement of that gap: the gap was the commissioned primary direction for this programme and we did not deliver it (Section~\ref{sec:scope}). The defensible reading is that severe free-running collapse, as
 historically described for this codebase, is not a property of this configuration; the real
 defects are off-distribution density (generated occupancy up to $3.1\times$ corpus at small
 $k$) and, as shown above, topology.
@@ -2334,11 +2459,11 @@ records by \texttt{gd/sec\_res48.py} and \texttt{gd/sec\_blind\_res.py} rather t
 \texttt{gd/verify\_numbers.py}, which rereads 135 reported values from the records and
 aborts the build if any of them is absent from the manuscript or disagrees with its
 record. That check is a \emph{sample, not a census}, and the distinction matters:
-the manuscript contains 657 distinct decimal tokens, of which the pin set covers 103
-(15.7\%). The remaining 554 are covered only by the generator that emits them---a
+the manuscript contains 663 distinct decimal tokens, of which the pin set covers 103
+(15.5\%). The remaining 560 are covered only by the generator that emits them---a
 number typed into a generator is regenerated every build, but a number typed into prose
 is not, and a reader should not assume the pin set would catch the latter. We report the
-wider denominator; counting prose alone the figure is 99 of 425 (23.3\%).
+wider denominator; counting prose alone the figure is 99 of 430 (23.0\%).
 Splits are committed as arrays so every reported number is traceable to one immutable partition.
 The unit-test suite
 pins the coordinate conventions (axis $0=x$, $1=y$, $2=z$), the sampler contracts, the

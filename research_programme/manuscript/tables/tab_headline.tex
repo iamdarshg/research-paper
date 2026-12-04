@@ -1,0 +1,21 @@
+\begin{tabular}{@{}p{0.30\linewidth}p{0.24\linewidth}p{0.16\linewidth}p{0.22\linewidth}@{}}
+\toprule
+quantity & what it measures & value & reference \\
+\midrule
+per-voxel accuracy, one-voxel slit & volume-weighted agreement & $0.99960$ & corpus $1.000$ \\
+IoU, same slit & overlap, volume-normalised & $0.987$ & corpus $1.000$ \\
+single-component fraction & topological integrity & $0.000$ & corpus $1.000$ \\
+\midrule
+VAE reconstruction, six widths & redraws its own training inputs & $0.52$--$0.85$ & corpus $1.000$ \\
+VAE reconstruction, eighteen cells & all (width, seed) & $0.34$--$0.90$ & corpus $1.000$ \\
+Gaussian oracle, aggregate posterior & no learned prior in the loop & $0.570 \pm 0.067$ & corpus $1.000$ \\
+Gaussian oracle at $48^3$ & finer grid & $0.345$ & corpus $1.000$ \\
+\midrule
+budget 25 to 75 epochs, width 12 & reconstruction gain, from a $0.576$ base & $+0.205$ & oracle $+0.003$ \\
+four-width mean, 25 to 150 epochs & is more training monotone? & $0.753 \to 0.677$ & not monotone \\
+\midrule
+largest-component projection & repair, arm mean & $0.96$--$1.00$ & worst cell $0.91$ \\
+shipped geometric screen & admits held-out real aircraft & $36.3\%$ & calibrated to $95\%$ of training \\
+external CFD gate & can it be scored? & no & reference not grid-converged \\
+\bottomrule
+\end{tabular}

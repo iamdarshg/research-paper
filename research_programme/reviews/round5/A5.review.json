@@ -1,0 +1,44 @@
+{
+  "reviewer": "A5 reproducibility auditor",
+  "recommendation": "major-revision",
+  "one_sentence_verdict": "The artefact chain itself is intact and unusually strong, but the pinning apparatus guards the document rather than the sentence, and I measured four load-bearing sentences whose numbers can be changed with the build still green.",
+  "top_findings": [
+    {
+      "severity": "critical",
+      "title": "The pin set constrains the document, not the sentence that makes the claim; I changed four load-bearing sentences and the build still passed",
+      "evidence": "I ran gd/verify_numbers.py's own arm functions over mutated text held in memory (manuscript/main.tex was never written). Baseline: zero failures across all twelve arms. Then: (1) 'Of the 9 attackers, topological yield alone rejects 2, novelty alone rejects 6, and the pair rejects 7' -> '12 attackers' and separately 'rejects 5', both invisible, because the pin at gd/verify_numbers.py:190 is the bare string '9' and four other bracket-legal '9's already exist on the page (9.7x10^3 twice, '8 of the 9 descriptors', 'construct 9 emitters'). (2) 'yields 196 voxels in 1 component' -> 'in 4 components', invisible: the pin at gd/verify_numbers.py:212 is the bare string '1' and I counted 227 bracket-legal occurrences of '1'. (3) Both restatements of the unmanifested count changed 313 -> 213, invisible. (4) '$8$ of the $9$ descriptors' -> '$8$ of the $12$', invisible. In each case the edit is exactly the edit a careless revision would make, and the pin that exists to catch it is satisfied by an unrelated sentence.",
+      "fix": "Make sentence scope the unit of a pin, not the document. The C6 joint pin at gd/verify_numbers.py:103-104 already does this correctly ('accuracy 0.99960 and 0.99990 respectively'), and it is the only pin I could not break: swapping the two accuracies fails the build. Extend that pattern to every pin whose needle is shorter than about eight characters, starting with the four above, and replace each generic needle with the claim's own words plus its number."
+    },
+    {
+      "severity": "critical",
+      "title": "A LaTeX thousands separator defeats the adjacency guard in both verifiers, so every '2{,}313' satisfies the pin for '313'",
+      "evidence": "gd/verify_numbers.py:1616-1646 (number_present) rejects a match only when the preceding character is a digit, a dot, or a minus. Braces are free, so the '{}' in '2{,}313 voxelised airframes' is a legal left bracket. Measured directly: number_present('313', 'On 2{,}313 voxelised airframes') returns True. gd/verify_numbers_strict.py:55-67 (adjacent_to_digit) has the same blind spot and returns index 7 for the same string. The C12 pin at gd/verify_numbers.py:306-307 therefore has eleven bracket-legal occurrences, seven of them the corpus name 2{,}313 and only four the actual count; I confirmed changing both restatements of the count to 213 leaves the build green.",
+      "fix": "In both guards, treat '}', ',' and '&' as digit-adjacent when they sit inside a thousands group: add a rule that a match preceded by '}' whose preceding characters match [0-9]\\{,\\} is a continuation of a number. Then add the case to the self-test in verify_numbers_strict.py:82-95 as a fourth negative control, which currently tests only 100%/0%, 10.96 and 0.960."
+    },
+    {
+      "severity": "major",
+      "title": "The G7 confession sentence is pinned by two pins that cannot fire on it; '0.25' has six bracket-legal occurrences and one of them is in the abstract",
+      "evidence": "main.tex states 'The ladder is launched with \\texttt{--max-co $0.25$}, but the case writer hard-codes \\texttt{maxCo $0.35$} into controlDict, so that argument never reaches the solver. That is a real defect and it is fixed.' gd/verify_numbers.py:388-389 derive both values from the record. I changed '--max-co $0.25$' to '$0.20$' and the build stayed green, because the needle '0.25' is also satisfied by 'a discrimination threshold of $0.25$' in the abstract and by four further sites. So the paper's own account of a silently ignored solver argument is itself not protected from silent drift.",
+      "fix": "Pin the pair jointly in one needle, as the C6 pin does: 'launched with --max-co 0.25, but the case writer hard-codes maxCo 0.35 into controlDict'. This also tests the relation the paragraph claims, which two independent presence pins never can."
+    },
+    {
+      "severity": "major",
+      "title": "One pin is a typed literal inside the verifier itself, so it cannot fail when its artefact moves: the exact defect class the paper diagnoses",
+      "evidence": "I walked the AST of gd/verify_numbers.py for pins whose needle is a hard-coded string rather than an f-string over a record. Exactly two exist: gd/verify_numbers.py:85 ('C2 pooled draw count', '432') and gd/verify_numbers.py:210 ('C19 offdiagonal is exactly zero', 'exactly $0$'). I confirmed the consequence by patching oracle_ci.json in memory: setting draws from 24 to 240 leaves every pin unchanged and the build green, because nothing reads the field. The literal happens to hold the right value today (oracle_ci.json's pooled_A.values has 432 entries), which is what makes it dangerous rather than harmless: a stale literal looks exactly like a derived pin until the day it is wrong.",
+      "fix": "Replace '432' with f\"${len(oci['pooled_A']['values'])}$\" and assert it equals sum(r['A_posterior']['n'] for r in oci['rows']) and equals nsamp times the eighteen cells. The paper's Reproducibility section already states that 'a number typed into a generator is regenerated every build, but a number typed into prose is not'; a number typed into the verifier is the third case and is not covered by that sentence."
+    },
+    {
+      "severity": "minor",
+      "title": "The section states 135 pinned values and 103 covered tokens without explaining that they are different quantities, so a reader will compute 135/657",
+      "evidence": "main.tex:2333-2341 ('rereads 135 reported values ... 657 distinct decimal tokens, of which the pin set covers 103 (15.7%)'). I recomputed: the 135 needles contain 103 distinct decimal tokens, and 29 pins contain no decimal token at all (432, 9, 196, 313, 256, 997, and the integer and percentage pins). The two figures are consistent, but the arithmetic a reader performs (135/657 = 20.5%) is not the figure the paper reports, and the gap is never given a reason.",
+      "fix": "One clause: 'the 135 pins quote 103 distinct decimal tokens, because twenty-nine of them pin integers or percentages'."
+    },
+    {
+      "severity": "minor",
+      "title": "README.md line 11 still says the verifier 'pins every reported value' two sentences before saying it covers 15.7%",
+      "evidence": "README.md:11 reads 'gd/verify_numbers.py pins every reported value to those artefacts' and continues in the same paragraph 'The pin set is a sample, not a census'. The manuscript itself was corrected for this in response to Reviewer 4's R1; the correction did not reach the README, which is the document most readers open first.",
+      "fix": "Replace 'pins every reported value' with 'pins 135 reported values, a sample'. audit_deliverables.py already measures the count, so the sentence can stay count-free and stay true."
+    }
+  ],
+  "single_highest_impact_change": "Convert every short-needle pin to a sentence-scoped pin of the C6 joint form, and add one mutation test per pin that fails when that sentence's number is changed; a pin that can be satisfied by an unrelated sentence is not a guard, and the paper currently cannot tell which of its 135 pins are guards and which are decoration."
+}

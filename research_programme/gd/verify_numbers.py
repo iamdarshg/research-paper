@@ -1831,12 +1831,15 @@ def duplicated_number_checks(flat):
         # not a duplicate that drifted. 0.345 moved 4 -> 3 for the mirror reason: the old
         # Introduction bullet quoted the 48^3 oracle value and that bullet was replaced by a
         # shorter list; the two surviving mentions are the abstract and the results body.
-        "0.99960": 5,
+        # 5 -> 6, 9 -> 10 and 3 -> 4 when tables/tab_headline.tex shipped: a table that repeats
+        # a headline value is a third and fourth claim site about it, not drift, and the table
+        # is graded by this same check (measured: planting $0.99961$ there fails the build).
+        "0.99960": 6,
         "0.999597": 1,
         "0.117": 1,
         "0.586": 2,
-        "0.570": 9,
-        "0.345": 3,
+        "0.570": 10,
+        "0.345": 4,
         "0.902": 4,
         # three mentions are the loose thinned control (0.949) and one is the camouflage self-IoU
         # added for N2 at the 0.95 target; the count moved 3 -> 4 when that paragraph shipped.
