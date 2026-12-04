@@ -621,9 +621,21 @@ variance.
 components, none worse. At 32³ all 2,313 are single-component. The rasteriser applies no
 dilation, closing or hole-filling.
 
-**Evidence.** `data/corpus96_census.json` (exhaustive census, not a sample).
-**Regenerate.** `python gd/corpus96_census.py`. **Displayed.** §5.
-**Status: verified.**
+**Evidence.** `data/corpus96_census.json` (exhaustive census, not a sample);
+`data/connectivity_conventions.json` for the structuring-element sensitivity.
+**Regenerate.** `python gd/corpus96_census.py`; `python gd/conn_conventions.py`.
+**Displayed.** §5. **Status: verified.**
+
+**Connectivity convention, stated because it changes the number.** At 32³ the corpus
+fraction is 1.000000 under 26-connectivity and 0.999568 under 6-connectivity, and the
+difference is exactly **one** shape of 2,313: index 1504, a held-out 263-voxel airframe whose
+components under 6-connectivity are a 262-voxel body plus a single voxel, because one voxel
+touches the rest only at a corner. We report the count rather than the proportion, because
+the proportion invites the reading that 0.04% of the corpus is fragmented when the entire
+sensitivity rests on one corner contact. Every topology result in this paper uses
+26-connectivity, matching the convention of the trained sample censuses; the
+6-connectivity values are given here only so a reader switching conventions cannot mistake
+0.999568 for a different corpus.
 
 **Disclosed, because it bounds what the corpus can show.** The corpus is rejection-filtered:
 `CLI/build_aircraftverse_corpus.py:495` admits a mesh only when its validity check passes, and
