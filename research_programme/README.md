@@ -2,11 +2,18 @@
 
 This directory is the reproducibility package for the paper
 
-> **Voxel Generators Fail Topological Integrity, and the Standard Metrics Cannot See It**
+> **Broken Airframes That Score as Excellent** — topological integrity, and why voxel
+> generative models and the metrics we grade them with both miss it.
 > `manuscript/main.pdf` — 53 pages, 11 tables, 8 figures.
-> Retained for continuity: the `.tex` title of record is still `Toward Generative Design of
-> Aircraft-Like Structures with Diffusion Models and CFD-Informed Evaluation`, which the author
-> is keeping until he decides between them. Both name the same paper; neither is a second draft.
+
+The superseded titles are recorded here rather than silently dropped, because this is the
+second title change and a reader who saw an earlier draft should be able to match it to this
+one. The paper was previously circulated as *Toward Generative Design of Aircraft-Like
+Structures with Diffusion Models and CFD-Informed Evaluation*, and before that as *Voxel
+Generators Fail Topological Integrity, and the Standard Metrics Cannot See It*. The first
+promised a CFD evaluation ladder that the CFD-gate section of the paper reports as declared but
+unevaluable, and it called a corpus of multirotor airframe shells "aircraft-like structures";
+the second named the finding but not the object. All three name the same work.
 
 Everything quantitative in the manuscript is produced by the scripts here and traced to a committed JSON/JSONL artefact. `gd/verify_numbers.py` pins every reported value to those artefacts, and `gd/build_paper.py` **aborts the build** if any of the pinned values is absent or disagrees with its record. The pin count itself is measured by `gd/audit_deliverables.py` rather than restated here, because a number typed into this file goes stale every time a pin is added. The pin set is a **sample, not a census**: the manuscript carries 666 distinct decimal tokens and the pins cover 103 of them (15.5%; 99 of 435, or 22.8%, counting prose alone). What protects the rest is that they are emitted by a generator on every build rather than typed, which the pinned subset is there to keep honest. Do not read the pin count as full coverage.
 
@@ -69,7 +76,7 @@ this file overstated it.
 *Regenerable from the repository alone:* every table, figure and prose substitution that reads a
 committed `data/*.json` or `data/*.jsonl` artefact — which is all of them. `python
 gd/build_paper.py` rebuilds the manuscript and the supplement and aborts if a pinned value
-disagrees. 99 files under `data/` are tracked.
+disagrees. 100 files under `data/` are tracked.
 
 *Not regenerable from the repository alone:* anything that needs a trained checkpoint or the
 voxel corpus. `runs/` is gitignored (`.gitignore:4`) and contains **0 tracked files**, and the
@@ -102,7 +109,7 @@ output --- LaTeX bytes depend on the distribution, and that was not measured in 
 
 ```
 gd/            analysis, training, measurement and figure scripts (one owner per statistic)
-data/          committed measurements the paper cites, as JSON/JSONL (99 files tracked;
+data/          committed measurements the paper cites, as JSON/JSONL (100 files tracked;
                the .npy arrays and the 96³ corpus are not — see above)
 tables/        generated LaTeX tables (7)          figs/    generated figures (14 + PDF/PNG)
                                                      of which 5 are in the manuscript; the
