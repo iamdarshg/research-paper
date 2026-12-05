@@ -1927,9 +1927,30 @@ def label_required_checks():
                 break
 
     # (b) the pooled 0.077 spread must be labelled as pooled wherever it is quoted.
+    # The window is the CLAUSE, not a fixed radius. A 300-character radius reached back past
+    # a sentence boundary to "single-draw pooled means", a different quantity, and certified an
+    # unlabelled site as labelled (B9 reproduced this with the 'pooled' word deleted).
+    def _sentence(text, start, end, span=220):
+        # SENTENCE scope: not a fixed radius, and not a clause either. The qualifier for this
+        # pair is one clause AFTER the number ("...at 32^3; those pairs are grand means with
+        # pooled spreads..."), while the sentence BEFORE it says "pooled" about a different
+        # quantity ("single-draw pooled means over the 12 and 18 configurations"). A 300-char
+        # radius certified an unlabelled site as labelled, and a clause scope that stopped at
+        # the semicolon did the same. Both were reproduced with the label deleted (B9).
+        before = text[max(0, start - span): start]
+        cut = max(before.rfind(". "), before.rfind("\\\\"))
+        if cut >= 0:
+            before = before[cut + 2:]
+        after = text[end: end + span]
+        cut = after.find(". ")
+        if cut >= 0:
+            after = after[:cut]
+        return (before + " " + after).lower()
+
+
     for doc_name, text in docs:
-        for m in re.finditer(r"0\.570\s*\\?[±+-]+\s*0\.07[0-9]", text):
-            window = text[max(0, m.start() - 300): m.start() + 300].lower()
+        for m in re.finditer(r"0\.570\s*(?:\\pm|[±+-]{1,2})\s*0\.07[0-9]", text):
+            window = _sentence(text, m.start(), m.end())
             if re.search(r"pooled|between-configuration", window):
                 continue
             bad.append(f"{doc_name}: the 0.077 spread is quoted without its 'pooled' label "

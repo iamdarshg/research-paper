@@ -56,7 +56,8 @@ __GAUSS48__ single-component at $48^3$ against __GAUSS32__ at $32^3$; those two 
 single-draw pooled means over the $12$ and $18$ configurations respectively. Over the full
 re-draw distribution, a different and better-supported statistic, the oracle reaches
 __O48MEAN__ $\pm$ __O48SD__ at $48^3$ against __O32MEAN__ $\pm$ __O32SD__ at $32^3$; those
-pairs are grand means and cluster spreads over $144$ and $432$ draws. The largest configuration
+pairs are grand means with pooled spreads over $144$ and $432$ draws; each spread is the
+standard deviation across all of that resolution's draws, not across configurations. The largest configuration
 mean anywhere in the $48^3$ grid is __O48CELL__, and the
 largest single draw __O48DRAW__; both are below the corresponding $32^3$ values
 (__O32CELL__ and __O32DRAW__) and far below $1.000$. The learned samplers fall further still:

@@ -55,8 +55,8 @@ confusion-matrix counts is invariant to the spatial arrangement of its errors, s
 can see the destruction of topological integrity that voxel generators exhibit: a
 \emph{one-voxel} slit severs a rotor arm while per-voxel accuracy stays at $0.99960$. A body
 broken in two is not printable, not meshable as one CFD domain and not a load path, yet it
-scores as excellent. On 2{,}313 voxelised multirotor airframes, every held-out shape singly
-connected, a variational autoencoder reconstructing its own held-out inputs emits
+scores as excellent. On 2{,}313 voxelised multirotor airframes, every held-out shape a single
+connected component, a variational autoencoder reconstructing its own held-out inputs emits
 single-component geometry in only $0.52$--$0.85$ of cases across six latent widths, and over
 all eighteen (width, seed) cells spans $0.34$--$0.90$. A Gaussian oracle fitted to the
 aggregate posterior reaches $0.570 \pm 0.067$ against a corpus reference of $1.000$. The
@@ -337,7 +337,17 @@ of $\{v : b_v = 1\}$, and define
 \begin{equation}
   \text{frac\_single}(B) \;=\; \frac{1}{|B|}\sum_{b\in B} \mathbf{1}\!\left[c(b) = 1\right]
 \end{equation}
-over a population $B$. The corpus reference is computed on held-out families and equals
+over a population $B$. Throughout, ``topological integrity'' is a shorthand for one specific
+quantity and nothing else: $c(b)=1$, the zeroth Betti number $\beta_0$ of the occupied set
+being one. It is \emph{not} the assertion that every other topological invariant agrees with
+the source, and in particular it says nothing about $\beta_1$: a torus and a solid ball have
+tunnels that this count does not see, and a component that is itself riddled with holes still
+scores as one component. We chose the count because it is the invariant a fabrication and
+meshing workflow actually consumes---a body in pieces has no single load path and no single
+watertight volume---not because it is the only invariant of engineering interest. ``singly
+connected'' is avoided deliberately for the same reason: in topology that phrase normally
+means $\beta_1 = 0$, which is the opposite of what we measure. The corpus reference is
+computed on held-out families and equals
 $1.000$ for every held-out family at $32^3$ ($n=831$). At the native $96^3$ resolution the
 corresponding figure is not exactly $1.000$: an exhaustive census of all $2313$ volumes gives
 $2307$ single-component shapes ($0.9974$), six volumes containing two components and none
@@ -1181,14 +1191,17 @@ is $0.0301$, so $1/0.0301=33.2$, and all six measured widths sit within $4\%$ of
 in $m$, so IoU is still $O(m/|B|)$ and still vanishes as the defect shrinks. It buys a factor of
 thirty on this corpus, not a different asymptotic.
 Two members are worse than that, and in a way no calibration can reach:
-\textbf{precision and specificity are exactly $1$ on this row and on every deletion}, because a
-deleted voxel is a false negative and can never be a false positive. Their sensitivity to the
-entire failure class is \emph{zero}, not small. So the battery is not uniform: three of its
-members are small-sensitivity, two are zero-sensitivity, and the one quantity that moves by
-$O(1)$---the component count---is not in the battery at all, which is the claim
-Proposition~\ref{prop:arrangement} makes at equal counts. Reporting accuracy alone is the
-weakest choice available, but reporting every member of the battery together does not repair
-it either.
+\textbf{precision and specificity are exactly $1$ on this row}, because a deleted voxel is a
+false negative and can never be a false positive, so both are blind to \emph{pure deletion}
+at any magnitude---zero sensitivity, not small. That limit is exact and it is also narrow, and
+we state the boundary because the debris arm in Table~\ref{tab:blind} crosses it: adding
+voxels instead of removing them is precisely a false positive, and there both members do
+respond. So the battery is not uniform. Four of its members are small-sensitivity
+(accuracy, IoU, Dice, recall); two are zero-sensitivity to deletion (precision, specificity);
+and the one quantity that moves by $O(1)$---the component count---is not in the battery at
+all, which is the claim Proposition~\ref{prop:arrangement} makes at equal counts. Reporting
+accuracy alone is the weakest choice available, but reporting every member of the battery
+together does not repair it either.
 
 \subsection{The corruption is real but cheaply repairable}
 \label{sec:results:repair}
@@ -1650,7 +1663,8 @@ not a weaker one. The generators do not survive it. Pooled over widths, the orac
 single-draw pooled means over the $12$ and $18$ configurations respectively. Over the full
 re-draw distribution, a different and better-supported statistic, the oracle reaches
 0.345 $\pm$ 0.069 at $48^3$ against 0.570 $\pm$ 0.077 at $32^3$; those
-pairs are grand means and cluster spreads over $144$ and $432$ draws. The largest configuration
+pairs are grand means with pooled spreads over $144$ and $432$ draws; each spread is the
+standard deviation across all of that resolution's draws, not across configurations. The largest configuration
 mean anywhere in the $48^3$ grid is 0.510, and the
 largest single draw 0.562; both are below the corresponding $32^3$ values
 (0.747 and 0.805) and far below $1.000$. The learned samplers fall further still:

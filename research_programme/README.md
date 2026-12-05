@@ -4,7 +4,7 @@ This directory is the reproducibility package for the paper
 
 > **Broken Airframes That Score as Excellent** — topological integrity, and why voxel
 > generative models and the metrics we grade them with both miss it.
-> `manuscript/main.pdf` — 53 pages, 11 tables, 8 figures.
+> `manuscript/main.pdf` — 54 pages, 11 tables, 8 figures.
 
 The superseded titles are recorded here rather than silently dropped, because this is the
 second title change and a reader who saw an earlier draft should be able to match it to this

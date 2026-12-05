@@ -48,7 +48,7 @@ def main():
     lines.append(r"\midrule")
     pa32, pa48 = o32["pooled_A"], o48["pooled_A"]
     lines.append(
-        r"\multicolumn{2}{l}{oracle re-draw mean $\pm$ sd} & "
+        r"\multicolumn{2}{l}{oracle re-draw mean $\pm$ pooled sd} & "
         f"${pa32['mean']:.3f}\\pm{pa32['sd']:.3f}$ & & "
         f"${pa48['mean']:.3f}\\pm{pa48['sd']:.3f}$ & & \\\\"
     )
