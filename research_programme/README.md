@@ -15,7 +15,7 @@ promised a CFD evaluation ladder that the CFD-gate section of the paper reports 
 unevaluable, and it called a corpus of multirotor airframe shells "aircraft-like structures";
 the second named the finding but not the object. All three name the same work.
 
-Everything quantitative in the manuscript is produced by the scripts here and traced to a committed JSON/JSONL artefact. `gd/verify_numbers.py` pins every reported value to those artefacts, and `gd/build_paper.py` **aborts the build** if any of the pinned values is absent or disagrees with its record. The pin count itself is measured by `gd/audit_deliverables.py` rather than restated here, because a number typed into this file goes stale every time a pin is added. The pin set is a **sample, not a census**: the manuscript carries 683 distinct decimal tokens and the pins cover 107 of them (15.7%; 103 of 452, or 22.8%, counting prose alone). What protects the rest is that they are emitted by a generator on every build rather than typed, which the pinned subset is there to keep honest. Do not read the pin count as full coverage.
+Everything quantitative in the manuscript is produced by the scripts here and traced to a committed JSON/JSONL artefact. `gd/verify_numbers.py` pins every reported value to those artefacts, and `gd/build_paper.py` **aborts the build** if any of the pinned values is absent or disagrees with its record. The pin count itself is measured by `gd/audit_deliverables.py` rather than restated here, because a number typed into this file goes stale every time a pin is added. The pin set is a **sample, not a census**: the manuscript carries 684 distinct decimal tokens and the pins cover 108 of them (15.8%; 104 of 453, or 23.0%, counting prose alone). What protects the rest is that they are emitted by a generator on every build rather than typed, which the pinned subset is there to keep honest. Do not read the pin count as full coverage.
 
 ## Release status
 
@@ -95,7 +95,7 @@ the paper does not treat them as such.
 
 | kind | example | checked how | reproducible in a clone? |
 |---|---|---|---|
-| build and recompute | 142 pinned values; every generated table, figure and prose substitution | re-derived from committed `data/*.json` on every build, and pinned back from the manuscript to the artefact | **yes** |
+| build and recompute | 144 pinned values; every generated table, figure and prose substitution | re-derived from committed `data/*.json` on every build, and pinned back from the manuscript to the artefact | **yes** |
 | committed measurement | `data/populations_s0.npz`, `data/stage_a_full.jsonl`, the connectivity census | the JSON is the measurement; `data/checkpoint_manifest.json` records a SHA-256 per checkpoint | **no** --- needs the untracked weights and corpus |
 | unscored instrument audit | the `sonicFoam` ladders, the `checkMesh` and Courant audits | outcomes are recorded; the paper reports them as audits of an instrument, not as verdicts on a design | **no** --- needs OpenFOAM and hours |
 

@@ -132,6 +132,13 @@ def build_checks():
     # The row count, which the subsection's "over its 2,000 rows" rests on. Formatted with the
     # TeX thousands separator, because that is what the sentence actually prints.
     checks.append(("C27 manifest row count", "$%s$" % f"{len(drows):,}".replace(",", "{,}")))
+    # The share with no wing. B2's objection to grading a wingless population against a
+    # wing-checks battery is answered by this number, so it must not be able to drift while the
+    # sentence that draws the conclusion from it stays put. Counted, not typed: `winged` is the
+    # manifest tag, and the complement is the population with no lifting surface at all.
+    _n_winged = sum(1 for r in drows if "winged" in (r.get("tags") or []))
+    checks.append(("C27 wingless share", "$%.1f\\%%$" % (100.0 * (1 - _n_winged / len(drows)))))
+    checks.append(("C27 winged tag count", f"${_n_winged}$"))
 
     # --- C6b: matched random control ---------------------------------------
     c1s = blc["slit"]["1"]
