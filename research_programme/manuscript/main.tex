@@ -475,12 +475,10 @@ does not factor through the hard counts and is not covered. Second, the statemen
 such a metric can resolve but does not say every such pair is equally far apart. Third, a
 descriptor battery is a different object again---it can carry topology if fragmentation is
 one of its descriptors, and Section~\ref{sec:results:repair} shows the suite in use here
-is not, because it reduces each sample to its largest component before measuring anything. Section~\ref{sec:results:blind} quantifies the
-consequence, and the same argument transfers verbatim to any descriptor battery that reduces
-each sample to per-sample statistics before comparing samples: such a battery can represent
-\emph{that} a shape is fragmented only if fragmentation is explicitly one of its descriptors,
-and we show in Section~\ref{sec:results:repair} that the battery in use here is not, because
-it reduces to the largest component before measuring anything at all.
+is not, because it reduces each sample to its largest $26$-connected component before
+measuring anything. Section~\ref{sec:results:blind} quantifies the consequence. The same
+argument transfers verbatim to any descriptor battery that reduces each sample to
+per-sample statistics before comparing samples.
 
 \paragraph{A constructive witness, in the form the proof requires.}
 The proof is abstract, so we exhibit two witnesses at different strengths.
@@ -670,7 +668,12 @@ structuring element, and we report the sensitivity rather than the slogan.
     figure states the number it is illustrating rather than asking the reader to infer it.
     The corpus row is $\texttt{frac\_single}=1.000$; the generated row is the population
     that Table~\ref{tab:census} summarises, and the point of the panel is that the fragmentation
-    is visible to the eye while per-voxel accuracy on the same samples reads above $0.99$.}
+    is visible to the eye. No per-voxel score is quoted for the bottom row, because a generated
+    sample has no ground truth to be scored against; the $0.99$ accuracies this paper reports
+    are \emph{reconstruction} scores against a held-out target and belong to
+    Table~\ref{tab:headline}, not to these four samples. Whether a generated sample can be
+    scored at all is the question \S\ref{sec:results:blind} answers by corrupting held-out
+    shapes instead, which restores a target.}
   \label{fig:voxel-gallery}
 \end{figure*}
 
