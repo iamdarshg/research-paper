@@ -88,13 +88,24 @@ def main():
     # used the phrase ten pages later. Twice now a front-matter fix and a body sentence have
     # disagreed about the same term, so the disagreement is a build failure rather than a
     # thing to notice on the page.
+    # NOTE: matched with FLEXIBLE WHITESPACE, not as a raw substring. main.tex is hard-wrapped,
+    # so a raw `txt.count(phrase)` misses every occurrence that straddles a line break -- the
+    # first version of this check did exactly that, the same way the 0.077 arm missed a LaTeX
+    # sequence and reported green. A quoted mention is legitimate: the definitional paragraph in
+    # Section 3 must be able to name the phrase while saying it is avoided, so TeX-quoted
+    # occurrences (``...'') are excused and everything else fails.
     for phrase, why in BANNED_TERMS:
-        n = txt.count(phrase)
-        if n:
-            first = txt.find(phrase)
-            line = txt.count("\n", 0, first) + 1
-            problems.append("%r appears %d time(s), first at line %d: %s"
-                            % (phrase, n, line, why))
+        words = [re.escape(w) for w in phrase.split()]
+        pat_term = re.compile(r"\b%s\b" % r"\s+".join(words))
+        bad_hits = []
+        for m in pat_term.finditer(txt):
+            if "``" in txt[max(0, m.start() - 3): m.start()]:
+                continue  # the definitional paragraph naming the phrase it avoids
+            bad_hits.append(m.start())
+        if bad_hits:
+            line = txt.count("\n", 0, bad_hits[0]) + 1
+            problems.append("%r appears %d time(s) unquoted, first at line %d: %s"
+                            % (phrase, len(bad_hits), line, why))
 
     # doubled backslash-underscore: correct TeX is \_, damaged is \\_
     if "\\\\_" in txt:
