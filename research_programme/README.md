@@ -95,7 +95,7 @@ the paper does not treat them as such.
 
 | kind | example | checked how | reproducible in a clone? |
 |---|---|---|---|
-| build and recompute | 144 pinned values; every generated table, figure and prose substitution | re-derived from committed `data/*.json` on every build, and pinned back from the manuscript to the artefact | **yes** |
+| build and recompute | 149 pinned values; every generated table, figure and prose substitution | re-derived from committed `data/*.json` on every build, and pinned back from the manuscript to the artefact | **yes** |
 | committed measurement | `data/populations_s0.npz`, `data/stage_a_full.jsonl`, the connectivity census | the JSON is the measurement; `data/checkpoint_manifest.json` records a SHA-256 per checkpoint | **no** --- needs the untracked weights and corpus |
 | unscored instrument audit | the `sonicFoam` ladders, the `checkMesh` and Courant audits | outcomes are recorded; the paper reports them as audits of an instrument, not as verdicts on a design | **no** --- needs OpenFOAM and hours |
 

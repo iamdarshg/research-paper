@@ -140,6 +140,25 @@ def build_checks():
     checks.append(("C27 wingless share", "$%.1f\\%%$" % (100.0 * (1 - _n_winged / len(drows)))))
     checks.append(("C27 winged tag count", f"${_n_winged}$"))
 
+    # --- component-type saturation (Table 5 and sec:subtypes) -----------------
+    # The caption and the body both said "Five types are placed on every airframe and two more
+    # on all but a handful" while the table on the same page printed ELEVEN saturated rows and
+    # exactly one row above 70%. Two hard-coded numerals in gd/sec_new.py and two truncated
+    # slices (`saturated[:5]`, `varying[:2]`) produced a sentence a reader could contradict by
+    # looking at the table underneath it. The counts are now derived and pinned here, so the
+    # prose cannot drift from the manifest again.
+    _pres = ds["component_type_presence"]
+    _sat = [k for k, v in _pres.items() if v == len(drows)]
+    _vary = [k for k, v in _pres.items() if v != len(drows)]
+    _near = [k for k, v in _pres.items() if v != len(drows) and v >= 0.70 * len(drows)]
+    checks.append(("C28 saturated component types", f"${len(_sat)}$"))
+    checks.append(("C28 varying component types", f"${len(_vary)}$"))
+    checks.append(("C28 nearly-saturated count", f"${len(_near)}$"))
+    checks.append(("C28 nearly-saturated name",
+                   r"\texttt{%s}" % _near[0].replace("_", r"\_") if _near else "none"))
+    checks.append(("C28 nearly-saturated instances",
+                   "$%s$" % f"{_pres[_near[0]]:,}".replace(",", "{,}")))
+
     # --- C6b: matched random control ---------------------------------------
     c1s = blc["slit"]["1"]
     c1r = blc["random_slab"]["1"]
@@ -1284,6 +1303,15 @@ def semantic_predicates(flat):
     # P21 -- the capacity means are averaged over the FOUR decoder widths at
     # one epoch budget, not over the twelve cells (which would be 0.706). Both the
     # abstract and the Table 4 caption said "twelve-cell" until this was caught.
+    #
+    # The caption states a three-rung ladder (0.753 at 25, 0.689 at 75, 0.677 at 150).
+    # The first version of this pin recomputed only the 25- and 150-epoch means, and
+    # checked "0.753"/"0.677" as bare tokens. Measured on the shipped manuscript:
+    # rewriting the middle rung to 0.700, deleting it, and deleting the whole four-width
+    # clause all left this predicate returning (True, "ok"), because 0.753 and 0.677 each
+    # also occur in an independent sentence ("the mean over the four widths falls from
+    # 0.753 to 0.677") and in a Table 5 ledger row. So the ladder is now asserted as ONE
+    # ordered pattern, and all three epoch means are recomputed from the artefact.
     def p21():
         cap = load("capacity_all3.json")
         cells = cap["cells"]
@@ -1294,19 +1322,28 @@ def semantic_predicates(flat):
         twelve = sum(r["recon_single_mean"] for r in cells) / len(cells)
         if len(cells) != 12:
             return False, "P21: expected 12 capacity cells, found %d" % len(cells)
-        if abs(pe[25] - 0.752604) > 1e-6:
-            return False, "P21: 25-epoch four-width mean moved to %.6f" % pe[25]
-        if abs(pe[150] - 0.677083) > 1e-6:
-            return False, "P21: 150-epoch four-width mean moved to %.6f" % pe[150]
+        if sorted(by) != [25, 75, 150]:
+            return False, "P21: epoch budgets are %s, expected [25, 75, 150]" % sorted(by)
+        for epochs, want in ((25, 0.752604), (75, 0.689236), (150, 0.677083)):
+            if abs(pe[epochs] - want) > 1e-6:
+                return False, ("P21: %d-epoch four-width mean moved to %.6f"
+                               % (epochs, pe[epochs]))
+            if len(by[epochs]) != 4:
+                return False, ("P21: %d-epoch mean is over %d widths, not four"
+                               % (epochs, len(by[epochs])))
         if abs(twelve - 0.706308) > 1e-6:
             return False, "P21: twelve-cell mean moved to %.6f" % twelve
         # 0.706 appears three times in the tree: the caption parenthesis, a body
         # sentence, and a table footer. Testing the bare token therefore passes
         # even when the caption parenthesis is deleted -- measured, not assumed.
         # Anchor on the parenthetical itself.
-        for w in ("0.753", "0.677"):
-            if w not in flat:
-                return False, "P21: %s is no longer quoted" % w
+        # The three rungs, in order, as one string: this cannot be satisfied by the
+        # separate "falls from 0.753 to 0.677" sentence or by a Table 5 row.
+        m = re.search(r"the reconstruction mean is \$?0\.753\$? at 25 epochs, "
+                      r"\$?0\.689\$? at 75 and \$?0\.677\$? at 150", flat)
+        if not m:
+            return False, ("P21: the four-width ladder (0.753/0.689/0.677 at "
+                           "25/75/150 epochs) is no longer stated as one sentence")
         if not re.search(r"over all twelve cells it is 0\.706", flat):
             return False, ("P21: the caption no longer gives the twelve-cell mean "
                            "beside the four-width means")
@@ -1787,6 +1824,52 @@ def semantic_predicates(flat):
         return True, ("adv32=%.2f adv48=%.2f spread=%.0f%% both quoted, constant claim absent, "
                       "volume-matched within 5%%" % (adv["32"], adv["48"], spread))
 
+    # --- P26: the saturation sentence must not contradict the table under it ---------------
+    # The caption said "Five types are placed on every airframe and two more on all but a
+    # handful" and the body said "Five of the 17 types---<five names>---are saturated, and two
+    # more (<Para_Hub_6>, <Para_Hub_4>) are nearly so", while the table printed ELEVEN saturated
+    # rows and exactly one row above 70%. The five pins added alongside this predicate cannot
+    # catch that class of error on their own: they ask whether "11" appears somewhere, and it
+    # does -- in the table, which is the very thing the prose was contradicting. So the retired
+    # wording is forbidden and the derived counts are required TOGETHER, which is the only
+    # combination a stale hard-coded numeral can fail.
+    def p26():
+        pres = load("design_subtypes.json")["component_type_presence"]
+        n_shapes = len(load("design_subtypes.json")["rows"])
+        sat = sorted([k for k, v in pres.items() if v == n_shapes])
+        vary = sorted([k for k, v in pres.items() if v != n_shapes])
+        near = sorted([(k, v) for k, v in pres.items()
+                       if v != n_shapes and v >= 0.70 * n_shapes], key=lambda kv: -kv[1])
+        if len(sat) != 11:
+            return False, ("P26: the manifest now has %d saturated component types, not 11; the "
+                           "caption's numeral is stale" % len(sat))
+        if len(near) != 1:
+            return False, ("P26: '%s nearly so' is wrong -- %d types clear 70%% of the corpus"
+                           % ("one type is", len(near)))
+        # the sentence must name the count it derives, not a remembered one. "six vary" is in
+        # the list below because a mutation of it survived the first version of this predicate:
+        # the caption's varying count is a SECOND derived numeral, and checking only the
+        # saturated one left it free to drift (measured: "six -> two" ran green).
+        _vary_word = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight",
+                      "Nine", "Ten", "Eleven", "Twelve"][len(vary)]
+        for needle in ("11 of the 17 types", "Eleven are placed on",
+                       ", %s vary, and only one further type clears" % _vary_word.lower()):
+            if needle not in flat:
+                return False, ("P26: the prose no longer states a count derived from the "
+                               "manifest (%r missing); the caption and the table now disagree"
+                               % needle)
+        if "%s is nearly so" % ("\\texttt{%s}" % near[0][0].replace("_", "\\_")) not in flat:
+            return False, ("P26: the nearly-saturated sentence no longer names %s, which is the "
+                           "only type above 70%%" % near[0][0])
+        # and the retired hard-coded wording must be gone
+        for bad in ("Five types are placed on", "Five of the 17 types",
+                    "and two more on all but a handful"):
+            if bad in flat:
+                return False, ("P26: the retired hard-coded numeral is back in the prose: %r" % bad)
+        return True, ("11 saturated / %d varying / 1 nearly (%s, %d) all stated; retired "
+                      "'Five ...' wording absent" % (len(vary), near[0][0], near[0][1]))
+
+    add("P26", p26)
     add("P23", p23)
     add("P22", p22)
 

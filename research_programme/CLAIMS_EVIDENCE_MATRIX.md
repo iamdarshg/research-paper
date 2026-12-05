@@ -1023,6 +1023,43 @@ no verifier noticed a whole subsection's absence. It is now written and fully pi
 **Seed scope.** Not applicable: a census of every manifest row, not a sampled estimate.
 
 
+## C28 — Most component types carry no subtype information
+
+**Statement.** Of the 17 component types in the design specification, **11 are placed on
+every one of the 2000 airframes** (`Tube`, `Flange`, `Motor`, `Propeller`, `Sensor`,
+`Battery`, `BatteryController`, `Cargo`, `CargoCase`, `UAV_Fuselage`, `Orient`), **six
+vary**, and exactly one of those six clears 70% of the corpus (`Para_Hub_6`, 1426
+airframes). Presence therefore cannot discriminate between designs for 11 of 17 types;
+the discriminative axes are *counts* and *absences*.
+
+**Evidence.** `data/design_subtypes.json` (`component_type_presence`,
+`component_type_instances`), read at pin time by `gd/verify_numbers.py` C28; the table is
+emitted by `gd/sec_new.py` and is `tab:subtypes`.
+
+**Why this claim exists.** The caption said "Five types are placed on every airframe and
+two more on all but a handful" and the body said "Five of the 17 types---<five names>---are
+saturated, and two more (`Para_Hub_6`, `Para_Hub_4`) are nearly so", while the table printed
+**eleven** saturated rows and exactly **one** row above 70%. The prose contradicted the table
+on the same page. Root cause: two hard-coded numerals in `gd/sec_new.py` plus two truncated
+slices (`saturated[:5]`, `varying[:2]`) that hid the remainder silently.
+
+**The five presence pins were not enough, and that is recorded because it is the general
+lesson.** They ask whether "11" appears somewhere in the manuscript, and it does --- in the
+table, which is the very thing the stale prose was contradicting. So the fix is a
+**conjunction predicate** (P26) that requires the derived counts and forbids the retired
+wording together, with the varying count added after a mutation of it survived the first
+version. Five mutations verified red: caption `Eleven -> Five`, caption `six -> two`, body
+`11 of 17 -> 5 of 17`, the retired "two more on all but a handful" clause restored, and the
+near-saturated name swapped to `Para_Hub_4`.
+
+**Regenerate.** `python gd/sec_new.py` then `python gd/build_paper.py`.
+
+**Displayed in.** Section 5.2 ("Most component types carry no subtype information") and
+Table 5.
+
+**Seed scope.** Not applicable: a census of every manifest row.
+
+
 # Claims deliberately NOT made
 
 | Not claimed | Why |
