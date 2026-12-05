@@ -229,7 +229,7 @@
   "manuscript": {
     "pdf": "research_programme/manuscript/main.pdf",
     "pages": 54,
-    "bytes": 914204,
+    "bytes": 914904,
     "tex": "research_programme/manuscript/main.tex",
     "bibliography": {
       "entries": 141,
@@ -239,8 +239,8 @@
     "tables": 7,
     "figures": 5,
     "figures_generated": 14,
-    "number_verifier": "gd/verify_numbers.py - 149 reported values pinned to artefacts and 26 semantic predicates on the relations between them; gd/build_paper.py aborts on mismatch",
-    "claims_in_matrix": 28
+    "number_verifier": "gd/verify_numbers.py - 155 reported values pinned to artefacts and 27 semantic predicates on the relations between them; gd/build_paper.py aborts on mismatch",
+    "claims_in_matrix": 29
   },
   "resolution_ladder": {
     "32": "6 widths x 3 seeds = 18 clusters (connectivity_all3.json); oracle CI 24 draws/cell = 432 (oracle_ci.json)",
@@ -312,7 +312,8 @@
     "C25",
     "C26",
     "C27",
-    "C28"
+    "C28",
+    "C29"
   ],
   "audits": {
     "deliverable_consistency": "gd/audit_deliverables.py - counts across README, state, acceptance and artefacts must agree",

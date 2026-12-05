@@ -1060,6 +1060,42 @@ Table 5.
 **Seed scope.** Not applicable: a census of every manifest row.
 
 
+## C29 — The two diffusion columns are not budget-matched, and the disclosure says which ordering survives
+
+**Statement.** The `raw` and `white` columns of Table 3 come from different iteration budgets.
+`white` is a released checkpoint trained for 6000 iterations (`gd/stage_a.py` default); `raw`
+is retrained inline by `gd/connectivity.py` at its own default of 3000. They are therefore
+*not* budget-matched against each other, and `data/connectivity.json` records no iteration
+count. This is disclosed in the paper rather than repaired by swapping tables, because the
+shipped table is the only artefact carrying all four arms and the reconstruction column from
+one checkpoint set. The matched-budget alternative, `data/stage_a_full.jsonl` (18 cells,
+three seeds per width, both diffusion arms trained in one loop at 6000), *confirms* the
+falsification result and *refutes* one of the paper's optimisations: under the matched budget
+the Gaussian oracle stays above `raw` at all six widths (never below 0.495, reaching 0.740 at
+its best, against raw's 0.156 to 0.669) and raw falls strictly from 0.669 to 0.156, but
+`white` clears `raw` at only three of the six widths (k = 8, 32, 64) and sits *below* it at
+k = 2 and k = 4. The absolute level is also not stable: the two runs differ by up to 0.122 on
+the raw column. So the matched artefact supports "a Gaussian fitted to the model's own
+posterior beats the model's own sample", which is the falsification test, and supports no
+claim that the centred parameterisation recovers ground.
+
+**Evidence.** `data/connectivity.json` and `data/connectivity_s12.json` (nsamp 128, seeds
+0/1/2, pooled into `data/connectivity_all3.json`) for the shipped columns;
+`data/stage_a_full.jsonl` (nsamp 256) for the matched-budget arm. Pinned by
+`gd/verify_numbers.py` C29 (six values, all recomputed at pin time, with two hard
+assertions: exactly three widths where white clears raw, and the drift in
+(0.120, 0.125)). Prose held by predicate P27.
+
+**Why this claim exists.** A reviewer found the budget asymmetry from the sources: the
+asymmetry was invisible because one arm is retrained inline and the other is loaded from
+disk, so nothing in the artefact compares them. The paper had already disclosed the mismatch,
+but its *supporting* sentence was false in both directions at once — it claimed the
+matched run "reproduces the ordering" and that "white stays above raw at every width". Both
+are wrong under the matched budget. A disclosure resting on a false claim is worse than no
+disclosure, because it reads as diligence. P27 requires the surviving ordering and the
+failing one to both be stated and forbids the retired wording; red/green 4/4 (retired claim
+restored, failing ordering concealed, level drift removed, oracle ordering removed).
+
 # Claims deliberately NOT made
 
 | Not claimed | Why |

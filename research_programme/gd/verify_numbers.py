@@ -140,6 +140,40 @@ def build_checks():
     checks.append(("C27 wingless share", "$%.1f\\%%$" % (100.0 * (1 - _n_winged / len(drows)))))
     checks.append(("C27 winged tag count", f"${_n_winged}$"))
 
+    # --- C29: the shipped census is not budget-matched, and the paper says so -------
+    # B3's finding was that the raw and white columns come from different iteration budgets
+    # (raw retrained inline at 3000 by gd/connectivity.py, white loaded from a 6000-step
+    # checkpoint). The disclosure exists in the prose, but its SUPPORTING sentence was wrong in
+    # both directions at once: it claimed the matched-budget artefact "reproduces the ordering"
+    # and that "white stays above raw at every width". Under the matched budget white clears raw
+    # at only 3 of 6 widths and the raw level moves by up to 0.122. A disclosure resting on a
+    # false claim is worse than no disclosure, so both halves are pinned: the ordering that DOES
+    # survive (oracle > raw at all widths, raw strictly decreasing) and the one that does NOT.
+    _saf = [json.loads(l) for l in open(os.path.join(DATA, "stage_a_full.jsonl"))
+            if l.strip()]
+    _arm = {}
+    for _r in _saf:
+        if _r.get("sampler") in ("gauss", "raw", "white"):
+            _arm.setdefault((_r["k"], _r["sampler"]), []).append(_r["frac_single_component"])
+    _ks = sorted({_k for _k, _ in _arm})
+    _mean = {a: [sum(_arm[(_k, a)]) / len(_arm[(_k, a)]) for _k in _ks]
+             for a in ("gauss", "raw", "white")}
+    _g, _rw, _wt = _mean["gauss"], _mean["raw"], _mean["white"]
+    checks.append(("C29 matched raw at k=2", "$%.3f$" % _rw[0]))
+    checks.append(("C29 matched raw at k=64", "$%.3f$" % _rw[-1]))
+    checks.append(("C29 matched oracle range low", "$%.3f$" % min(_g)))
+    checks.append(("C29 matched oracle range high", "$%.3f$" % max(_g)))
+    _above = sum(1 for _i in range(len(_ks)) if _wt[_i] > _rw[_i])
+    checks.append(("C29 matched widths where white clears raw", "$%d$" % _above))
+    _cen = load("connectivity_all3.json")
+    _craw = {}
+    for _row in _cen["rows"]:
+        _craw[_row["k"]] = _row["gen"]["raw"]["frac_single_component"]
+    _drift = max(abs(_rw[_i] - _craw[_ks[_i]]) for _i in range(len(_ks)))
+    checks.append(("C29 raw column drift between runs", "$%.3f$" % _drift))
+    assert _above == 3, _above
+    assert _drift > 0.120 and _drift < 0.125, _drift
+
     # --- component-type saturation (Table 5 and sec:subtypes) -----------------
     # The caption and the body both said "Five types are placed on every airframe and two more
     # on all but a handful" while the table on the same page printed ELEVEN saturated rows and
@@ -1894,7 +1928,38 @@ def semantic_predicates(flat):
         return True, ("11 saturated / %d varying / 1 nearly (%s, %d) all stated; retired "
                       "'Five ...' wording absent" % (len(vary), near[0][0], near[0][1]))
 
+    def p27():
+        """The budget disclosure must not rest on a false claim about the matched run.
+
+        The prose says the raw and white columns are not budget-matched, and it used to
+        justify that by saying the matched-budget artefact "reproduces the ordering" and
+        that "white stays above raw at every width". Both are false: under the matched
+        budget white clears raw at three of six widths. A disclosure supported by a wrong
+        sentence is worse than one with no support, so the surviving ordering and the
+        failing one are both required to appear, and the old phrasing is forbidden.
+        """
+        for phrase, why in (
+            ("white stays above raw at every width",
+             "the matched run puts white below raw at k=2 and k=4"),
+            ("reproduces the ordering and the failure",
+             "it reproduces the oracle gap, not the white-above-raw ordering"),
+        ):
+            if phrase in flat:
+                return False, "P27: retired claim back in the paper (%s)" % why
+        for need, why in (
+            (r"raw falls strictly from 0\.669 at k=2",
+         "the raw fall is not stated"),
+            (r"oracle stays above raw at all six widths", "the surviving ordering is not stated"),
+            (r"clears raw at only three of the six widths",
+             "the failing ordering is not disclosed"),
+            (r"differ by up to 0\.122 on the raw column", "the level drift is not stated"),
+        ):
+            if not re.search(need, flat):
+                return False, "P27: %s" % why
+        return True, "the budget mismatch is disclosed with the ordering that survives and the one that does not"
+
     add("P26", p26)
+    add("P27", p27)
     add("P23", p23)
     add("P22", p22)
 
