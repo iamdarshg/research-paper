@@ -43,6 +43,13 @@ TEX = os.path.join(PROG, "manuscript", "main.tex")
 BARE = ("textbf", "texttt", "textit", "emph", "ref", "label", "cite", "frac",
         "mathrm", "section", "subsection", "times", "toprule", "midrule", "bottomrule")
 
+# (phrase, why) pairs the manuscript must not contain.
+BANNED_TERMS = [
+    ("singly connected",
+     "Section 3 says this phrase is avoided: in topology it means beta_1 = 0, the "
+     "opposite of the measured property. Use 'a single 26-connected component'."),
+]
+
 
 def main():
     raw = open(TEX, "rb").read()
@@ -74,6 +81,20 @@ def main():
         first = pat.search(txt)
         problems.append("%d bare command word(s) %r, first at char %d"
                         % (len(bare), sorted(set(bare)), first.start()))
+
+    # A term the manuscript declares it avoids must not appear anywhere in it. Section 3
+    # states "'singly connected' is avoided deliberately ... in topology that phrase normally
+    # means beta_1 = 0, which is the opposite of what we measure", and a table caption still
+    # used the phrase ten pages later. Twice now a front-matter fix and a body sentence have
+    # disagreed about the same term, so the disagreement is a build failure rather than a
+    # thing to notice on the page.
+    for phrase, why in BANNED_TERMS:
+        n = txt.count(phrase)
+        if n:
+            first = txt.find(phrase)
+            line = txt.count("\n", 0, first) + 1
+            problems.append("%r appears %d time(s), first at line %d: %s"
+                            % (phrase, n, line, why))
 
     # doubled backslash-underscore: correct TeX is \_, damaged is \\_
     if "\\\\_" in txt:
