@@ -1110,28 +1110,48 @@ def semantic_predicates(flat):
 
     add("P15", p15)
     def p16():
-        """The oracle's mean and between-configuration spread, recomputed.
+        """The oracle mean, its between-configuration spread, and the pooled spread.
 
         0.570 +- 0.067 is the mean and standard deviation over the eighteen cell
-        means in data/oracle_ci.json -- NOT the pooled spread over 432 draws, which
-        is a different and wider quantity. P7 forbids calling 0.067 a standard
-        error; this recomputes it, because the mutation probe showed 0.067 could
-        be changed with nothing objecting.
+        means in data/oracle_ci.json -- NOT the pooled spread, which is 0.077 over
+        all 432 draws. Both quantities are real and they were being attributed to
+        each other: B8 caught "0.570 +- 0.067 over 432 re-draws", which reads as a
+        spread over draws and is a spread over configurations. So this predicate now
+        checks the attribution as well as the values, and fails if the old phrasing
+        returns. P7 forbids calling 0.067 a standard error.
         """
         import json as _json
+        BS = chr(92)  # one backslash; avoids every level of escaping ambiguity
         o = _json.load(open("data/oracle_ci.json", encoding="utf-8"))
         cm = [r["A_posterior"]["mean"] for r in o["rows"]]
         g = sum(cm) / len(cm)
         sd = (sum((x - g) ** 2 for x in cm) / (len(cm) - 1)) ** 0.5
         n = len(cm)
+        pooled = o["pooled_A"]["sd"]
         assert abs(g - 0.570385) < 1e-5 and abs(sd - 0.067354) < 1e-5
-        m = re.findall(r"reaches ([0-9]+\.[0-9]+) \\pm ([0-9]+\.[0-9]+) over 432", flat)
-        # Every occurrence, for the same reason as P14/P15: the pair is quoted in the
-        # abstract, in the contributions list and in the results body.
-        ok = (len(m) >= 1
-              and all(abs(float(a) - g) <= 5e-4 and abs(float(b) - sd) <= 5e-4
-                      for a, b in m))
-        return ok, f"spread={m} want=({g:.6f},{sd:.6f}) over n={n}"
+        assert abs(pooled - 0.077184) < 1e-5, pooled
+        NUM = "([0-9]+" + BS + ".[0-9]+)"
+        PM = BS + BS + "pm"
+        # `flat` has had every "$" stripped and its whitespace collapsed, so the
+        # TeX-quoted $18$ arrives as a bare 18 and no pattern here may contain a dollar.
+        CONF = "(?:18|eighteen) %s(width, seed%s) configurations" % (BS, BS)
+        m = re.findall(NUM + " " + PM + " " + NUM + "[^.]{0,90}?across the " + CONF, flat)
+        if len(m) < 2:
+            return False, ("P16: the 0.570/0.067 pair is not attributed to the eighteen "
+                           "configurations in at least two places; found %s" % (m,))
+        bad = [a for a, b in m if abs(float(a) - g) > 5e-4 or abs(float(b) - sd) > 5e-4]
+        if bad:
+            return False, "P16: quoted pair(s) %s do not equal (%.6f, %.6f)" % (bad, g, sd)
+        mp = re.findall("pooled " + NUM + " over all 432 draws", flat)
+        if len(mp) < 2:
+            return False, ("P16: the pooled 0.077 over 432 draws is stated in %d place(s), "
+                           "expected 2 (abstract and contribution list)" % len(mp))
+        if any(abs(float(x) - pooled) > 5e-4 for x in mp):
+            return False, "P16: pooled spread quoted as %s, artefact says %.6f" % (mp, pooled)
+        if re.search(NUM + " " + PM + " " + NUM + " over 432 re-draws", flat):
+            return False, ("P16: the retired misattribution is back -- 0.067 is the "
+                           "between-configuration spread, not a spread over 432 draws")
+        return True, "ok: %d pair(s) on configurations, %d pooled mention(s)" % (len(m), len(mp))
 
     add("P16", p16)
 
