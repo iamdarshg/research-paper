@@ -199,9 +199,9 @@
   },
   "tests": {
     "suite": "research_programme/tests/",
-    "count": 321,
+    "count": 326,
     "status": "green",
-    "last_run": "321 tests collected; the pass/skip split and duration are printed by `python -m pytest tests/ -q -rs` on the host that runs it",
+    "last_run": "326 tests collected; the pass/skip split and duration are printed by `python -m pytest tests/ -q -rs` on the host that runs it",
     "invocation": "python -m pytest research_programme/tests  (from the repo root; research_programme/conftest.py supplies sys.path)",
     "files": [
       "test_desc_topo.py",
@@ -229,7 +229,7 @@
   "manuscript": {
     "pdf": "research_programme/manuscript/main.pdf",
     "pages": 54,
-    "bytes": 913484,
+    "bytes": 913508,
     "tex": "research_programme/manuscript/main.tex",
     "bibliography": {
       "entries": 141,

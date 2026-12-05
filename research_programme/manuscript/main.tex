@@ -50,27 +50,30 @@ and the metrics we grade them with both miss it}
 
 \begin{abstract}\noindent
 Generative models of engineering geometry are judged by per-voxel accuracy, IoU and
-distributional realism. We show that every member of that battery which factors through the
-confusion-matrix counts is invariant to the spatial arrangement of its errors, so none of them
-can see the destruction of topological integrity that voxel generators exhibit: a
-\emph{one-voxel} slit severs a rotor arm while per-voxel accuracy stays at $0.99960$. A body
-broken in two is not printable, not meshable as one CFD domain and not a load path, yet it
-scores as excellent. On 2{,}313 voxelised multirotor airframes, every held-out shape a single
+distributional realism. None of those metrics can see whether the geometry is a single
+part: every member of that battery which factors through the confusion-matrix counts is
+invariant to the spatial arrangement of its errors, and connectivity is a function of
+arrangement. A \emph{one-voxel} slit severs a rotor arm while per-voxel accuracy stays at
+$0.99960$ and IoU at $0.9870$. A body broken in two is not printable, not meshable as one
+CFD domain and not a load path, yet it scores as excellent.
+
+On 2{,}313 voxelised multirotor airframes in which every held-out shape is a single
 connected component, a variational autoencoder reconstructing its own held-out inputs emits
-single-component geometry in only $0.52$--$0.85$ of cases across six latent widths, and over
-all eighteen (width, seed) cells spans $0.34$--$0.90$. A Gaussian oracle fitted to the
-aggregate posterior reaches $0.570 \pm 0.067$ against a corpus reference of $1.000$. The
-defect is representational rather than a property of the learned prior: tripling the training
-budget moves reconstruction by at most $+0.205$ from a $0.576$ base while moving the oracle by
-$+0.003$, but the gain does not persist---tripling again lowers reconstruction at two of four
-widths and the mean over the four widths falls from $0.753$ to $0.677$---so more training is
-not a monotone lever, and refining to $48^3$ lowers the oracle to $0.345$. Largest-component
-projection repairs arm-mean connectivity to $0.96$--$1.00$ (worst single cell $0.91$), so the
-defect is cheap to patch and expensive to ignore. The same audit applied to two downstream
-validity gates finds that both fail as \emph{instruments}: the geometric screen admits
-$36.3\%$ of held-out real aircraft, and the external-CFD comparison cannot be scored because
-its reference is not grid-converged, was run on substituted rather than shipped geometry, and
-its mesh failed \texttt{checkMesh} on every grid used.
+single-component geometry in only $0.52$--$0.85$ of cases across six latent widths,
+and over all eighteen (width, seed) cells spans $0.34$--$0.90$. A Gaussian oracle fitted to
+the aggregate posterior, which has no learned weights at all, reaches $0.570 \pm 0.067$ over
+432 re-draws against a corpus reference of $1.000$. The deficit therefore belongs to the
+representation rather than to the learned score model: tripling the training budget moves
+reconstruction by at most $+0.205$ from a $0.576$ base while moving the oracle by $+0.003$,
+and refining to $48^3$ lowers the oracle to $0.345$ rather than raising it. Largest-component
+projection repairs arm-mean connectivity to $0.96$--$1.00$ (worst single cell $0.91$), so
+the defect is cheap to patch and expensive to ignore.
+
+The same audit, applied to two downstream validity gates, finds that both fail as
+\emph{instruments}: the geometric screen admits $36.3\%$ of held-out real aircraft, and the
+external-CFD comparison cannot be scored because its reference is not grid-converged, was
+run on substituted rather than shipped geometry, and its mesh failed \texttt{checkMesh} on
+every grid used. Three of the five contributions are negative results about instruments.
 \end{abstract}
 
 \section{Introduction}

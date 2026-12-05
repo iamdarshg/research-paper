@@ -1353,8 +1353,13 @@ def semantic_predicates(flat):
         if "aggregated over the twelve cells" in flat:
             return False, ("P21: the table caption calls the four-width means "
                            "twelve-cell means again")
-        if "mean over the four widths falls" not in flat:
-            return False, "P21: the abstract no longer names the four-width mean"
+        # The reversal was deliberately dropped from the abstract in round 6 (B10
+        # A7-1: "keep the dissociation, drop the reversal"), so this arm no longer
+        # demands the ladder there. It now forbids it: the ladder is a body claim,
+        # stated where the twelve-cell context that qualifies it is also given.
+        if "mean over the four widths falls" in flat:
+            return False, ("P21: the four-width reversal is back in the abstract; "
+                           "it belongs in the body section, beside the twelve-cell context")
         return True, "ok"
 
     add("P21", p21)
