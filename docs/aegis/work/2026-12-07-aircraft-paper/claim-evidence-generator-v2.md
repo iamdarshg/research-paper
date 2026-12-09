@@ -59,6 +59,22 @@ The pattern is consistent across all three: the gap is real. Version 3 is the on
 
 Granting the scorer four rotational degrees of freedom lowers the self-test from **0.395 to 0.354** and the generated score from **0.241 to 0.186**. Extra alignment freedom makes every comparison easier and less discriminative, so it cannot be used to close the gap - it only widens it. The translation-only version is kept as the reported metric because it has the highest self-test and therefore the strongest validation.
 
+## A retrieval-matched control reframes the C9 gap
+
+On the same aligned metric, taking the nearest real design to a generated sample and perturbing it by 5 % scores **0.132 and 0.511**, against **0.131 and 0.437** for the two generated samples. Real designs scored 0.379 and 0.552. The metric's per-sample variance is therefore large (0.13 to 0.55 for real designs), and a perturbed real design reproduces almost exactly the spread the generator produces. So the deficit is real in aggregate but should not be read as the generator being qualitatively incapable of novel on-distribution output. The defensible statement stays narrow: no generated geometry has passed a validated aircraft-likeness measure, and none has reached the fluid evaluator.
+
+## Measurement discipline learned the hard way
+
+Three versions of one metric, each rejected by a control rather than by review:
+
+| version | defect | caught by |
+|---|---|---|
+| 1 | centring transform corrupted volumes | self-test on real shapes (0.260) |
+| 2 | assumed a common origin | 5-voxel shift test (0.105) |
+| 3 | accepted after translation search + enforced self-test gate | - |
+
+Plus a LaTeX defect found the same way: an unescaped `%` in a paragraph silently deleted the rest of that paragraph from the rendered PDF, and the source still read correctly. **Grep the compiled artefact, not the source.**
+
 ## How to read C7
 
 C7 is the only positive generation-side claim available, and it is deliberately narrow: the model **responds to an arm-count condition**, measured against a fixed estimator, with chance at 25 %. It is not a claim that conditioned samples are good aircraft, and it does not survive alone for a "steerable generative design" headline until C8 is resolved.
