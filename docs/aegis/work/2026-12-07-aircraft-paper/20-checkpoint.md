@@ -248,6 +248,18 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 106 — two claims were unguarded, and needle coverage was 25 % of result sentences
+
+Swept for sentences that still referenced the withdrawn global non-convexity. Found **two** ("which is what the non-convexity measurement predicts", "consistent with the non-convexity measurement above") - both now replaced with statements that match the corrected evidence.
+
+**Then measured how much of the paper is actually protected.** Of 45 sentences carrying a percentage or a k-of-n result, only **11 (25 %) were covered by a needle**. Two of them - "not globally so" and "degrades gracefully on average", both added last round - were not registered at all, because an earlier needle edit that *replaced* strings of similar length left the list unchanged and the count floor could not detect it.
+
+Registered the missing claims and the headline results (96 of 96, 0.016 % to 0.877 %, 41 % of shapes, 80 % of 20 draws, 17 of 20 at 0.7, the median extent). Coverage is now **32 of 45 = 71 %**.
+
+One registration failed and the gate caught it immediately: `37 \\times 39 \\times 13` cannot match rendered text, which reads `37 x 39 x 13`. Replaced with the rendered form - the third LaTeX-versus-PDF mismatch this session, and the first caught before a build.
+
+**The honest position**: 13 result sentences remain unguarded, most of them early-pipeline figures (the 3,000-epoch parameter count, the 61.1 % withdrawal narrative) that are hard to key on without false positives. They are in the review record but not pinned by the build.
+
 ## Goal round 105 — last round's "global non-convexity" was one path, not a property
 
 Round 103 reported that real-to-real interpolation dips in occupancy and concluded the latent space is non-convex in general. That conclusion rested on **one pair**. Measured twenty random real pairs:
