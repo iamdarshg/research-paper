@@ -1,0 +1,31 @@
+# Evidence index — every result record, its seed block, and what it supports
+
+Built 2026-12-09 from the records in `research_programme/release_dec07/fastrun-arm/`. The point of this file is that **seed blocks must be disjoint between a development result and the confirmation of that result**, and that every number in the paper traces to one of these records.
+
+| record | seeds | setting | what it supports | status |
+|---|---|---|---|---|
+| `temperature-sweep-*` | 50000-50019 | w=1.5, T in {1.0,0.7,0.5,0.3} | connectivity is governed by sampling temperature | development (T=0.7 chosen here) |
+| `forward-band-*` | 30000-30019 | T=0.7, band frozen from decoded-real p10-p90 | density inside the decoded band | forward test of band |
+| `temp07-n40-*` | 70000-70039 | T=0.7 | connectivity 32/40 = 80.0 % | development figure |
+| `craft-confirmation-*` | **96500-96519** | T=0.7, w=1.5 frozen | craft 0.273 (CI 0.189-0.358) vs 0.395 self-test | **confirmation** |
+| `confirmation-*` | **95000-95029** | T=0.7 frozen before sampling | connectivity 23/30 = 76.7 %; craft 0.352 | **confirmation** |
+| `connectivity-n40-*` | 20000-20039 | T=1.0 | unit-temperature baseline 11/40 = 27.5 % | development |
+| `steering-test` | 10001-10005 | w=1.5, T=1.5-era | arm-count round-trip 16/20 = 80.0 % | development, caveated |
+| `aircraft-likeness-*` | 80000+ | T=0.7 | **withdrawn** - centring transform corrupted volumes | superseded |
+| `aircraft-likeness-aligned-*` | 89000+ | T=0.7 | craft 0.241 vs self-test 0.395 | superseded by v3 gating |
+| `perturbation-control-v3-*` | 89000+, 92000+ | T=0.7, translation-searched | perturbed real design 0.424 vs generated 0.241 | current |
+| `distinctness-*` | 96000+ | T=0.7 | two sampling modes: near-copy 0.938 vs novel 0.262 | current |
+| `guidance-copying-*` | 97000+ | w in {1,2,3,5}, T=0.7 | near-copy rate rises 20 % -> 40 % with guidance | current |
+| portfolio figure | 99000+, 99100+, 99200+ | three guidance rows | 12/18 connected, rows independent | current |
+
+## Disjointness audit
+
+- The confirmation block (95000-95029) is disjoint from every development block used to choose T=0.7 (50000, 30000, 70000).
+- The portfolio blocks (99000, 99100, 99200) are disjoint from each other - the earlier version reused one block across rows, which produced a spurious 18/18 and is withdrawn.
+- The guidance sweep (97000) and the distinctness check (96000) are disjoint from the confirmation block.
+
+## Known gaps in this index
+
+- `steering-test.json` is a single overwritten record; the intermediate checkpoints (858 and 2,001 epochs) that once "passed" were trained over in place and cannot be re-measured. Their figures are withdrawn in the manuscript.
+- Craft now has a dedicated confirmation: `craft-confirmation-*` on seeds 96500-96519 gives 0.273 (95 % CI 0.189-0.358) against a 0.3946 self-test, with 85 % of samples below the reference. The whole interval lies under the reference.
+- No record exists for a fluid evaluation of generated geometry, because none has been attempted.

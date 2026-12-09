@@ -1,0 +1,13 @@
+{
+  "standing": "CRAFT CONFIRMATION on unused seed block 96500-96519; settings frozen (w=1.5, T=0.7)",
+  "selftest": 0.39463461401264976,
+  "n": 20,
+  "mean": 0.2733033061127531,
+  "median": 0.21125249754095732,
+  "ci95_mean": [
+    0.1890263182091493,
+    0.35758029401635694
+  ],
+  "fraction_below_selftest": 0.85,
+  "verdict": "CRAFT NOT CONFIRMED"
+}

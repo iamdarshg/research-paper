@@ -248,6 +248,16 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 76 — portfolio figure added, and my own figure was inflating the result
+
+Added a figure to the supplement (`render_portfolio.py` -> `figures/final-portfolio.pdf`): three guidance rows, six samples per row, three orthographic projections each, at the confirmed temperature.
+
+**The first version was wrong in a way that flattered the result.** It reused the same seeds for every row, which (a) made adjacent rows nearly identical - measured 0.794 mean IoU between the guidance 1.0 and 1.5 rows - so the figure appeared to show no effect, and (b) reported **18/18 connected**. With independent seed blocks per row the honest figure is **12/18 connected** (5/6 at guidance 1.0, 4/6 at 1.5, 3/6 at 3.0) and the rows visibly differ.
+
+So the visual claim "all eighteen are connected" was an artefact of correlated seeds, not a property of the generator. Corrected in the figure, stated as withdrawn in the supplement text, and the corrected count is now a build-gate needle so it cannot silently revert.
+
+This is the third time a reused-seed or mis-indexed diagnostic has produced a flattering number in this session. The pattern is consistent: **sampling designs that share randomness across conditions manufacture agreement.**
+
 ## Goal round 75 — the copying mode has a control knob, and it is guidance strength
 
 Following the two-mode finding, I tested which sampling parameter governs the copying mode. Sweeping guidance at fixed temperature:

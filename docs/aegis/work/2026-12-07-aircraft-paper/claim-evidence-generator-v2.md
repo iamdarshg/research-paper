@@ -82,7 +82,7 @@ Plus a LaTeX defect found the same way: an unescaped `%` in a paragraph silently
 | measurement | development | **confirmation** | reference |
 |---|---|---|---|
 | connectivity, single-component | 32/40 = 80.0 % | **23/30 = 76.7 %** (95 % CI 57.7-90.1 %) | decoded real 77.5 % |
-| aircraft-likeness, mean best IoU | 0.241 | **0.352** (n=10) | self-test 0.395 |
+| aircraft-likeness, mean best IoU | 0.241 | **0.352** (n=10); **0.273** (n=20, dedicated run, 95 % CI 0.189-0.358) | self-test 0.3946 |
 
 Temperature 0.7 and the criteria were frozen before sampling, and seeds 95000-95029 were used for no prior measurement. **Connectivity replicates and includes the real reference. Craft does not**: 0.352 remains below the 0.395 self-test, consistent with every earlier measurement.
 
