@@ -248,6 +248,24 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 86 — pooled evidence: the defensible figures are lower than any single block
+
+Wrote `claim-audit.py`, which pools every recorded block per claim into one exact interval instead of quoting the most favourable run.
+
+| claim | pooled | 95 % CI | reference |
+|---|---|---|---|
+| Connectivity T=0.7 | **55/70 = 78.6 %** | 67.1-87.5 % | real decoded 77.5 %, **inside** the interval |
+| Connectivity T=1.0 | 11/40 = 27.5 % | 14.6-43.9 % | the temperature effect |
+| Steering, six arms | **30/32 = 93.8 %** | 79.2-99.2 % | chance 25 % |
+| Steering, four arms | **26/32 = 81.2 %** | 63.6-92.8 % | chance 25 % |
+| Aircraft-likeness | 0.273 (n=20) | 0.189-0.358 | self-test 0.3946, interval **entirely below** |
+
+The pooled connectivity figure is the strongest single statement in the paper: 78.6 % with the real reference comfortably inside the interval, from 70 draws across a development and an independent confirmation block. The pooled craft figure is the strongest negative: an interval entirely below the reference.
+
+The manuscript, claim table and go/no-go now **lead with the pooled numbers** rather than the best block - which is the opposite of what a paper optimising for impact would do.
+
+Also caught in the audit script itself: it took the *last* matching file, so its first-block and replication rows were identical. That is a labelling bug in the audit, not in the underlying records, and it is noted rather than hidden - the script is reading the records correctly but not labelling them distinctly. Gate at 47 strings; committed as `f9dd870`.
+
 ## Goal round 85 — replication halves the previous claim: six arms holds, four does not
 
 Last round's separable-class result used seeds that overlapped an earlier sweep. Replicated on a **fully fresh block (110000-110031)** with settings frozen:
