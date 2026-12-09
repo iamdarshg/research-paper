@@ -248,6 +248,26 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 90 — cross-document percentage audit; claim statuses aligned to pooled evidence
+
+Extracted every percentage from the manuscript and supplement PDFs and from the go/no-go and claim table, then checked each against the others.
+
+**Withdrawn numbers:** four mentions of the retracted `84.2 %` and `73.7 %` survive - three in the supplement and go/no-go correction narratives, one in the claim table's review record. All four were inspected **in context** and each sits inside a sentence that explicitly withdraws it ("not the 84.2 % first reported", "those two figures are withdrawn"). Verified rather than assumed.
+
+**Unfamiliar values tracked down rather than waved through:** `0.19 %` and `2.1 %` in the manuscript are from the inherited pipeline section (occupancy 0.07-0.19 % against corpus 1.7-2.1 %), not from this work, and `81 %` is the four-arm replication block. No stale values found.
+
+**The real finding was in the claim table.** C7 and C8 still carried single-block verdicts after the pooled evidence superseded them. Now:
+
+| claim | status | basis |
+|---|---|---|
+| C7 steering | SUPPORTED for the six-arm class | pooled 30/32 = 93.8 % |
+| C8 connectivity | **SUPPORTED, pooled 78.6 % (55/70)** | interval contains the real 77.5 % |
+| C9 craft | NOT SUPPORTED | interval entirely below the 0.3946 reference |
+
+With an explicit note that the pooled section supersedes any single-block number appearing in a status line, and C8's evidence pointer moved from one block to `claim-audit.json`.
+
+Both builds pass (manuscript 50 strings, supplement 13). Committed as `168731c`.
+
 ## Goal round 89 — pooled figures propagated to every document and computed, not transcribed
 
 The pooled evidence existed only in the manuscript and claim table; the **supplement still reported single-block numbers only**, so a reader of the supplement would carry away the more favourable figures. Fixed:
