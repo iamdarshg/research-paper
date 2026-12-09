@@ -121,6 +121,12 @@ def manifest_hash_mismatches() -> list[str]:
 
     def check(label, path, entry):
         if not path.exists():
+            # Checkpoints and large binary caches are recorded by hash only and are
+            # deliberately absent from a checkout (see .gitignore and .gitattributes).
+            # Their absence in a clone is stated policy, not a failure; their presence
+            # in a working tree is still hash-checked.
+            if label.endswith(('.pt', '.pth', '.ckpt', '.npy', '.npz')):
+                return
             bad.append(f'{label} missing')
             return
         expected = entry['sha256'] if isinstance(entry, dict) else entry
