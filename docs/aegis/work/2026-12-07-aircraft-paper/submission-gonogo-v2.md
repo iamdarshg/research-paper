@@ -66,6 +66,22 @@ Two of these gates were added only after they caught real defects in the work: t
 
 Unremedied and recorded: the 80 % comparability floor is a stated convention rather than derived; the temperature was chosen post-hoc, although the confirmation run now guards it for connectivity; an independent arm-count estimator does not exist.
 
+## Why the central claim fails, and what has been excluded
+
+The aircraft-likeness failure is now diagnosed rather than merely measured. Generated shapes are single-bodied like real designs but carry **weaker logit peaks** (median 30.8 against 37.7, maxima 84 against 105) and are somewhat flatter (0.27 against 0.36) at about half the occupancy (1.19 against 2.21 %).
+
+Every sampling-side remedy has been tested and excluded:
+
+| intervention | result |
+|---|---|
+| Temperature away from 0.7 | both craft and connectivity degrade |
+| Guidance weight 1.0 -> 5.0 | copying rises 20 -> 40 %; trades fidelity for copying |
+| Blend latent toward nearest real (0 -> 75 %) | occupancy 1.22 -> 1.25 % |
+| Uniform latent gain 1.0 -> 2.0 | occupancy 0.89 -> 1.20 % against real 2.21 % |
+| Decoder-linearity control | decoder is convex; the mid-path dip is latent-side |
+
+What remains is a training-time change: stronger, better-placed peaks. That is the successor project's starting point, and the paper can state it with the evidence for each exclusion behind it.
+
 ## What would change the verdict
 
 1. **A fluid evaluation of generated geometry** - the paper's defining claim and its largest hole. A single solved case would move Gate 1's last row from "not attempted" to evidence.

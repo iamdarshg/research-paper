@@ -212,6 +212,20 @@ A control rules out the decoder: comparing decode(midpoint) against the occupanc
 
 **This eliminates "pull samples toward real designs" as a remedy**, and shows the sampler could in principle reach corpus occupancy by a route that is not a straight line toward a neighbour. Repair requires a different latent geometry or a decode-space training objective - a modelling change, not a sampling setting. That is the specific, actionable statement the paper can make, and it is stronger than "craft fails".
 
+## Why the occupancy deficit persists: every sampling-side remedy tested and excluded
+
+| intervention | result | verdict |
+|---|---|---|
+| Temperature 0.7 -> 0.85 / 1.0 | craft 0.369 -> 0.318 -> 0.220; connectivity 100 % -> 88 % -> 25 % | worse, not better |
+| Guidance weight 1.0 -> 5.0 | near-copy rate 20 % -> 40 % (intervals overlap at n=10) | trades copying for fidelity |
+| Blend latent toward nearest real, 0 -> 75 % | occupancy 1.22 % -> 1.25 % | no effect |
+| Uniform latent gain, 1.0 -> 2.0 | occupancy 0.89 % -> 1.20 %; real is 2.21 % | insufficient (saturating control) |
+| Decoder-linearity control | decode(mid) 0.55 / 1.15 / 0.84 vs mean-logit 0.14 / 0.39 / 0.44 | decoder convex; not the cause |
+
+**What the deficit actually is:** per-shape logit profiles show generated shapes are single-bodied like real ones (blob count 1 vs 1) with **weaker peaks** - median peak logit 30.8 against 37.7, median maximum 84 against 105 - and generated planforms are somewhat flatter (0.27 vs 0.36). The shortfall is peak magnitude and placement during generation, not topology, thresholding or post-processing.
+
+**What remains open:** whether a non-straight latent route or a decode-space training objective could reach corpus occupancy. Nothing measured here shows it cannot, only that the obvious sampling-side routes do not.
+
 ## How to read C7
 
 C7 is the only positive generation-side claim available, and it is deliberately narrow: the model **responds to an arm-count condition**, measured against a fixed estimator, with chance at 25 %. It is not a claim that conditioned samples are good aircraft, and it does not survive alone for a "steerable generative design" headline until C8 is resolved.
