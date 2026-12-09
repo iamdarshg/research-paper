@@ -130,7 +130,13 @@ def manifest_hash_mismatches() -> list[str]:
             bad.append(f'{label} missing')
             return
         expected = entry['sha256'] if isinstance(entry, dict) else entry
-        actual = _hashlib.sha256(path.read_bytes()).hexdigest()
+        # Hash the canonical (LF) form so a checkout and a working tree agree. Text
+        # files written on Windows carry CRLF; git stores LF per .gitattributes, and
+        # the previous byte-exact check therefore failed in every fresh clone.
+        data = path.read_bytes()
+        if path.suffix not in {'.pt', '.pth', '.ckpt', '.npy', '.npz', '.pdf'}:
+            data = data.replace(b'\r\n', b'\n')
+        actual = _hashlib.sha256(data).hexdigest()
         if actual != expected:
             bad.append(f'{label} hash mismatch (rebuild the manifest)')
 

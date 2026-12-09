@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-10T04:49:28+0530",
+  "created": "2026-12-10T04:54:22+0530",
   "runs": {
     "fastrun": {
       "present": true,
@@ -19,7 +19,7 @@
         },
         "train-status.json": {
           "bytes": 151,
-          "sha256": "0ad146f024ec300737b8749b043e24eee82545d7710f496f51048c976ab4da70"
+          "sha256": "8e9066c43fc61a910f7d6c0c54f98436f4d65626716f5f48194c40cb541e63ee"
         }
       }
     },
@@ -33,7 +33,7 @@
         },
         "validation-heldout.json": {
           "bytes": 1210,
-          "sha256": "edf0ab082bc97f3f45cb0e5ce06f8de9ef8063aef1721cd40fe205512fafabdc"
+          "sha256": "cf28068d28b97a5695b95f938e2f588ef529873844184b824e92a828bdf6c9c0"
         }
       },
       "checkpoint_meta": {
@@ -52,7 +52,7 @@
         },
         "train-status.json": {
           "bytes": 177,
-          "sha256": "48b06b00e7a0dd6aeb4a45a5a77db7e018b048aae4f35dc22162741e942a3966"
+          "sha256": "2e6f4c498d4e898a82a9c3b3f46f2c4672d015c79711cbd57297f0fd5719c0f4"
         }
       },
       "checkpoint_meta": {
@@ -67,19 +67,19 @@
       "files": {
         "aircraft-likeness-20261209T194117.json": {
           "bytes": 9823,
-          "sha256": "9c59633b5e89db6ae9813210e77ea55822287876d2d2f165fdb556a212d63e96"
+          "sha256": "9a4b1339738db0a833ffba649c7e82856d3218f1aca0fc8bfc6f7fcf39d2eab4"
         },
         "aircraft-likeness-aligned-20261209T203531.json": {
           "bytes": 1487,
-          "sha256": "cc065a08d4c6e0cc9d250f3c9bf5341101d54c57bb66c08c7c8b0560b0d3acf8"
+          "sha256": "9bcdbc015a75cd7c397b6cc15c43b73c993ca02c77a0d94c6c1052038c072c22"
         },
         "arm-classes.json": {
           "bytes": 114,
-          "sha256": "49fdda33a3fee7f3a8605f7c347a2bb84a1e5d02e050cb786428d64950d4b22a"
+          "sha256": "184985ef65c8d4865b547db94f1238a92091077450d8a4b070154b46faf38c36"
         },
         "arm_labels.json": {
           "bytes": 528,
-          "sha256": "ad611695fb749e8ceb5a992d914855b98d9b340dd0d0348a5414b5e351f9248d"
+          "sha256": "91be6e53738ad50cc25a77307075cb4300445b2a5920b15999f2237cf43bcfd8"
         },
         "arm_labels.npy": {
           "bytes": 4060,
@@ -91,31 +91,31 @@
         },
         "claim-audit.json": {
           "bytes": 2480,
-          "sha256": "af393328a5ea2d2a2d12d068f495a4e8968c729430219fc9dd88df79944fe1e9"
+          "sha256": "233a2b330576702dc94a02c2524d40ebd76678ae6636adb416cdc050be4ad750"
         },
         "class-separation.json": {
           "bytes": 638,
-          "sha256": "e96113fafe291378c933af5d5fc2b2deb8e778615b9cdf20800c7e810410f7f2"
+          "sha256": "bb4d4ea1ffa4c44f10bfbba1d259ac270f7e3c742628482f3ecf147925d87175"
         },
         "confirmation-20261209T215014.json": {
           "bytes": 621,
-          "sha256": "772c9c4fd0c13fcd7c31981b96c39039bc04ac33a64009ee62ecbc1fbd589218"
+          "sha256": "9fa9523b0b68c05031a6c0148fc0d1a821e4539d4c9bee824cae145cd9522f76"
         },
         "connectivity-n40-20261209T184111.json": {
           "bytes": 5843,
-          "sha256": "32e84866e9faf62ba55320a8654a35939a3d0eca74e451ed992ed21b2d9e0b5d"
+          "sha256": "49bea397efcae717e1499cc31cf27ad197736ccb75882fc3094f316f7b37c508"
         },
         "craft-confirmation-20261209T224224.json": {
           "bytes": 365,
-          "sha256": "b4d8ae8fc29ee84cd0dd08b788822d1e24c6e4a2a8bd07e453a7f04fe91e4125"
+          "sha256": "c116e954076abf58157562090bc52ed99ea1110c65ed7f6c39f755df86d227cc"
         },
         "decoder-linearity-20261210T022422.json": {
           "bytes": 1258,
-          "sha256": "d10cc9f4ac94d1d852fdf561a650f68d14227fbeb5ae35eaea7abbc309fa0482"
+          "sha256": "5b9ffef975ff4b8d11ea9fccf8d45332cb4d2e18e5a5cdfba1e9b9c25d2ccdc3"
         },
         "distinctness-20261209T215731.json": {
           "bytes": 939,
-          "sha256": "6dbe612a5d0021be9850b5a3937448a595710e55b280e43a4a9c01912b4638d8"
+          "sha256": "6baadba63a64e227d85513ce9a419e84ab5b870d96ac9d867c89224f94b051f4"
         },
         "fast_prior.pt": {
           "bytes": 99154414,
@@ -123,67 +123,67 @@
         },
         "forward-band-20261209T185323.json": {
           "bytes": 701,
-          "sha256": "e152f5515878bfb2faec9559c72a48d70b52ae8870fee6faee663462bcc1ec8d"
+          "sha256": "c40d04f0133fe482c2b17fb4c27a501fd5b3b528c3e175e16f294706f3a34681"
         },
         "guidance-copying-20261209T220923.json": {
           "bytes": 1192,
-          "sha256": "ae2ee13918f9d4f2722fa711e724c5fa34aa31c8a138dd369178ed96ee4c26ea"
+          "sha256": "df4ccd80215dae11bc44fc5f52d236f596e6b643e9b4db99fad8caf69f002c3e"
         },
         "interp-distance-20261210T022825.json": {
           "bytes": 180,
-          "sha256": "d850860d72782c2095fb36c33fe80a4cff0be70ab7e32d2b433680475720f97c"
+          "sha256": "dadc3a07673cbb1676b1ea6959aec857296e7604381eb8929e199ab1b744346b"
         },
         "latent-gain-20261210T025423.json": {
           "bytes": 940,
-          "sha256": "df7d27d37d45380ce977dc68d26535f2a6ed13f3cc8dae4510c8fb2eeee3affd"
+          "sha256": "a750ede4ea1bf711181fa5068651ae160d38f24baae7fc020ac88eb184af2c55"
         },
         "logit-profile-20261210T024625.json": {
           "bytes": 1276,
-          "sha256": "1d7c122053ea2f5a3951af5d87262b35006135236f777a408f1badbe1add808b"
+          "sha256": "dccc2df2c8080cffca17014c5d542509505b8240cb65118b36353345c8519fda"
         },
         "perturbation-control-v3-20261209T213909.json": {
           "bytes": 266,
-          "sha256": "5d50a4f5640751265d88d2403d76ee142646b9bafab38207f7991637152ac8fe"
+          "sha256": "cea6f649718a92f5c550805c996e0410ee8375cbd58d45f1f3b3e9d7326695fd"
         },
         "planform-metrics-20261210T021111.json": {
           "bytes": 286,
-          "sha256": "2ddc945fd1051a4955628e62deb672dff15d9f5ef2a2d50234410852bd982721"
+          "sha256": "77b80131ce63a65faa73c0cb53ef5eac127090722915e422711f49c42f0fd587"
         },
         "real-occupancy-distribution-20261210T020632.json": {
           "bytes": 763,
-          "sha256": "d0d5cbb1f29d45f2f4e765d35a3a228a5d5deed7de0cc9a923743ce3fb9b54f5"
+          "sha256": "5f64378700149a57fee5e14e4681dee93900fb75e69563ffc095ed8b6e5be924"
         },
         "recall-blend-20261210T021929.json": {
           "bytes": 629,
-          "sha256": "12de93f918a5d64ea336b1eeb2387c3a2a9a1f27b8b33355e432f8e2386fc602"
+          "sha256": "6d42b7979a6ba10eeb5f33a8731ee0ded731eebfa703544f4990037d56327f92"
         },
         "steering-separable-20261209T235454.json": {
           "bytes": 1175,
-          "sha256": "a90041c8e2f59406b7569b154c57ebe889a85ed5fc917ef972836448c85bf439"
+          "sha256": "89e4b4609648d4b13cba2a9cdfb09790e2bb5d60fb0adc0c1a1b0a65eaf0eed4"
         },
         "steering-separable-replication-20261210T000318.json": {
           "bytes": 557,
-          "sha256": "43b05659589da38e8adf209d9f5fedabad7a8d49c5863454a67a5b12b069c03e"
+          "sha256": "d7c608397a3c01032b6d6a95288b0c8f45d01a944beb6c5a9100ba2da11282fa"
         },
         "steering-test.json": {
           "bytes": 3569,
-          "sha256": "d221dc65936719053e431af9572268e642e7c10fd15fd03f144fef76096470af"
+          "sha256": "7cfdcde054bc0a7652fa5c055f0e9d48ab6ef04a46cac7b87278daa2f7fa4ab3"
         },
         "temp07-n40-20261209T192754.json": {
           "bytes": 5337,
-          "sha256": "e7fb52ab70495eee0f99d723959b94a819bd6cd44298dc347301e57b04919776"
+          "sha256": "24dd8dd719ca580be2ee38a21c337c3e97031be9daeec239d3ed7b5bc8c754e1"
         },
         "temperature-craft-control-20261209T234007.json": {
           "bytes": 776,
-          "sha256": "766261c8e5c35459c2dd28e6683de7f55cba421254b97f4577e613d218c88263"
+          "sha256": "14147e42f4282749ff5d49416d74c2bf13c28400db41f0d824a6c43e134f71a1"
         },
         "temperature-sweep-20261209T191935.json": {
           "bytes": 616,
-          "sha256": "4c9af3191521fda9cc3b00696c5b1c28f5cb21fcf723e063c2d134521c38daab"
+          "sha256": "97eaa0afeec8402f1d305d2390654bfb5c24a04b1e12ca580f4b1ea3b527329d"
         },
         "train-status.json": {
           "bytes": 180,
-          "sha256": "c3e33cd846c30e2a2a49c58000e40e62fa273f15886845afe86a9d69b39ab112"
+          "sha256": "f61dc4c1173c9602a5f3e04e743a741e47790d3681b1312db61d4cc470e5f914"
         }
       },
       "checkpoint_meta": {
@@ -201,29 +201,29 @@
     "apply_overescape_fix.py": "2a8380eb580df1d69832a4af034e1d4bfcf81390807c9eed9fb41bb627bb76b9",
     "audit_sampler.py": "128340852eb84d0a9c85f31bf28296b1530a5d5e0bca79a099e7febd38b9e34c",
     "build_arm_labels.py": "36843d1f334b9f7179a0c71884264bb1f26fdd1a2067995be66dfb32cff28cb2",
-    "build_cond_rows.py": "917536abce632caaece82af26d05ba9a4fe48f4ebfd113bfc480ab1f71d1c210",
-    "build_generator_manifest.py": "5422bd55bcdae5e4e0ddabe8f6bc68366c0e8b430a392ae7cb92b4b25b8a28ea",
-    "cfd_first_generated.py": "189a51d3ae87b1eb33bf512e5678e28688cf6cb2dbed606c2ebccf68b48bad57",
-    "claim-audit.py": "24e574ed91cc90e92d67fc474fa934b652ae099b03ba792bc8ba6ece7803c4ec",
-    "compile_and_verify.py": "df1d10557198cdc9a49deeb86dfd4301374e75f93d522cc21a0641ee09150824",
+    "build_cond_rows.py": "749f38d9c09494ef82498d96d1d74b791a5c5cd9c7cc2f2a227bd8930e4df16b",
+    "build_generator_manifest.py": "c23abc142254ed59cc689486045d2c416580dabfc152b1f23d759ab19cfcca8b",
+    "cfd_first_generated.py": "7b1047eef596cfd3f16de269a449e81479ef1c23fc59b1d6866af3188b081275",
+    "claim-audit.py": "f866b2c6a3c39cdbb01c6656897f19337f679e04e89daece993f11ddac8021d3",
+    "compile_and_verify.py": "2d60b3ecf68f04c27c405911517348174ecabcbc049c77d9d08de0bb57708c0b",
     "connectivity_n40.py": "94e2bd0f099a7cc888ffe59a037f7747c14554f1bc1b04736491afb83d6a1bfe",
     "diag_conditioning.py": "4232b10912e3d4bb098b71cb43164f4f8f12bdd07ae1a9a1a910c710805042d1",
     "diag_decode_space.py": "1108f2fedc0e8738946f301eaf24d1ab27effe8714312c4a89b101d705d51c70",
-    "diagnose_latents.py": "8845140fcf9003d76eac0d1b39aadd8e173a9d6dacb3ced31e8a5d2a357bcc6c",
+    "diagnose_latents.py": "c50872128e2f04381dd12cc43fc31446dc161936655cfa5927670e9cf2fdf042",
     "evaluate_guidance.py": "199c788c9177609039cc07daf095a0d78fe02a45d8356da8efea51bea134d222",
-    "evaluate_retrain.py": "1921b9e2fc15830e8ae5d0c5834b5f55c45657ddbf3cc2616b9e4597fb5252c3",
+    "evaluate_retrain.py": "dbeae9b4da1f98b9bd1605f14283e3fcecc1b7654c45502c8fd1a3713af4285b",
     "evidence_audit.py": "0c6584d18f06ad93b413b5da086f171503f564926ed4e2e316bb9c77082f44d8",
-    "fast_prior.py": "fbeecac94c9f1a0314396a8b2180e7a0dd4282dcb55cb688c5a42acb07f86fd9",
-    "fix_bare_needles.py": "44c1105da1fd67a3bd69767040c69c658a6a082b2529dba866d476855679349a",
+    "fast_prior.py": "bcd1f5bf6dd5a7b9b8f7a78b1b38a3012354580c64597170f5ccf88ac0ba8c68",
+    "fix_bare_needles.py": "87059c09c6be6ebdaeca58f9e49a2ee7ba3e5c19bdb1e81aa7476570f8e25279",
     "fix_bare_needles_supplement.py": "6427d56eb10b535b2467a36005d73db503f321b8926c35ffc29f37d1184d5fbf",
-    "pilot_runner.py": "7b7cca7973575990d0d2c3dc3e504c0489da5e10496666a85b985c0911bf87bf",
+    "pilot_runner.py": "581caf304ec5b1bad44039e3d0014c799e3b095870f0204ae762abc91c9afa14",
     "pilot_safety.py": "168c3f5183bb0dba8fcf29894428d334d136162c77f5531543a4ce26d123a899",
-    "register_needles.py": "7e8192ecee56fbfadb3845062560b94c72649d62bf502e2cf1ad865e37ca0bf4",
-    "render_fast_validation.py": "37af983c2002b2bf25a887078a76e480330caecb2cbb33108926e9c32ab5af94",
-    "render_portfolio.py": "b5a63a34108383332145e16f45ce793b25cc078310bf88988f34f13fde1ab7f9",
-    "retrain_prior.py": "ccecd050f2daaa881421f1b364e3975e4924f636e19b6eb6d9d4cc03b8889f06",
-    "test_steering.py": "d4f9c7791889c90d38301c73cca140ad87f5bcf6f6d2cdf63b469b1687efb3a1",
-    "train_fast_prior.py": "72bda7417cce988548279ceea18506dd7d231ceedb60965473373db76aa05eca",
+    "register_needles.py": "201fc906454c0ab67f04ed18b4989298487ce176ab8acb33d9f2941b262b169e",
+    "render_fast_validation.py": "b428ebf8a5fb16db188d6f13f02fa3478bf85cc754193439943c701a6e71c4e6",
+    "render_portfolio.py": "b71be868bc594533c5738a33f1ca107a55d0f2a53069fa38b65cd77b4ed32e50",
+    "retrain_prior.py": "c3f495ff376ec1614ab8ebba483b4103bb53b167dd2d9cd5060dcf668337e713",
+    "test_steering.py": "2ec768d1fb043f6e3221e5831d94f4ef39c82c114ca474d95b0ceadbb2b634f2",
+    "train_fast_prior.py": "380e0b7670de699712bcd13a5cf8fa86287a44a85662f89039f693d359f1f2af",
     "validate_fast_prior.py": "a5362c7ce5d13ec58796e6bb5b89ccfaa2e7a65c853041bab3d79927e2d1215d"
   }
 }

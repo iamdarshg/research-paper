@@ -27,11 +27,17 @@ SCRIPTS = sorted(p.name for p in HERE.glob('*.py'))
 
 
 def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open('rb') as fh:
-        for chunk in iter(lambda: fh.read(1 << 20), b''):
-            h.update(chunk)
-    return h.hexdigest()
+    """Hash the canonical (LF) form, not the platform form.
+
+    Text files written on Windows carry CRLF while git stores LF per
+    .gitattributes, so a byte-exact hash differs between a working tree and a fresh
+    clone. Normalising line endings makes the pin checkout-independent; binary
+    artefacts (*.pt, *.npy) have no CRLF sequences in practice and are hashed as-is.
+    """
+    data = path.read_bytes()
+    if path.suffix not in {'.pt', '.pth', '.ckpt', '.npy', '.npz', '.pdf'}:
+        data = data.replace(b'\r\n', b'\n')
+    return hashlib.sha256(data).hexdigest()
 
 
 def main():
