@@ -146,7 +146,7 @@ def main():
         'verdict': 'PASS' if n_pass / N >= 0.5 else 'NOT SUPPORTED',
     }
     out = RUN / f"aircraft-likeness-{time.strftime('%Y%m%dT%H%M%S')}.json"
-    out.write_text(json.dumps(report, indent=2))
+    out.write_text(json.dumps(report, indent=2), encoding='utf-8')
     print(json.dumps({k: report[k] for k in ('passing', 'fraction_passing', 'mean_best_ref_iou', 'verdict')}, indent=1))
     print('wrote', out.name)
 

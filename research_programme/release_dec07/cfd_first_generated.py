@@ -124,7 +124,7 @@ def main():
                      'between generated and real geometries under identical settings'),
         'grid': GRID, 'steps': STEPS, 'n_each': N_EACH,
         'results': results,
-    }, indent=2))
+    }, indent=2), encoding='utf-8')
     print(json.dumps({'wrote': path.name,
                       'sample_keys': results[0].get('keys', []),
                       'sample_values': results[0].get('values', {})}, indent=1))

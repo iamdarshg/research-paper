@@ -120,7 +120,7 @@ def main():
                     'NOT COMPARABLE' if fit else 'METRIC UNFIT - no generated number reported'),
     }
     out = RUN / f"aircraft-likeness-aligned-{time.strftime('%Y%m%dT%H%M%S')}.json"
-    out.write_text(json.dumps(report, indent=2))
+    out.write_text(json.dumps(report, indent=2), encoding='utf-8')
     print(json.dumps({k: report[k] for k in ('selftest_real_vs_pool_mean_iou', 'metric_fit',
                                               'generated_mean_best_iou', 'verdict')}, indent=1))
     print('wrote', out.name)

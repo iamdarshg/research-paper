@@ -112,7 +112,7 @@ def main():
         'generated_rows': gen,
     }
     out = RUN / f"connectivity-n40-{time.strftime('%Y%m%dT%H%M%S')}.json"
-    out.write_text(json.dumps(report, indent=2))
+    out.write_text(json.dumps(report, indent=2), encoding='utf-8')
     print(json.dumps({k: report[k] for k in ('checkpoint_epoch', 'generated', 'real_matched')}, indent=1))
     print('wrote', out)
 
