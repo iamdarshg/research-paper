@@ -198,6 +198,18 @@ Twelve generated designs (seeds 120000+) against a hundred real designs:
 
 An earlier sentence called flatness a match, on a small sample (0.321 against 0.333). The larger comparison shows generated planforms are **somewhat flatter** and about **half the occupancy**. The paper now qualifies rather than claims the match.
 
+## The defect is latent geometry, not sampling distance
+
+| test | result |
+|---|---|
+| blend generated latent 0 -> 75 % toward its nearest real neighbour | occupancy 1.22 % -> 1.25 %; flatness 0.35 -> 0.34 |
+| real-to-real straight path | occupancy 0.70, 0.64, **0.55**, 0.82, 1.04 % |
+| real designs individually | 0.24 - 3.7 % |
+
+Blending almost to a real design does not repair occupancy, and **real-to-real interpolation decays in the middle too**. The latent space is non-convex along straight lines in general, not only around samples.
+
+**This eliminates the two most natural remedies**: "the sampler misses the manifold" and "pull samples toward real designs". Repair requires a different latent geometry or a decode-space training objective - a modelling change, not a sampling setting. That is the specific, actionable statement the paper can make, and it is stronger than "craft fails".
+
 ## How to read C7
 
 C7 is the only positive generation-side claim available, and it is deliberately narrow: the model **responds to an arm-count condition**, measured against a fixed estimator, with chance at 25 %. It is not a claim that conditioned samples are good aircraft, and it does not survive alone for a "steerable generative design" headline until C8 is resolved.

@@ -1,0 +1,11 @@
+{
+  "standing": "recall-blend test: does moving a generated latent toward its nearest real latent repair occupancy? seeds 130000+, alpha 0-0.75",
+  "rows": {
+    "0.00": 1.22,
+    "0.25": 1.23,
+    "0.50": 1.24,
+    "0.75": 1.25
+  },
+  "finding": "blending 75% of the way to a real latent changes mean occupancy from 1.22% to 1.25% and flatness from 0.35 to 0.34. The low occupancy is therefore not a distance-to-manifold problem: the generated latent is already near its nearest real neighbour, and the decoded occupancy stays low along that path.",
+  "verdict": "NEGATIVE - interpolation does not repair the defect"
+}
