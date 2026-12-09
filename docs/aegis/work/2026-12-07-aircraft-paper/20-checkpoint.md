@@ -248,6 +248,26 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 118 — three sentences denied a result the paper reports
+
+Applied the claim-search method to CFD, and found the worst contradiction of the session - worse than the density one, because it cuts the other way.
+
+**Three sentences said "no generated geometry has been passed to the fluid evaluator".** The paper's own CFD section reports a fluid evaluation of six generated shapes. So the document simultaneously performed and denied the same experiment.
+
+| site | stale claim |
+|---|---|
+| C9 verdict | "no generated geometry has been passed to the fluid evaluator" |
+| Discussion | "no generated geometry has been submitted to the fluid-evaluation stage" |
+| Discussion (unestablished list) | "no generated geometry has been passed to the fluid evaluator" |
+
+All three now state that the evaluation happened and why it does not rescue the claim (effective Reynolds 277, solver flag non-claim-bearing). The correction does not flatter the paper - it makes explicit that a result exists and is still insufficient.
+
+**Unguarded, again.** Reintroducing the stale wording built green the first time; after registration it fails with exit 1 naming `generated geometry has since been passed to the fluid evaluator`. The claim table and go/no-go were clean, so the manuscript was the only carrier.
+
+**Why this one matters more than the earlier contradictions**: every previous one overstated a positive result. This one *understated the work while contradicting it*, which is a different failure and one my sweeps were not looking for - I had been searching for claims stronger than the evidence, not claims disjoint from it.
+
+Committed as `799a685`; gate at 102/15 strings.
+
 ## Goal round 117 — the same treatment applied to steering, and to the sentence that sums up both claims
 
 Rounds 115 and 116 fixed the density claim in the conclusion then the abstract. This round did the same audit for **steering**, searching the claim rather than the sentence.
