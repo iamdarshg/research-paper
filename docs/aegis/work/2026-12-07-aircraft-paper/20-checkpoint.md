@@ -248,6 +248,18 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 96 — the last surviving overclaim in the body, and an escape-check that had to be fixed twice
+
+Scanned the rendered body for claims the review had rejected. One survived: "**the composite test passes**" — the exact claim the v2 reviewer faulted (density fails at n=40) and that the later two-class separation finding contradicted.
+
+Both documents now say it is **not** a pass, and name the three reasons: density does not replicate at n=40, two of the four pooled classes carry no conditioning signal, and the occupancy band was corrected after seeing results. This was the last place in the paper still asserting something the evidence had withdrawn.
+
+**The fix itself produced two new defects, both caught.** Editing the supplement by slicing at the first period left a stranded fragment (`results.95 % ... 36--81 %`) and, through the shell-quoting layer, quadruple-escaped percents that render a visible backslash.
+
+So the gate gained an **over-escape check**, which took two attempts to get right: the first version only matched three or more backslashes and missed the realistic double-escape case. The heredoc quoting kept mangling the regex, so the fix was applied from a file (`apply_overescape_fix.py`) with explicit characters, unit-tested on one/two/four backslashes, then proved in situ - `supplement-working.tex: over-escaped % on lines [133]`, exit 1, restored to exit 0.
+
+Both lessons are the same one this session keeps teaching: **the repair introduces defects as reliably as the original work, and only a test on the repaired artefact shows it.** Committed as `790bfdb`.
+
 ## Goal round 95 — the title-page claims brought into line with the evidence
 
 Checked the manuscript's first page against what the paper actually establishes, and found two problems.
