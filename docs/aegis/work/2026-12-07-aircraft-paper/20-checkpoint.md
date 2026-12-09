@@ -248,6 +248,23 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 124 — the headline number is a mixture of copying and invention
+
+Scanned every stored array for a summary hiding structure. `distinctness-*.json` rows span 0.127 to 0.994 - a range no median could represent - and the record explains why: the sampler produces two modes.
+
+| mode | n | aligned IoU |
+|---|---|---|
+| near-copy of a retrieved real design (latent cosine >= 0.9) | 4 | **0.80-0.99** |
+| genuinely novel | 4 | **0.13-0.38** |
+
+**The body reports this correctly** and says the mode-aware form is the honest one. **Neither the abstract nor the conclusion did**, so both presented the mean 0.273 as a property of the generator when it is an average over recall and invention.
+
+That omission is worse here than the median omission of round 122, because the underlying fact is not marginal - it is the difference between a tool that designs and a tool that sometimes copies its training set. Copying is explicitly the opposite of what the paper wants a generative design tool to do.
+
+Both now state the mixture, guarded, and recorded in the claim table as part of C9. Committed as `3a9c4c8`; gate at 110/15 strings.
+
+**Six consecutive rounds, six omissions, each individually true and jointly misleading.** The pattern is consistent enough to state as a rule for this paper: a summary statistic reported without its structure has been, every time, a claim stronger than the data.
+
 ## Goal round 123 — the density misses are one-sided, which no count reveals
 
 Continued the record-field audit to `forward-band-*.json`. The mean/median agree (0.99 % / 0.95 %), so no skew problem. But analysing the twenty stored values directly, rather than the summary fields:
