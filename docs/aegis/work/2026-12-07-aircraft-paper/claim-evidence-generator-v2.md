@@ -29,6 +29,16 @@ Interpolating linearly between two real training latents does **not** morph one 
 
 Consequence: the C9 gap is an encoder/training-data property, not a sampler setting. Closing it needs a latent space that keeps training modes separated, or a generation path that snaps to real modes rather than interpolating between them.
 
+## The perturbation control: the ceiling is the sampler, not the latent space
+
+| mode | mean best IoU to a real shape | single-component | occupancy |
+|---|---|---|---|
+| diffusion, temperature 0.7 | **0.350** | 100 % | 1.39 % |
+| real latent + 5 % noise | **0.462** | 100 % | 1.75 % |
+| real latent + 2 % noise | **0.462** | 100 % | 1.75 % |
+
+A perturbed real design reaches **0.462**, equal to the corpus's own nearest-neighbour statistic (0.461). So a latent-space neighbourhood of a real design *does* yield a typical novel airframe; the decoder and the latent space can express the answer. The learned sampler returns 0.350, i.e. it does not find that neighbourhood - consistent with the non-convexity measurement. This is the most actionable result of the line: the bottleneck is in generation, not representation.
+
 ## How to read C7
 
 C7 is the only positive generation-side claim available, and it is deliberately narrow: the model **responds to an arm-count condition**, measured against a fixed estimator, with chance at 25 %. It is not a claim that conditioned samples are good aircraft, and it does not survive alone for a "steerable generative design" headline until C8 is resolved.

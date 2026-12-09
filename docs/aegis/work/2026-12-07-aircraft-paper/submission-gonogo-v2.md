@@ -40,7 +40,7 @@ Two remedies are **not** closed: the circularity cannot be removed without an in
 1. A config that passes steering *and* the occupancy band together, then a retest on seeds never used.
 2. Connectivity raised toward the corpus's 100 %, or the claim narrowed to "layout-class steering without connected geometry" and the paper re-scoped as a **negative/methodological result** rather than a positive generator.
 3. An **independent arm-count estimator** that agrees with the harmonic labels on real data before it is applied to generated ones.
-4. A latent space or sampling path that keeps real designs separated, since interpolation between real latents decodes to empty volume; until then C9 cannot be closed by tuning.
+4. A generator that returns to the neighbourhood of real designs. Measured ceiling: a real latent plus 5 % noise scores 0.462 best-IoU (equal to the corpus's own 0.461), while the diffusion sampler scores 0.350 - so the representation can express a typical novel airframe and the sampler does not find it. That is the specific, addressable defect.
 
 ## Honest summary in one paragraph
 

@@ -248,6 +248,21 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 65 — the C9 gap explained: real latents do not interpolate
+
+Rather than tuning blind, I asked what the low-temperature sampler is actually converging to.
+
+| probe | result |
+|---|---|
+| pairwise IoU of real shapes vs of their decoded latents | 0.202 vs 0.203 - **the VAE preserves inter-design distinction**, so latents are not averaging designs |
+| latent magnitude at settings tried | 139-144 against a real mean of 141.7 - **scale is right** |
+| best overlap across guidance 1.5-8 and temperature 0.7-0.9 | 0.18-0.23 - **no setting improves structure** |
+| **interpolation between two real latents** | occupancy **1.83 % -> 0.94 %** at the midpoint, IoU 0.27 with either endpoint |
+
+The last row is the finding. The latent space is **not locally convex among the training designs themselves**: the region between two real designs decodes to near-empty volume. Low-temperature sampling - the very fix that took connectivity to 80 % - pulls the trajectory *toward* that empty region. So connectivity and density were bought by moving into inter-design space, which is precisely why those numbers rose while structural overlap did not.
+
+That closes the loop on every result in this line: the sampler setting is not the remaining problem and tuning will not fix it. Closing C9 needs a latent space or generation path that keeps real designs separated. Propagated to manuscript, supplement, claim table and go/no-go; committed as `a228f90`.
+
 ## Goal round 64 — aircraft-likeness quantified: 12 of 40 (C9 stays unsupported)
 
 The temperature grid showed blocks and ferries, so C9 was tested against the corpus instead of by eye. Criteria were fixed before the run (`aircraft_likeness.py`): best IoU against 60 centred real training shapes, flatness, dominant rotational harmonic, connectivity.
