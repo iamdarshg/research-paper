@@ -120,6 +120,23 @@ Classifier-free guidance amplifies the conditional direction, and for an imbalan
 
 Leaving the tuned setting degrades craft **and** connectivity together. There is no temperature at which samples move from inter-design space onto the real manifold, which is what the non-convexity measurement predicts. The remaining explanation for the C9 failure is therefore the sampling path and the latent geometry, not a mis-set hyperparameter.
 
+## Class separation explains the uneven steering
+
+Mean latent cosine within each arm-count class versus the mean cosine to all other classes:
+
+| arms | n | within | between | gap |
+|---|---|---|---|---|
+| 2 | 299 | 0.041 | 0.038 | **+0.003** |
+| 3 | 191 | 0.050 | 0.041 | **+0.009** |
+| 4 | 425 | 0.119 | 0.054 | +0.065 |
+| 5 | 75 | 0.040 | 0.036 | +0.004 |
+| 6 | 884 | 0.201 | 0.057 | **+0.144** |
+| 11 | 62 | 0.455 | 0.023 | **+0.432** |
+
+The conditioning target is informative for the classes that dominate the corpus and almost meaningless for two of the four classes the steering test requests. This is consistent with steering being strongest where separation is largest, and it predicts the copying mode: a conditional mean over a class that is not linearly separable sits close to the unconditional mean, so guidance toward it returns samples near whichever designs dominate.
+
+**Implication for the paper:** C7's headline 80 % is partly an artefact of the class mix — two of its four classes carry almost no conditioning signal.
+
 ## How to read C7
 
 C7 is the only positive generation-side claim available, and it is deliberately narrow: the model **responds to an arm-count condition**, measured against a fixed estimator, with chance at 25 %. It is not a claim that conditioned samples are good aircraft, and it does not survive alone for a "steerable generative design" headline until C8 is resolved.

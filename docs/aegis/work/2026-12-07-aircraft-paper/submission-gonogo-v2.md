@@ -12,7 +12,7 @@ The verdict is not a tooling problem and not a formatting problem. It is one sci
 |---|---|---|
 | Density reaches the corpus range | **MARGINAL** | 0.95 % median on a 20-seed forward test inside the decoded-real band (0.82-2.64 %), but an independent 40-draw run gives 0.71 %, below it. Neither run resolves the difference |
 | Generated shapes are single connected bodies | **PASS, confirmed** | development 32/40 = 80.0 %; confirmation 23/30 = 76.7 % (95 % CI 57.7-90.1 %) on unused seeds with settings frozen; real reference 77.5 % |
-| Steering responds to a target-derived condition | **PARTIAL** | 16/20 = 80.0 % (95 % CI 56.3-94.3 %) arm-count round-trip; measured with the label's own estimator, so it is **label round-trip fidelity, not verified steering** |
+| Steering responds to a target-derived condition | **PARTIAL, and class-dependent** | 16/20 = 80.0 % (95 % CI 56.3-94.3 %) arm-count round-trip; measured with the label's own estimator, so it is **label round-trip fidelity, not verified steering**. Class separation shows why: gaps of 0.003 and 0.009 for the two- and three-arm classes versus 0.144 and 0.432 for six and eleven |
 | Generated shapes are aircraft-like | **FAIL, confirmed** | confirmation on unused seeds: mean 0.273 (95 % CI 0.189-0.358) against a 0.3946 self-test; 85 % of samples below the reference. The whole interval lies under it |
 | Generated geometry reaches the fluid stage | **ATTEMPTED, three metrics disagree** | D3Q27 LBM, 32^3, 200 steps, 6 generated vs 6 real. Raw momentum exchange: no separation (p=1.00). Area-normalised Cd: generated better (0.450 vs 0.621, p=0.009). Physical Cd: reverses (0.285 vs 0.305, p=0.24). Solver flags `claim_bearing_cfd: 0.0`; effective Reynolds 277 vs 10^6 |
 

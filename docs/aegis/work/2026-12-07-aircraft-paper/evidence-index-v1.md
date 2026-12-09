@@ -18,6 +18,7 @@ Built 2026-12-09 from the records in `research_programme/release_dec07/fastrun-a
 | `guidance-copying-*` | 97000+ | w in {1,2,3,5}, T=0.7 | near-copy rate rises 20 % -> 40 % with guidance | current |
 | `cfd-generated/cfd-first-*` | 97000+, real 500-505 | D3Q27 LBM 32^3, 200 steps | first fluid run on generated geometry; three metrics disagree in sign; non-claim-bearing | current |
 | `temperature-craft-control-*` | 99500+ | T in {0.7,0.85,1.0} | no temperature recovers craft; both degrade | current |
+| `class-separation.json` | corpus labels | cosine within vs between arm classes | steering is class-dependent, explains copying | current |
 | portfolio figure | 99000+, 99100+, 99200+ | three guidance rows | 12/18 connected, rows independent | current |
 
 ## Disjointness audit
