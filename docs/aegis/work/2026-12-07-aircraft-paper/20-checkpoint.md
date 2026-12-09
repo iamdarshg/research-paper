@@ -248,6 +248,23 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 75 — the copying mode has a control knob, and it is guidance strength
+
+Following the two-mode finding, I tested which sampling parameter governs the copying mode. Sweeping guidance at fixed temperature:
+
+| guidance weight | near-copy rate | mean IoU to nearest real |
+|---|---|---|
+| 1.0 | 20 % | 0.295 |
+| 2.0 | 20 % | 0.325 |
+| 3.0 | 30 % | 0.408 |
+| 5.0 | **40 %** | **0.479** |
+
+Copying rises monotonically with guidance. The mechanism is consistent with the non-convexity result: classifier-free guidance amplifies the conditional direction toward the **conditional mean** of the requested class, and where a class is dominated by a few modes that mean falls close to a real design.
+
+Two consequences for the paper. First, every steering result used a weight of 1.5, so the copying rate reported is a **low-guidance** figure and would be worse at the weights that sharpen class fidelity. Second, copying and class-fidelity **trade against each other with one knob** - a concrete design constraint rather than an unexplained artefact, and a useful contribution for anyone applying guidance to morphology-conditioned 3D generation.
+
+**The gate caught a failed edit.** My first insertion used an anchor that did not match, the assert fired, and the new text never reached the source; the build then failed on the two new needles. Without the gate, that edit would have looked successful. Anchor corrected, inserted, verified - manuscript now 12 pages, 30 strings. Committed as `d435d39`.
+
 ## Goal round 74 — the aggregate mean was hiding two sampling modes
 
 Retrieving each sample's nearest real latent and comparing **decoded shapes**:

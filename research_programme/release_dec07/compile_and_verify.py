@@ -35,7 +35,7 @@ DOCS = {
         'stated convention, not a derived threshold', 'too few draws to establish',
     ],
     'supplement-working': [
-        '80.0', '27.5', '0.241', '0.395', '0.511',
+        '80.0', '27.5', '0.241', '0.395', '0.511', 'Twelve of the eighteen', 'earlier count is withdrawn',
     ],
 }
 
