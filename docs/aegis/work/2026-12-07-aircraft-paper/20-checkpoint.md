@@ -248,6 +248,22 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 102 — competing descriptions of the same failure, measured on a larger sample
+
+The paper contains two accounts of how the failures localise. One (from the aligned aircraft-likeness work) says "flatness matches the corpus (median 0.321 against 0.333)". Another (from the earlier descriptor work) says generated samples are the right character but between designs. **They cannot both be right about flatness**, so it was measured properly: twelve generated against a hundred real designs.
+
+| metric | generated | real |
+|---|---|---|
+| planform flatness, median | 0.27 | 0.36 |
+| occupancy, median | 1.10 % | 2.11 % |
+| flatness below 0.4 | 10/12 | 70/100 |
+
+Generated planforms are **somewhat flatter than real ones and about half the occupancy**. The "match" was a small-sample artefact (4 shapes against 16, medians landing within 0.012).
+
+The manuscript now says close-but-not-equal, names both numbers, and records that an earlier sentence called it a match. This is the second time in two rounds that a larger sample overturned a small-sample equivalence claim - the first was the guidance-copying trend, the third was the four-arm steering replication.
+
+**The recurring pattern in this whole session, stated once:** small samples here reliably produce agreements that larger samples then weaken. Every claim that survived is one that was tested on a fresh block afterwards. Committed as `2c7a01c`; gate at 60 strings.
+
 ## Goal round 101 — the density criterion is weaker than the paper implies, in both directions
 
 Went looking at the latent geometry (35 % of the energy in eight directions) and found something more useful on the way: **the real corpus is not a tight density band.**
