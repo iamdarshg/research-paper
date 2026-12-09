@@ -248,6 +248,18 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 91 — the manifest covered 13 of 25 scripts
+
+The reproducibility manifest was described in the go/no-go as pinning "runs, checkpoints and scripts". It pinned **13 of the 25 scripts on disk**. Missing were `cfd_first_generated.py`, `render_portfolio.py`, `claim-audit.py`, `retrain_prior.py`, `evaluate_guidance.py`, `diagnose_latents.py` and six others - that is, the scripts behind the fluid evaluation, the portfolio figure and the pooled audit.
+
+A manifest that omits its own producers cannot reproduce them.
+
+**Fixed at the class level, not the instance:** `SCRIPTS` is now discovered from disk rather than hand-listed, so a new script cannot be forgotten. 25 scripts hashed; all result records and all four run directories' checkpoints were already tracked and remain so.
+
+**The gate now enforces it.** `compile_and_verify.py` fails when any script or result record on disk is absent from the manifest. Proved it can fail before trusting it: adding an untracked probe record gave `exit 2` with `manifest: record zz-coverage-probe.json not pinned`, and removing it returned exit 0.
+
+This was the one deliverable gate that had been asserted rather than tested. It is now tested. Committed as `ac9cf38`.
+
 ## Goal round 90 — cross-document percentage audit; claim statuses aligned to pooled evidence
 
 Extracted every percentage from the manuscript and supplement PDFs and from the go/no-go and claim table, then checked each against the others.
