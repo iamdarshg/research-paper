@@ -10,9 +10,10 @@ Candid verdict. "Go" would require every gate below to pass; each gate names the
 |---|---|---|
 | Steering responds to a target-derived condition | **PARTIAL, WEAKENED** | `fastrun-arm/steering-test.json`: **80.0 %** (16/20) at 4,840 epochs vs 25 % chance; measured with the label's own estimator, so it is label round-trip fidelity rather than verified steering |
 | …while staying inside the corpus density band | **FAIL at that checkpoint** | occupancy 0.84 % vs corpus 1.05-3.45 %; the full test passes only at 858 epochs (61.1 %) |
-| Generated shapes are aircraft-like bodies | **FAIL** | 27.5 % single-component (11/40, interval 14.6-43.9 %) against a matched control of 77.5 % (31/40, 61.5-89.2 %); intervals disjoint; held-out grid contains rings, discs and loose fragments |
+| Generated shapes are single connected bodies | **PASS at temperature 0.7** | 32/40 = 80.0 % (interval 64.4-90.9 %) on unused seeds vs real 77.5 %; 27.5 % at unit temperature |
+| Those bodies are aircraft-like | **STILL FAIL** | connected samples include blocks, ferries, triangles and stars; no fluid evaluation of any generated geometry |
 
-Steering and density are now demonstrated together, narrowly, on one reproducible checkpoint. No configuration produces connected bodies at the rate real shapes do (27.5 % against 77.5 %). The manuscript is written around this limitation, but a paper whose headline capability is not demonstrated cannot be submitted as a positive result.
+Steering, density and connectivity are now each demonstrated on unused seeds. The remaining gap is specific: connected output is not yet reliably aircraft-like, and nothing generated has been evaluated by the CFD stage. The manuscript is written around this limitation, but a paper whose headline capability is not demonstrated cannot be submitted as a positive result.
 
 ## Gate 2 — Numerical claims are pinned and re-derived
 

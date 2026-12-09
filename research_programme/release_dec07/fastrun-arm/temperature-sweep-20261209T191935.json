@@ -1,0 +1,29 @@
+{
+  "standing": "temperature sweep; fresh seeds 50000+; connectivity intervention test",
+  "results": {
+    "1.0": {
+      "single": 3,
+      "n": 20,
+      "mean_comps": 4.35,
+      "median_occ": 0.007568359375
+    },
+    "0.7": {
+      "single": 17,
+      "n": 20,
+      "mean_comps": 1.15,
+      "median_occ": 0.010669849537037037
+    },
+    "0.5": {
+      "single": 15,
+      "n": 20,
+      "mean_comps": 1.65,
+      "median_occ": 0.011036060474537037
+    },
+    "0.3": {
+      "single": 15,
+      "n": 20,
+      "mean_comps": 1.4,
+      "median_occ": 0.011140046296296297
+    }
+  }
+}

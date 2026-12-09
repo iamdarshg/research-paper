@@ -248,6 +248,13 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 62 — work products committed, deliverables audited across all four artefacts
+
+- **Worktree**: the isolated worktree already existed (`research-paper-codex-release-dec06`, branch `codex/research-release-dec06`); the branch carries commit `3d7a8d1` plus `8445145`.
+- **Committing without bloating the repo**: the untracked tree included **1.15 GB** of checkpoints (six ~99 MB `.pt` files). A `research_programme/release_dec07/.gitignore` excludes `*.pt/*.pth/*.npy/*.npz` and LaTeX build intermediates; 365 files and 86,529 lines were committed, and `git check-ignore` confirms the checkpoints are excluded. They remain identified by SHA-256 in `generator-manifest.json`, so provenance is preserved without binaries in git.
+- **Cross-document audit** of the four deliverables against the six stale-number patterns (84.2, 10 %, 0.5-71.6, "not achieved together"): zero live occurrences anywhere. Every remaining "84.2" sits inside an explicit correction sentence in the supplement, the claim table, the go/no-go and the ledger.
+- The audit also found a real inconsistency: the manuscript body said "16 of 20" without the percentage every other document quotes. Fixed to "16 of 20 draws, that is 80.0 %", recompiled (10 pages) and confirmed present in the PDF. Committed as `8445145`.
+
 ## Goal round 61 — band inconsistency resolved, and the fix survived its own goalpost test
 
 The open inconsistency: the steering criterion used 1.0-3.5 % (raw voxel cache) while the validator used decoded real min-max. Measured the decode-space control directly: decoded real validation occupancy is **0.82 % (p10) to 2.64 % (p90)**, median 1.55 %, against a cache p10-p90 of 0.98-3.76 %. The cache band therefore applied a decoder shift to candidates that the matched control never carried.

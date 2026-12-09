@@ -155,7 +155,8 @@ class Diffusion(nn.Module):
 
     @torch.no_grad()
     def sample(self, n, c, device='cuda', w: float = 1.0, generator=None, n_steps: int = 20,
-               s_max: float = 6.0, a_floor: float = 0.01, t_start: int | None = None):
+               s_max: float = 6.0, a_floor: float = 0.01, t_start: int | None = None,
+               temp: float = 1.0):
         c = c.to(device)
         if c.dim() == 1:
             c = c[None, :]
@@ -197,5 +198,7 @@ class Diffusion(nn.Module):
             if j + 1 >= len(sel):
                 return z0
             a_prev = self.ab[sel[j + 1]]
-            z = a_prev.sqrt() * z0 + (1 - a_prev).sqrt() * eps
+            # temp < 1 shrinks the stochastic injection and pulls the trajectory
+            # toward the model's conditional mean (low-temperature sampling).
+            z = a_prev.sqrt() * z0 + (1 - a_prev).sqrt() * eps * temp
         return z

@@ -76,3 +76,12 @@ MAJOR findings accepted: the S3 occupancy band contradicted the validator's band
 ## Standing of the round
 
 The review of the new evidence is complete and it **failed the work**. The manuscript, supplement, claim-evidence table and go/no-go were corrected and the manuscript recompiled (9 pages) with the corrections verified present in the rendered PDF. Two remedies remain open: an independent arm-count estimator validated against real shapes, and a >= 20-seed connectivity comparison.
+
+
+---
+
+## Post-review finding that changes C8 (2026-12-09)
+
+Acting on the reviewer's n=5 objection surfaced a result none of the lanes had: **connectivity is controlled by the sampling temperature**, not only by the weights. At unit temperature the population is 27.5 % single-component; at temperature 0.7 it is **32 of 40 = 80.0 %** (95 % interval 64.4-90.9 %), overlapping the real control's 77.5 % (61.5-89.2 %), measured on forty seeds never used before and confirmed by a sweep (17/20, 15/20, 15/20 at 0.7, 0.5, 0.3 against 3/20 at 1.0).
+
+This does not overturn any lane finding - the lane was right that the earlier figures were too weak - but it does change the paper's conclusion from "connectivity unresolved" to "connectivity achieved at a tuned sampler setting, aircraft-likeness not yet achieved". Recorded here because a reviewer reading the earlier entries would otherwise conclude the opposite.
