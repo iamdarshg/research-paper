@@ -248,6 +248,24 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 72 — re-scored perturbation control strengthens the sampler finding
+
+The review flagged that the perturbation control had been scored against the **withdrawn 0.461 baseline**. Re-run on the current metric with the same self-test:
+
+| mode | mean best IoU | n |
+|---|---|---|
+| self-test, real vs real pool | **0.395** | 4 |
+| real latent + 5 % noise | **0.424** (median 0.412) | 40 |
+| generated, temperature 0.7 | **0.241** | 8 |
+
+So a perturbed real design scores **at or above** the corpus's own self-similarity. The decoder and latent space can express a typical novel airframe at full connectivity, and the learned sampler does not return to that neighbourhood. That is a stronger version of the earlier claim, and it now rests on a valid metric.
+
+Two remaining review items were addressed by stating the limit rather than hiding it: the 80 % comparability floor is labelled **a stated convention, not a derived threshold**, and the retrieval-variance comparison is labelled as resting on **two draws**.
+
+**The gate caught my own edit.** After rewording "retrieval-matched control" to "two-draw retrieval comparison", the build failed with `rendered text missing ['retrieval-matched control']` - the stale needle. That is exactly the class of silent inconsistency the gate exists for, and it caught it on me within the same round. Needle updated; 22 strings pass.
+
+Committed as `745009a`.
+
 ## Goal round 71 — abstract and discussion brought into line with the evidence
 
 The gate made this cheap to do safely, and doing it found two stale claims the earlier edits had missed.

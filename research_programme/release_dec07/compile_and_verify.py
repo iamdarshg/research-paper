@@ -29,7 +29,7 @@ DOCS = {
         '168 times slower', 'two-draw retrieval comparison',
         'free generation from a', 'three critical errors',
         '56.3', '0.71', 'not equivalence', 'only differences near twenty-five',
-        '0.424', '0.412',
+        '0.424', '0.412', '76.7', '57.7', '0.352',
         'stated convention, not a derived threshold', 'too few draws to establish',
     ],
     'supplement-working': [

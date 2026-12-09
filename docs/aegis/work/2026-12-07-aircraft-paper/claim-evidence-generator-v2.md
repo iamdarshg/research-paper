@@ -77,6 +77,15 @@ Three versions of one metric, each rejected by a control rather than by review:
 
 Plus a LaTeX defect found the same way: an unescaped `%` in a paragraph silently deleted the rest of that paragraph from the rendered PDF, and the source still read correctly. **Grep the compiled artefact, not the source.**
 
+## Confirmation run (fresh seeds, settings frozen first)
+
+| measurement | development | **confirmation** | reference |
+|---|---|---|---|
+| connectivity, single-component | 32/40 = 80.0 % | **23/30 = 76.7 %** (95 % CI 57.7-90.1 %) | decoded real 77.5 % |
+| aircraft-likeness, mean best IoU | 0.241 | **0.352** (n=10) | self-test 0.395 |
+
+Temperature 0.7 and the criteria were frozen before sampling, and seeds 95000-95029 were used for no prior measurement. **Connectivity replicates and includes the real reference. Craft does not**: 0.352 remains below the 0.395 self-test, consistent with every earlier measurement.
+
 ## How to read C7
 
 C7 is the only positive generation-side claim available, and it is deliberately narrow: the model **responds to an arm-count condition**, measured against a fixed estimator, with chance at 25 %. It is not a claim that conditioned samples are good aircraft, and it does not survive alone for a "steerable generative design" headline until C8 is resolved.

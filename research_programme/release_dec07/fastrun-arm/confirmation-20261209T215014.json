@@ -1,0 +1,17 @@
+{
+  "standing": "CONFIRMATION run: temperature 0.7 and all criteria frozen BEFORE sampling; fresh seed block 95000+; independent of the development seeds 70000+ and 50000+",
+  "epoch": 4840,
+  "temperature": 0.7,
+  "n": 30,
+  "seeds": "95000-95029",
+  "connectivity_single_component": 23,
+  "fraction": 0.7666666666666667,
+  "ci95": [
+    0.5773,
+    0.9007
+  ],
+  "aircraft_likeness_n": 10,
+  "aircraft_likeness_mean": 0.352,
+  "selftest_reference": 0.395,
+  "verdict": "CONNECTIVITY CONFIRMED (interval includes and exceeds the real reference 77.5%); CRAFT NOT CONFIRMED (0.352 below 0.395 self-test)"
+}
