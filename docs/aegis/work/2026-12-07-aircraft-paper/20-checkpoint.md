@@ -248,6 +248,24 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 123 — the density misses are one-sided, which no count reveals
+
+Continued the record-field audit to `forward-band-*.json`. The mean/median agree (0.99 % / 0.95 %), so no skew problem. But analysing the twenty stored values directly, rather than the summary fields:
+
+| | count |
+|---|---|
+| below the band's lower edge (0.82 %) | **8 of 20** |
+| above the band's upper edge (2.64 %) | **0** |
+| lowest draw | **0.18 %** |
+
+**All eight misses are too sparse; none is too dense.** The paper reported "12 of 20 inside the band", which is accurate and conveys symmetric scatter - sometimes under, sometimes over. It is entirely under.
+
+That distinction matters because it is *consistent with the located deficit*: weaker logit peaks produce sparse bodies, so a tendency to fall short rather than scatter is exactly what the peak-magnitude diagnosis predicts. Two independently derived findings now support one another instead of sitting side by side.
+
+Stated in the manuscript, guarded, and recorded in the claim table. Committed as `ffda37e`; gate at 108/15 strings.
+
+**Summary fields were hiding this in two different ways in two rounds** - a mean concealing skew (round 122), a count concealing direction (round 123). Reading the stored arrays rather than their summaries is what exposed both.
+
 ## Goal round 122 — the craft result reports its mean and hides its median
 
 Read every field of the confirmation records, as last round did for CFD.
