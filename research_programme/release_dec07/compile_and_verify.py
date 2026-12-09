@@ -31,7 +31,7 @@ DOCS = {
         '56.3', '0.71', 'not equivalence', 'only differences near twenty-five',
         '0.424', '0.412', '76.7', '57.7', '0.352',
         'near-copies', 'two modes', 'mode-aware reporting',
-        '0.621', '0.450', 'Pooling every block', '67.1', '30 of 32', 'repeats at 15 of 16', 'reported as suggestive, not established', '12–74', '3–56', 'understates performance on the separable', '0.432 for eleven', 'not linearly separable', 'no temperature at which samples', '0.318', 'reverses the ordering', 'not physical validation', 'geometry-dependent loads', 'misleading in either direction',
+        '0.621', '0.450', 'far below', 'non-claim-bearing by the solver', 'Pooling every block', '67.1', '30 of 32', 'repeats at 15 of 16', 'reported as suggestive, not established', '12–74', '3–56', 'understates performance on the separable', '0.432 for eleven', 'not linearly separable', 'no temperature at which samples', '0.318', 'reverses the ordering', 'not physical validation', 'geometry-dependent loads', 'misleading in either direction',
         '0.479', 'would be worse at higher guidance', '0.273', '96500',
         'stated convention, not a derived threshold', 'too few draws to establish',
     ],
@@ -159,8 +159,12 @@ def main() -> int:
             failures.append(f'{name}: no PDF produced')
             continue
         doc = pymupdf.open(pdf)
-        text = ' '.join(p.get_text() for p in doc).replace('\n', ' ')
-        missing = [n for n in needles if n not in text]
+        # Page breaks inject the page number mid-line ("0.432 for 9 eleven"), so
+        # needles are matched against text with stray page numbers stripped.
+        raw = ' '.join(p.get_text() for p in doc)
+        text = ' '.join(raw.split())
+        text_nopage = __import__('re').sub(r'\s\b\d{1,3}\b\s+(?=[a-z])', ' ', text)
+        missing = [n for n in needles if n not in text and n not in text_nopage]
         if missing:
             failures.append(f'{name}: rendered text missing {missing}')
         else:
