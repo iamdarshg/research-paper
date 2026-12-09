@@ -248,6 +248,18 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 89 — pooled figures propagated to every document and computed, not transcribed
+
+The pooled evidence existed only in the manuscript and claim table; the **supplement still reported single-block numbers only**, so a reader of the supplement would carry away the more favourable figures. Fixed:
+
+- The supplement gains a **Pooled evidence** section with all five claims and their exact intervals, stated plainly: the connectivity interval contains the real reference (so that claim holds), the aircraft-likeness interval lies entirely below its reference (so that one does not), and the steering figures remain label round-trip fidelity.
+- The go/no-go pooled table is now **generated from `claim-audit.json`** rather than typed, so the three documents cannot drift on the same numbers - the exact failure class that produced the density contradiction two rounds of review ago.
+- Both pooled tables are registered as build-gate needles (manuscript 50, supplement 13), so a future edit that drops or alters them fails the build.
+
+Verified in the rendered PDFs: `55/70`, `30/32`, `28/32`, `93.8`, `87.5` and `Pooled evidence` all present in the supplement.
+
+This is the same lesson as the abstract sweep, applied one layer deeper: correcting a number in one place leaves every other place asserting the old one. Committed as `8951b47`.
+
 ## Goal round 88 — interval audit: one claimed trend is not statistically separable
 
 Audited every percentage in the generator section for an accompanying interval. Most have one; several small-sample claims did not.
