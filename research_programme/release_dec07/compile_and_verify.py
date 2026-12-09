@@ -1,0 +1,78 @@
+"""Compile and verify the manuscript and supplement.
+
+Every earlier "verified in the PDF" check was vulnerable to text that compiles without
+error but never reaches the page. An unescaped `%` alone silently deletes the rest of a
+paragraph, which is how a whole result disappeared from the manuscript.
+
+This routine makes the check reproducible:
+  1. refuses to build if either source contains an unescaped `%`;
+  2. compiles twice (cross-references);
+  3. fails if LaTeX reports an error;
+  4. fails if a required literal string is missing from the RENDERED text.
+"""
+from __future__ import annotations
+
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import pymupdf
+
+HERE = Path(__file__).resolve().parent
+PDFLATEX = Path(r'C:\ProgramData\TinyTeX\bin\windows\pdflatex.exe')
+
+DOCS = {
+    'manuscript-working': [
+        '80.0', '27.5', '77.5', '0.241', '0.395', '0.511', '14.6', '64.4',
+        'label round-trip', 'locally convex',
+    ],
+    'supplement-working': [
+        '80.0', '27.5', '0.241', '0.395', '0.511',
+    ],
+}
+
+
+def unescaped_percent(src: str) -> list[int]:
+    return [src.count('\n', 0, m.start()) + 1 for m in re.finditer(r'(?<!\\)%', src)]
+
+
+def main() -> int:
+    failures = []
+    for name, needles in DOCS.items():
+        tex = HERE / f'{name}.tex'
+        src = tex.read_text(encoding='utf-8')
+        bad = unescaped_percent(src)
+        if bad:
+            failures.append(f'{name}.tex: unescaped % on lines {bad}')
+            continue
+        for _ in range(2):
+            proc = subprocess.run([str(PDFLATEX), '-interaction=nonstopmode', '-file-line-error', tex.name],
+                                  cwd=HERE, capture_output=True, text=True, errors='replace')
+            if proc.returncode != 0 or re.search(r'^!', proc.stdout, re.M):
+                errs = [l for l in proc.stdout.splitlines() if l.startswith('!') or re.match(r'^\./.*:\d+:', l)]
+                failures.append(f'{name}: LaTeX failed: {errs[:3]}')
+                break
+        pdf = HERE / f'{name}.pdf'
+        if not pdf.exists():
+            failures.append(f'{name}: no PDF produced')
+            continue
+        doc = pymupdf.open(pdf)
+        text = ' '.join(p.get_text() for p in doc).replace('\n', ' ')
+        missing = [n for n in needles if n not in text]
+        if missing:
+            failures.append(f'{name}: rendered text missing {missing}')
+        else:
+            print(f'{name}: {doc.page_count} pages, all {len(needles)} required strings present')
+
+    if failures:
+        print('\nFAILURES:')
+        for f in failures:
+            print('  -', f)
+        return 1
+    print('ALL CHECKS PASSED')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

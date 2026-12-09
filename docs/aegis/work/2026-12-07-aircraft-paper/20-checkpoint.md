@@ -248,6 +248,16 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 69 — retrieval control reframes C9, and a LaTeX bug that was hiding text
+
+**Retrieval-matched control.** On the same aligned metric, a retrieved real design perturbed by 5 % scores **0.132 and 0.511**, against **0.131 and 0.437** for the two generated samples (real designs themselves: 0.379 and 0.552). The metric's per-sample variance is therefore 0.13-0.55 even for real data, and a perturbed real design reproduces almost exactly the spread the generator produces. So the aggregate deficit is real, but it should not be read as the generator being qualitatively incapable of novel on-distribution output. The defensible C9 statement stays narrow.
+
+**A silent rendering bug, found by accident while checking the first result.** The new paragraph compiled without error but was missing from the PDF. The cause: `80 %` with an unescaped `%`, which TeX reads as a comment and deletes the remainder of the paragraph with it. The same defect existed in the supplement. Both fixed; there are now **zero** unescaped `%` in either source, the manuscript grew from 10 to **11 pages**, and 0.511 / 0.132 are confirmed present in both PDFs.
+
+This matters beyond one paragraph: every earlier "text verified present in the PDF" check was searching for numbers that might have been silently truncated, and a source-level grep would have passed. The check that works is the one already adopted - extract the rendered text and require the expected strings; adding an explicit unescaped-`%` scan to the compile routine closes the class.
+
+Committed as `7bde96e`.
+
 ## Goal round 68 — C9 now rests on a gated, alignment-invariant metric (third and final revision)
 
 The round-67 correction was itself still wrong: it assumed a common origin. Measured directly, **shifting a decoded shape by five voxels drops its IoU with itself to 0.105**, so any unaligned comparison scores placement rather than shape.
