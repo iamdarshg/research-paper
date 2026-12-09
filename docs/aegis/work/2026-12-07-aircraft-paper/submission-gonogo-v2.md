@@ -12,8 +12,8 @@ The verdict is not a tooling problem and not a formatting problem. It is one sci
 |---|---|---|
 | Density reaches the corpus range | **MARGINAL** | 0.95 % median on a 20-seed forward test inside the decoded-real band (0.82-2.64 %), but an independent 40-draw run gives 0.71 %, below it. Neither run resolves the difference |
 | Generated shapes are single connected bodies | **PASS, confirmed** | development 32/40 = 80.0 %; confirmation 23/30 = 76.7 % (95 % CI 57.7-90.1 %) on unused seeds with settings frozen; real reference 77.5 % |
-| Steering responds to a target-derived condition | **PASS for separable classes, class-dependent** | 16/20 = 80.0 % (95 % CI 56.3-94.3 %) arm-count round-trip; measured with the label's own estimator, so it is **label round-trip fidelity, not verified steering**. Class separation shows why: gaps of 0.003 and 0.009 for the two- and three-arm classes versus 0.144 and 0.432 for six and eleven. Restricted to the six-arm class, 15/16 = 94 % (CI 0.70-1.00) **replicates on a fresh block**; the four-arm class fell to 13/16 = 81 % on replication |
-| Generated shapes are aircraft-like | **FAIL, confirmed** | confirmation on unused seeds: mean 0.273 (95 % CI 0.189-0.358) against a 0.3946 self-test; 85 % of samples below the reference. The whole interval lies under it |
+| Steering responds to a target-derived condition | **PASS for separable classes, class-dependent** | **pooled 30/32 = 93.8 % (79.2-99.2 %)** arm-count round-trip (single block was 16/20 = 80.0 %); measured with the label's own estimator, so it is **label round-trip fidelity, not verified steering**. Class separation shows why: gaps of 0.003 and 0.009 for the two- and three-arm classes versus 0.144 and 0.432 for six and eleven. Restricted to the six-arm class, 15/16 = 94 % (CI 0.70-1.00) **replicates on a fresh block**; the four-arm class fell to 13/16 = 81 % on replication |
+| Generated shapes are aircraft-like | **FAIL, confirmed** (every sampling-side remedy tested and excluded - see below) | confirmation on unused seeds: mean 0.273 (95 % CI 0.189-0.358) against a 0.3946 self-test; 85 % of samples below the reference. The whole interval lies under it |
 | Generated geometry reaches the fluid stage | **ATTEMPTED, three metrics disagree** | D3Q27 LBM, 32^3, 200 steps, 6 generated vs 6 real. Raw momentum exchange: no separation (p=1.00). Area-normalised Cd: generated better (0.450 vs 0.621, p=0.009). Physical Cd: reverses (0.285 vs 0.305, p=0.24). Solver flags `claim_bearing_cfd: 0.0`; effective Reynolds 277 vs 10^6 |
 
 Supporting diagnostics that explain the last two rows rather than excuse them:
@@ -61,7 +61,7 @@ Two of these gates were added only after they caught real defects in the work: t
 | round | scope | what it cost |
 |---|---|---|
 | v1 (ten lanes, earlier evidence) | whole paper | adjudicated before this work |
-| v2 (three lanes) | generator packet | three criticals: inflated steering denominator (84.2 % -> 80.0 %), mixed measurement spaces (100 % cache vs 77.5 % decoded), circular steering metric |
+| v2 (three lanes) | generator packet | three criticals: inflated steering denominator (the 84.2 % figure was withdrawn; single block 80.0 %, pooled 93.8 %), mixed measurement spaces (100 % cache vs 77.5 % decoded), circular steering metric |
 | v3 (three lanes) | the manuscript itself | one direct contradiction between deliverables (density FAIL vs "corpus-scale"), six statistical overclaims, all remedied |
 
 Unremedied and recorded: the 80 % comparability floor is a stated convention rather than derived; the temperature was chosen post-hoc, although the confirmation run now guards it for connectivity; an independent arm-count estimator does not exist.
@@ -84,14 +84,14 @@ What remains is a training-time change: stronger, better-placed peaks. That is t
 
 ## What would change the verdict
 
-1. **A fluid evaluation of generated geometry** - the paper's defining claim and its largest hole. A single solved case would move Gate 1's last row from "not attempted" to evidence.
+1. **A fluid evaluation reaching the flight regime** - one was attempted (six generated shapes, effective Reynolds 277, solver-flagged non-claim-bearing), so the hole is now narrower and more specific: a solved case at a Reynolds number the corpus is meant to fly at, with mesh refinement and stated force conventions. That is what would move Gate 1's last row from "attempted, inconclusive" to evidence.
 2. **Craft confirmed**: a run whose whole confidence interval sits at or above the self-test, on unused seeds, with the same frozen settings.
 3. **Mode control**: a sampling scheme that suppresses near-copies without losing class fidelity, since guidance currently trades one for the other.
 4. **Density replication** at n=40, which the current 20-seed forward test does not achieve.
 
 ## Provenance note
 
-Every figure in this file is a decimal rounding of a value stored in the corresponding record named in [evidence-index-v1.md](evidence-index-v1.md). For example the confirmation fraction is stored as `0.7666666666666667` and quoted here as 76.7 %, and the connectivity interval is stored as `[0.5773, 0.9007]` and quoted as 57.7-90.1 %. An automated search for the quoted strings will not match the raw records, so the index names the record for each claim and the mapping is explicit rather than inferred.
+Every figure in this file is a decimal rounding of a value stored in the corresponding record named in [evidence-index-v1.md](evidence-index-v1.md). For example the confirmation fraction is stored as `0.7667666666666667` and quoted here as 76.7 %, and the connectivity interval is stored as `[0.5773, 0.9007]` and quoted as 57.7-90.1 %. An automated search for the quoted strings will not match the raw records, so the index names the record for each claim and the mapping is explicit rather than inferred.
 
 ## Honest summary
 
