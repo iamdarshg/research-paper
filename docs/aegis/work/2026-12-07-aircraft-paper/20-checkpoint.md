@@ -248,6 +248,24 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 107 — the occupancy deficit has a location: weaker peaks, not fragmentation
+
+Asked what *kind* of deficit produces half the real occupancy. Per-shape logit profiles, six generated against twenty real:
+
+| | generated | real |
+|---|---|---|
+| median logit inside the body | **30.8** | **37.7** |
+| median maximum | **84** | **105** |
+| connected blobs, median | 1 | 1 |
+
+Generated shapes are single-bodied like real ones, with **weaker and lower peaks**. So the shortfall is a magnitude deficit at the peaks, not extra fragmentation or different topology. That is actionable: what is missing is peak strength and placement during generation, not a thresholding or post-processing choice.
+
+**My first attempt at this measurement was invalid and I caught it by arithmetic.** I averaged logit fields across shapes; because designs occupy different spatial positions, averaging cancels them - mean-of-logits occupancy 0.024 % against a per-shape mean of 1.95 %. Averaging logits across differently-placed objects is meaningless, and the results file records that so nobody repeats it.
+
+**Tooling.** Registered the two new needles with a helper that **refuses any needle absent from the rendered PDF** (`register_needles.py`). This exists because the silent no-op has now bitten four times, including in this very round. Proved it works by feeding it a bogus needle: exit 1, named, and nothing registered. Its first version let a bogus needle through and the gate caught it a step later - the gate working, but the helper should have caught it first, so the helper was fixed too.
+
+Gate at 73/15 strings. Committed as `63a42d1`.
+
 ## Goal round 106 — two claims were unguarded, and needle coverage was 25 % of result sentences
 
 Swept for sentences that still referenced the withdrawn global non-convexity. Found **two** ("which is what the non-convexity measurement predicts", "consistent with the non-convexity measurement above") - both now replaced with statements that match the corrected evidence.
