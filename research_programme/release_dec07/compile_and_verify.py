@@ -31,15 +31,27 @@ DOCS = {
         '56.3', '0.71', 'not equivalence', 'only differences near twenty-five',
         '0.424', '0.412', '76.7', '57.7', '0.352',
         'near-copies', 'two modes', 'mode-aware reporting',
-        '0.621', '0.450', 'far below', 'non-claim-bearing by the solver', 'Pooling every block', '67.1', '30 of 32', 'repeats at 15 of 16', 'reported as suggestive, not established', '12–74', '3–56', 'understates performance on the separable', '0.432 for eleven', 'not linearly separable', 'no temperature at which samples', '0.318', 'reverses the ordering', 'not physical validation', 'geometry-dependent loads', 'misleading in either direction',
+        '0.621', '0.450', 'it is not one', 'far below', 'non-claim-bearing by the solver', 'Pooling every block', '67.1', '30 of 32', 'repeats at 15 of 16', 'reported as suggestive, not established', '12–74', '3–56', 'understates performance on the separable', '0.432 for eleven', 'not linearly separable', 'no temperature at which samples', '0.318', 'reverses the ordering', 'not physical validation', 'geometry-dependent loads', 'misleading in either direction',
         '0.479', 'would be worse at higher guidance', '0.273', '96500',
         'stated convention, not a derived threshold', 'too few draws to establish',
     ],
     'supplement-working': [
         '80.0', '27.5', '0.241', '0.395', '0.511', 'Twelve of the eighteen', 'earlier count is withdrawn',
-        'Pooled evidence', '55/70', '30/32', '28/32', '93.8', '87.5',
+        'Pooled evidence', '55/70', 'not one, because density does not replicate', '30/32', '28/32', '93.8', '87.5',
     ],
 }
+
+
+def overescaped_percent(src: str) -> list[int]:
+    """Lines where a percent sign carries two or more backslashes (OVERESCAPE_V2).
+
+    LaTeX prose needs exactly one. Two or more renders a visible backslash, which is
+    how '\\\\%' reached the supplement once. Counting is done on the raw source so the
+    check does not depend on shell quoting.
+    """
+    import re as _re
+    bad = _re.compile('(?<![\\\\])' + '\\\\{2,}%')
+    return [src.count('\n', 0, m.start()) + 1 for m in bad.finditer(src)]
 
 
 def unescaped_percent(src: str) -> list[int]:
@@ -146,6 +158,10 @@ def main() -> int:
         bad = unescaped_percent(src)
         if bad:
             failures.append(f'{name}.tex: unescaped % on lines {bad}')
+            continue
+        over = overescaped_percent(src)
+        if over:
+            failures.append(f'{name}.tex: over-escaped % on lines {over}')
             continue
         for _ in range(2):
             proc = subprocess.run([str(PDFLATEX), '-interaction=nonstopmode', '-file-line-error', tex.name],
