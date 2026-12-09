@@ -248,6 +248,22 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 87 — my pooled arithmetic was wrong; fixed and made un-repeatable
+
+Fixing the audit's labelling bug exposed a worse error underneath it: I had written **26/32** for the pooled four-arm steering, but the two blocks give 15 + 13 = **28/32 = 87.5 %** (CI 71.0-96.5 %), not 81.2 %.
+
+Corrected in the manuscript, claim table and go/no-go. The correction moves the four-arm class **up**, so it is not a self-flattering fix in disguise - it is simply the right number, and the interval still overlaps the six-arm one substantially.
+
+**Root cause, and the fix at its owner:** pooled figures were transcribed by hand from separate blocks. `claim-audit.py` now **computes** every pooled figure from the row data, with exact binomial intervals, so hand arithmetic of this kind cannot recur. It also had an overlapping-glob bug that printed two different seed blocks under identical labels; both are fixed and the four blocks now appear distinctly:
+
+| block | six arms | four arms |
+|---|---|---|
+| 20261209T235454 | 15/16 | 15/16 |
+| 20261210T000318 | 15/16 | 13/16 |
+| **pooled** | **30/32 = 93.8 %** | **28/32 = 87.5 %** |
+
+Fifth self-caught arithmetic or labelling error this session, every one found by recomputing rather than by re-reading. Committed as `54a0da4`; gate at 47 strings.
+
 ## Goal round 86 — pooled evidence: the defensible figures are lower than any single block
 
 Wrote `claim-audit.py`, which pools every recorded block per claim into one exact interval instead of quoting the most favourable run.
