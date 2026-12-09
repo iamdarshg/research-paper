@@ -248,6 +248,25 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 88 — interval audit: one claimed trend is not statistically separable
+
+Audited every percentage in the generator section for an accompanying interval. Most have one; several small-sample claims did not.
+
+**The guidance-copying trend fails the audit.**
+
+| guidance weight | near-copy | exact 95 % CI |
+|---|---|---|
+| 1.0 | 2/10 | 0.03-0.56 |
+| 2.0 | 2/10 | 0.03-0.56 |
+| 3.0 | 3/10 | 0.07-0.65 |
+| 5.0 | 4/10 | 0.12-0.74 |
+
+**Every interval overlaps every other.** So the "monotonic rise" I asserted last round is a direction of motion across four point estimates, not a separation between any two settings. It is now reported as **suggestive, not established**, with the intervals printed.
+
+That is the sixth claim this session to weaken under scrutiny, and it is the one I had been most confident about because the point estimates were perfectly ordered - which is exactly the pattern that small samples produce by chance.
+
+**Two gate weaknesses found while fixing it.** A needle edit that *swaps* one string for another leaves the list length unchanged, so the count floor did not catch the silent failure; the floor is now the exact registered count. And needles containing `--` must match the rendered en-dash, which the gate caught immediately (`12--74` vs `12-74`). Both fixed; gate at 50 strings. Committed as `8b0f1e1`.
+
 ## Goal round 87 — my pooled arithmetic was wrong; fixed and made un-repeatable
 
 Fixing the audit's labelling bug exposed a worse error underneath it: I had written **26/32** for the pooled four-arm steering, but the two blocks give 15 + 13 = **28/32 = 87.5 %** (CI 71.0-96.5 %), not 81.2 %.
