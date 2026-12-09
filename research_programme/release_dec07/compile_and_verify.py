@@ -161,6 +161,9 @@ def decision_docs_consistent() -> list[str]:
         'evidence-index-v1.md': [
             'lbm_converged', '0.211', 'one-sided', 'marginal',
         ],
+        'reviewer-ledger.md': [
+            'lbm_converged', 'median 0.211', 'one-sided', 'near-copies',
+        ],
     }
 
     problems: list[str] = []

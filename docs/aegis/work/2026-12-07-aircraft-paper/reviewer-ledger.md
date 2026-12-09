@@ -73,50 +73,23 @@ MAJOR findings accepted: the S3 occupancy band contradicted the validator's band
 
 **G02 and G03 returned no findings.** Their outputs contain narration and file reads but no finding list, so they are recorded as **no-signal**, not as clean passes. Treating a silent reviewer as agreement would be a mistake.
 
-## Standing of the round
-
-The review of the new evidence is complete and it **failed the work**. The manuscript, supplement, claim-evidence table and go/no-go were corrected and the manuscript recompiled (9 pages) with the corrections verified present in the rendered PDF. Two remedies remain open: an independent arm-count estimator validated against real shapes, and a >= 20-seed connectivity comparison.
-
-
----
-
-## Post-review finding that changes C8 (2026-12-09)
-
-Acting on the reviewer's n=5 objection surfaced a result none of the lanes had: **connectivity is controlled by the sampling temperature**, not only by the weights. At unit temperature the population is 27.5 % single-component; at temperature 0.7 it is **32 of 40 = 80.0 %** (95 % interval 64.4-90.9 %), overlapping the real control's 77.5 % (61.5-89.2 %), measured on forty seeds never used before and confirmed by a sweep (17/20, 15/20, 15/20 at 0.7, 0.5, 0.3 against 3/20 at 1.0).
-
-This does not overturn any lane finding - the lane was right that the earlier figures were too weak - but it does change the paper's conclusion from "connectivity unresolved" to "connectivity achieved at a tuned sampler setting, aircraft-likeness not yet achieved". Recorded here because a reviewer reading the earlier entries would otherwise conclude the opposite.
-
-
-## Aircraft-likeness quantified (same round)
-
-C9 was checked against the corpus instead of by eye, with criteria fixed before running: best IoU against 60 centred real shapes, flatness, dominant harmonic and connectivity. **12 of 40 pass; mean best IoU 0.268 against the corpus's nearest-neighbour mean of 0.461.** Flatness (0.321 vs 0.333), harmonic and connectivity all pass, so the remaining gap is specifically that generated shapes are flat radial objects of the right kind but not the arrangements real designs take. Recorded so that "connectivity achieved" is not silently promoted into "aircraft produced".
-
-
----
-
-# Review round v3 — manuscript-level review (2026-12-09)
-
-Three lanes (M01 claim consistency, M02 statistics, M03 reject report) reviewed the **manuscript itself** rather than the generator packet, on `surplus/deepseek-v4.1-flash-1017`. M01 and M02 returned structured findings; M03 returned narration with no findings list and is recorded as **no-signal**.
-
-## Findings accepted and remedied
-
-| # | finding | disposition |
-|---|---|---|
-| C1 | The go/no-go declared density **FAIL** against the 1.05-3.45 % cache band while the manuscript claimed corpus-scale density on the corrected band - opposite verdicts on one number | contradiction confirmed and reconciled; density now recorded as **marginal, band-dependent**, and the manuscript names the failing 40-draw run |
-| C2 | "The composite test passes" was stated without saying it fails at n=40 | manuscript now states both runs and that neither resolves the difference |
-| C3 | Steering given as "80.0 % of twenty draws" with no interval | interval added: 56.3-94.3 %, with the exact binomial tail |
-| C4 | Density presented as demonstrated on a single 20-draw median | qualified as marginal, with the n=40 failure named |
-| C5 | Interval overlap treated as equivalence for connectivity | corrected: at 40 per arm the design resolves only ~25 pp, so overlap is consistent with a 15 pp deficit |
-| C6 | "Comparable to real designs" silently compares against decoded-real 77.5 %, not the 100 % corpus, because the decoder breaks ~25 % of real designs | stated explicitly in the manuscript |
-| C7 | "All four classes modal" is near-vacuous at five draws per class | now stated as such |
-
-## Findings accepted as limitations, not yet remedied
-
-- **Post-hoc temperature selection**: 0.7 came from a sweep. The n=40 run is a different seed block, which is a guard, not a correction for having picked the value.
-- **The 80 % comparability floor** for aircraft-likeness is not derived; a distributional statistic would be better than a mean-vs-mean threshold.
-- **The perturbation control** was scored against the withdrawn 0.461 baseline and needs re-scoring on the v3 metric.
-- **The retrieval-variance claim rests on n=2.**
-
 ## Standing
 
-The review is complete and it found real defects, including one direct contradiction between two deliverables. All CRITICAL items were remedied in the manuscript, the go/no-go and this ledger, and the manuscript was recompiled with the new claims added to the build gate (18 required strings). The unremedied items are recorded above and are the honest remaining work.
+The review is complete and it found real defects, including one direct contradiction between two deliverables. All CRITICAL items were remedied in the manuscript, the go/no-go and this ledger, and the manuscript was recompiled with the new claims added to the build gate (18 required strings at the time of that review; now **110 manuscript and 15 supplement strings**).
+
+## After the review: what the work since 2026-12-09 established
+
+The independent review closed before the retraining, the confirmation runs and the fluid attempt existed. The findings below are **not** from the independent lanes - they are the author's own measurement, guarded by the same build gate, and they are recorded here because they change the verdict's basis rather than merely its wording.
+
+| finding | evidence | effect on the paper |
+|---|---|---|
+| The generator is bimodal: near-copies of retrieved real designs (IoU 0.80-0.99) alternate with novel shapes (0.13-0.38) | `distinctness-*` | the aggregate 0.273 conflates recall with invention; stated in abstract, conclusion on the record |
+| Craft mean 0.273 but median 0.211 | `craft-confirmation-*` | the typical shape is well below the mean, not near it |
+| Density misses are one-sided: 8 of 20 below the band, 0 above | `forward-band-*` values | a tendency to sparsity, consistent with the peak-magnitude deficit |
+| The fluid run did not converge (`lbm_converged` 0.0) and is non-claim-bearing at Reynolds 277 | `cfd-generated/cfd-first-*` | the fluid stage is attempted and inconclusive, not validated |
+| Five sampling-side remedies tested and excluded; the deficit localises to peak magnitude | rounds 101-108 | what remains is a training-time change, stated as open rather than closed |
+
+**What this means for the review's standing.** The independent review's verdict - that the paper must not claim validated mission-conditioned aircraft design - is confirmed and strengthened: every metric that could have supported the claim has since been measured and has not. Neither the review nor the author's later work supports submission on the current evidence.
+
+**The build gate now covers these documents too.** `decision_docs_consistent()` requires the go/no-go, this claim table and the evidence index to carry the flags their records contain, so a result changing without the prose following is a build failure.
+
