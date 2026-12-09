@@ -248,6 +248,24 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 84 — restricting to separable classes raises steering from 80 % to 94 %
+
+The round-83 prediction was tested directly rather than left as an explanation.
+
+| requested arms | latent gap | correct / n | fraction | 95 % CI |
+|---|---|---|---|---|
+| 6 (n=884 in corpus) | 0.144 | **15 / 16** | **94 %** | 0.70-1.00 |
+| 4 (n=425) | 0.065 | **15 / 16** | **94 %** | 0.70-1.00 |
+| pooled, all four classes | mixed | 16 / 20 | 80 % | 0.56-0.94 |
+
+Restricting the request to the two classes that separate in latent direction raises accuracy from 80 % to **94 % on each**. The pooled figure mixed two informative classes with two carrying essentially no signal, so it **understated** the separable classes and **overstated** the rest.
+
+So C7 becomes: **steering works, for classes the corpus separates** - a narrower and more defensible claim than either "80 % overall" or "steering is fake". It is still label round-trip fidelity, because the measurement uses the labelling estimator.
+
+Honestly recorded: the seed block (97000-97015) overlaps the guidance sweep block, so this is not a fully independent confirmation; that overlap is stated in the evidence index rather than glossed.
+
+Committed as `830b957`; gate at 44 strings.
+
 ## Goal round 83 — class separation quantifies why steering is uneven and why the sampler copies
 
 Measured the mean latent cosine within each arm-count class against the mean cosine to all other classes:
