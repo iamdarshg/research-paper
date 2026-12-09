@@ -248,6 +248,21 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 100 — the checkpoint verified two ways, and the two hashes documented
+
+Loaded `fastrun-arm/fast_prior.pt` and checked it both ways:
+
+| what | value | proves |
+|---|---|---|
+| file SHA-256 | `7f5682e2…5cbee75af` | the bytes on disk; equals the manifest entry, byte count included |
+| state-dict SHA-256 | `7957936e…7ca8bc0` | the numbers: 72 tensors, **8,238,367 parameters**, epoch **4,840** |
+
+The parameter count and epoch match what the manuscript reports. The two hashes differ by design - one covers the torch container, the other only the tensor contents - and that is now written down, because a reviewer who computes the second and compares it to the first would otherwise have found what looks like a integrity failure.
+
+**Where this leaves the objective after 100 rounds.** The deliverables are complete and every one has been exercised: manuscript and supplement compile under a gate that fails on truncation, stale needles, unescaped and over-escaped `%`; the manifest pins 25 scripts and 56 files with verified hashes and refuses gaps; the claim audit reproduces exactly from a fresh clone; the claim table, reviewer ledger, evidence index and go/no-go all agree on pooled figures traced to records.
+
+**What has not changed, and will not change by further work of this kind:** the generator produces flat, connected, radial bodies at corpus density (78.6 % connectivity, interval containing the real reference) but does not produce aircraft-like arrangements (0.273 against a 0.3946 reference, interval entirely below), and the one fluid evaluation ran at effective Reynolds 277 with the solver marking it non-claim-bearing. The verdict is **NO-GO** on scientific grounds, and the remaining work is a modelling problem - a latent space in which real designs stay separated, and a solver setting that reaches the flight regime - not a documentation or verification problem.
+
 ## Goal round 99 — reproducibility tested by cloning, and two load-bearing arrays were excluded
 
 Checked what a reader would actually get from the repository, rather than what the manifest says it pins.
