@@ -248,6 +248,20 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 97 — claim-language sweep finds the last unhedged density claim
+
+Scanned the rendered manuscript for unhedged claim verbs (`passes`, `demonstrates`, `proves`, `confirms`, `achieves`, `validates`) and read each hit in context. Most are correctly qualified - "it does not prove that dimensional drag worsened", "has to show ... and it does not yet do so". One was not:
+
+> "connectivity and density are **achieved** at tuned settings"
+
+Density is **marginal**: one twenty-seed retest passes and an independent forty-draw run does not. The sentence now separates the two - connectivity achieved with its pooled 78.6 % interval containing the real reference, density marginal - and keeps the point it was actually making, that the shapes sit between designs rather than on them.
+
+**The supplement had the complementary gap**: its pooled section gave a status for every claim except density, which it simply omitted. An omission reads as "no issue" to a reader scanning a table, so density-marginal is now stated there too.
+
+Gate at 54 manuscript and 15 supplement strings, all passing. Committed as `ca76e56`.
+
+The sweep is worth repeating whenever a new claim is added: qualified language is a property of each sentence, and nothing in the build checks for overclaiming - only for presence and for numbers matching records.
+
 ## Goal round 96 — the last surviving overclaim in the body, and an escape-check that had to be fixed twice
 
 Scanned the rendered body for claims the review had rejected. One survived: "**the composite test passes**" — the exact claim the v2 reviewer faulted (density fails at n=40) and that the later two-class separation finding contradicted.
