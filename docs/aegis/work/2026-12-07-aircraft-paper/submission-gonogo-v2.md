@@ -11,7 +11,7 @@ Candid verdict. "Go" would require every gate below to pass; each gate names the
 | Steering responds to a target-derived condition | **PARTIAL, WEAKENED** | `fastrun-arm/steering-test.json`: **80.0 %** (16/20) at 4,840 epochs vs 25 % chance; measured with the label's own estimator, so it is label round-trip fidelity rather than verified steering |
 | …while staying inside the corpus density band | **FAIL at that checkpoint** | occupancy 0.84 % vs corpus 1.05-3.45 %; the full test passes only at 858 epochs (61.1 %) |
 | Generated shapes are single connected bodies | **PASS at temperature 0.7** | 32/40 = 80.0 % (interval 64.4-90.9 %) on unused seeds vs real 77.5 %; 27.5 % at unit temperature |
-| Those bodies are aircraft-like | **STILL FAIL** | connected samples include blocks, ferries, triangles and stars; no fluid evaluation of any generated geometry |
+| Those bodies are aircraft-like | **FAIL, now quantified** | 12/40 pass corpus-derived criteria; mean best IoU 0.268 vs corpus nearest-neighbour 0.461. Flatness, harmonic and connectivity pass, so the gap is structural overlap. No fluid evaluation of any generated geometry |
 
 Steering, density and connectivity are now each demonstrated on unused seeds. The remaining gap is specific: connected output is not yet reliably aircraft-like, and nothing generated has been evaluated by the CFD stage. The manuscript is written around this limitation, but a paper whose headline capability is not demonstrated cannot be submitted as a positive result.
 

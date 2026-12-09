@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-09T19:32:37+0530",
+  "created": "2026-12-09T19:43:48+0530",
   "runs": {
     "fastrun": {
       "present": true,
@@ -65,6 +65,10 @@
       "present": true,
       "purpose": "arm-count conditioning, 4,840 epochs, loss 1.063 -> 0.227; steering-test.json",
       "files": {
+        "aircraft-likeness-20261209T194117.json": {
+          "bytes": 9823,
+          "sha256": "9c59633b5e89db6ae9813210e77ea55822287876d2d2f165fdb556a212d63e96"
+        },
         "arm-classes.json": {
           "bytes": 114,
           "sha256": "49fdda33a3fee7f3a8605f7c347a2bb84a1e5d02e050cb786428d64950d4b22a"
@@ -76,6 +80,10 @@
         "arm_labels.npy": {
           "bytes": 4060,
           "sha256": "bd904b8bb209cd18d73d15a8cf3dbe14a44ddd6ec42306ad095eed1dc4a5db2c"
+        },
+        "centred-volumes-sample.npy": {
+          "bytes": 6635648,
+          "sha256": "256a4503b9917c88857e694390bdac2af71c1e3c515abb2e92848012cfac781e"
         },
         "connectivity-n40-20261209T184111.json": {
           "bytes": 5843,
@@ -123,6 +131,7 @@
     "build_cond_rows.py": "917536abce632caaece82af26d05ba9a4fe48f4ebfd113bfc480ab1f71d1c210",
     "evaluate_retrain.py": "1921b9e2fc15830e8ae5d0c5834b5f55c45657ddbf3cc2616b9e4597fb5252c3",
     "diag_decode_space.py": "1108f2fedc0e8738946f301eaf24d1ab27effe8714312c4a89b101d705d51c70",
-    "connectivity_n40.py": "94e2bd0f099a7cc888ffe59a037f7747c14554f1bc1b04736491afb83d6a1bfe"
+    "connectivity_n40.py": "94e2bd0f099a7cc888ffe59a037f7747c14554f1bc1b04736491afb83d6a1bfe",
+    "aircraft_likeness.py": "2e6c4e645c4d9abbc81af7a2e2791cc671a3a89ea1a17d3bdfbba707c2bb3522"
   }
 }

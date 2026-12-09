@@ -85,3 +85,8 @@ The review of the new evidence is complete and it **failed the work**. The manus
 Acting on the reviewer's n=5 objection surfaced a result none of the lanes had: **connectivity is controlled by the sampling temperature**, not only by the weights. At unit temperature the population is 27.5 % single-component; at temperature 0.7 it is **32 of 40 = 80.0 %** (95 % interval 64.4-90.9 %), overlapping the real control's 77.5 % (61.5-89.2 %), measured on forty seeds never used before and confirmed by a sweep (17/20, 15/20, 15/20 at 0.7, 0.5, 0.3 against 3/20 at 1.0).
 
 This does not overturn any lane finding - the lane was right that the earlier figures were too weak - but it does change the paper's conclusion from "connectivity unresolved" to "connectivity achieved at a tuned sampler setting, aircraft-likeness not yet achieved". Recorded here because a reviewer reading the earlier entries would otherwise conclude the opposite.
+
+
+## Aircraft-likeness quantified (same round)
+
+C9 was checked against the corpus instead of by eye, with criteria fixed before running: best IoU against 60 centred real shapes, flatness, dominant harmonic and connectivity. **12 of 40 pass; mean best IoU 0.268 against the corpus's nearest-neighbour mean of 0.461.** Flatness (0.321 vs 0.333), harmonic and connectivity all pass, so the remaining gap is specifically that generated shapes are flat radial objects of the right kind but not the arrangements real designs take. Recorded so that "connectivity achieved" is not silently promoted into "aircraft produced".

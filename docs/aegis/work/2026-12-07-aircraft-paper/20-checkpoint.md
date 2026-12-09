@@ -248,6 +248,22 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 63 — connectivity solved by sampling temperature (80.0 % at n=40)
+
+Chasing the reviewer's n=5 objection produced a result none of the lanes had: **connectivity is controlled by the sampling temperature**, not only by the weights.
+
+| temperature | single-component | n | note |
+|---|---|---|---|
+| 1.0 | 27.5 % (11/40) | 40 | unit temperature, as shipped |
+| 0.7 | **32/40 = 80.0 %** (95 % interval 64.4-90.9 %) | 40 | **unused seeds 70000+**, overlap with real 77.5 % (61.5-89.2 %) |
+| sweep 0.7 / 0.5 / 0.3 / 1.0 | 17 / 15 / 15 / 3 of 20 | separate seed block | smooth, not a lucky value |
+
+A first regression attempt was refuted on the way: the VAE's 8x downsample does **not** create fragments (pooling 80 corpus shapes leaves 100 % single-component), so the fragmentation was genuinely in the latent and had to be fixed in sampling.
+
+Visual check (`fastrun-arm/temp07-grid.png`): connected hub-and-pod ferries, a three-pod triangle, a four-arm cross and a six-arm star. So connected multirotor layouts are now produced **relatively** - and the same image honestly shows blocks and ferries too, so C9 (aircraft-likeness) stays unsupported.
+
+Propagated: manuscript (10 pp) and supplement (6 pp) recompiled, with the stale "connectivity remains unresolved" paragraph deleted from the supplement after the PDF search caught it contradicting the new result. Claim table C8 -> SUPPORTED at temperature 0.7, C9 -> still unsupported. Go/no-go and reviewer ledger updated to record that this changes the paper's conclusion without overturning any lane finding. Committed as `d7a32ff`.
+
 ## Goal round 62 — work products committed, deliverables audited across all four artefacts
 
 - **Worktree**: the isolated worktree already existed (`research-paper-codex-release-dec06`, branch `codex/research-release-dec06`); the branch carries commit `3d7a8d1` plus `8445145`.

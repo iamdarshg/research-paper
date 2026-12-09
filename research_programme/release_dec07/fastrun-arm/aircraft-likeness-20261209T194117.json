@@ -1,0 +1,377 @@
+{
+  "standing": "preregistered aircraft-likeness criteria; measured against 60 real corpus shapes",
+  "epoch": 4840,
+  "temperature": 0.7,
+  "n": 40,
+  "corpus_nn_iou": {
+    "mean": 0.461,
+    "p10_used": 0.3
+  },
+  "criteria": "PP1 best IoU >= 0.300; PP2 flatness in [0.15, 0.75]; PP3 harmonic >= 2; PP4 single component",
+  "passing": 12,
+  "fraction_passing": 0.3,
+  "mean_best_ref_iou": 0.2678128464241925,
+  "rows": [
+    {
+      "seed": 80000,
+      "requested_arms": 2,
+      "best_ref_iou": 0.14131944444444444,
+      "flatness": 0.358974358974359,
+      "harmonic": 2,
+      "components": 1,
+      "occupancy": 0.008897569444444444
+    },
+    {
+      "seed": 80001,
+      "requested_arms": 3,
+      "best_ref_iou": 0.4454802259887006,
+      "flatness": 0.28205128205128205,
+      "harmonic": 3,
+      "components": 1,
+      "occupancy": 0.020345052083333332
+    },
+    {
+      "seed": 80002,
+      "requested_arms": 4,
+      "best_ref_iou": 0.36016260162601627,
+      "flatness": 0.3333333333333333,
+      "harmonic": 4,
+      "components": 1,
+      "occupancy": 0.01317455150462963
+    },
+    {
+      "seed": 80003,
+      "requested_arms": 6,
+      "best_ref_iou": 0.8226317304923697,
+      "flatness": 0.28205128205128205,
+      "harmonic": 6,
+      "components": 1,
+      "occupancy": 0.027922453703703703
+    },
+    {
+      "seed": 80004,
+      "requested_arms": 2,
+      "best_ref_iou": 0.28049395161290325,
+      "flatness": 0.5641025641025641,
+      "harmonic": 2,
+      "components": 1,
+      "occupancy": 0.022560402199074073
+    },
+    {
+      "seed": 80005,
+      "requested_arms": 3,
+      "best_ref_iou": 0.21645796064400716,
+      "flatness": 0.20512820512820512,
+      "harmonic": 3,
+      "components": 1,
+      "occupancy": 0.011492693865740741
+    },
+    {
+      "seed": 80006,
+      "requested_arms": 4,
+      "best_ref_iou": 0.5710295291300878,
+      "flatness": 0.2564102564102564,
+      "harmonic": 4,
+      "components": 1,
+      "occupancy": 0.014494719328703705
+    },
+    {
+      "seed": 80007,
+      "requested_arms": 6,
+      "best_ref_iou": 0.09063291139240506,
+      "flatness": 0.2564102564102564,
+      "harmonic": 6,
+      "components": 2,
+      "occupancy": 0.005434389467592593
+    },
+    {
+      "seed": 80008,
+      "requested_arms": 2,
+      "best_ref_iou": 0.30672748004561,
+      "flatness": 0.5641025641025641,
+      "harmonic": 2,
+      "components": 1,
+      "occupancy": 0.01806640625
+    },
+    {
+      "seed": 80009,
+      "requested_arms": 3,
+      "best_ref_iou": 0.30045011252813203,
+      "flatness": 0.48717948717948717,
+      "harmonic": 3,
+      "components": 1,
+      "occupancy": 0.014268663194444444
+    },
+    {
+      "seed": 80010,
+      "requested_arms": 4,
+      "best_ref_iou": 0.08416988416988418,
+      "flatness": 0.6153846153846154,
+      "harmonic": 4,
+      "components": 2,
+      "occupancy": 0.014702690972222222
+    },
+    {
+      "seed": 80011,
+      "requested_arms": 6,
+      "best_ref_iou": 0.1712538226299694,
+      "flatness": 0.15384615384615385,
+      "harmonic": 6,
+      "components": 1,
+      "occupancy": 0.004928023726851852
+    },
+    {
+      "seed": 80012,
+      "requested_arms": 2,
+      "best_ref_iou": 0.20318069646284617,
+      "flatness": 0.41025641025641024,
+      "harmonic": 2,
+      "components": 1,
+      "occupancy": 0.01629412615740741
+    },
+    {
+      "seed": 80013,
+      "requested_arms": 3,
+      "best_ref_iou": 0.10177471930459979,
+      "flatness": 0.2564102564102564,
+      "harmonic": 3,
+      "components": 1,
+      "occupancy": 0.006401909722222222
+    },
+    {
+      "seed": 80014,
+      "requested_arms": 4,
+      "best_ref_iou": 0.1657882127455678,
+      "flatness": 0.28205128205128205,
+      "harmonic": 6,
+      "components": 1,
+      "occupancy": 0.006058304398148148
+    },
+    {
+      "seed": 80015,
+      "requested_arms": 6,
+      "best_ref_iou": 0.7628979143798024,
+      "flatness": 0.3076923076923077,
+      "harmonic": 6,
+      "components": 1,
+      "occupancy": 0.0224609375
+    },
+    {
+      "seed": 80016,
+      "requested_arms": 2,
+      "best_ref_iou": 0.17275747508305647,
+      "flatness": 0.10256410256410256,
+      "harmonic": 6,
+      "components": 1,
+      "occupancy": 0.0025318287037037037
+    },
+    {
+      "seed": 80017,
+      "requested_arms": 3,
+      "best_ref_iou": 0.09770860354517942,
+      "flatness": 0.41025641025641024,
+      "harmonic": 3,
+      "components": 1,
+      "occupancy": 0.011863425925925927
+    },
+    {
+      "seed": 80018,
+      "requested_arms": 4,
+      "best_ref_iou": 0.1060136391816491,
+      "flatness": 0.3076923076923077,
+      "harmonic": 6,
+      "components": 2,
+      "occupancy": 0.008879484953703705
+    },
+    {
+      "seed": 80019,
+      "requested_arms": 6,
+      "best_ref_iou": 0.7418343349882415,
+      "flatness": 0.358974358974359,
+      "harmonic": 6,
+      "components": 1,
+      "occupancy": 0.02610496238425926
+    },
+    {
+      "seed": 80020,
+      "requested_arms": 2,
+      "best_ref_iou": 0.18562231759656653,
+      "flatness": 0.46153846153846156,
+      "harmonic": 2,
+      "components": 1,
+      "occupancy": 0.010525173611111112
+    },
+    {
+      "seed": 80021,
+      "requested_arms": 3,
+      "best_ref_iou": 0.4645161290322581,
+      "flatness": 0.358974358974359,
+      "harmonic": 3,
+      "components": 1,
+      "occupancy": 0.01661964699074074
+    },
+    {
+      "seed": 80022,
+      "requested_arms": 4,
+      "best_ref_iou": 0.08794137241838774,
+      "flatness": 0.23076923076923078,
+      "harmonic": 4,
+      "components": 2,
+      "occupancy": 0.0025227864583333335
+    },
+    {
+      "seed": 80023,
+      "requested_arms": 6,
+      "best_ref_iou": 0.16263440860215053,
+      "flatness": 0.23076923076923078,
+      "harmonic": 6,
+      "components": 1,
+      "occupancy": 0.005027488425925926
+    },
+    {
+      "seed": 80024,
+      "requested_arms": 2,
+      "best_ref_iou": 0.19612903225806452,
+      "flatness": 0.25,
+      "harmonic": 2,
+      "components": 1,
+      "occupancy": 0.011302806712962963
+    },
+    {
+      "seed": 80025,
+      "requested_arms": 3,
+      "best_ref_iou": 0.0854004252303331,
+      "flatness": 0.5384615384615384,
+      "harmonic": 3,
+      "components": 1,
+      "occupancy": 0.0166015625
+    },
+    {
+      "seed": 80026,
+      "requested_arms": 4,
+      "best_ref_iou": 0.35920357578220236,
+      "flatness": 0.3333333333333333,
+      "harmonic": 3,
+      "components": 1,
+      "occupancy": 0.013165509259259259
+    },
+    {
+      "seed": 80027,
+      "requested_arms": 6,
+      "best_ref_iou": 0.16202270381836945,
+      "flatness": 0.15384615384615385,
+      "harmonic": 6,
+      "components": 1,
+      "occupancy": 0.004512080439814815
+    },
+    {
+      "seed": 80028,
+      "requested_arms": 2,
+      "best_ref_iou": 0.1412703922249219,
+      "flatness": 0.358974358974359,
+      "harmonic": 2,
+      "components": 1,
+      "occupancy": 0.008906611689814815
+    },
+    {
+      "seed": 80029,
+      "requested_arms": 3,
+      "best_ref_iou": 0.16625615763546797,
+      "flatness": 0.20512820512820512,
+      "harmonic": 3,
+      "components": 1,
+      "occupancy": 0.004711009837962963
+    },
+    {
+      "seed": 80030,
+      "requested_arms": 4,
+      "best_ref_iou": 0.1060136391816491,
+      "flatness": 0.3076923076923077,
+      "harmonic": 6,
+      "components": 2,
+      "occupancy": 0.008879484953703705
+    },
+    {
+      "seed": 80031,
+      "requested_arms": 6,
+      "best_ref_iou": 0.6126126126126126,
+      "flatness": 0.28205128205128205,
+      "harmonic": 6,
+      "components": 1,
+      "occupancy": 0.01806640625
+    },
+    {
+      "seed": 80032,
+      "requested_arms": 2,
+      "best_ref_iou": 0.16352288488210817,
+      "flatness": 0.38461538461538464,
+      "harmonic": 2,
+      "components": 1,
+      "occupancy": 0.018690321180555556
+    },
+    {
+      "seed": 80033,
+      "requested_arms": 3,
+      "best_ref_iou": 0.12712871287128713,
+      "flatness": 0.358974358974359,
+      "harmonic": 3,
+      "components": 1,
+      "occupancy": 0.008870442708333334
+    },
+    {
+      "seed": 80034,
+      "requested_arms": 4,
+      "best_ref_iou": 0.09243697478991597,
+      "flatness": 0.4358974358974359,
+      "harmonic": 4,
+      "components": 1,
+      "occupancy": 0.008698640046296295
+    },
+    {
+      "seed": 80035,
+      "requested_arms": 6,
+      "best_ref_iou": 0.7451487710219923,
+      "flatness": 0.38461538461538464,
+      "harmonic": 6,
+      "components": 1,
+      "occupancy": 0.03687427662037037
+    },
+    {
+      "seed": 80036,
+      "requested_arms": 2,
+      "best_ref_iou": 0.11346717798330702,
+      "flatness": 0.5897435897435898,
+      "harmonic": 2,
+      "components": 1,
+      "occupancy": 0.012107566550925927
+    },
+    {
+      "seed": 80037,
+      "requested_arms": 3,
+      "best_ref_iou": 0.15352281825460368,
+      "flatness": 0.7948717948717948,
+      "harmonic": 3,
+      "components": 1,
+      "occupancy": 0.028727213541666668
+    },
+    {
+      "seed": 80038,
+      "requested_arms": 4,
+      "best_ref_iou": 0.28277972027972026,
+      "flatness": 0.22857142857142856,
+      "harmonic": 4,
+      "components": 4,
+      "occupancy": 0.009458188657407407
+    },
+    {
+      "seed": 80039,
+      "requested_arms": 6,
+      "best_ref_iou": 0.16211878009630817,
+      "flatness": 0.23076923076923078,
+      "harmonic": 6,
+      "components": 1,
+      "occupancy": 0.00559714988425926
+    }
+  ],
+  "verdict": "NOT SUPPORTED"
+}
