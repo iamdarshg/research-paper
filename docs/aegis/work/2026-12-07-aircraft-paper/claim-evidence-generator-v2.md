@@ -157,7 +157,7 @@ Restricting the request to the two classes that are separable in latent directio
 |---|---|---|---|
 | Connectivity, T=0.7 | **55/70 = 78.6 %** | 67.1-87.5 % | real decoded 77.5 % (inside the interval) |
 | Steering, six arms | **30/32 = 93.8 %** | 79.2-99.2 % | chance 25 % |
-| Steering, four arms | **26/32 = 81.2 %** | 63.6-92.8 % | chance 25 % |
+| Steering, four arms | **28/32 = 87.5 %** | 71.0-96.5 % | chance 25 % |
 | Aircraft-likeness | **0.273** (n=20) | 0.189-0.358 | self-test 0.3946 (interval entirely below) |
 | Connectivity, T=1.0 | 11/40 = 27.5 % | 14.6-43.9 % | the temperature effect |
 

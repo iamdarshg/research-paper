@@ -29,7 +29,7 @@ Supporting diagnostics that explain the last two rows rather than excuse them:
 | Connectivity T=0.7 | 78.6 % (55/70) | 67.1-87.5 % |
 | Connectivity T=1.0 | 27.5 % (11/40) | 14.6-43.9 % |
 | Steering, six arms | 93.8 % (30/32) | 79.2-99.2 % |
-| Steering, four arms | 81.2 % (26/32) | 63.6-92.8 % |
+| Steering, four arms | 87.5 % (28/32) | 71.0-96.5 % |
 | Aircraft-likeness | 0.273 (n=20) | 0.189-0.358 |
 
 ## Gate 2 — Are the numerical claims pinned?

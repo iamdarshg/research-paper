@@ -63,13 +63,34 @@ def main():
         if d:
             steer.append({"block": "all four classes", "k": round(d["diagonal_accuracy"] * d["n_draws"]),
                           "n": d["n_draws"], "fraction": d["diagonal_accuracy"]})
-    for name in ("steering-separable-*.json", "steering-separable-replication-*.json"):
-        d = load(name)
-        if d:
+    # Read EVERY matching record, labelled by its actual filename. The earlier version
+    # took only the last match per glob, so the first block and the replication were
+    # reported with identical values - a labelling bug in the audit, not in the records.
+    records = sorted({p for g in ("steering-separable-*.json", "steering-separable-replication-*.json")
+                      for p in RUN.glob(g)})
+    for path in records:
+            d = json.loads(path.read_text())
+            stamp = path.stem.split("-")[-1]
             for arms, row in d["rows"].items():
-                steer.append({"block": f"arms={arms} {name[:28]}", "k": row["correct"], "n": row["n"],
+                steer.append({"block": f"arms={arms} {stamp}", "k": row["correct"], "n": row["n"],
                               "fraction": row["fraction"], "ci95": row.get("ci95")})
     out["steering"] = steer
+
+
+    # Pooled figures are COMPUTED here, not transcribed. A hand-entered 26/32 for the
+    # four-arm class was wrong (15+13 = 28/32); computing them removes that class of error.
+    def pool(rows):
+        k = sum(r["k"] for r in rows); n = sum(r["n"] for r in rows)
+        return {"k": k, "n": n, "fraction": k / n, "ci95": list(cp(k, n))}
+
+    conn_rows = [r for r in out["connectivity_single_component"] if "confirmation" in r["block"] or "T=0.7" in r["block"]]
+    six = [r for r in steer if r["block"].startswith("arms=6")]
+    four = [r for r in steer if r["block"].startswith("arms=4")]
+    out["pooled"] = {
+        "connectivity_T07": pool(conn_rows),
+        "steering_arms6": pool(six) if six else None,
+        "steering_arms4": pool(four) if four else None,
+    }
 
     print(json.dumps(out, indent=2))
     (RUN / "claim-audit.json").write_text(json.dumps(out, indent=2))
