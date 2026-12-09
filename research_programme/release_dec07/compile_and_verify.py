@@ -67,10 +67,43 @@ def manifest_coverage() -> list[str]:
     return missing
 
 
+def manifest_hash_mismatches() -> list[str]:
+    """Every pinned hash must still match the file on disk.
+
+    Run files are stored as {"bytes", "sha256"}; scripts as bare hash strings.
+    Comparing the wrong shape reports dozens of false mismatches, so the shape is
+    resolved explicitly here rather than inferred.
+    """
+    import hashlib as _hashlib
+    import json as _json
+
+    here = HERE
+    man = _json.loads((here / 'generator-manifest.json').read_text())
+    bad: list[str] = []
+
+    def check(label, path, entry):
+        if not path.exists():
+            bad.append(f'{label} missing')
+            return
+        expected = entry['sha256'] if isinstance(entry, dict) else entry
+        actual = _hashlib.sha256(path.read_bytes()).hexdigest()
+        if actual != expected:
+            bad.append(f'{label} hash mismatch (rebuild the manifest)')
+
+    for name, ent in man['scripts'].items():
+        check(name, here / name, ent)
+    for run, d in man['runs'].items():
+        for f, ent in d.get('files', {}).items():
+            check(f'{run}/{f}', here / run / f, ent)
+    return bad
+
+
 def main() -> int:
     failures = []
     for gap in manifest_coverage():
         failures.append(f'manifest: {gap} not pinned')
+    for gap in manifest_hash_mismatches():
+        failures.append(f'manifest: {gap}')
     for name, n in REQUIRED.items():
         if len(DOCS[name]) < n:
             failures.append(f'{name}: only {len(DOCS[name])} needles, expected >= {n} (a needle edit silently failed)')
