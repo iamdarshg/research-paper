@@ -24,15 +24,15 @@ PDFLATEX = Path(r'C:\ProgramData\TinyTeX\bin\windows\pdflatex.exe')
 
 DOCS = {
     'manuscript-working': [
-        '80.0', 'submission decision is negative', 'the exclusion list, so that no work is spent', 'not an artefact of sampling settings', '30 of 32 draws pooled over two disjoint seed blocks', '55 of 70 = 78.6', 'a negative control rather than a strong causal test', 'scaling by 1.5 raises median occupancy', '30.8 against 37.7', 'magnitude deficit at the peaks', '27.5', '77.5', '0.241', '0.395', '0.511', '14.6', '64.4',
+        'that is 80.0%', 'appeared to pass while reporting 61.1', 'could look like a goalpost move', '8,681,669 parameters', '12 of 40 shapes pass in the first version', 'A generated sample at 0.24', '1.22% to 1.25%', '0.70, 0.64, 0.55, 0.82, 1.04', 'midpoint averages 2.03', 'span 0.24 to 3.7', 'the decoded midpoint is higher in every case', 'six arms reaches 15 of 16', '34 of 40 are connected', 'from 1.83', 'submission decision is negative', 'the exclusion list, so that no work is spent', 'not an artefact of sampling settings', '30 of 32 draws pooled over two disjoint seed blocks', '55 of 70 = 78.6', 'a negative control rather than a strong causal test', 'scaling by 1.5 raises median occupancy', '30.8 against 37.7', 'magnitude deficit at the peaks', 'far above the 27.5% at unit sampling temperature', 'containing the 77.5% reached by real latents', 'the generated population reaches 0.241', 'The self-test gives 0.395', 'scores 0.132 and 0.511 on the same aligned metric', '(11 of 40, 95% interval 14.6', '32 of 40 = 80.0% (95% interval 64.4',
         'label round-trip', 'locally convex', '96 of 96', '37 × 39 × 13', '0.016% to 0.877%', '41% of shapes', '80% of 20 draws', '17 of 20 at 0.7', 'not globally so', 'degrades gracefully on average',
         '168 times slower', 
         'free generation from a', 'three critical errors',
-         '0.71', 'not equivalence', 'only differences near twenty-five',
-        '0.424', '0.412', '76.7', '57.7', '0.352',
+         'Density did not replicate at n=40 (median 0.71%', 'not equivalence', 'only differences near twenty-five',
+        'scores 0.424 (median 0.412) over forty draws', 'scores 0.424 (median 0.412) over forty draws', '23 = 76.7% are single-component', 'exact 95% interval 57.7', 'average 0.352 against the 0.395 self-test',
         'near-copies', 'two modes', 'mode-aware reporting',
-        '0.621', '0.450', 'decoder therefore behaves convexly', 'unbounded logits', 'not a distance-to-manifold problem',  'somewhat flatter than real ones', 'the larger comparison qualifies that', '2.09', 'excludes one real design in five', 'do not retroactively satisfy it', 'no longer prospective but executed', 'while density is marginal', 'it is not one', 'far below', 'non-claim-bearing by the solver', 'Pooling every block', '67.1', '30 of 32', 'repeats at 15 of 16', 'reported as suggestive, not established', '12–74', '3–56', 'understates performance on the separable', '0.432 for eleven', 'not linearly separable', 'no temperature at which samples', '0.318', 'reverses the ordering', 'not physical validation', 'geometry-dependent loads', 'misleading in either direction',
-        '0.479', 'would be worse at higher guidance', '0.273', '96500',
+        'generated population’s favour (0.450 against 0.621', 'generated population’s favour (0.450 against 0.621', 'decoder therefore behaves convexly', 'unbounded logits', 'not a distance-to-manifold problem',  'somewhat flatter than real ones', 'the larger comparison qualifies that', 'of 2.09%, with a 10th percentile', 'excludes one real design in five', 'do not retroactively satisfy it', 'no longer prospective but executed', 'while density is marginal', 'it is not one', 'far below', 'non-claim-bearing by the solver', 'Pooling every block', 'an independent confirmation block (67.1', '30 of 32', 'repeats at 15 of 16', 'reported as suggestive, not established', 'intervals are wide (12–74%', 'against 3–56% at 1.0', 'understates performance on the separable', '0.432 for eleven', 'not linearly separable', 'no temperature at which samples', 'at 0.85 it falls to 0.318', 'reverses the ordering', 'not physical validation', 'geometry-dependent loads', 'misleading in either direction',
+        'rises from 0.295 to 0.479', 'would be worse at higher guidance', 'reaches 0.273 over twenty shapes', 'twenty further unused seeds (96500',
         'stated convention, not a derived threshold', 
     ],
     'supplement-working': [
@@ -58,7 +58,7 @@ def unescaped_percent(src: str) -> list[int]:
     return [src.count('\n', 0, m.start()) + 1 for m in re.finditer(r'(?<!\\)%', src)]
 
 
-REQUIRED = {'manuscript-working': 77, 'supplement-working': 15}
+REQUIRED = {'manuscript-working': 90, 'supplement-working': 15}
 
 
 def index_trace_values() -> list[str]:

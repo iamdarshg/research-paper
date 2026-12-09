@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-10T03:24:30+0530",
+  "created": "2026-12-10T03:36:05+0530",
   "runs": {
     "fastrun": {
       "present": true,
@@ -204,7 +204,7 @@
     "build_generator_manifest.py": "5422bd55bcdae5e4e0ddabe8f6bc68366c0e8b430a392ae7cb92b4b25b8a28ea",
     "cfd_first_generated.py": "189a51d3ae87b1eb33bf512e5678e28688cf6cb2dbed606c2ebccf68b48bad57",
     "claim-audit.py": "24e574ed91cc90e92d67fc474fa934b652ae099b03ba792bc8ba6ece7803c4ec",
-    "compile_and_verify.py": "ca4b48dafb843f8acd2d93b6e93e3b4361814f26fd151a0909cfa8746d312b60",
+    "compile_and_verify.py": "f0e3d113de9245a56533a923a10a2e3f7796af479857ace29cb86eb605e587b4",
     "connectivity_n40.py": "94e2bd0f099a7cc888ffe59a037f7747c14554f1bc1b04736491afb83d6a1bfe",
     "diag_conditioning.py": "4232b10912e3d4bb098b71cb43164f4f8f12bdd07ae1a9a1a910c710805042d1",
     "diag_decode_space.py": "1108f2fedc0e8738946f301eaf24d1ab27effe8714312c4a89b101d705d51c70",
@@ -213,6 +213,7 @@
     "evaluate_retrain.py": "1921b9e2fc15830e8ae5d0c5834b5f55c45657ddbf3cc2616b9e4597fb5252c3",
     "evidence_audit.py": "0c6584d18f06ad93b413b5da086f171503f564926ed4e2e316bb9c77082f44d8",
     "fast_prior.py": "fbeecac94c9f1a0314396a8b2180e7a0dd4282dcb55cb688c5a42acb07f86fd9",
+    "fix_bare_needles.py": "44c1105da1fd67a3bd69767040c69c658a6a082b2529dba866d476855679349a",
     "pilot_runner.py": "7b7cca7973575990d0d2c3dc3e504c0489da5e10496666a85b985c0911bf87bf",
     "pilot_safety.py": "168c3f5183bb0dba8fcf29894428d334d136162c77f5531543a4ce26d123a899",
     "register_needles.py": "7e8192ecee56fbfadb3845062560b94c72649d62bf502e2cf1ad865e37ca0bf4",
