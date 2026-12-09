@@ -248,6 +248,26 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 131 — "reproducible" needed a boundary stated, not just a passing gate
+
+Rounds 128 to 130 made the build reproducible on another machine. This round asked the harder question: **what does a reviewer actually reproduce?**
+
+Verified from a fresh clone under a non-UTF-8 console:
+
+| check | result |
+|---|---|
+| build gate | exit 0 |
+| `claim-audit.py` | exit 0, pooled figures identical |
+| determinism | three consecutive runs byte-identical |
+
+**But 19 of 33 scripts cannot run from a clone at all** - they require a ~99 MB checkpoint that is hash-pinned and not stored. Those are resampling, retraining and the fluid evaluation: the generation half of the pipeline.
+
+So the honest statement, now in the go/no-go: **the analysis reproduces exactly; the generation does not, and cannot without releasing the weights.** `SCRIPT-INVENTORY.md` lists which script falls on which side, and the gate now requires that inventory to exist and still carry both categories.
+
+The distinction matters for the objective. "Reproducible manifests" is satisfied for the evidence chain - every number in the paper can be re-derived from committed records - but not for the experiment. Saying only the first, which is what "reproducible" alone implies, would be the same kind of omission this session has spent twenty rounds finding elsewhere.
+
+Committed as `082ddc2`.
+
 ## Goal round 130 — every text read now specifies UTF-8, and the fixer broke one reader anyway
 
 Mirrored round 129's write fix onto reads. Twenty-three scripts called `read_text()` with no encoding, including the gate's own JSON record reads; those use the platform default, which on Windows may be cp1252, and pass today only because the files read happen to be ASCII.
