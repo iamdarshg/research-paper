@@ -23,9 +23,10 @@ Pass for the defect findings: the guidance effect (0.016 % -> 0.877 %), the auto
 
 | artefact | status |
 |---|---|
-| Working manuscript PDF, 9 pages, no undefined references | **PASS** (`manuscript-working.pdf`) |
-| Supplement PDF, 5 pages, generator runs + preregistered criteria | **PASS** (`supplement-working.pdf`) |
+| Working manuscript PDF, 11 pages, build-gated | **PASS** (`manuscript-working.pdf`, verified by `compile_and_verify.py`) |
+| Supplement PDF, 6 pages, generator runs + preregistered criteria | **PASS** (`supplement-working.pdf`, same gate) |
 | Reproducible manifest binding runs, checkpoints and scripts | **PASS** (`generator-manifest.json`, SHA-256 per file) |
+| Build gate that fails on stale, truncated or missing content | **PASS** - self-tested against both failure classes before being trusted |
 
 The manifest earned its place: on first build it reported one listed run as missing, which exposed that two directories had been swapped - the "no-augmentation" run was sitting under the name `fastrun-uncond-plateau` and produced the held-out validation record at epoch 2,437. The directory was renamed, the superseded early conditional checkpoint moved to `archive/`, and the manifest and supplement table rebuilt to match.
 
