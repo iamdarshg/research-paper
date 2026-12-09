@@ -230,6 +230,18 @@ A control rules out the decoder: comparing decode(midpoint) against the occupanc
 
 Generated median occupancy 1.19 % against real 2.21 %; planform flatness 0.27 against 0.36. Both measured on the twelve-versus-hundred comparison of round 102-103.
 
+## Two different measurements were being quoted as one population
+
+| figure | measurement | n |
+|---|---|---|
+| 0.273 (0.189-0.358) | alignment-invariant overlap, real-to-real self-test 0.3946 | 20 shapes |
+| 0.27 against 0.36 | deterministic planform flatness descriptor | 12 generated, 100 real |
+| 1.19 % against 2.21 % | decoded occupancy | 12 generated, 100 real |
+
+These are **three separate measurements on two different sample sizes**. The conclusion previously placed the 0.273 interval and the 0.27 flatness side by side as if one population; it now names which sample each comes from and which figure to quote for similarity. The body states explicitly that the flatness comparison is not the alignment-invariant overlap.
+
+Note 0.27 is exactly 7/26 - a median over twelve even-valued ratios, not a rounded 0.273.
+
 ## How to read C7
 
 C7 is the only positive generation-side claim available, and it is deliberately narrow: the model **responds to an arm-count condition**, measured against a fixed estimator, with chance at 25 %. It is not a claim that conditioned samples are good aircraft, and it does not survive alone for a "steerable generative design" headline until C8 is resolved.
