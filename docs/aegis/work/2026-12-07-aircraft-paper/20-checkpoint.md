@@ -248,6 +248,26 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 67 — my aircraft-likeness metric was broken; corrected
+
+Two rounds of measurement contradicted each other: generated latents had cosine 0.98 to their nearest real latent and decoded at 0.81-0.95 IoU with it, yet the aircraft-likeness score said 0.268 against a 0.461 baseline. One of them had to be wrong.
+
+**The bug was mine.** A self-test - scoring **real** shapes with the same metric - returned 0.260, roughly half their known similarity. The centring transform (centroid-shift into a 48^3 box) was corrupting the volumes before IoU was computed. So both `0.268` and `0.461` were on an invalid scale, and the conclusion drawn from them ("generated shapes are structurally unlike real designs") was not supported by that evidence.
+
+Re-measured with no transform, against a pool of 120 decoded real shapes:
+
+| population | mean best IoU | median |
+|---|---|---|
+| real vs pool (corpus baseline, n=30) | **0.448** | 0.368 |
+| generated, temperature 0.7 (n=40) | **0.326** | 0.193 |
+| generated above the baseline | 8 of 40 | |
+
+So the gap is **smaller than reported** (0.12 rather than 0.19) but it survives on a validated scale, and 34 of 40 stay connected at median occupancy 1.04 %. The claim table and go/no-go now carry the corrected numbers and state the withdrawal explicitly.
+
+Rule added to the claim table: **a similarity metric must first reproduce the corpus's own self-similarity before it is used to score generated data.** A metric that cannot score real-vs-real correctly cannot score generated-vs-real. Committed as `5e17189`.
+
+This is the second measurement error this session caught by self-test (the first was the steering denominator). Both were mine, both were caught by checking a control rather than re-reading the code.
+
 ## Goal round 66 — perturbation control puts the defect in the sampler, not the latent space
 
 Added the control that separates "the representation cannot express aircraft" from "the sampler cannot find them". A real design whose latent is perturbed is still novel but on-mode.

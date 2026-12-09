@@ -12,7 +12,7 @@ Status as of 2026-12-09 ~07:00 IST. Every row names the artefact that would fals
 | C6 | The corpus is single-component, flat (z/span 0.33) and has four real arm counts (6/4/2/3) | SUPPORTED | 200 train + 40 val shapes, `build_arm_labels.py` counts | any measurement disagreeing |
 | C7 | A conditional prior on arm count reproduces the requested label on its own measurement, at corpus-matched density | **SUPPORTED (narrow)** | `fastrun-arm/steering-test.json`: 16/20 = 80.0 %, all four rows modal, S1-S3 pass after the occupancy band was corrected to the decoded-real p10-p90. Band frozen and re-tested on 20 unused seeds: median occupancy 0.95 % inside band, 12/20 inside (36-81 %). Measurement is the label's own estimator, so this is label round-trip fidelity, not independently verified steering | an independent estimator agreeing; the effect vanishing on new seeds (it did not) |
 | C8 | Generated shapes are single connected bodies at a rate comparable to real designs | **SUPPORTED at temperature 0.7** | `fastrun-arm/temp07-n40-*.json`: **32/40 = 80.0 %** single-component (95 % interval 64.4-90.9 %) on unused seeds, against real 31/40 = 77.5 % (61.5-89.2 %); intervals overlap. At unit temperature the figure is 27.5 % (14.6-43.9 %), so connectivity is a property of the sampler, not the weights | a fresh run at 0.7 falling below the real interval; note the connected bodies include blocks and ferries, so connectivity is not aircraft-likeness |
-| C9 | The generator produces aircraft-like airframes reliably | **NOT SUPPORTED, with a corrected metric** | Re-measured without any transform against 120 decoded real shapes: corpus baseline **0.448**, generated **0.326** (median 0.193), 8 of 40 reach the baseline; 34 of 40 connected, median occupancy 1.04 %. The earlier 0.268 vs 0.461 pair used a centring transform that scored real shapes at only 0.260 and is withdrawn | a rerun reaching the corpus baseline, or a fluid evaluation of a passing shape |
+| C9 | The generator produces aircraft-like airframes reliably | **NOT SUPPORTED, on a validated alignment-invariant metric** | `fastrun-arm/aircraft-likeness-aligned-*.json`: enforced self-test real-vs-pool **0.395** (metric fit), generated **0.241** - below the 80 % comparability floor. A 5-voxel shift alone drops self-IoU to **0.105**, so all earlier unaligned numbers (0.268/0.461 and 0.326/0.448) are withdrawn | a rerun reaching >= 80 % of the self-test value, or a fluid evaluation of a passing shape |
 | C10 | Decode-space training losses are impractical here | SUPPORTED | decoder 6,803 ms vs 1,400 ms per training epoch | a cheaper decoder |
 
 ## Corrections applied after independent review (2026-12-09)
@@ -44,6 +44,16 @@ A perturbed real design reaches **0.462**, equal to the corpus's own nearest-nei
 The first aircraft-likeness number (generated 0.268 vs corpus 0.461) came from a centring transform that was itself broken: applying the same scorer to **real** shapes returned 0.260, roughly half their known similarity. The transform, not the generator, was doing the damage. Re-measured without any transform, against a pool of 120 decoded real shapes, the corpus baseline is **0.448** and generated shapes reach **0.326**. The gap is smaller than first reported (0.12 rather than 0.19) but it survives, and the corrected pair is on one validated scale.
 
 Rule added: any similarity metric must first reproduce the corpus's own self-similarity before it is applied to generated data. A metric that cannot score real-vs-real correctly cannot score generated-vs-real.
+
+## Three successive metric corrections for C9
+
+| version | baseline | generated | why it was withdrawn |
+|---|---|---|---|
+| 1 | 0.461 | 0.268 | centring transform scored real-vs-real at 0.260 |
+| 2 | 0.448 | 0.326 | still alignment-sensitive: a 5-voxel shift drops self-IoU to 0.105 |
+| 3 (final) | **0.395** self-test | **0.241** | kept: translation search + enforced self-test gate |
+
+The pattern is consistent across all three: the gap is real. Version 3 is the only one where the metric demonstrably scores real shapes correctly before being applied, and it is therefore the only one cited.
 
 ## How to read C7
 

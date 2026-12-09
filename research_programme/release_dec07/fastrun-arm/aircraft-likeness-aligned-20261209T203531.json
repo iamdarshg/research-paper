@@ -1,0 +1,61 @@
+{
+  "standing": "alignment-invariant aircraft-likeness with an enforced self-test",
+  "epoch": 4840,
+  "temperature": 0.7,
+  "search_voxels": 6,
+  "step": 2,
+  "selftest_real_vs_pool_mean_iou": 0.39463461401264976,
+  "metric_fit": true,
+  "generated_mean_best_iou": 0.24075033274111024,
+  "generated_rows": [
+    {
+      "seed": 89000,
+      "best_iou": 0.503909026297086,
+      "components": 1,
+      "occupancy": 0.01685474537037037
+    },
+    {
+      "seed": 89001,
+      "best_iou": 0.20147874306839186,
+      "components": 1,
+      "occupancy": 0.011610243055555556
+    },
+    {
+      "seed": 89002,
+      "best_iou": 0.325402635431918,
+      "components": 1,
+      "occupancy": 0.009087456597222222
+    },
+    {
+      "seed": 89003,
+      "best_iou": 0.12984956452889945,
+      "components": 1,
+      "occupancy": 0.005949797453703704
+    },
+    {
+      "seed": 89004,
+      "best_iou": 0.37477148080438755,
+      "components": 1,
+      "occupancy": 0.007577401620370371
+    },
+    {
+      "seed": 89005,
+      "best_iou": 0.1410373066424022,
+      "components": 2,
+      "occupancy": 0.0030924479166666665
+    },
+    {
+      "seed": 89006,
+      "best_iou": 0.10756972111553785,
+      "components": 3,
+      "occupancy": 0.0025951244212962963
+    },
+    {
+      "seed": 89007,
+      "best_iou": 0.1419841840402588,
+      "components": 1,
+      "occupancy": 0.011546947337962963
+    }
+  ],
+  "verdict": "NOT COMPARABLE"
+}

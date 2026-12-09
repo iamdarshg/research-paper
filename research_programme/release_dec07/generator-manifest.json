@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-09T19:43:48+0530",
+  "created": "2026-12-09T20:38:22+0530",
   "runs": {
     "fastrun": {
       "present": true,
@@ -69,6 +69,10 @@
           "bytes": 9823,
           "sha256": "9c59633b5e89db6ae9813210e77ea55822287876d2d2f165fdb556a212d63e96"
         },
+        "aircraft-likeness-aligned-20261209T203531.json": {
+          "bytes": 1487,
+          "sha256": "cc065a08d4c6e0cc9d250f3c9bf5341101d54c57bb66c08c7c8b0560b0d3acf8"
+        },
         "arm-classes.json": {
           "bytes": 114,
           "sha256": "49fdda33a3fee7f3a8605f7c347a2bb84a1e5d02e050cb786428d64950d4b22a"
@@ -132,6 +136,7 @@
     "evaluate_retrain.py": "1921b9e2fc15830e8ae5d0c5834b5f55c45657ddbf3cc2616b9e4597fb5252c3",
     "diag_decode_space.py": "1108f2fedc0e8738946f301eaf24d1ab27effe8714312c4a89b101d705d51c70",
     "connectivity_n40.py": "94e2bd0f099a7cc888ffe59a037f7747c14554f1bc1b04736491afb83d6a1bfe",
-    "aircraft_likeness.py": "2e6c4e645c4d9abbc81af7a2e2791cc671a3a89ea1a17d3bdfbba707c2bb3522"
+    "aircraft_likeness.py": "2e6c4e645c4d9abbc81af7a2e2791cc671a3a89ea1a17d3bdfbba707c2bb3522",
+    "aircraft_likeness_aligned.py": "67768966dfd16d75903ca4dcb19d6fd19d43be465571ac4666ae6798e20f113e"
   }
 }

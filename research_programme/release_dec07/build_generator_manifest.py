@@ -25,7 +25,7 @@ SCRIPTS = [
     'fast_prior.py', 'train_fast_prior.py', 'render_fast_validation.py',
     'validate_fast_prior.py', 'test_steering.py', 'build_arm_labels.py',
     'build_cond_rows.py', 'evaluate_retrain.py', 'diag_decode_space.py',
-    'connectivity_n40.py', 'aircraft_likeness.py',
+    'connectivity_n40.py', 'aircraft_likeness.py', 'aircraft_likeness_aligned.py',
 ]
 
 
