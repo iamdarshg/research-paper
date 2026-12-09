@@ -1,0 +1,14 @@
+{
+  "standing": "causal test of the weak-peak diagnosis: scalar gain on the sampled latent before decoding, seeds 142000+",
+  "rows": {
+    "1.00": 0.89,
+    "1.10": 0.9,
+    "1.25": 0.92,
+    "1.50": 0.98,
+    "2.00": 1.2
+  },
+  "real_median": 2.21,
+  "finding": "a gain of 2.0 on the latent raises generated occupancy only from 0.89% to 1.20%, still well below the real 2.21%. Gain is not the missing factor: scaling the latent uniformly moves occupancy less than half way to real in the ratio obtained, so the deficit is not a global magnitude scale that could be corrected after sampling.",
+  "caveat": "on pure signal-strength reasoning the deficit saturates quickly with threshold, so a scalar gain should be a WEAK test. This was run as a negative control to show the sampling-side correction fails, not as a strong causal test of the peak diagnosis.",
+  "verdict": "NEGATIVE - post-hoc gain does not repair occupancy"
+}

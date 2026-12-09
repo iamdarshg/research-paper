@@ -27,7 +27,7 @@ def load_module():
 
 
 def src_of(doc: str) -> str:
-    tex = PATH.parent / f'{doc}.tex'
+    tex = PATH.parent / f'{doc}.tex'   # doc is already 'manuscript-working' or 'supplement-working'
     return tex.read_text(encoding='utf-8') if tex.exists() else ''
 
 
@@ -47,9 +47,11 @@ def main(argv):
     src = src.replace(anchor, f"'{before[0]}',{addition}", 1)
     PATH.write_text(src, encoding='utf-8')
 
-    # Verify each needle actually appears in the rendered PDF before committing to it.
+    # Verify each needle appears in the rendered PDF before committing to it.
+    # ORDER MATTERS: compile first, then register. Registering before a rebuild will
+    # correctly refuse a needle whose text is not yet in the PDF.
     import pymupdf
-    pdf = HERE = PATH.parent / f'{doc}.pdf'
+    pdf = PATH.parent / f'{doc}.pdf'
     if pdf.exists():
         rendered = ' '.join(' '.join(pg.get_text().split()) for pg in pymupdf.open(pdf))
         absent = [n for n in new if n not in rendered and n not in src_of(doc)]
