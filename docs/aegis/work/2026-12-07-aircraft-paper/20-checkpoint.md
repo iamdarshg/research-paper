@@ -248,6 +248,24 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 93 — Gate 3 brought up to date with evidence
+
+Checked the go/no-go's Gate 3 against reality and found it stale: it still said **12 pages** (artefacts are 13 and 7), and it described the manifest and build gate as PASS without mentioning the two checks added in the last two rounds — hash verification and coverage enforcement.
+
+Rewritten so that every row states **the specific failure it was proved to catch**, not just that it passes:
+
+| artefact | the failure it was proved to catch |
+|---|---|
+| Manuscript, 13 pages | rendered text missing a required string (caught three times) |
+| Supplement, 7 pages | same gate |
+| Manifest: 25 scripts, 56 pinned files, hashes verified | a one-byte change gives exit 2 naming the file |
+| Manifest coverage | an untracked probe record gives exit 2 naming it |
+| Build gate: unescaped `%`, LaTeX errors, needle floor, stale needles | unescaped `%` caught before compilation; list below floor refuses to verify |
+
+Confirmed mechanically: no stale "12 pages" or "11 pages" strings remain, and `manifest_coverage`, `manifest_hash_mismatches` and `unescaped_percent` all exist in the gate.
+
+This is the third time a status document drifted behind the artefacts - the second time was the density contradiction caught by review. The pattern is consistent enough to name: **prose does not update itself when code changes**, so every status line needs either a mechanical check or a periodic sweep. Committed as `288f7ca`.
+
 ## Goal round 92 — hash verification added; and my audit of it was wrong first
 
 The manifest recorded 56 hashes but nothing verified them. Running an independent audit reported **32 mismatches** - alarming, and wrong.
