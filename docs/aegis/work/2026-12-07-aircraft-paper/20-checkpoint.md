@@ -248,6 +248,18 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 95 — the title-page claims brought into line with the evidence
+
+Checked the manuscript's first page against what the paper actually establishes, and found two problems.
+
+**The banner was false.** It said the residual gaps were "connectivity-to-craft and the absence of **any** fluid evaluation of generated geometry" - but a fluid evaluation now exists. It now states the real position: generated shapes reach 0.273 against a 0.3946 reference, and the one fluid run was at effective Reynolds 277 with the solver's own flag marking it non-claim-bearing.
+
+**The abstract never stated the craft shortfall numerically**, while the title promises "aircraft-like structures" and the paper's own C9 is confirmed unsupported. A reader of the abstract alone would have concluded that structures were produced, without learning that they fail the metric the paper itself validates. The abstract now says so explicitly.
+
+**A gate bug surfaced while fixing it.** A needle matching the source text failed against the PDF because a page break injects the page number mid-sentence - the rendered text reads "0.432 for **9** eleven". The matcher now strips stray page numbers. Crucially, that relaxation had to be proved not to make the gate toothless: inserting a fabricated needle still fails with `rendered text missing ['0.432 for elevenZZZ']`, so real needles are still enforced.
+
+This is the second time a page-break artefact has broken a string check, and the first time the fix risked silently weakening the check - caught by testing the negative case. Committed as `436e952`.
+
 ## Goal round 94 — Gate 1 numbers traced to records, and the trace is now gated
 
 Gate 1 was the last status section relying on periodic manual sweeps. Wrote a **claim-to-record trace** into the evidence index: every Gate 1 figure mapped to the record that produced it and to the stored value it renders.
