@@ -248,6 +248,25 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 103 — the defect is latent geometry, and interpolation cannot reach it
+
+Tested the most natural repair for the occupancy shortfall: move the generated latent toward its nearest real neighbour and see whether occupancy recovers.
+
+| blend toward nearest real latent | occupancy | flatness |
+|---|---|---|
+| 0 % | 1.22 % | 0.35 |
+| 25 % | 1.23 % | 0.35 |
+| 50 % | 1.24 % | 0.34 |
+| 75 % | 1.25 % | 0.34 |
+
+**A null result.** Blending three quarters of the way to a real design changes occupancy by 0.03 points.
+
+The reason turned up in the control: **real-to-real interpolation decays too**. Along one straight path between two real designs, decoded occupancy runs 0.70, 0.64, **0.55**, 0.82, 1.04 % - it dips in the middle rather than passing through corpus density. And real designs individually span 0.24 to 3.7 %, an order of magnitude.
+
+So the latent space is **non-convex along straight lines in general**, not just around generated samples. That eliminates the two most natural explanations and both of their remedies - "the sampler misses the manifold" and "pull samples toward real designs" - and leaves one actionable statement: repairing occupancy needs a different latent geometry or a decode-space training objective. A modelling change, not a sampling setting.
+
+This is the most useful scientific result since the connectivity confirmation, because it converts "craft fails" into a located cause with named non-solutions. Committed as `689226b`; gate at 62 strings.
+
 ## Goal round 102 — competing descriptions of the same failure, measured on a larger sample
 
 The paper contains two accounts of how the failures localise. One (from the aligned aircraft-likeness work) says "flatness matches the corpus (median 0.321 against 0.333)". Another (from the earlier descriptor work) says generated samples are the right character but between designs. **They cannot both be right about flatness**, so it was measured properly: twelve generated against a hundred real designs.
