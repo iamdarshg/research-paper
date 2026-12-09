@@ -56,6 +56,17 @@ Two classes of file, stated so reproduction is not overstated:
 
 **This was tested, not asserted.** A fresh clone of the repository was made and `claim-audit.py` run from it alone; it reproduced the pooled figures exactly - connectivity 0.7857 (55/70), six-arm steering 0.9375 (30/32), four-arm steering 0.875 (28/32), identical to the working tree. A reader therefore can: re-run every analysis over the committed result records, and verify every claim against them. A reader cannot, from the repository alone: retrain, resample, or rerun the fluid evaluation, because those need the checkpoints.
 
+## Two hashes that are correctly different
+
+`fastrun-arm/fast_prior.pt` is pinned two ways, and they do not match - by design:
+
+| what | value | what it proves |
+|---|---|---|
+| file SHA-256 | `7f5682e2…5cbee75af` | the exact bytes on disk; this is the manifest entry and the build gate checks it |
+| state-dict SHA-256 | `7957936e…7ca8bc0` | the tensor contents: 72 tensors, 8,238,367 parameters, epoch 4,840 |
+
+The file hash covers the torch container (pickle framing, key order, metadata), the state-dict hash covers only the numbers. Neither is a substitute for the other, and a reviewer who computes the second and finds it differs from the first has found the container, not an error.
+
 ## Known gaps in this index
 
 - `steering-test.json` is a single overwritten record; the intermediate checkpoints (858 and 2,001 epochs) that once "passed" were trained over in place and cannot be re-measured. Their figures are withdrawn in the manuscript.
