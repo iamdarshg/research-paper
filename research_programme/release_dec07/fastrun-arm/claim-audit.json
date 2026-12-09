@@ -1,0 +1,100 @@
+{
+  "connectivity_single_component": [
+    {
+      "block": "development T=1.0",
+      "k": 11,
+      "n": 40,
+      "fraction": 0.275,
+      "ci95": [
+        0.14600899196386566,
+        0.43888290717904815
+      ]
+    },
+    {
+      "block": "development T=0.7, n=40",
+      "k": 32,
+      "n": 40,
+      "fraction": 0.8,
+      "ci95": [
+        0.6435219813207654,
+        0.9094775906000093
+      ]
+    },
+    {
+      "block": "confirmation T=0.7, n=30",
+      "k": 23,
+      "n": 30,
+      "fraction": 0.7666666666666667,
+      "ci95": [
+        0.5771634770217805,
+        0.9006621350419802
+      ]
+    }
+  ],
+  "aircraft_likeness": [
+    {
+      "block": "aircraft-likeness-aligned-*.json",
+      "mean": 0.24075033274111024,
+      "n": 8
+    },
+    {
+      "block": "craft-confirmation-*.json",
+      "mean": 0.2733033061127531,
+      "n": 20,
+      "ci95": [
+        0.1890263182091493,
+        0.35758029401635694
+      ],
+      "selftest": 0.39463461401264976,
+      "below_ref": 0.85
+    }
+  ],
+  "steering": [
+    {
+      "block": "all four classes",
+      "k": 16,
+      "n": 20,
+      "fraction": 0.8
+    },
+    {
+      "block": "arms=6 steering-separable-*.json",
+      "k": 15,
+      "n": 16,
+      "fraction": 0.9375,
+      "ci95": [
+        0.697679261565468,
+        0.9984188882772341
+      ]
+    },
+    {
+      "block": "arms=4 steering-separable-*.json",
+      "k": 13,
+      "n": 16,
+      "fraction": 0.8125,
+      "ci95": [
+        0.5435434537683882,
+        0.9595262660940541
+      ]
+    },
+    {
+      "block": "arms=6 steering-separable-replicati",
+      "k": 15,
+      "n": 16,
+      "fraction": 0.9375,
+      "ci95": [
+        0.697679261565468,
+        0.9984188882772341
+      ]
+    },
+    {
+      "block": "arms=4 steering-separable-replicati",
+      "k": 13,
+      "n": 16,
+      "fraction": 0.8125,
+      "ci95": [
+        0.5435434537683882,
+        0.9595262660940541
+      ]
+    }
+  ]
+}
