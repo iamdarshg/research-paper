@@ -26,6 +26,7 @@ DOCS = {
     'manuscript-working': [
         '80.0', '27.5', '77.5', '0.241', '0.395', '0.511', '14.6', '64.4',
         'label round-trip', 'locally convex',
+        '168 times slower', 'retrieval-matched control',
     ],
     'supplement-working': [
         '80.0', '27.5', '0.241', '0.395', '0.511',

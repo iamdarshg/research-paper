@@ -248,6 +248,21 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 70 — build gate added and proved capable of failing
+
+The silent-truncation bug from last round was fixed as an instance; this round closes the class. `compile_and_verify.py` now:
+
+1. **refuses to build** if either source has an unescaped `%`;
+2. compiles twice for cross-references;
+3. **fails on any LaTeX error**;
+4. **fails if a required literal string is missing from the rendered text** - currently 10 strings for the manuscript (including 80.0, 27.5, 77.5, 0.241, 0.395, 0.511, 14.6, 64.4, "label round-trip", "locally convex") and 5 for the supplement.
+
+Successful run: manuscript 11 pages with all 10 strings, supplement 6 pages with all 5.
+
+**Then the gate was proved to fail.** Injected both failure classes: an unescaped `%` was detected on line 121 before compilation, and an absent needle failed the rendered check. A verification step that cannot fail is decoration; this one was shown to fail before being trusted.
+
+Committed as `07814a9`, with the go/no-go updated to list the gate among the passed artefact gates (`8af4608`).
+
 ## Goal round 69 — retrieval control reframes C9, and a LaTeX bug that was hiding text
 
 **Retrieval-matched control.** On the same aligned metric, a retrieved real design perturbed by 5 % scores **0.132 and 0.511**, against **0.131 and 0.437** for the two generated samples (real designs themselves: 0.379 and 0.552). The metric's per-sample variance is therefore 0.13-0.55 even for real data, and a perturbed real design reproduces almost exactly the spread the generator produces. So the aggregate deficit is real, but it should not be read as the generator being qualitatively incapable of novel on-distribution output. The defensible C9 statement stays narrow.
