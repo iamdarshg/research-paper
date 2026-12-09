@@ -32,7 +32,7 @@ DOCS = {
         'scores 0.424 (median 0.412) over forty draws', 'scores 0.424 (median 0.412) over forty draws', '23 = 76.7% are single-component', 'exact 95% interval 57.7', 'average 0.352 against the 0.395 self-test',
         'near-copies', 'two modes', 'mode-aware reporting',
         'generated population’s favour (0.450 against 0.621', 'generated population’s favour (0.450 against 0.621', 'decoder therefore behaves convexly', 'unbounded logits', 'not a distance-to-manifold problem',  'somewhat flatter than real ones', 'the larger comparison qualifies that', 'of 2.09%, with a 10th percentile', 'excludes one real design in five', 'do not retroactively satisfy it', 'no longer prospective but executed', 'while density is marginal', 'it is not one', 'far below', 'non-claim-bearing by the solver', 'Pooling every block', 'an independent confirmation block (67.1', '30 of 32', 'repeats at 15 of 16', 'reported as suggestive, not established', 'intervals are wide (12–74%', 'against 3–56% at 1.0', 'understates performance on the separable', '0.432 for eleven', 'not linearly separable', 'no temperature at which samples', 'at 0.85 it falls to 0.318', 'reverses the ordering', 'not physical validation', 'geometry-dependent loads', 'misleading in either direction',
-        'rises from 0.295 to 0.479', 'would be worse at higher guidance', 'reaches 0.273 over twenty shapes', 'twenty further unused seeds (96500',
+        'rises from 0.295 to 0.479', 'would be worse at higher guidance', 'reaches a mean of 0.273 over twenty shapes (median 0.211)', 'twenty further unused seeds (96500',
         'stated convention, not a derived threshold', 
     ],
     'supplement-working': [
