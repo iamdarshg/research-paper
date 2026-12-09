@@ -248,6 +248,31 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 83 — class separation quantifies why steering is uneven and why the sampler copies
+
+Measured the mean latent cosine within each arm-count class against the mean cosine to all other classes:
+
+| arms | n | within | between | gap |
+|---|---|---|---|---|
+| 2 | 299 | 0.041 | 0.038 | **+0.003** |
+| 3 | 191 | 0.050 | 0.041 | **+0.009** |
+| 4 | 425 | 0.119 | 0.054 | +0.065 |
+| 5 | 75 | 0.040 | 0.036 | +0.004 |
+| 6 | 884 | 0.201 | 0.057 | **+0.144** |
+| 11 | 62 | 0.455 | 0.023 | **+0.432** |
+
+**Two of the four classes the steering test requests are essentially unseparable in latent direction** (gaps 0.003 and 0.009), while six arms is strongly separable (0.144) and eleven very strongly (0.432).
+
+Three consequences, all of which the earlier results had shown numerically without explaining:
+
+1. **Steering accuracy is class-dependent**, strongest where separation is largest.
+2. **The 80 % headline is partly a class-mix artefact** - two of its four requested classes carry almost no conditioning signal.
+3. **The copying mode is predicted**: a conditional mean computed over a class that is not linearly separable sits close to the unconditional mean, so guidance toward it returns samples near whichever real designs dominate.
+
+This is the first result that ties the conditioning result, the copying mode and the corpus statistics into one explanation. It also names the fix precisely: condition on a target that is separable in latent direction, or rebalance the corpus, rather than re-tuning the sampler.
+
+Committed as `ad84065`; gate at 42 strings.
+
 ## Goal round 82 — negative control closes the last hyperparameter explanation
 
 The remaining alternative to "the sampling path is the problem" was that the temperature simply needed retuning. Tested it directly:
