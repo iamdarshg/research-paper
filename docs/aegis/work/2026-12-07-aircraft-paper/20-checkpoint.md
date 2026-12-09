@@ -248,6 +248,24 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 99 — reproducibility tested by cloning, and two load-bearing arrays were excluded
+
+Checked what a reader would actually get from the repository, rather than what the manifest says it pins.
+
+**Two small, load-bearing files were gitignored.** `arm_labels.npy` is 4 KB and holds the arm-count class assignment that **every steering figure is computed against**; `cond_rows.npy` is the frozen conditioning table. A blanket `*.npy` rule excluded both. Now committed. The 5 checkpoints (about 99 MB each) and one 6.3 MB voxel sample remain hash-only, which is the right exclusion given repository size.
+
+**What is and is not in git is now stated explicitly** in the evidence index: a reader can re-run every analysis over the committed records and verify every claim; a reader cannot retrain, resample or rerun the fluid evaluation, because the weights are identified by SHA-256 rather than stored.
+
+**Then I tested the claim instead of asserting it.** Fresh clone, `claim-audit.py` run from the clone alone:
+
+| figure | working tree | fresh clone |
+|---|---|---|
+| Connectivity T=0.7 | 0.7857 | **0.7857** |
+| Steering, six arms | 0.9375 | **0.9375** |
+| Steering, four arms | 0.8750 | **0.8750** |
+
+Identical. That is the first reproducibility claim in this session that has been verified end to end rather than argued for. Committed as `947170d` and `c74f6fb`.
+
 ## Goal round 98 — the paper's own framing was still describing a version that had not run its experiments
 
 Read the introduction's aims statement against what the paper now contains.
