@@ -248,6 +248,28 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 113 — the gate was decorative for 23 claims, and now it is not
+
+Started by raising result-sentence coverage from 73 % to 100 % (48 of 48) by registering the recent diagnostics. Then tested whether the guards actually work.
+
+**They did not, for 23 of them.** A needle that is only a number - `0.273`, `80.0`, `0.395` - is satisfied by any sentence containing that token, so it pins nothing. Proved it directly: changing `0.273` to `0.278` in the text left the build **green**. Every one of those 23 was decorative.
+
+This is the exact hazard recorded in my own project notes ("a pin whose needle is a short generic string is satisfied by any unrelated sentence; presence-of-string is not pinning"), and the gate had 23 instances of it. The lesson had been written down and not applied to the tooling itself.
+
+**Fixed properly.** `fix_bare_needles.py` replaces each bare number with the surrounding phrase that carries the claim ("reaches 0.273 over twenty shapes", "of 2.09 %, with a 10th percentile"), and it **refuses any replacement not present in the rendered PDF**. All 23 replaced.
+
+**Then the teeth were tested**, three separate mutations:
+
+| mutation | result |
+|---|---|
+| 0.273 -> 0.278 (craft similarity) | exit 1, names `reaches 0.273 over twenty shapes` |
+| 2.09 -> 2.04 (corpus median density) | exit 1, names `of 2.09 %, with a 10th percentile` |
+| 76.7 -> 76.1 (confirmation connectivity) | exit 1, names `23 = 76.7 % are single-component` |
+
+All three fail, all three name the claim, and restoring returns exit 0.
+
+**Coverage and strength are different properties**, and until this round the paper had the first without the second. Committed as `c63cfee`.
+
 ## Goal round 112 — a superseded figure survived in the discussion, unguarded
 
 Traced every decimal in the conclusion into the claim table. The reference DOIs were noise; one real gap and one real error emerged.
