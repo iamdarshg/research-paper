@@ -136,6 +136,63 @@ def manifest_hash_mismatches() -> list[str]:
     return bad
 
 
+def decision_docs_consistent() -> list[str]:
+    """The go/no-go, claim table and index must carry the flags their records contain.
+
+    These are hand-maintained prose, so they drift whenever a result changes and the
+    prose is not revisited. Each entry is a (label, substring) pair derived from the
+    records just read, so a changed record fails the build until the prose follows.
+    """
+    import json as _json
+
+    docs = HERE.parent.parent / 'docs' / 'aegis' / 'work' / '2026-12-07-aircraft-paper'
+    targets = {
+        'submission-gonogo-v2.md': [
+            'lbm_converged',            # the fluid run did not converge
+            'median 0.211',             # craft median against a mean of 0.273
+            'mixture',                  # near-copies vs novel shapes
+            'one-sided',                # density misses never fall above the band
+            'marginal',                 # density verdict
+            'round-trip',               # steering is label fidelity
+        ],
+        'claim-evidence-generator-v2.md': [
+            'lbm_converged', '0.211', 'near-cop', 'one-sided', 'round-trip',
+        ],
+        'evidence-index-v1.md': [
+            'lbm_converged', '0.211', 'one-sided', 'marginal',
+        ],
+    }
+
+    problems: list[str] = []
+    arms = HERE / 'fastrun-arm'
+
+    # Sanity: the records backing these flags must actually say what the docs claim.
+    cfd = sorted((arms / 'cfd-generated').glob('cfd-first-*.json'))
+    if cfd:
+        v = _json.loads(cfd[-1].read_text())['results'][0]['values']
+        if v.get('lbm_converged') != 0.0:
+            problems.append('cfd record now converges; the prose statements are stale')
+    craft = sorted(arms.glob('craft-confirmation-*.json'))
+    if craft:
+        d = _json.loads(craft[-1].read_text())
+        if f"{d['median']:.3f}" != '0.211':
+            problems.append(f"craft median changed to {d['median']:.3f}; prose is stale")
+
+    for name, needles in targets.items():
+        path = docs / name
+        if not path.exists():
+            problems.append(f'{name} missing from the decision documents')
+            continue
+        text = path.read_text(encoding='utf-8')
+        # case-insensitive: a status token written MARGINAL pins the same claim as marginal
+        low = text.lower()
+        missing = [n for n in needles if n.lower() not in low]
+        if missing:
+            problems.append(f'{name} lacks {missing}')
+
+    return problems
+
+
 def main() -> int:
     failures = []
     for gap in manifest_coverage():
@@ -144,6 +201,8 @@ def main() -> int:
         failures.append(f'manifest: {gap}')
     for gap in index_trace_values():
         failures.append(f'index: {gap}')
+    for gap in decision_docs_consistent():
+        failures.append(f'decisions: {gap}')
     for name, n in REQUIRED.items():
         if len(DOCS[name]) < n:
             failures.append(f'{name}: only {len(DOCS[name])} needles, expected >= {n} (a needle edit silently failed)')
