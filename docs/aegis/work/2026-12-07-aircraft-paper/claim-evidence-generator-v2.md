@@ -86,6 +86,19 @@ Plus a LaTeX defect found the same way: an unescaped `%` in a paragraph silently
 
 Temperature 0.7 and the criteria were frozen before sampling, and seeds 95000-95029 were used for no prior measurement. **Connectivity replicates and includes the real reference. Craft does not**: 0.352 remains below the 0.395 self-test, consistent with every earlier measurement.
 
+## The aggregate hides two sampling modes (new finding)
+
+Retrieving the nearest real latent per sample and comparing decoded shapes:
+
+| mode | n | mean aligned IoU to its nearest real design |
+|---|---|---|
+| near-copy (latent cosine >= 0.9) | 4 | **0.938** (0.80-0.99) |
+| novel (cosine < 0.9) | 4 | **0.262** (0.13-0.38) |
+
+The sampler alternates between **recalling** a real design and **inventing** one. A single mean (0.241, 0.352) averages the two and describes neither. Mode-aware reporting is the honest form, and the near-copy mode is a distinct defect: with a corpus of under two thousand shapes, reproducing a training design closely is the opposite of generative design.
+
+An earlier version of this check reconstructed the neighbour from its normalised direction rather than the stored latent, returning zero overlap for all eight samples; that was a bug in the diagnostic, not in the model.
+
 ## How to read C7
 
 C7 is the only positive generation-side claim available, and it is deliberately narrow: the model **responds to an arm-count condition**, measured against a fixed estimator, with chance at 25 %. It is not a claim that conditioned samples are good aircraft, and it does not survive alone for a "steerable generative design" headline until C8 is resolved.

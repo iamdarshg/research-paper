@@ -1,0 +1,43 @@
+{
+  "standing": "distinctness diagnostic; corrected nearest-neighbour latent retrieval",
+  "finding": "sampler output splits into two modes: near-copies of a real design (cos>=0.9 -> IoU 0.80-0.99) and novel shapes (cos<0.5 -> IoU 0.13-0.38)",
+  "near_copy_n": 4,
+  "near_copy_mean_iou": 0.9375000000000001,
+  "novel_n": 4,
+  "novel_mean_iou": 0.2615,
+  "implication": "aggregate \"aircraft-likeness\" is a mixture statistic: the generator alternates between recalling designs and inventing ones. A single mean conflates the two and should be replaced by mode-aware reporting.",
+  "rows": [
+    [
+      0.982,
+      0.987
+    ],
+    [
+      0.977,
+      0.972
+    ],
+    [
+      0.273,
+      0.127
+    ],
+    [
+      0.274,
+      0.223
+    ],
+    [
+      0.984,
+      0.994
+    ],
+    [
+      0.528,
+      0.375
+    ],
+    [
+      0.673,
+      0.321
+    ],
+    [
+      0.9,
+      0.797
+    ]
+  ]
+}

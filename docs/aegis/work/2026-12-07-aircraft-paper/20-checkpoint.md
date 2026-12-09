@@ -248,6 +248,21 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 73 — preregistered confirmation on fresh seeds
+
+Temperature 0.7 and every criterion were frozen **before** sampling, and seeds 95000-95029 were used for no prior measurement.
+
+| measurement | development | **confirmation** | reference |
+|---|---|---|---|
+| connectivity, single-component | 32/40 = 80.0 % | **23/30 = 76.7 %** (95 % CI 57.7-90.1 %) | decoded real 77.5 % |
+| aircraft-likeness | 0.241 | **0.352** (n=10) | self-test 0.395 |
+
+**Connectivity replicates** on independent seeds and its interval includes the real reference. **Craft does not**: 0.352 stays below the 0.395 self-test, as in every earlier measurement.
+
+This is the first result in the line that is a genuine out-of-sample confirmation rather than a development figure, and it matters because the temperature was the one parameter chosen by looking at results. The confirmation answers that objection for connectivity without answering it for density, which still failed the n=40 run.
+
+Propagated to manuscript (25 gate strings), claim table and go/no-go. Committed as `67466c6`.
+
 ## Goal round 72 — re-scored perturbation control strengthens the sampler finding
 
 The review flagged that the perturbation control had been scored against the **withdrawn 0.461 baseline**. Re-run on the current metric with the same self-test:
