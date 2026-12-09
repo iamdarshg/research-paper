@@ -1,0 +1,7 @@
+{
+  "gd_regime.DATA": "D:\\CodeProjects\\research-paper-codex-release-dec06\\research_programme\\release_dec07\\pilot_epoch3000_v2\\retrain\\corpus\\data",
+  "gd_regime.CORPUS": "D:/CodeProjects/research-paper/data/aircraftverse_2k",
+  "gd_regime.MANIFEST": "D:\\CodeProjects\\research-paper-codex-release-dec06\\research_programme\\release_dec07\\pilot_epoch3000_v2\\retrain\\corpus\\data\\aircraftverse_manifest.jsonl",
+  "gd_regime.CACHE32": "D:\\CodeProjects\\research-paper-codex-release-dec06\\research_programme\\release_dec07\\pilot_epoch3000_v2\\retrain\\corpus\\data\\cache32.npy",
+  "gd_ldm.DATA": "D:\\CodeProjects\\research-paper-codex-release-dec06\\research_programme\\release_dec07\\pilot_epoch3000_v2\\retrain\\corpus\\data"
+}

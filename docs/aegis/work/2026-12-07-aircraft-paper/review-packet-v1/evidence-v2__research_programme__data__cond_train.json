@@ -1,0 +1,197 @@
+{
+  "schema": "cond_train/v1",
+  "arms": {
+    "cond_s0": {
+      "kind": "cond",
+      "seed": 0,
+      "k": 16,
+      "iters": 20000,
+      "wall_sec": 170.13,
+      "sec_per_iter": 0.00851,
+      "n_params": 907728,
+      "final_loss": 0.1307846138253808,
+      "final_loss_last": 0.11822118610143661,
+      "ckpt": "research_programme/runs_cond/cond_s0.pt",
+      "hidden": 512,
+      "depth": 4,
+      "steps": 200
+    },
+    "cond_s1": {
+      "kind": "cond",
+      "seed": 1,
+      "k": 16,
+      "iters": 20000,
+      "wall_sec": 116.08,
+      "sec_per_iter": 0.0058,
+      "n_params": 907728,
+      "final_loss": 0.13776519481092692,
+      "final_loss_last": 0.11895786225795746,
+      "ckpt": "research_programme/runs_cond/cond_s1.pt",
+      "hidden": 512,
+      "depth": 4,
+      "steps": 200
+    },
+    "cond_s2": {
+      "kind": "cond",
+      "seed": 2,
+      "k": 16,
+      "iters": 20000,
+      "wall_sec": 210.16,
+      "sec_per_iter": 0.01051,
+      "n_params": 907728,
+      "final_loss": 0.1354635114595294,
+      "final_loss_last": 0.13840244710445404,
+      "ckpt": "research_programme/runs_cond/cond_s2.pt",
+      "hidden": 512,
+      "depth": 4,
+      "steps": 200
+    },
+    "control_s0": {
+      "kind": "control",
+      "seed": 0,
+      "k": 16,
+      "iters": 20000,
+      "wall_sec": 377.63,
+      "sec_per_iter": 0.01888,
+      "n_params": 907728,
+      "final_loss": 0.32770501881837844,
+      "final_loss_last": 0.3003169894218445,
+      "ckpt": "research_programme/runs_cond/control_s0.pt",
+      "hidden": 512,
+      "depth": 4,
+      "steps": 200
+    },
+    "control_s1": {
+      "kind": "control",
+      "seed": 1,
+      "k": 16,
+      "iters": 20000,
+      "wall_sec": 483.81,
+      "sec_per_iter": 0.02419,
+      "n_params": 907728,
+      "final_loss": 0.333314051926136,
+      "final_loss_last": 0.3293834924697876,
+      "ckpt": "research_programme/runs_cond/control_s1.pt",
+      "hidden": 512,
+      "depth": 4,
+      "steps": 200
+    },
+    "control_s2": {
+      "kind": "control",
+      "seed": 2,
+      "k": 16,
+      "iters": 20000,
+      "wall_sec": 468.02,
+      "sec_per_iter": 0.0234,
+      "n_params": 907728,
+      "final_loss": 0.3274896201491356,
+      "final_loss_last": 0.32399845123291016,
+      "ckpt": "research_programme/runs_cond/control_s2.pt",
+      "hidden": 512,
+      "depth": 4,
+      "steps": 200
+    }
+  },
+  "n_params_cond": 907728,
+  "n_params_control": 907728,
+  "capacity_note": "identical by construction: both arms instantiate CondDenoiser with the same latent/cond_dim/hidden/depth, so the parameter count is equal without measurement; asserted above",
+  "latent": 16,
+  "cond_dim": 5,
+  "regime_fields": [
+    "Hover_Time",
+    "Max_Speed",
+    "Mass",
+    "Power_MFD",
+    "Distance_MxSpd"
+  ],
+  "whiten_seed": 1234,
+  "vae": {
+    "path": "research_programme/runs/res48_k16_s0/vae.pt",
+    "k": 16,
+    "res": 48,
+    "base": 12
+  },
+  "vae_check": {
+    "n_per_split": 200,
+    "iou_band_val": [
+      0.5205249309539796,
+      0.6361971378326416
+    ],
+    "expected_val_iou": 0.5783610343933105,
+    "expected_val_iou_source": "census48.json recon.k16_s0.iou_mean",
+    "expected_val_iou_band": "+-10% of the record",
+    "recon_iou_mean_train": 0.5254709720611572,
+    "recon_iou_p05_train": 0.008872561156749725,
+    "recon_acc_mean_train": 0.9892107248306274,
+    "recon_occ_mean_train": 0.023822112008929253,
+    "true_occ_mean_train": 0.023822111906828702,
+    "recon_iou_mean_val": 0.5250171422958374,
+    "recon_iou_p05_val": 0.02283870242536068,
+    "recon_acc_mean_val": 0.9896626472473145,
+    "recon_occ_mean_val": 0.019334174692630768,
+    "true_occ_mean_val": 0.019334174262152778
+  },
+  "n_train_with_manifest": 1748,
+  "n_excluded_no_manifest": 218,
+  "regimes": {
+    "endurance_hover": [
+      1.7928912172159848,
+      -0.6946376178500415,
+      0.6540758540386589,
+      -0.03857579805441182,
+      1.2280171547225105
+    ],
+    "dash": [
+      -0.696782930422873,
+      1.3665115125007803,
+      -0.30585366256861696,
+      0.13336512691673638,
+      -0.6191403923372237
+    ],
+    "long_range_cruise": [
+      2.209090962416219,
+      0.5629996986150566,
+      1.146255029049403,
+      0.6521269331689173,
+      2.4448931868901744
+    ]
+  },
+  "field_stats": {
+    "Hover_Time": {
+      "mean": 178.53875113228682,
+      "sd": 185.78499659378727,
+      "n_train": 1325
+    },
+    "Max_Speed": {
+      "mean": 24.605283018867926,
+      "sd": 9.862548295555488,
+      "n_train": 1325
+    },
+    "Mass": {
+      "mean": 5.997097226879947,
+      "sd": 2.633191984758012,
+      "n_train": 1325
+    },
+    "Power_MFD": {
+      "mean": 1803.6308202407545,
+      "sd": 1337.8686829160451,
+      "n_train": 1325
+    },
+    "Distance_MxSpd": {
+      "mean": 3349.1284078320004,
+      "sd": 3911.708162542088,
+      "n_train": 1325
+    }
+  },
+  "provenance": "gd/cond_model.py --train",
+  "split_provenance": {
+    "loader": "gd.splits.load_split",
+    "res": 48,
+    "train_path": "research_programme/data/split_train_48.npy",
+    "val_path": "research_programme/data/split_val_48.npy",
+    "n_train": 1966,
+    "n_val": 347,
+    "note": "the family split is a function of resolution; the legacy data/split_train.npy belongs to 32^3 and must never be read by a 48^3 run -- 664 of its 831 'val' rows are training rows at 48^3, so using it would score a model on data it was fitted on"
+  },
+  "split_provenance_note": "added after the arms were trained: the training run already read these files via gd.splits, this key records it. No measured value in 'arms' was touched; the assertion above pins n_train_with_manifest == 1748, the 48^3 figure."
+}

@@ -1,0 +1,22 @@
+{
+  "standing": "Working-build receipt v6 (current PDF pair). Not submission-ready; no scientific confirmation.",
+  "manuscript": {
+    "pdf": "research_programme/release_dec07/build-working-attempt8/manuscript-working.pdf",
+    "sha256": "0d5fb6b9d1352521918ccf7256979ed3d7ed5b07632f178f26ac10deba6ac21e",
+    "bytes": 79884,
+    "pages": 8,
+    "source_sha256": "004ac579589b7360c7631d12b8602dcdf8a72a293173b45209ee845015592e86",
+    "build_dir": "research_programme/release_dec07/build-working-attempt8"
+  },
+  "supplement": {
+    "pdf": "research_programme/release_dec07/build-working-attempt7/supplement-working.pdf",
+    "sha256": "f8e5a688a04f052f73a368ee244905d1ca519645b5992bf93d8109b1684edc5e",
+    "bytes": 55363,
+    "pages": 4,
+    "source_sha256": "4f2285af0beb1482e4a54a7fa646dbf86f1e3eea99a7f4e3d9f8928f0a8ae825",
+    "unchanged_since_v5": true
+  },
+  "supersedes": "working-build-receipt-v5.json for the manuscript PDF; supplement verified byte-identical",
+  "receipt_note": "v5 file keys used Windows backslashes; v6 normalises to forward slashes",
+  "author_metadata": "arXiv citation_author verified: Wagenaar,Thomas; Mancini,Simone; Mateo-Gab\u00edn,Andr\u00e9s; Wei,Zhen first for2609.00812"
+}

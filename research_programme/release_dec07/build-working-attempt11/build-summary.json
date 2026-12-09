@@ -1,0 +1,21 @@
+{
+  "inputSha256": "258ecca509cc04be212c26767046ee2ff362230eb0f4b1c5e9187b75fc417276",
+  "watchdog": {
+    "pid": 46516,
+    "status": "complete",
+    "returncode": 0,
+    "elapsed_s": 5.078000000037719,
+    "peak_observed_rss": 201502720,
+    "watchdog_interval_s": 0.025,
+    "detail": null,
+    "launches": 1
+  },
+  "pages": 8,
+  "pdfBytes": 82482,
+  "pdfSha256": "57ac6088f00537e865e84b7e98d153d6b29d619aa8ca119fa8e126e890311e80",
+  "checks": {
+    "dataset_entry": true,
+    "no_unresolved": true,
+    "no_duplicate_bib": true
+  }
+}

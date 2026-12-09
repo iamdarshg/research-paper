@@ -1,0 +1,69 @@
+{
+  "standing": "Source/normalization preflight only; no Torch or inference",
+  "sources": {
+    "prior": {
+      "path": "D:\\CodeProjects\\research-paper\\research_programme\\runs_ldm\\diff_s0.pt",
+      "bytes": 69644255,
+      "mtime_ns": 1796697973797286600,
+      "sha256": "7c4ada716b43441299e0c77f944774e4d5147a23dc976f8c2cea324b7d18835b"
+    },
+    "vae": {
+      "path": "D:\\CodeProjects\\research-paper\\research_programme\\runs_ldm\\vae.pt",
+      "bytes": 28146307,
+      "mtime_ns": 1796614992239933300,
+      "sha256": "cd81db42ec3d2f6ca75c857fe0d180b670e686468fd0232cee3f6c79ff32c973"
+    },
+    "normalization": {
+      "path": "D:\\CodeProjects\\research-paper\\research_programme\\runs_ldm\\latents.npz",
+      "bytes": 359221666,
+      "mtime_ns": 1796616945026317100,
+      "sha256": "e056cfe3f447a3e6663aa4892e3d99fcddae227121db16d680828cc14abd666c"
+    },
+    "model": {
+      "path": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\evidence-v2\\research_programme\\gd\\ldm.py",
+      "bytes": 22617,
+      "mtime_ns": 1796628101607672900,
+      "sha256": "131c502d04232e40b9b2decb2d248c3b2f6781a16d8a856e3d9b2793a3dcb472"
+    },
+    "targets": {
+      "path": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\evidence-v2\\research_programme\\data\\regime_targets.json",
+      "bytes": 34294,
+      "mtime_ns": 1796567315855322600,
+      "sha256": "649b9d5a361fe87ac13fef1291b37c62f83299fd78e73a581338e6663e33a10c"
+    },
+    "protocol": {
+      "path": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\pilot-protocol-v2.md",
+      "bytes": 7944,
+      "mtime_ns": 1796738412475842600,
+      "sha256": "d60dc907c29ed68b6467689d186f6d912a330dd7e6ab301f32ba7c22c0b086a3"
+    }
+  },
+  "normalization": {
+    "shape": [
+      1,
+      96,
+      1,
+      1,
+      1
+    ],
+    "finite": true,
+    "positive_sd": true,
+    "channels": 96,
+    "mu_min": -0.5236659049987793,
+    "mu_max": 0.3016662895679474,
+    "sd_min": 1.803027629852295,
+    "sd_max": 3.138439416885376
+  },
+  "code_sha256": {
+    "pilot_runner.py": "1ed2b1b973eaefe93f6ad541b9a68f86467554dc335d5baac1c4c2bc0bf337f2",
+    "pilot_safety.py": "77707d8a34b0f86881b271f92266b865e07b8b465e0b6a040304d68b03a7ed7b",
+    "tests/test_pilot_runner.py": "27fc186e2d2d8393e9677844c85a849c5154ff4c5ab5824c4a658a7afca5f02b",
+    "tests/test_pilot_safety.py": "be825669396beff45b8bc010b87d8a1b439925f454ffdd0b22d542101b895ede"
+  },
+  "tests_observed": {
+    "command": "python -B -m unittest discover -s research_programme/release_dec07/tests -v",
+    "tests": 42,
+    "result": "OK; observed in immediately preceding tool run"
+  },
+  "model_execution": "not attempted: latest gate 3.54 GiB, below sealed 4 GiB minimum"
+}

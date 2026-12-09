@@ -1,0 +1,117 @@
+{
+  "basis": "pinned aero_score raw case/diagnostic rows; unique geometry, no solver rerun",
+  "regimes": {
+    "dash": {
+      "cond": {
+        "unique_geometries": 4,
+        "solver_repeats": 12,
+        "median_cd": 0.19715134927946276,
+        "median_frontal_area_cells": 164.5,
+        "median_cd_times_area_cells": 32.45861039912739,
+        "unit_area_floor_ids": []
+      },
+      "uncond": {
+        "unique_geometries": 4,
+        "solver_repeats": 12,
+        "median_cd": 0.22972847413295183,
+        "median_frontal_area_cells": 164.0,
+        "median_cd_times_area_cells": 36.43589968456846,
+        "unit_area_floor_ids": []
+      },
+      "relative_median_cd_change": -0.14180708323790792,
+      "relative_median_cd_area_change": -0.10915853100576955
+    },
+    "endurance_hover": {
+      "cond": {
+        "unique_geometries": 4,
+        "solver_repeats": 12,
+        "median_cd": 0.17844908376574897,
+        "median_frontal_area_cells": 182.5,
+        "median_cd_times_area_cells": 33.64647664117113,
+        "unit_area_floor_ids": []
+      },
+      "uncond": {
+        "unique_geometries": 4,
+        "solver_repeats": 12,
+        "median_cd": 0.20075975673909296,
+        "median_frontal_area_cells": 191.0,
+        "median_cd_times_area_cells": 39.35165243561745,
+        "unit_area_floor_ids": [
+          "control_s1/endurance_hover#58"
+        ]
+      },
+      "relative_median_cd_change": -0.11113120147051636,
+      "relative_median_cd_area_change": -0.14497931957953902
+    },
+    "long_range_cruise": {
+      "cond": {
+        "unique_geometries": 4,
+        "solver_repeats": 12,
+        "median_cd": 0.19951220109648693,
+        "median_frontal_area_cells": 189.0,
+        "median_cd_times_area_cells": 37.397144107836496,
+        "unit_area_floor_ids": []
+      },
+      "uncond": {
+        "unique_geometries": 4,
+        "solver_repeats": 12,
+        "median_cd": 0.20580871925176963,
+        "median_frontal_area_cells": 118.0,
+        "median_cd_times_area_cells": 23.819824287950265,
+        "unit_area_floor_ids": []
+      },
+      "relative_median_cd_change": -0.030594030117742754,
+      "relative_median_cd_area_change": 0.5700008386188891
+    },
+    "ALL": {
+      "cond": {
+        "unique_geometries": 12,
+        "solver_repeats": 36,
+        "median_cd": 0.19651811821813847,
+        "median_frontal_area_cells": 181.5,
+        "median_cd_times_area_cells": 35.34843261502,
+        "unit_area_floor_ids": []
+      },
+      "uncond": {
+        "unique_geometries": 12,
+        "solver_repeats": 36,
+        "median_cd": 0.21919507481873057,
+        "median_frontal_area_cells": 164.0,
+        "median_cd_times_area_cells": 36.43589968456846,
+        "unit_area_floor_ids": [
+          "control_s1/endurance_hover#58"
+        ]
+      },
+      "relative_median_cd_change": -0.10345559369591417,
+      "relative_median_cd_area_change": -0.029846033142116424
+    }
+  },
+  "real_grids": {
+    "32": {
+      "unique_geometries": 24,
+      "turbulent_re_min": 269.4620252243638,
+      "turbulent_re_max": 272.4822411906986
+    },
+    "48": {
+      "unique_geometries": 24,
+      "turbulent_re_min": 407.53254321493114,
+      "turbulent_re_max": 411.2406045500141
+    }
+  },
+  "reference_ladder_recomputed_relative_changes": [
+    -0.09948318059394301,
+    -0.15201743731559036,
+    -0.20769555733484468
+  ],
+  "reference_ladder_mesh_ok": [
+    false,
+    false,
+    false,
+    false
+  ],
+  "caveats": [
+    "Cd times frontal area in lattice cells is a diagnostic at the same grid, not force in newtons or mission performance; physical scaling remains unclosed.",
+    "Three identical solver seeds are repeated measurements, not three independent geometries or training seeds.",
+    "The per-grid realized Reynolds numbers differ; the grid delta is not an isolated discretization uncertainty bound."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "checks": {
+    "airfoilgen_sentence": true,
+    "review_sentence": true,
+    "coverage_limit": true,
+    "yang_entry": true,
+    "zhao_entry": true,
+    "no_unresolved": true
+  },
+  "pages": 8,
+  "pdfSha256": "55497a3c49bec1c5e167a0e34eefc97bba7d1f5f566f6ddf4a689c8bcf7cc40f",
+  "note": "earlier check failed only because raw extraction splits hyphenated words"
+}

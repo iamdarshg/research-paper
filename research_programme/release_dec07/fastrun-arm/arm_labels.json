@@ -1,0 +1,31 @@
+{
+  "standing": "labels derived from the target planform, not from a predictor",
+  "arm_bins": {
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "5": 5,
+    "6": 6,
+    "7": 7,
+    "8": 8,
+    "9": 9,
+    "11": 11,
+    "12": 12
+  },
+  "counts": {
+    "1": 1,
+    "2": 299,
+    "3": 191,
+    "4": 425,
+    "5": 75,
+    "6": 884,
+    "7": 5,
+    "8": 13,
+    "9": 10,
+    "11": 62,
+    "12": 1
+  },
+  "n": 1966,
+  "note": "arm count = dominant rotational harmonic 1..12 of the planform profile"
+}

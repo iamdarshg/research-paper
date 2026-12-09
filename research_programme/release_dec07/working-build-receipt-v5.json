@@ -1,0 +1,63 @@
+{
+  "standing": "Working-build receipt v5. Not submission-ready; no scientific confirmation.",
+  "build_dir": "research_programme/release_dec07/build-working-attempt7",
+  "engine": "tectonic --only-cached; guarded run_owned child 150 s, 1536 MiB",
+  "pages": {
+    "manuscript": 8,
+    "supplement": 4
+  },
+  "citation_checks": {
+    "wagenaar_sentence": true,
+    "wei_sentence": true,
+    "not_new_claim": true,
+    "citation_markers": true,
+    "entries": true,
+    "no_unresolved": true
+  },
+  "prior_art_sources": [
+    "https://arxiv.org/abs/2409.13328",
+    "https://arxiv.org/html/2609.00812v1"
+  ],
+  "files": {
+    "research_programme\\release_dec07\\manuscript-working.tex": {
+      "bytes": 24575,
+      "sha256": "67c72aad1bb20985e19a2f8a5936e7ddfeef4515cc343915790bc800be51d406"
+    },
+    "research_programme\\release_dec07\\build-working-attempt7\\manuscript-working.pdf": {
+      "bytes": 79884,
+      "sha256": "faf7c4b2a2895d3c0faff3c7e0929d4e3a94f6631bc6c3534f639733fbae2ea0"
+    },
+    "research_programme\\release_dec07\\supplement-working.tex": {
+      "bytes": 12665,
+      "sha256": "4f2285af0beb1482e4a54a7fa646dbf86f1e3eea99a7f4e3d9f8928f0a8ae825"
+    },
+    "research_programme\\release_dec07\\build-working-attempt7\\supplement-working.pdf": {
+      "bytes": 55363,
+      "sha256": "f8e5a688a04f052f73a368ee244905d1ca519645b5992bf93d8109b1684edc5e"
+    },
+    "research_programme\\release_dec07\\pilot_runner.py": {
+      "bytes": 20084,
+      "sha256": "9657be1bab2c4fee3e01b296c28bc5ab572f40d7e27d621d6f6462d709626bb1"
+    },
+    "research_programme\\release_dec07\\pilot_safety.py": {
+      "bytes": 7965,
+      "sha256": "cf32f297b461b2cabbeca24bb248a027bc5315c3a71312179ca60605b20fbc9d"
+    },
+    "research_programme\\release_dec07\\tests\\test_pilot_runner.py": {
+      "bytes": 9301,
+      "sha256": "a21a0d301f2d01f5e79deefda7c3cf21c69051fd150a212073c0ee08c899e6c1"
+    },
+    "research_programme\\release_dec07\\tests\\test_pilot_safety.py": {
+      "bytes": 6427,
+      "sha256": "8d8e15b2557593b61275427bd46e3c9ff9bab2810d16786b9bd48dfee3aa66e0"
+    },
+    "research_programme\\release_dec07\\evidence_audit.py": {
+      "bytes": 16945,
+      "sha256": "0c6584d18f06ad93b413b5da086f171503f564926ed4e2e316bb9c77082f44d8"
+    },
+    "research_programme\\release_dec07\\tests\\test_evidence_audit.py": {
+      "bytes": 13805,
+      "sha256": "f769cb19d45e8ace867aecf823ddc481250d2ef8d883b8e2d021aca408603107"
+    }
+  }
+}

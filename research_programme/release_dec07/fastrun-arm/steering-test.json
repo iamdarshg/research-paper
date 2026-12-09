@@ -1,0 +1,185 @@
+{
+  "standing": "preregistered steering test; criteria fixed before sampling. CAVEAT: the measurement uses the same harmonic estimator that produced the labels, so this measures LABEL ROUND-TRIP FIDELITY, not independently verified steering. An independent estimator was attempted and rejected as invalid.",
+  "denominator": "all draws, including spurious harmonics recorded as \"other\"",
+  "epoch": 4840,
+  "w": 1.5,
+  "seeds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005
+  ],
+  "classes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12
+  ],
+  "confusion": {
+    "2": {
+      "2": 5,
+      "3": 0,
+      "4": 0,
+      "6": 0
+    },
+    "3": {
+      "2": 1,
+      "3": 4,
+      "4": 0,
+      "6": 0
+    },
+    "4": {
+      "2": 0,
+      "3": 1,
+      "4": 3,
+      "6": 0,
+      "other": 1
+    },
+    "6": {
+      "2": 0,
+      "3": 1,
+      "4": 0,
+      "6": 4
+    }
+  },
+  "diagonal_accuracy": 0.8,
+  "n_draws": 20,
+  "independent_estimator": [
+    {
+      "requested": 2,
+      "seed": 10001,
+      "harmonic": 2,
+      "independent_runs": 2
+    },
+    {
+      "requested": 2,
+      "seed": 10002,
+      "harmonic": 2,
+      "independent_runs": 3
+    },
+    {
+      "requested": 2,
+      "seed": 10003,
+      "harmonic": 2,
+      "independent_runs": 4
+    },
+    {
+      "requested": 2,
+      "seed": 10004,
+      "harmonic": 2,
+      "independent_runs": 7
+    },
+    {
+      "requested": 2,
+      "seed": 10005,
+      "harmonic": 2,
+      "independent_runs": 4
+    },
+    {
+      "requested": 3,
+      "seed": 10001,
+      "harmonic": 2,
+      "independent_runs": 1
+    },
+    {
+      "requested": 3,
+      "seed": 10002,
+      "harmonic": 3,
+      "independent_runs": 2
+    },
+    {
+      "requested": 3,
+      "seed": 10003,
+      "harmonic": 3,
+      "independent_runs": 5
+    },
+    {
+      "requested": 3,
+      "seed": 10004,
+      "harmonic": 3,
+      "independent_runs": 2
+    },
+    {
+      "requested": 3,
+      "seed": 10005,
+      "harmonic": 3,
+      "independent_runs": 1
+    },
+    {
+      "requested": 4,
+      "seed": 10001,
+      "harmonic": 4,
+      "independent_runs": 4
+    },
+    {
+      "requested": 4,
+      "seed": 10002,
+      "harmonic": 1,
+      "independent_runs": 9
+    },
+    {
+      "requested": 4,
+      "seed": 10003,
+      "harmonic": 3,
+      "independent_runs": 4
+    },
+    {
+      "requested": 4,
+      "seed": 10004,
+      "harmonic": 4,
+      "independent_runs": 11
+    },
+    {
+      "requested": 4,
+      "seed": 10005,
+      "harmonic": 4,
+      "independent_runs": 1
+    },
+    {
+      "requested": 6,
+      "seed": 10001,
+      "harmonic": 3,
+      "independent_runs": 10
+    },
+    {
+      "requested": 6,
+      "seed": 10002,
+      "harmonic": 6,
+      "independent_runs": 12
+    },
+    {
+      "requested": 6,
+      "seed": 10003,
+      "harmonic": 6,
+      "independent_runs": 5
+    },
+    {
+      "requested": 6,
+      "seed": 10004,
+      "harmonic": 6,
+      "independent_runs": 2
+    },
+    {
+      "requested": 6,
+      "seed": 10005,
+      "harmonic": 6,
+      "independent_runs": 0
+    }
+  ],
+  "DEPRECATED_spearman_harmonic_vs_independent_DO_NOT_USE": -0.03097653372860376,
+  "median_occupancy": 0.008359555844907407,
+  "checks": {
+    "S1_diagonal_ge_50pct": true,
+    "S2_row_argmax_matches": true,
+    "S3_occupancy_in_decoded_real_p10_p90": true
+  },
+  "verdict": "PASS"
+}

@@ -1,0 +1,117 @@
+{
+  "standing": "preregistered acceptance evaluation; run once, no retuning",
+  "checkpoint": "D:\\CodeProjects\\research-paper-codex-release-dec06\\research_programme\\release_dec07\\pilot_epoch3000_v2\\retrain\\diff_retrain.pt",
+  "sample": "ema",
+  "epochs": 89,
+  "ema_n": 21824,
+  "real_val_occupancy": {
+    "mean": 0.01775803182023156,
+    "min": 0.0018717447528615594,
+    "max": 0.062744140625,
+    "n": 347
+  },
+  "generated": [
+    {
+      "seed": 17,
+      "regime": "endurance_hover",
+      "occupied": 38,
+      "occupancy": 0.0003436053240740741
+    },
+    {
+      "seed": 17,
+      "regime": "dash",
+      "occupied": 293,
+      "occupancy": 0.0026493778935185184
+    },
+    {
+      "seed": 17,
+      "regime": "long_range_cruise",
+      "occupied": 239,
+      "occupancy": 0.0021610966435185184
+    },
+    {
+      "seed": 99,
+      "regime": "endurance_hover",
+      "occupied": 12,
+      "occupancy": 0.00010850694444444444
+    },
+    {
+      "seed": 99,
+      "regime": "dash",
+      "occupied": 43,
+      "occupancy": 0.0003888165509259259
+    },
+    {
+      "seed": 99,
+      "regime": "long_range_cruise",
+      "occupied": 284,
+      "occupancy": 0.0025679976851851853
+    },
+    {
+      "seed": 1234,
+      "regime": "endurance_hover",
+      "occupied": 50,
+      "occupancy": 0.0004521122685185185
+    },
+    {
+      "seed": 1234,
+      "regime": "dash",
+      "occupied": 7,
+      "occupancy": 6.329571759259259e-05
+    },
+    {
+      "seed": 1234,
+      "regime": "long_range_cruise",
+      "occupied": 446,
+      "occupancy": 0.004032841435185185
+    },
+    {
+      "seed": 2024,
+      "regime": "endurance_hover",
+      "occupied": 4,
+      "occupancy": 3.616898148148148e-05
+    },
+    {
+      "seed": 2024,
+      "regime": "dash",
+      "occupied": 1361,
+      "occupancy": 0.012306495949074073
+    },
+    {
+      "seed": 2024,
+      "regime": "long_range_cruise",
+      "occupied": 69,
+      "occupancy": 0.0006239149305555555
+    },
+    {
+      "seed": 7777,
+      "regime": "endurance_hover",
+      "occupied": 30,
+      "occupancy": 0.0002712673611111111
+    },
+    {
+      "seed": 7777,
+      "regime": "dash",
+      "occupied": 891,
+      "occupancy": 0.008056640625
+    },
+    {
+      "seed": 7777,
+      "regime": "long_range_cruise",
+      "occupied": 324,
+      "occupancy": 0.0029296875
+    }
+  ],
+  "generated_median_occupancy": 0.0006239149305555555,
+  "generated_occupied_min_max": [
+    4,
+    1361
+  ],
+  "checks": {
+    "A1_median_in_band": false,
+    "A2_two_thirds_in_band": false,
+    "A3_seed_ratio_under_10": false
+  },
+  "verdict": "FAIL",
+  "note": "A PASS means occupancy and seed stability are within the declared bands; it is not by itself evidence of aircraft-like shape unless the visual check agrees."
+}

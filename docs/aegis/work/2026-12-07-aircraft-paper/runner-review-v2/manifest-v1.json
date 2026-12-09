@@ -1,0 +1,77 @@
+{
+  "inputs": [
+    {
+      "path": "research_programme\\release_dec07\\pilot_runner.py",
+      "bytes": 23544,
+      "sha256": "f31b8b7976a3f6c21394ea6ad227369a8efe6d53be4ddddbbce99cb82f4a46c3"
+    },
+    {
+      "path": "research_programme\\release_dec07\\pilot_safety.py",
+      "bytes": 7965,
+      "sha256": "cf32f297b461b2cabbeca24bb248a027bc5315c3a71312179ca60605b20fbc9d"
+    },
+    {
+      "path": "research_programme\\release_dec07\\tests\\test_pilot_runner.py",
+      "bytes": 12047,
+      "sha256": "1eb83dc9d66c4d251f00738fa5e1fd7b84b0342b8f14e86efe692bf5cdd5ddc4"
+    },
+    {
+      "path": "research_programme\\release_dec07\\tests\\test_pilot_safety.py",
+      "bytes": 6427,
+      "sha256": "8d8e15b2557593b61275427bd46e3c9ff9bab2810d16786b9bd48dfee3aa66e0"
+    },
+    {
+      "path": "research_programme\\release_dec07\\tests\\test_pilot_local_integration.py",
+      "bytes": 3794,
+      "sha256": "69e190c9878622f4aa8d787f82e7cf809380e807141fa1dacf022b55d784c48e"
+    }
+  ],
+  "context": {
+    "terminal_status": "complete",
+    "cases": {
+      "endurance_hover": {
+        "status": "complete",
+        "output": "endurance_hover.npy",
+        "sha256": "fdb7855911d88c5f39ba3b4dd35fe756f87010527605cde7a9a03c250cd259e2",
+        "shape": [
+          48,
+          48,
+          48
+        ],
+        "dtype": "uint8",
+        "occupied_count": 74,
+        "occupancy": 0.0006691261574074075,
+        "elapsed_s": 4.422000000020489
+      },
+      "dash": {
+        "status": "complete",
+        "output": "dash.npy",
+        "sha256": "7f37c1fba94f8213115539855b86a56d063820a3a81662e54ad7f789ad0eb3fd",
+        "shape": [
+          48,
+          48,
+          48
+        ],
+        "dtype": "uint8",
+        "occupied_count": 209,
+        "occupancy": 0.0018898292824074073,
+        "elapsed_s": 4.0939999999827705
+      },
+      "long_range_cruise": {
+        "status": "complete",
+        "output": "long_range_cruise.npy",
+        "sha256": "13854ccd51ff2c686e836c0ad541d21e50cb71d6e473c6966b256e64443fbfab",
+        "shape": [
+          48,
+          48,
+          48
+        ],
+        "dtype": "uint8",
+        "occupied_count": 80,
+        "occupancy": 0.0007233796296296296,
+        "elapsed_s": 4.0310000000172295
+      }
+    },
+    "note": "Run is evaluated by the user as a technical success but produces sparse empty-looking occupancy; do not reconsider the scientific interpretation, which is a negative result."
+  }
+}

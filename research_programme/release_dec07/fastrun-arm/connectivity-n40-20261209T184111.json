@@ -1,0 +1,267 @@
+{
+  "standing": "connectivity with adequate n; exact binomial intervals; no overwrite",
+  "checkpoint_epoch": 4840,
+  "generated": {
+    "n": 40,
+    "single_component": 11,
+    "fraction": 0.275,
+    "ci95": [
+      0.14600899196386566,
+      0.43888290717904815
+    ],
+    "median_occupancy": 0.007061993634259259
+  },
+  "real_matched": {
+    "n": 40,
+    "single_component": 31,
+    "fraction": 0.775,
+    "ci95": [
+      0.6154883226965773,
+      0.891603361015928
+    ],
+    "median_occupancy": 0.01551197193287037
+  },
+  "paired_control": "same decoder and threshold on both populations",
+  "generated_rows": [
+    {
+      "seed": 20000,
+      "requested_arms": 2,
+      "components": 1,
+      "occupancy": 0.01659252025462963
+    },
+    {
+      "seed": 20001,
+      "requested_arms": 3,
+      "components": 2,
+      "occupancy": 0.02393482349537037
+    },
+    {
+      "seed": 20002,
+      "requested_arms": 4,
+      "components": 7,
+      "occupancy": 0.006627965856481482
+    },
+    {
+      "seed": 20003,
+      "requested_arms": 6,
+      "components": 1,
+      "occupancy": 0.01343677662037037
+    },
+    {
+      "seed": 20004,
+      "requested_arms": 2,
+      "components": 5,
+      "occupancy": 0.011411313657407407
+    },
+    {
+      "seed": 20005,
+      "requested_arms": 3,
+      "components": 3,
+      "occupancy": 0.013735170717592593
+    },
+    {
+      "seed": 20006,
+      "requested_arms": 4,
+      "components": 8,
+      "occupancy": 0.012966579861111112
+    },
+    {
+      "seed": 20007,
+      "requested_arms": 6,
+      "components": 1,
+      "occupancy": 0.004195601851851852
+    },
+    {
+      "seed": 20008,
+      "requested_arms": 2,
+      "components": 1,
+      "occupancy": 0.011176215277777778
+    },
+    {
+      "seed": 20009,
+      "requested_arms": 3,
+      "components": 2,
+      "occupancy": 0.005850332754629629
+    },
+    {
+      "seed": 20010,
+      "requested_arms": 4,
+      "components": 2,
+      "occupancy": 0.002170138888888889
+    },
+    {
+      "seed": 20011,
+      "requested_arms": 6,
+      "components": 8,
+      "occupancy": 0.013807508680555556
+    },
+    {
+      "seed": 20012,
+      "requested_arms": 2,
+      "components": 5,
+      "occupancy": 0.0029658564814814816
+    },
+    {
+      "seed": 20013,
+      "requested_arms": 3,
+      "components": 2,
+      "occupancy": 0.009051287615740741
+    },
+    {
+      "seed": 20014,
+      "requested_arms": 4,
+      "components": 4,
+      "occupancy": 0.006175853587962963
+    },
+    {
+      "seed": 20015,
+      "requested_arms": 6,
+      "components": 5,
+      "occupancy": 0.0014286747685185186
+    },
+    {
+      "seed": 20016,
+      "requested_arms": 2,
+      "components": 2,
+      "occupancy": 0.02287688078703704
+    },
+    {
+      "seed": 20017,
+      "requested_arms": 3,
+      "components": 3,
+      "occupancy": 0.00441261574074074
+    },
+    {
+      "seed": 20018,
+      "requested_arms": 4,
+      "components": 7,
+      "occupancy": 0.003445095486111111
+    },
+    {
+      "seed": 20019,
+      "requested_arms": 6,
+      "components": 1,
+      "occupancy": 0.007496021412037037
+    },
+    {
+      "seed": 20020,
+      "requested_arms": 2,
+      "components": 6,
+      "occupancy": 0.011338975694444444
+    },
+    {
+      "seed": 20021,
+      "requested_arms": 3,
+      "components": 4,
+      "occupancy": 0.010895905671296295
+    },
+    {
+      "seed": 20022,
+      "requested_arms": 4,
+      "components": 3,
+      "occupancy": 0.003101490162037037
+    },
+    {
+      "seed": 20023,
+      "requested_arms": 6,
+      "components": 1,
+      "occupancy": 0.002830222800925926
+    },
+    {
+      "seed": 20024,
+      "requested_arms": 2,
+      "components": 1,
+      "occupancy": 0.016312210648148147
+    },
+    {
+      "seed": 20025,
+      "requested_arms": 3,
+      "components": 3,
+      "occupancy": 0.002658420138888889
+    },
+    {
+      "seed": 20026,
+      "requested_arms": 4,
+      "components": 7,
+      "occupancy": 0.00316478587962963
+    },
+    {
+      "seed": 20027,
+      "requested_arms": 6,
+      "components": 3,
+      "occupancy": 0.00437644675925926
+    },
+    {
+      "seed": 20028,
+      "requested_arms": 2,
+      "components": 3,
+      "occupancy": 0.0035716869212962963
+    },
+    {
+      "seed": 20029,
+      "requested_arms": 3,
+      "components": 6,
+      "occupancy": 0.003191912615740741
+    },
+    {
+      "seed": 20030,
+      "requested_arms": 4,
+      "components": 7,
+      "occupancy": 0.0028483072916666665
+    },
+    {
+      "seed": 20031,
+      "requested_arms": 6,
+      "components": 1,
+      "occupancy": 0.021891276041666668
+    },
+    {
+      "seed": 20032,
+      "requested_arms": 2,
+      "components": 3,
+      "occupancy": 0.010425708912037037
+    },
+    {
+      "seed": 20033,
+      "requested_arms": 3,
+      "components": 1,
+      "occupancy": 0.014784071180555556
+    },
+    {
+      "seed": 20034,
+      "requested_arms": 4,
+      "components": 4,
+      "occupancy": 0.002097800925925926
+    },
+    {
+      "seed": 20035,
+      "requested_arms": 6,
+      "components": 1,
+      "occupancy": 0.024531611689814815
+    },
+    {
+      "seed": 20036,
+      "requested_arms": 2,
+      "components": 4,
+      "occupancy": 0.010814525462962963
+    },
+    {
+      "seed": 20037,
+      "requested_arms": 3,
+      "components": 3,
+      "occupancy": 0.005651403356481482
+    },
+    {
+      "seed": 20038,
+      "requested_arms": 4,
+      "components": 3,
+      "occupancy": 0.00538917824074074
+    },
+    {
+      "seed": 20039,
+      "requested_arms": 6,
+      "components": 1,
+      "occupancy": 0.012785734953703705
+    }
+  ]
+}

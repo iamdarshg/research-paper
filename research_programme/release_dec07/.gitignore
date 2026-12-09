@@ -1,0 +1,19 @@
+# Model checkpoints and run output — do not commit binaries
+
+# Checkpoints are ~99 MB each and are identified by SHA-256 in
+# generator-manifest.json rather than stored in git.
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+
+# Run scratch that is reproducible from the scripts
+debug-tiny/
+
+# LaTeX build intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz

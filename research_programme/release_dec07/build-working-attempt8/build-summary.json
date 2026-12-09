@@ -1,0 +1,18 @@
+{
+  "inputSha256": "004ac579589b7360c7631d12b8602dcdf8a72a293173b45209ee845015592e86",
+  "watchdog": {
+    "pid": 29692,
+    "status": "complete",
+    "returncode": 0,
+    "elapsed_s": 5.532000000006519,
+    "peak_observed_rss": 201396224,
+    "watchdog_interval_s": 0.025,
+    "detail": null,
+    "launches": 1
+  },
+  "pages": 8,
+  "pdfBytes": 79884,
+  "pdfSha256": "0d5fb6b9d1352521918ccf7256979ed3d7ed5b07632f178f26ac10deba6ac21e",
+  "author_check": "Mateo-Gab\u00edn accent and Wei-first order verified against arXiv citation_author metadata",
+  "engine": "tectonic --only-cached"
+}

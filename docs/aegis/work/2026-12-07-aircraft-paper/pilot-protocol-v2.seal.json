@@ -1,0 +1,13 @@
+{
+  "protocol": "pilot-protocol-v2.md",
+  "bytes": 7944,
+  "sha256": "d60dc907c29ed68b6467689d186f6d912a330dd7e6ab301f32ba7c22c0b086a3",
+  "standing": "Prospective exploratory technical pilot, not confirmatory scientific evidence. No pilot launched.",
+  "verified_frozen_sources": {
+    "evidence-v2/research_programme/gd/ldm.py": "131c502d04232e40b9b2decb2d248c3b2f6781a16d8a856e3d9b2793a3dcb472",
+    "evidence-v2/research_programme/data/regime_targets.json": "649b9d5a361fe87ac13fef1291b37c62f83299fd78e73a581338e6663e33a10c"
+  },
+  "readiness": "not executable: runner not implemented/tested; normalization content hash missing; latest resource gate critical at 1.82 GiB free",
+  "outputs_observed": false,
+  "no_automatic_retry_after_timeout_or_oom": true
+}

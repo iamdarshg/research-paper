@@ -1,0 +1,909 @@
+{
+  "captured_utc": "2026-12-07T18:30:05.022358+00:00",
+  "upstream_commit": "375810970100ccd9626ee2e08f2b8b332afd32cd",
+  "request_cap": 30,
+  "per_response_byte_cap": 65536,
+  "total_byte_cap": 2097152,
+  "wall_cap_seconds": 90,
+  "bytes_downloaded": 509599,
+  "records": [
+    {
+      "example": 1,
+      "member": "design_low_level.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_1/design_low_level.json",
+      "bytes": 22203,
+      "sha256": "99b7cf1d53d5e545351d31a4730bddd7f9425d9f0f08bfa2669b105d64840d74",
+      "file": "design_1-design_low_level.json"
+    },
+    {
+      "example": 1,
+      "member": "output.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_1/output.json",
+      "bytes": 471,
+      "sha256": "cc43845258df7c9a9d07feaec8cb95b8847fdb8495aab715925c15ed04785350",
+      "file": "design_1-output.json"
+    },
+    {
+      "example": 2,
+      "member": "design_low_level.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_2/design_low_level.json",
+      "bytes": 27062,
+      "sha256": "1e8038ddc603d734610063df9f5d927a17d45a70f915d1e8cd2a4b684692048d",
+      "file": "design_2-design_low_level.json"
+    },
+    {
+      "example": 2,
+      "member": "output.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_2/output.json",
+      "bytes": 462,
+      "sha256": "c954e76df837d447ba784cdc2ea6a8ac51789897b875f2f1eb8d3e4e82848506",
+      "file": "design_2-output.json"
+    },
+    {
+      "example": 3,
+      "member": "design_low_level.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_3/design_low_level.json",
+      "bytes": 28575,
+      "sha256": "34e8444bb0702b4811f8c389649a078c46570dcb6ff1e8fcf3d89f04a01e632d",
+      "file": "design_3-design_low_level.json"
+    },
+    {
+      "example": 3,
+      "member": "output.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_3/output.json",
+      "bytes": 469,
+      "sha256": "ca2dfba871143bc368b162d372116280cc440fbcc12d019a4029eb7caf129d82",
+      "file": "design_3-output.json"
+    },
+    {
+      "example": 4,
+      "member": "design_low_level.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_4/design_low_level.json",
+      "bytes": 36032,
+      "sha256": "651492001e8e44a874844a039789650b98d5fbf774fdb8f8cb8be5016300d194",
+      "file": "design_4-design_low_level.json"
+    },
+    {
+      "example": 4,
+      "member": "output.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_4/output.json",
+      "bytes": 469,
+      "sha256": "e44f570552ab3c92cb9d1373dea61469817c1d433534a90e5b5db253fc9b4f08",
+      "file": "design_4-output.json"
+    },
+    {
+      "example": 5,
+      "member": "design_low_level.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_5/design_low_level.json",
+      "bytes": 62546,
+      "sha256": "a03e27eec618949674a58d294252548fcec5e902b37419d43f9f2d3d39859939",
+      "file": "design_5-design_low_level.json"
+    },
+    {
+      "example": 5,
+      "member": "output.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_5/output.json",
+      "bytes": 350,
+      "sha256": "deddae5bea1fb1f851fbf8ebb6e2466ec23d211c2d7158d7cfd2498e60cf3bf2",
+      "file": "design_5-output.json"
+    },
+    {
+      "example": 6,
+      "member": "design_low_level.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_6/design_low_level.json",
+      "bytes": 27213,
+      "sha256": "8dfaf80ead30407d8c7a342f454f9239760ea044c14ecde9b80f7bc7578af99f",
+      "file": "design_6-design_low_level.json"
+    },
+    {
+      "example": 6,
+      "member": "output.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_6/output.json",
+      "bytes": 456,
+      "sha256": "86ef1755b74c84b302cfd84365f6d16689eaeeb98b97f4bc2228800cff49a6fd",
+      "file": "design_6-output.json"
+    },
+    {
+      "example": 7,
+      "member": "design_low_level.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_7/design_low_level.json",
+      "bytes": 27135,
+      "sha256": "302158ebf62d9731720b1e74ce146bbb5d3fdcce933337f62492e7453a511f09",
+      "file": "design_7-design_low_level.json"
+    },
+    {
+      "example": 7,
+      "member": "output.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_7/output.json",
+      "bytes": 350,
+      "sha256": "2ae6a6e94d42cd07ae84d0baf3c1f488825473df9a3cac4ee070129ffddb6483",
+      "file": "design_7-output.json"
+    },
+    {
+      "example": 8,
+      "member": "design_low_level.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_8/design_low_level.json",
+      "bytes": 27372,
+      "sha256": "7a964917d65f4a67abd15fe227028f98cce0a8231eb05abad736523ea96be050",
+      "file": "design_8-design_low_level.json"
+    },
+    {
+      "example": 8,
+      "member": "output.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_8/output.json",
+      "bytes": 350,
+      "sha256": "bac77bc08e594a560cdaf1c37263677338c760544f43cf0fe5e0fc670540308a",
+      "file": "design_8-output.json"
+    },
+    {
+      "example": 9,
+      "member": "design_low_level.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_9/design_low_level.json",
+      "bytes": 36451,
+      "sha256": "a7ddd6234bc28cf3680713a730a03c8c6f8bfe0016e2e14485b2cf9ba1ed1754",
+      "file": "design_9-design_low_level.json"
+    },
+    {
+      "example": 9,
+      "member": "output.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_9/output.json",
+      "bytes": 462,
+      "sha256": "5f988b72df8f01933d937f1e06b02c10b6f25a1f313dfb062c8eeed44cc2aa21",
+      "file": "design_9-output.json"
+    },
+    {
+      "example": 10,
+      "member": "design_low_level.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_10/design_low_level.json",
+      "bytes": 42459,
+      "sha256": "49e936f9eb28c1debd9a96acc65008ac63df35dfe5effc70da0e35deff830ee6",
+      "file": "design_10-design_low_level.json"
+    },
+    {
+      "example": 10,
+      "member": "output.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_10/output.json",
+      "bytes": 469,
+      "sha256": "95a9482be783bfbc01cb77496936866ffdc0448d3f0808eb08e6877ff4451aff",
+      "file": "design_10-output.json"
+    },
+    {
+      "example": 11,
+      "member": "design_low_level.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_11/design_low_level.json",
+      "bytes": 26388,
+      "sha256": "0e3190669257448c6b2b9802307a65a1df13caa410e14b961786f59d8e118e5c",
+      "file": "design_11-design_low_level.json"
+    },
+    {
+      "example": 11,
+      "member": "output.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_11/output.json",
+      "bytes": 350,
+      "sha256": "d38221c8fedf105a612a4e21df9227d596f8f866a711961ebefd3dca32c2b65a",
+      "file": "design_11-output.json"
+    },
+    {
+      "example": 12,
+      "member": "design_low_level.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_12/design_low_level.json",
+      "bytes": 56380,
+      "sha256": "53be381719a99fbe456aa4b91860bdb4bf592339a444a0ba5d496002084a4f46",
+      "file": "design_12-design_low_level.json"
+    },
+    {
+      "example": 12,
+      "member": "output.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_12/output.json",
+      "bytes": 470,
+      "sha256": "acef6d20368340cde8700f0e9d1d4be22015d12f107d3e2bb99f9897f8dc0665",
+      "file": "design_12-output.json"
+    },
+    {
+      "example": 13,
+      "member": "design_low_level.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_13/design_low_level.json",
+      "bytes": 27451,
+      "sha256": "6df6f75aaac194806de16d6fbbbb0b6f93dce841204903797be628b33ca8aa4d",
+      "file": "design_13-design_low_level.json"
+    },
+    {
+      "example": 13,
+      "member": "output.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_13/output.json",
+      "bytes": 470,
+      "sha256": "44c035bd26f89c213dbd1b758aae1bb690863966b96964dedf75f869c9051238",
+      "file": "design_13-output.json"
+    },
+    {
+      "example": 14,
+      "member": "design_low_level.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_14/design_low_level.json",
+      "bytes": 27340,
+      "sha256": "e5986bcc6c89c861b17a834db25c0aeff270f4096a919a229617e663603c810e",
+      "file": "design_14-design_low_level.json"
+    },
+    {
+      "example": 14,
+      "member": "output.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_14/output.json",
+      "bytes": 350,
+      "sha256": "d66e8325131aabcc3ffa406e2a87a4ec9f418ff5152a24318096d0e3a6b1990c",
+      "file": "design_14-output.json"
+    },
+    {
+      "example": 15,
+      "member": "design_low_level.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_15/design_low_level.json",
+      "bytes": 28575,
+      "sha256": "34e8444bb0702b4811f8c389649a078c46570dcb6ff1e8fcf3d89f04a01e632d",
+      "file": "design_15-design_low_level.json"
+    },
+    {
+      "example": 15,
+      "member": "output.json",
+      "status": "captured",
+      "url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_15/output.json",
+      "bytes": 469,
+      "sha256": "ca2dfba871143bc368b162d372116280cc440fbcc12d019a4029eb7caf129d82",
+      "file": "design_15-output.json"
+    }
+  ],
+  "complete_upstream_examples": 15,
+  "local_manifest_sha256": "4a81921837bef4b7c9934b493d32848ea1b9c3000e7b2e7c917599080f7e1b8f",
+  "matched_internal_designs": [
+    {
+      "upstream_folder": "design_1",
+      "local_source_id": "design_15474",
+      "internal_name": "design_12028_e437c0c4835841a99d48808aa8734bc7_s",
+      "fields_compared": 16,
+      "fields_equal": 16,
+      "fields": {
+        "Interferences": {
+          "local": 2,
+          "upstream": 2,
+          "equal": true
+        },
+        "Mass": {
+          "local": 3.4330805367769828,
+          "upstream": 3.4330805367769828,
+          "equal": true
+        },
+        "Batt_amps_ratio_MFD": {
+          "local": 0.72659409,
+          "upstream": 0.72659409,
+          "equal": true
+        },
+        "Batt_amps_ratio_MxSpd": {
+          "local": 0.906760275,
+          "upstream": 0.906760275,
+          "equal": true
+        },
+        "Distance_MxSpd": {
+          "local": 1228.10852,
+          "upstream": 1228.10852,
+          "equal": true
+        },
+        "Max_Distance": {
+          "local": 1268.38354,
+          "upstream": 1268.38354,
+          "equal": true
+        },
+        "Hover_Time": {
+          "local": 83.8901367,
+          "upstream": 83.8901367,
+          "equal": true
+        },
+        "Max_Speed": {
+          "local": 29.0,
+          "upstream": 29.0,
+          "equal": true
+        },
+        "Max_uc_at_MFD": {
+          "local": 0.738918006,
+          "upstream": 0.738918006,
+          "equal": true
+        },
+        "Mot_amps_ratio_MFD": {
+          "local": 0.602965593,
+          "upstream": 0.602965593,
+          "equal": true
+        },
+        "Mot_amps_ratio_MxSpd": {
+          "local": 0.807905734,
+          "upstream": 0.807905734,
+          "equal": true
+        },
+        "Mot_power_ratio_MFD": {
+          "local": 0.310742617,
+          "upstream": 0.310742617,
+          "equal": true
+        },
+        "Mot_power_ratio_MxSpd": {
+          "local": 0.416359991,
+          "upstream": 0.416359991,
+          "equal": true
+        },
+        "Power_MFD": {
+          "local": 872.750122,
+          "upstream": 872.750122,
+          "equal": true
+        },
+        "Power_MxSpd": {
+          "local": 1350.86023,
+          "upstream": 1350.86023,
+          "equal": true
+        },
+        "Speed_MFD": {
+          "local": 24.0,
+          "upstream": 24.0,
+          "equal": true
+        }
+      }
+    },
+    {
+      "upstream_folder": "design_3",
+      "local_source_id": "design_15080",
+      "internal_name": "design_10148_f470b53049274ab985a69503c9531c37_dw",
+      "fields_compared": 16,
+      "fields_equal": 16,
+      "fields": {
+        "Interferences": {
+          "local": 0,
+          "upstream": 0,
+          "equal": true
+        },
+        "Mass": {
+          "local": 6.8654205498774825,
+          "upstream": 6.8654205498774825,
+          "equal": true
+        },
+        "Batt_amps_ratio_MFD": {
+          "local": 0.539557874,
+          "upstream": 0.539557874,
+          "equal": true
+        },
+        "Batt_amps_ratio_MxSpd": {
+          "local": 0.633446753,
+          "upstream": 0.633446753,
+          "equal": true
+        },
+        "Distance_MxSpd": {
+          "local": 2546.07031,
+          "upstream": 2546.07031,
+          "equal": true
+        },
+        "Max_Distance": {
+          "local": 2633.26709,
+          "upstream": 2633.26709,
+          "equal": true
+        },
+        "Hover_Time": {
+          "local": 112.704437,
+          "upstream": 112.704437,
+          "equal": true
+        },
+        "Max_Speed": {
+          "local": 42.0,
+          "upstream": 42.0,
+          "equal": true
+        },
+        "Max_uc_at_MFD": {
+          "local": 0.926002979,
+          "upstream": 0.926002979,
+          "equal": true
+        },
+        "Mot_amps_ratio_MFD": {
+          "local": 0.541011691,
+          "upstream": 0.541011691,
+          "equal": true
+        },
+        "Mot_amps_ratio_MxSpd": {
+          "local": 0.605845511,
+          "upstream": 0.605845511,
+          "equal": true
+        },
+        "Mot_power_ratio_MFD": {
+          "local": 0.281495154,
+          "upstream": 0.281495154,
+          "equal": true
+        },
+        "Mot_power_ratio_MxSpd": {
+          "local": 0.315228969,
+          "upstream": 0.315228969,
+          "equal": true
+        },
+        "Power_MFD": {
+          "local": 3830.323,
+          "upstream": 3830.323,
+          "equal": true
+        },
+        "Power_MxSpd": {
+          "local": 4926.9834,
+          "upstream": 4926.9834,
+          "equal": true
+        },
+        "Speed_MFD": {
+          "local": 37.0,
+          "upstream": 37.0,
+          "equal": true
+        }
+      }
+    },
+    {
+      "upstream_folder": "design_4",
+      "local_source_id": "design_15106",
+      "internal_name": "design_10245_5b8d0b983bb642fca43810f7d070e61f_s",
+      "fields_compared": 16,
+      "fields_equal": 16,
+      "fields": {
+        "Interferences": {
+          "local": 0,
+          "upstream": 0,
+          "equal": true
+        },
+        "Mass": {
+          "local": 5.493994010021447,
+          "upstream": 5.493994010021447,
+          "equal": true
+        },
+        "Batt_amps_ratio_MFD": {
+          "local": 0.312672615,
+          "upstream": 0.312672615,
+          "equal": true
+        },
+        "Batt_amps_ratio_MxSpd": {
+          "local": 0.312672615,
+          "upstream": 0.312672615,
+          "equal": true
+        },
+        "Distance_MxSpd": {
+          "local": 2456.24316,
+          "upstream": 2456.24316,
+          "equal": true
+        },
+        "Max_Distance": {
+          "local": 2456.24316,
+          "upstream": 2456.24316,
+          "equal": true
+        },
+        "Hover_Time": {
+          "local": 144.288696,
+          "upstream": 144.288696,
+          "equal": true
+        },
+        "Max_Speed": {
+          "local": 20.0,
+          "upstream": 20.0,
+          "equal": true
+        },
+        "Max_uc_at_MFD": {
+          "local": 0.993840814,
+          "upstream": 0.993840814,
+          "equal": true
+        },
+        "Mot_amps_ratio_MFD": {
+          "local": 0.816467702,
+          "upstream": 0.816467702,
+          "equal": true
+        },
+        "Mot_amps_ratio_MxSpd": {
+          "local": 0.816467702,
+          "upstream": 0.816467702,
+          "equal": true
+        },
+        "Mot_power_ratio_MFD": {
+          "local": 0.39982903,
+          "upstream": 0.39982903,
+          "equal": true
+        },
+        "Mot_power_ratio_MxSpd": {
+          "local": 0.39982903,
+          "upstream": 0.39982903,
+          "equal": true
+        },
+        "Power_MFD": {
+          "local": 1401.47046,
+          "upstream": 1401.47046,
+          "equal": true
+        },
+        "Power_MxSpd": {
+          "local": 1401.47046,
+          "upstream": 1401.47046,
+          "equal": true
+        },
+        "Speed_MFD": {
+          "local": 20.0,
+          "upstream": 20.0,
+          "equal": true
+        }
+      }
+    },
+    {
+      "upstream_folder": "design_6",
+      "local_source_id": "design_15052",
+      "internal_name": "design_10009_07d7658bf5404991b6b772d7ef409673_s",
+      "fields_compared": 16,
+      "fields_equal": 16,
+      "fields": {
+        "Interferences": {
+          "local": 0,
+          "upstream": 0,
+          "equal": true
+        },
+        "Mass": {
+          "local": 4.19883477644018,
+          "upstream": 4.19883477644018,
+          "equal": true
+        },
+        "Batt_amps_ratio_MFD": {
+          "local": 0.137702227,
+          "upstream": 0.137702227,
+          "equal": true
+        },
+        "Batt_amps_ratio_MxSpd": {
+          "local": 0.137702227,
+          "upstream": 0.137702227,
+          "equal": true
+        },
+        "Distance_MxSpd": {
+          "local": 4461.80176,
+          "upstream": 4461.80176,
+          "equal": true
+        },
+        "Max_Distance": {
+          "local": 4461.80176,
+          "upstream": 4461.80176,
+          "equal": true
+        },
+        "Hover_Time": {
+          "local": 316.489136,
+          "upstream": 316.489136,
+          "equal": true
+        },
+        "Max_Speed": {
+          "local": 16.0,
+          "upstream": 16.0,
+          "equal": true
+        },
+        "Max_uc_at_MFD": {
+          "local": 1.0,
+          "upstream": 1.0,
+          "equal": true
+        },
+        "Mot_amps_ratio_MFD": {
+          "local": 0.29215619,
+          "upstream": 0.29215619,
+          "equal": true
+        },
+        "Mot_amps_ratio_MxSpd": {
+          "local": 0.29215619,
+          "upstream": 0.29215619,
+          "equal": true
+        },
+        "Mot_power_ratio_MFD": {
+          "local": 0.133532554,
+          "upstream": 0.133532554,
+          "equal": true
+        },
+        "Mot_power_ratio_MxSpd": {
+          "local": 0.133532554,
+          "upstream": 0.133532554,
+          "equal": true
+        },
+        "Power_MFD": {
+          "local": 670.2453,
+          "upstream": 670.2453,
+          "equal": true
+        },
+        "Power_MxSpd": {
+          "local": 670.2453,
+          "upstream": 670.2453,
+          "equal": true
+        },
+        "Speed_MFD": {
+          "local": 16.0,
+          "upstream": 16.0,
+          "equal": true
+        }
+      }
+    },
+    {
+      "upstream_folder": "design_10",
+      "local_source_id": "design_15056",
+      "internal_name": "design_10016_ff8dd1db6cbf46c79334b2c8965c81d1_s",
+      "fields_compared": 16,
+      "fields_equal": 16,
+      "fields": {
+        "Interferences": {
+          "local": 5,
+          "upstream": 5,
+          "equal": true
+        },
+        "Mass": {
+          "local": 6.096821831584433,
+          "upstream": 6.096821831584433,
+          "equal": true
+        },
+        "Batt_amps_ratio_MFD": {
+          "local": 0.394206852,
+          "upstream": 0.394206852,
+          "equal": true
+        },
+        "Batt_amps_ratio_MxSpd": {
+          "local": 0.394206852,
+          "upstream": 0.394206852,
+          "equal": true
+        },
+        "Distance_MxSpd": {
+          "local": 389.643158,
+          "upstream": 389.643158,
+          "equal": true
+        },
+        "Max_Distance": {
+          "local": 389.643158,
+          "upstream": 389.643158,
+          "equal": true
+        },
+        "Hover_Time": {
+          "local": 100.930267,
+          "upstream": 100.930267,
+          "equal": true
+        },
+        "Max_Speed": {
+          "local": 4.0,
+          "upstream": 4.0,
+          "equal": true
+        },
+        "Max_uc_at_MFD": {
+          "local": 0.996614575,
+          "upstream": 0.996614575,
+          "equal": true
+        },
+        "Mot_amps_ratio_MFD": {
+          "local": 0.835960507,
+          "upstream": 0.835960507,
+          "equal": true
+        },
+        "Mot_amps_ratio_MxSpd": {
+          "local": 0.835960507,
+          "upstream": 0.835960507,
+          "equal": true
+        },
+        "Mot_power_ratio_MFD": {
+          "local": 0.467659265,
+          "upstream": 0.467659265,
+          "equal": true
+        },
+        "Mot_power_ratio_MxSpd": {
+          "local": 0.467659265,
+          "upstream": 0.467659265,
+          "equal": true
+        },
+        "Power_MFD": {
+          "local": 1740.33044,
+          "upstream": 1740.33044,
+          "equal": true
+        },
+        "Power_MxSpd": {
+          "local": 1740.33044,
+          "upstream": 1740.33044,
+          "equal": true
+        },
+        "Speed_MFD": {
+          "local": 4.0,
+          "upstream": 4.0,
+          "equal": true
+        }
+      }
+    },
+    {
+      "upstream_folder": "design_13",
+      "local_source_id": "design_15200",
+      "internal_name": "design_10685_95918bf147234d3898f54a92c8fa5f65_s",
+      "fields_compared": 16,
+      "fields_equal": 16,
+      "fields": {
+        "Interferences": {
+          "local": 2,
+          "upstream": 2,
+          "equal": true
+        },
+        "Mass": {
+          "local": 6.620919136755595,
+          "upstream": 6.620919136755595,
+          "equal": true
+        },
+        "Batt_amps_ratio_MFD": {
+          "local": 0.996397018,
+          "upstream": 0.996397018,
+          "equal": true
+        },
+        "Batt_amps_ratio_MxSpd": {
+          "local": 1.36428773,
+          "upstream": 1.36428773,
+          "equal": true
+        },
+        "Distance_MxSpd": {
+          "local": 5488.57812,
+          "upstream": 5488.57812,
+          "equal": true
+        },
+        "Max_Distance": {
+          "local": 5780.82812,
+          "upstream": 5780.82812,
+          "equal": true
+        },
+        "Hover_Time": {
+          "local": 232.453079,
+          "upstream": 232.453079,
+          "equal": true
+        },
+        "Max_Speed": {
+          "local": 39.0,
+          "upstream": 39.0,
+          "equal": true
+        },
+        "Max_uc_at_MFD": {
+          "local": 0.624113917,
+          "upstream": 0.624113917,
+          "equal": true
+        },
+        "Mot_amps_ratio_MFD": {
+          "local": 0.654968262,
+          "upstream": 0.654968262,
+          "equal": true
+        },
+        "Mot_amps_ratio_MxSpd": {
+          "local": 0.713214397,
+          "upstream": 0.713214397,
+          "equal": true
+        },
+        "Mot_power_ratio_MFD": {
+          "local": 0.501507342,
+          "upstream": 0.501507342,
+          "equal": true
+        },
+        "Mot_power_ratio_MxSpd": {
+          "local": 0.546106219,
+          "upstream": 0.546106219,
+          "equal": true
+        },
+        "Power_MFD": {
+          "local": 3040.77539,
+          "upstream": 3040.77539,
+          "equal": true
+        },
+        "Power_MxSpd": {
+          "local": 4995.56006,
+          "upstream": 4995.56006,
+          "equal": true
+        },
+        "Speed_MFD": {
+          "local": 30.0,
+          "upstream": 30.0,
+          "equal": true
+        }
+      }
+    },
+    {
+      "upstream_folder": "design_15",
+      "local_source_id": "design_15080",
+      "internal_name": "design_10148_f470b53049274ab985a69503c9531c37_dw",
+      "fields_compared": 16,
+      "fields_equal": 16,
+      "fields": {
+        "Interferences": {
+          "local": 0,
+          "upstream": 0,
+          "equal": true
+        },
+        "Mass": {
+          "local": 6.8654205498774825,
+          "upstream": 6.8654205498774825,
+          "equal": true
+        },
+        "Batt_amps_ratio_MFD": {
+          "local": 0.539557874,
+          "upstream": 0.539557874,
+          "equal": true
+        },
+        "Batt_amps_ratio_MxSpd": {
+          "local": 0.633446753,
+          "upstream": 0.633446753,
+          "equal": true
+        },
+        "Distance_MxSpd": {
+          "local": 2546.07031,
+          "upstream": 2546.07031,
+          "equal": true
+        },
+        "Max_Distance": {
+          "local": 2633.26709,
+          "upstream": 2633.26709,
+          "equal": true
+        },
+        "Hover_Time": {
+          "local": 112.704437,
+          "upstream": 112.704437,
+          "equal": true
+        },
+        "Max_Speed": {
+          "local": 42.0,
+          "upstream": 42.0,
+          "equal": true
+        },
+        "Max_uc_at_MFD": {
+          "local": 0.926002979,
+          "upstream": 0.926002979,
+          "equal": true
+        },
+        "Mot_amps_ratio_MFD": {
+          "local": 0.541011691,
+          "upstream": 0.541011691,
+          "equal": true
+        },
+        "Mot_amps_ratio_MxSpd": {
+          "local": 0.605845511,
+          "upstream": 0.605845511,
+          "equal": true
+        },
+        "Mot_power_ratio_MFD": {
+          "local": 0.281495154,
+          "upstream": 0.281495154,
+          "equal": true
+        },
+        "Mot_power_ratio_MxSpd": {
+          "local": 0.315228969,
+          "upstream": 0.315228969,
+          "equal": true
+        },
+        "Power_MFD": {
+          "local": 3830.323,
+          "upstream": 3830.323,
+          "equal": true
+        },
+        "Power_MxSpd": {
+          "local": 4926.9834,
+          "upstream": 4926.9834,
+          "equal": true
+        },
+        "Speed_MFD": {
+          "local": 37.0,
+          "upstream": 37.0,
+          "equal": true
+        }
+      }
+    }
+  ],
+  "interpretation": "Full internal-name anchors are stronger than a reused folder label, but do not validate the entire local corpus, physical models, geometry transforms or unseen-test claims."
+}

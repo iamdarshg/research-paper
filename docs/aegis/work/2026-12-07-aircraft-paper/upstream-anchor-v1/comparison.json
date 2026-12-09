@@ -1,0 +1,94 @@
+{
+  "captured_utc": "2026-12-07T18:24:44.278423+00:00",
+  "upstream_commit": "375810970100ccd9626ee2e08f2b8b332afd32cd",
+  "source_url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_14/output.json",
+  "response_sha256": "d66e8325131aabcc3ffa406e2a87a4ec9f418ff5152a24318096d0e3a6b1990c",
+  "source_id": "design_14",
+  "fields_compared": 16,
+  "fields_equal": 1,
+  "fields": {
+    "Interferences": {
+      "local": 0,
+      "upstream_example": 0,
+      "equal": true
+    },
+    "Mass": {
+      "local": 4.843780866042913,
+      "upstream_example": 7.580677781701827,
+      "equal": false
+    },
+    "Batt_amps_ratio_MFD": {
+      "local": 0.333611637,
+      "upstream_example": 0,
+      "equal": false
+    },
+    "Batt_amps_ratio_MxSpd": {
+      "local": 0.333611637,
+      "upstream_example": 0,
+      "equal": false
+    },
+    "Distance_MxSpd": {
+      "local": 13236.9482,
+      "upstream_example": 0,
+      "equal": false
+    },
+    "Max_Distance": {
+      "local": 13236.9482,
+      "upstream_example": 0,
+      "equal": false
+    },
+    "Hover_Time": {
+      "local": 840.471252,
+      "upstream_example": 0,
+      "equal": false
+    },
+    "Max_Speed": {
+      "local": 23.0,
+      "upstream_example": 0,
+      "equal": false
+    },
+    "Max_uc_at_MFD": {
+      "local": 0.978021145,
+      "upstream_example": 0,
+      "equal": false
+    },
+    "Mot_amps_ratio_MFD": {
+      "local": 0.520646334,
+      "upstream_example": 0,
+      "equal": false
+    },
+    "Mot_amps_ratio_MxSpd": {
+      "local": 0.520646334,
+      "upstream_example": 0,
+      "equal": false
+    },
+    "Mot_power_ratio_MFD": {
+      "local": 0.25685221,
+      "upstream_example": 0,
+      "equal": false
+    },
+    "Mot_power_ratio_MxSpd": {
+      "local": 0.25685221,
+      "upstream_example": 0,
+      "equal": false
+    },
+    "Power_MFD": {
+      "local": 1050.68665,
+      "upstream_example": 0,
+      "equal": false
+    },
+    "Power_MxSpd": {
+      "local": 1050.68665,
+      "upstream_example": 0,
+      "equal": false
+    },
+    "Speed_MFD": {
+      "local": 23.0,
+      "upstream_example": 0,
+      "equal": false
+    }
+  },
+  "local_design_name": "design_1008_67ace7c924c94c2a8d63f7372a6f0749_s",
+  "interpretation": "Same folder/source_id string is not proof of common physical-design identity. A mismatch may reflect illustrative-example renumbering or extraction/version differences; neither global label corruption nor correct ancestry is established.",
+  "local_component_count": 37
+}

@@ -1,0 +1,50 @@
+{
+  "standing": "corpus descriptors (gd.descriptors); median over 32 real val shapes vs 9 guided samples per w",
+  "epochs": 235,
+  "real_val": {
+    "n_arms": 6.0,
+    "sym_score": 0.275,
+    "hub_r": 19.625,
+    "hub_fill": 1.0,
+    "ring_fill": 0.781,
+    "rotor_r": 19.686,
+    "n_comp3d": 1.0,
+    "flatness": 0.256,
+    "occ": 0.015
+  },
+  "generated": {
+    "3.0": {
+      "n_arms": 2.0,
+      "sym_score": 0.055,
+      "hub_r": 2.043,
+      "hub_fill": 0.75,
+      "ring_fill": 0.333,
+      "rotor_r": 5.107,
+      "n_comp3d": 7.0,
+      "flatness": 0.718,
+      "occ": 0.0
+    },
+    "4.0": {
+      "n_arms": 2.0,
+      "sym_score": 0.064,
+      "hub_r": 1.411,
+      "hub_fill": 0.0,
+      "ring_fill": 0.374,
+      "rotor_r": 4.705,
+      "n_comp3d": 9.0,
+      "flatness": 0.622,
+      "occ": 0.0
+    },
+    "5.0": {
+      "n_arms": 2.0,
+      "sym_score": 0.092,
+      "hub_r": 0.955,
+      "hub_fill": 0.0,
+      "ring_fill": 0.285,
+      "rotor_r": 4.774,
+      "n_comp3d": 12.0,
+      "flatness": 0.892,
+      "occ": 0.001
+    }
+  }
+}

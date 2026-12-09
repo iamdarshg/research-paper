@@ -1,0 +1,126 @@
+{
+  "entries_in_source": [
+    "rombach2022",
+    "luo2021",
+    "zeng2022",
+    "cobb2023",
+    "aircraftverseData",
+    "wagenaar2024",
+    "wei2026",
+    "yang2026",
+    "zhao2026",
+    "shukla2018"
+  ],
+  "primary_metadata": {
+    "rombach2022": {
+      "arxiv": "2112.10752",
+      "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+      "authors": [
+        "Rombach, Robin",
+        "Blattmann, Andreas",
+        "Lorenz, Dominik"
+      ]
+    },
+    "luo2021": {
+      "arxiv": "2103.01458",
+      "title": "Diffusion Probabilistic Models for 3D Point Cloud Generation",
+      "authors": [
+        "Luo, Shitong",
+        "Hu, Wei"
+      ]
+    },
+    "zeng2022": {
+      "arxiv": "2210.06978",
+      "title": "LION: Latent Point Diffusion Models for 3D Shape Generation",
+      "authors": [
+        "Zeng, Xiaohui",
+        "Vahdat, Arash",
+        "Williams, Francis"
+      ]
+    },
+    "cobb2023": {
+      "arxiv": "2306.05562",
+      "title": "AircraftVerse: A Large-Scale Multimodal Dataset of Aerial Vehicle Designs",
+      "authors": [
+        "Cobb, Adam D.",
+        "Roy, Anirban",
+        "Elenius, Daniel"
+      ]
+    },
+    "wagenaar2024": {
+      "arxiv": "2409.13328",
+      "title": "Generative Aerodynamic Design with Diffusion Probabilistic Models",
+      "authors": [
+        "Wagenaar, Thomas",
+        "Mancini, Simone",
+        "Mateo-Gab\u00edn, Andr\u00e9s"
+      ]
+    },
+    "wei2026": {
+      "arxiv": "2609.00812",
+      "title": "Aerodynamic Shape Design Space Exploration with Deep Latent Diffusion Model",
+      "authors": [
+        "Wei, Zhen",
+        "Dufour, Edouard",
+        "Pelletier, Colin"
+      ]
+    },
+    "yang2026": {
+      "arxiv": "2605.20303",
+      "title": "AirfoilGen: A valid-by-construction and performance-aware latent diffusion model for airfoil generation",
+      "authors": [
+        "Yang, Zhijie",
+        "Tang, Min",
+        "Du, Peng"
+      ]
+    },
+    "shukla2018": {
+      "doi": "10.3390/drones2040043",
+      "title": [
+        "Multirotor Drone Aerodynamic Interaction Investigation"
+      ],
+      "authors": [
+        "Shukla",
+        "Komerath"
+      ],
+      "container": [
+        "Drones"
+      ]
+    },
+    "zhao2026": {
+      "doi": "10.1007/s11831-026-10534-6",
+      "title": [
+        "A Comprehensive Review of the State of the Art in Generative Models for Aerodynamic Configuration Design of Aircraft"
+      ],
+      "authors": [
+        "Zhao",
+        "Li",
+        "Zhang",
+        "Luo"
+      ],
+      "container": [
+        "Archives of Computational Methods in Engineering"
+      ]
+    },
+    "aircraftverseData": {
+      "doi": "10.5281/zenodo.6525446",
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    }
+  },
+  "dataset_doi": {
+    "doi": "10.5281/zenodo.6525446",
+    "title": "AircraftVerse: A Large-Scale Multimodal Dataset of Aerial Vehicle Designs",
+    "authors_first5": [
+      "Cobb",
+      "Roy",
+      "Elenius",
+      null,
+      "Swenson"
+    ],
+    "version": "1.0.0",
+    "issued": "2023-06-08",
+    "source": "doi.org CSL JSON with Accept header; Crossref returned404 for DataCite DOI, so Zenodo attribution was used"
+  },
+  "manuscript_fix": "dataset entry now attributes authors; prior entry omitted authorship without misattributing it",
+  "standing": "Metadata audit only; entry titles match primary metadata strings; abstracts/bodies not fully verified for every claim."
+}

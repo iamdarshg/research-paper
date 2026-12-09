@@ -1,0 +1,138 @@
+Supplement to Toward Generative Design of Aircraft-Like
+Structures with Diffusion Models and CFD-Informed Evaluation
+Working reproducibility supplement
+7 December 2026
+Status. This is a working supplement to an incomplete scientific release. It describes recorded data,
+reproducible arithmetic and unclosed evidence gates. It is not a report of completed confirmatory
+generation, validated aircraft optimization or actual venue acceptance.
+1 Evidence hierarchy and file identities
+The release worktree is separate from the dirty live research tree. Frozen small inputs are held un-
+der docs/aegis/work/2026-12-07-aircraft-paper/evidence-v2/ and the CFD/provenance ad-
+dendum under docs/aegis/work/2026-12-07-aircraft-paper/evidence-addendum-v1/ . Their
+manifest SHA256 identities are, respectively,
+b8a5ba2e5f091b9f3d31a0a169d17d82698862ee1ea86e365bc0016c2674ae52
+22179355d3861ba312c9d49b0ab617ebb4fac3c4075ccfc244f70d2366009046.
+The initial manifest distinguishes copied content, external hash-only artifacts, metadata-only arrays,
+a sharing-locked log and an attempted missing path. These are different evidence states. A file’s
+presence in the inventory is not a content check, and a content hash is not physical or statistical
+validation. The initial failed partial snapshot is not used as evidence.
+The manifest points to large model and data artifacts without copying them. Reuse requires
+matching their frozen digests and preserving provenance; it does not authorize tensor loading,
+retraining, redistribution or replacing the live files. The current package does not resolve the
+discrepancy between the upstream paper’s share-alike license statement and the dataset landing
+page’s attribution-license statement. Nothing has been uploaded.
+2 Reproducible arithmetic
+The standard-library script research_programme/release_dec07/evidence_audit.py verifies copied
+input hashes, reads bounded integer split arrays, recomputes CFD summaries by geometry/grid,
+and emits a JSON analysis record and a LaTeX table. It does not import Torch, load a model, fit
+a predictor, train, sample or solve fluid flow.
+From the worktree root, the command is:
+python research_programme/release_dec07/evidence_audit.py \
+--output-dir research_programme/release_dec07/generated/NEW_RUN
+Choose a fresh output directory. Existing output is refused, as is output inside frozen evidence. The
+README gives the separate manifest-identity checks and the exact Python command used locally.
+1
+Copied-path confinement, content mutation, malformed records and source errors are checked rather
+than silently replaced with fallback values.
+The analyzer exposes header-only NPZ inspection and literal-only checkpoint inspection using
+ZIP and pickle opcodes. It never executes pickle reductions. Those observations do not reconstruct
+a checkpoint object, validate tensor dimensions or establish that an archive payload can be decoded.
+The analysis tests include a serialized reduction that would fail if executed; metadata inspection
+does not execute it.
+The scoped unit and integration tests are run by:
+python -m unittest discover \
+-s research_programme/release_dec07/tests \
+-p test_evidence_audit.py -v
+These tests verify analysis behavior. They do not stand in for the repository’s model/solver suite
+or the paper’s scientific acceptance criteria. Red/green implementation records are retained in the
+workstream evidence document.
+3 Checkpoint-to-sample lineage
+The checkpoint metadata and recorded best-reconstruction score agree for the spatial autoencoder.
+Its development validation was used to select the checkpoint. This is not an untouched-test result.
+The current prior records a different completed training duration and prediction parameteriza-
+tion from the older completed-run JSON. A separate older checkpoint is also present. It is invalid
+to combine the latest file at a shared checkpoint path with whichever run JSON reports the most
+favorable result.
+The saved free-sample archive carries latent-mean dimensions from an older spatial configuration
+rather than the current checkpoint’s configuration. The sampling code writes those latent means
+from the latent used for decoding. No parent receipt or declared conversion closes that difference.
+The working release therefore withholds a current-checkpoint free-generation figure rather than
+presenting an older model’s samples under the new configuration.
+For new sampling, the required receipt contains: exact source revision and dirty-source patch,
+architecture/configuration, decoder and prior checkpoint digests, latent normalization, EMA choice,
+diffusion parameterization, sampler and schedule, conditioning vector, guidance, clipping, noise
+seed, binary threshold, output shape and output digest. A receipt also states whether the output
+is a reconstruction, a posterior draw, an unconditional free sample or a conditioned free sample.
+4 Split exposure and uncertainty units
+Internally disjoint train/validation index pairs do not establish a common clean end-to-end evalua-
+tion. The old surrogate split and the newer spatial split have cross-version intersections, and their
+validation populations were inspected during development. Index arithmetic assumes common cor-
+pus ordering; row/geometry/label ancestry must be checked separately before making a physical
+identity claim.
+The shape-cluster construction normalizes a coarse occupancy signature and updates centroids
+during greedy assignment. Its similarity criterion is not literal per-voxel IoU or a semantic aircraft-
+family identifier. A partition produced this way must be named accurately and checked for near-
+duplicate straddling rather than called family-disjoint by assertion.
+2
+Four experimental units must remain distinct: real held-out design families, independent model-
+training seeds, geometry draws from a fixed model, and repeated deterministic solves on one geom-
+etry. Resampling a model’s draws estimates only part of its uncertainty. Repeating a deterministic
+solver does not add designs or independent physical models.
+5 CFD population and normalization
+The existing generated CFD population is identified in its record as belonging to the older condi-
+tional/control sample archive. It is not linked to the current spatial checkpoint. Repeated solver
+seeds reproduce the coeﬀicient exactly in this record; the analysis collapses their contribution to
+the geometry-level denominator while retaining every recorded row and failed case.
+Regime Unique geometries (C/U) ∆ C d (%) ∆( C d A ) (%)
+dash 4 / 4 -14.18 -10.92
+endurance_hover 4 / 4 -11.11 -14.50
+long_range_cruise 4 / 4 -3.06 +57.00
+ALL 12 / 12 -10.35 -2.98
+Table 1: Recomputed older-population diagnostic. C/U denotes conditioned/control. The coeﬀi-
+cient and area-product columns compare different endpoints. Area is measured in lattice-cell units,
+not square meters. The pooled comparison is descriptive, not a confirmatory test across indepen-
+dent trained models.
+For geometry i, the coeﬀicient convention is
+Cd,i = Di/(qAi), q = 1
+2 ρU 2. (1)
+A lower median Cd does not necessarily imply a lower median D, since Ai differs across shapes and
+medians do not commute with multiplication. We therefore compute each geometry’s product first
+and then take arm medians. The reported same-grid product uses projected frontal-area cells and
+is not a dimensional force. A direction reversal is evidence of endpoint dependence, not physical
+proof that the conditioned vehicle is better or worse.
+A case reaching the solver’s minimum projected-area floor remains in the record. Establishing
+whether it is empty, degenerate or otherwise invalid requires its source geometry; it must not be
+removed retrospectively for a favorable result. The protocol declares any future exclusion before
+confirmation and reports both the attempted and valid populations.
+6 Numerical and physical validation still required
+The requested Reynolds number is not the realized value when a stability floor clamps relaxation.
+Under the current grid change, the realized Reynolds number changes as well. Consequently, a
+coeﬀicient difference combines altered discretization, represented geometry and physical regime.
+Two such grids do not support an isolated grid-convergence uncertainty bound.
+The external reference ladder uses a substitute body and meshes with failed concavity checks. It
+can document a failure to obtain a trusted reference in that study. It cannot establish the physical
+drag of generated multirotors or prove that a future valid CFD comparison is impossible.
+An internal solver-converged flag is weaker than a validation study. A representative-case tem-
+poral check must retain force histories and separate numerical transients, stationary averaging and
+3
+genuinely unsteady flow. Mesh/domain independence and a matching reference require additional
+evidence. A substitute slab’s transit test cannot certify every generated body.
+The prospectively registered protocol requires units/geometry/condition closure, a suitable civil-
+ian canonical reference in the realized regime, valid systematically refined grids, case-specific tem-
+poral checks, correct force integration and uncertainty assumptions. The canonical reference and
+engineering tolerances are not yet frozen, so absolute aerodynamic confirmation is blocked rather
+than retrospectively assigned a convenient threshold.
+7 Prospective protocol and review state
+The prospective protocol’s SHA256 identity is
+13ecfeaf5a5876abb0e2f025d232824b1eca2ddf5102211f85802998afd71f02.
+It is an internal prospective registration, not a claim that historical results were registered in advance
+or an independent public registration. It separates lineage, free generation, computational steering
+and independent physical usefulness; declares the units of replication, fair controls, multiplicity
+treatment and computational effect margin; and lists unresolved prerequisites. Amendments must
+preserve the prior version and disclose whether confirmation outcomes had already been observed.
+Ten independent specialist review lanes are prepared but have not run. The required worker
+provider/model is unavailable to the session; no substitute model or fabricated review receipt is used.
+The lead’s reconciliation is not one of these independent reviews. Final acceptance must retain
+findings, remedies, disagreements and re-review outcomes, with an explicit submission go/no-go.
+This supplement supplies neither actual venue acceptance nor authority to submit.
+4

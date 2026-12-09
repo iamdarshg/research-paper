@@ -1,0 +1,382 @@
+{
+  "observed_utc": "2026-12-08T13:55:27.815725+00:00",
+  "method": "existing 96 MiB hash cap retained; bounded ZIP/pickle opcode or NPY headers; no Torch or unpickling",
+  "previous_attempt": "Existing hash helper refused a file above its 96 MiB budget; no receipt written. This pass skips oversized payload hashes rather than raising the cap.",
+  "artifacts": {
+    "final_diffusion": {
+      "path": "D:\\CodeProjects\\research-paper\\research_programme\\runs_ldm\\diff_s0.pt",
+      "bytes": 69644255,
+      "mtime_ns": 1796697973797286600,
+      "sha256": "7c4ada716b43441299e0c77f944774e4d5147a23dc976f8c2cea324b7d18835b",
+      "metadata": {
+        "scalar_literals": {
+          "ch": [
+            96
+          ],
+          "lat": [
+            6
+          ],
+          "steps": [
+            500
+          ],
+          "cond_dim": [
+            5
+          ],
+          "emb": [
+            192
+          ],
+          "n_params": [
+            8681669
+          ],
+          "epochs": [
+            3000
+          ],
+          "p_drop": [
+            0.15
+          ],
+          "pred": [
+            "v"
+          ]
+        },
+        "limitation": "opcode observations, not structural unpickling or tensor/architecture validation"
+      }
+    },
+    "original_backup": {
+      "path": "D:\\CodeProjects\\research-paper\\research_programme\\runs_ldm\\backup_diff_s0_20261207T212234Z.pt",
+      "bytes": 69521055,
+      "mtime_ns": 1796632024087234400,
+      "sha256": "ffe3c33b9502647481938dafa0ddfcd53bc7653c39e60d05947d05ae16fea4cc",
+      "metadata": {
+        "scalar_literals": {
+          "ch": [
+            96
+          ],
+          "lat": [
+            6
+          ],
+          "steps": [
+            500
+          ],
+          "cond_dim": [
+            5
+          ],
+          "emb": [
+            192
+          ],
+          "n_params": [
+            8681669
+          ],
+          "epochs": [
+            200
+          ],
+          "p_drop": [
+            0.15
+          ],
+          "pred": [
+            "v"
+          ]
+        },
+        "limitation": "opcode observations, not structural unpickling or tensor/architecture validation"
+      }
+    },
+    "vae": {
+      "path": "D:\\CodeProjects\\research-paper\\research_programme\\runs_ldm\\vae.pt",
+      "bytes": 28146307,
+      "mtime_ns": 1796614992239933300,
+      "sha256": "cd81db42ec3d2f6ca75c857fe0d180b670e686468fd0232cee3f6c79ff32c973",
+      "metadata": {
+        "scalar_literals": {
+          "iou": [
+            0.9579294545506194
+          ],
+          "ch": [
+            96
+          ],
+          "base": [
+            160
+          ],
+          "hi": [
+            16
+          ],
+          "lat": [
+            6
+          ],
+          "res": [
+            48
+          ],
+          "n_params": [
+            7029473
+          ]
+        },
+        "limitation": "opcode observations, not structural unpickling or tensor/architecture validation"
+      }
+    },
+    "samples": {
+      "path": "D:\\CodeProjects\\research-paper\\research_programme\\data\\ldm_samples.npz",
+      "bytes": 11407959,
+      "mtime_ns": 1796594853624454700,
+      "sha256": "457c9c62aa7b20abe6ddfbab58d68300018bebb69b78d16f334a011d3460d1ad",
+      "headers": [
+        {
+          "key": "w1/endurance_hover",
+          "shape": [
+            192,
+            48,
+            48,
+            48
+          ],
+          "dtype": "|u1",
+          "fortran_order": false
+        },
+        {
+          "key": "w1/endurance_hover/latent_mean",
+          "shape": [
+            32,
+            12,
+            12,
+            12
+          ],
+          "dtype": "<f4",
+          "fortran_order": false
+        },
+        {
+          "key": "w1/dash",
+          "shape": [
+            192,
+            48,
+            48,
+            48
+          ],
+          "dtype": "|u1",
+          "fortran_order": false
+        },
+        {
+          "key": "w1/dash/latent_mean",
+          "shape": [
+            32,
+            12,
+            12,
+            12
+          ],
+          "dtype": "<f4",
+          "fortran_order": false
+        },
+        {
+          "key": "w1/long_range_cruise",
+          "shape": [
+            192,
+            48,
+            48,
+            48
+          ],
+          "dtype": "|u1",
+          "fortran_order": false
+        },
+        {
+          "key": "w1/long_range_cruise/latent_mean",
+          "shape": [
+            32,
+            12,
+            12,
+            12
+          ],
+          "dtype": "<f4",
+          "fortran_order": false
+        },
+        {
+          "key": "w3/endurance_hover",
+          "shape": [
+            192,
+            48,
+            48,
+            48
+          ],
+          "dtype": "|u1",
+          "fortran_order": false
+        },
+        {
+          "key": "w3/endurance_hover/latent_mean",
+          "shape": [
+            32,
+            12,
+            12,
+            12
+          ],
+          "dtype": "<f4",
+          "fortran_order": false
+        },
+        {
+          "key": "w3/dash",
+          "shape": [
+            192,
+            48,
+            48,
+            48
+          ],
+          "dtype": "|u1",
+          "fortran_order": false
+        },
+        {
+          "key": "w3/dash/latent_mean",
+          "shape": [
+            32,
+            12,
+            12,
+            12
+          ],
+          "dtype": "<f4",
+          "fortran_order": false
+        },
+        {
+          "key": "w3/long_range_cruise",
+          "shape": [
+            192,
+            48,
+            48,
+            48
+          ],
+          "dtype": "|u1",
+          "fortran_order": false
+        },
+        {
+          "key": "w3/long_range_cruise/latent_mean",
+          "shape": [
+            32,
+            12,
+            12,
+            12
+          ],
+          "dtype": "<f4",
+          "fortran_order": false
+        }
+      ]
+    },
+    "latents": {
+      "path": "D:\\CodeProjects\\research-paper\\research_programme\\runs_ldm\\latents.npz",
+      "bytes": 359221666,
+      "mtime_ns": 1796616945026317100,
+      "sha256": null,
+      "hash_status": "not content-pinned: exceeds existing 96 MiB budget",
+      "headers": [
+        {
+          "key": "train",
+          "shape": [
+            1966,
+            96,
+            6,
+            6,
+            6
+          ],
+          "dtype": "<f4",
+          "fortran_order": false
+        },
+        {
+          "key": "val",
+          "shape": [
+            347,
+            96,
+            6,
+            6,
+            6
+          ],
+          "dtype": "<f4",
+          "fortran_order": false
+        },
+        {
+          "key": "train_raw",
+          "shape": [
+            1966,
+            96,
+            6,
+            6,
+            6
+          ],
+          "dtype": "<f4",
+          "fortran_order": false
+        },
+        {
+          "key": "val_raw",
+          "shape": [
+            347,
+            96,
+            6,
+            6,
+            6
+          ],
+          "dtype": "<f4",
+          "fortran_order": false
+        },
+        {
+          "key": "mu",
+          "shape": [
+            1,
+            96,
+            1,
+            1,
+            1
+          ],
+          "dtype": "<f4",
+          "fortran_order": false
+        },
+        {
+          "key": "sd",
+          "shape": [
+            1,
+            96,
+            1,
+            1,
+            1
+          ],
+          "dtype": "<f4",
+          "fortran_order": false
+        },
+        {
+          "key": "idx_train",
+          "shape": [
+            1966
+          ],
+          "dtype": "<i8",
+          "fortran_order": false
+        },
+        {
+          "key": "idx_val",
+          "shape": [
+            347
+          ],
+          "dtype": "<i8",
+          "fortran_order": false
+        }
+      ]
+    },
+    "run_record": {
+      "path": "D:\\CodeProjects\\research-paper\\research_programme\\data\\ldm_diff_s0.json",
+      "bytes": 229881,
+      "mtime_ns": 1796697973906387800,
+      "sha256": "a1e6e261c2358e1cac2e6bd8d371b5f8aecdde4e3477479a070723c0bb1f190c"
+    },
+    "trainer_source": {
+      "path": "D:\\CodeProjects\\research-paper\\research_programme\\gd\\ldm_train.py",
+      "bytes": 22132,
+      "mtime_ns": 1796633389189944600,
+      "sha256": "6909ef7d58d6902d534ecc64a5b80a829f0e34a48f30276cf94e767b549dcd8a"
+    }
+  },
+  "run_summary": {
+    "epochs": 3000,
+    "n_params": 8681669,
+    "t_steps": 500,
+    "bs": 32,
+    "lr": 0.0002,
+    "p_drop": 0.15,
+    "ema": 0.999,
+    "pred": "v",
+    "aug": true,
+    "n_train_latents": 1966,
+    "history_count": 3000,
+    "last_history": {
+      "epoch": 3000,
+      "loss": 0.5314196963464061,
+      "sec": 6.2
+    }
+  }
+}

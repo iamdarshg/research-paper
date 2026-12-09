@@ -1,0 +1,60 @@
+{
+  "scope": "Artifacts preceding outputs.json and terminal.json; these receipts are not self-hashed",
+  "files": [
+    {
+      "path": "admission.json",
+      "bytes": 605,
+      "sha256": "0de96b058c9001b3a902b4e7d03d9d85e590f22f3c4be00407bd07fd169cd0b0"
+    },
+    {
+      "path": "cases.json",
+      "bytes": 1071,
+      "sha256": "950d39187304c7ea309a75d7273227f10e018161e494083d55d05dcbe5a9112d"
+    },
+    {
+      "path": "child.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "child.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dash.npy",
+      "bytes": 110720,
+      "sha256": "7f37c1fba94f8213115539855b86a56d063820a3a81662e54ad7f789ad0eb3fd"
+    },
+    {
+      "path": "endurance_hover.npy",
+      "bytes": 110720,
+      "sha256": "fdb7855911d88c5f39ba3b4dd35fe756f87010527605cde7a9a03c250cd259e2"
+    },
+    {
+      "path": "inference-inputs.json",
+      "bytes": 36857,
+      "sha256": "43df63d949942cbfcf54a887e88ed78e551f204db15fc41d473ba8b2ec2e6c47"
+    },
+    {
+      "path": "launch.json",
+      "bytes": 44,
+      "sha256": "59098ae12f4fcc6735ee238634f5fa934c890ee8c95af0d6349a285bc92f6655"
+    },
+    {
+      "path": "long_range_cruise.npy",
+      "bytes": 110720,
+      "sha256": "13854ccd51ff2c686e836c0ad541d21e50cb71d6e473c6966b256e64443fbfab"
+    },
+    {
+      "path": "preflight.json",
+      "bytes": 3196,
+      "sha256": "ba0d2da51c7476633801037e1a8c017439c3b72a9af35f09ce0661c29e0065e3"
+    },
+    {
+      "path": "projections.svg",
+      "bytes": 35240,
+      "sha256": "8a7c787df36d5ac2ea6efd26d9c35e27083246035df3b9bff2ee20211c583e41"
+    }
+  ]
+}

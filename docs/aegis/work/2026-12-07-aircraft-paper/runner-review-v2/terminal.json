@@ -1,0 +1,10 @@
+{
+  "pid": 25852,
+  "status": "complete",
+  "returncode": 0,
+  "elapsed_s": 144.03099999995902,
+  "peak_observed_rss": 111697920,
+  "watchdog_interval_s": 0.025,
+  "detail": null,
+  "launches": 1
+}

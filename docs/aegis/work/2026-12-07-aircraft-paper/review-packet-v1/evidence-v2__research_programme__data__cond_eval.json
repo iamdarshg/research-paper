@@ -1,0 +1,154 @@
+{
+ "npz_keys": 75,
+ "arms": [
+  "cond_s0",
+  "cond_s1",
+  "cond_s2",
+  "control_s0",
+  "control_s1",
+  "control_s2"
+ ],
+ "n_scored": {
+  "cond_s0|endurance_hover": 256,
+  "cond_s0|dash": 256,
+  "cond_s0|long_range_cruise": 256,
+  "cond_s1|endurance_hover": 256,
+  "cond_s1|dash": 256,
+  "cond_s1|long_range_cruise": 256,
+  "cond_s2|endurance_hover": 256,
+  "cond_s2|dash": 256,
+  "cond_s2|long_range_cruise": 256,
+  "control_s0|endurance_hover": 256,
+  "control_s0|dash": 256,
+  "control_s0|long_range_cruise": 256,
+  "control_s1|endurance_hover": 256,
+  "control_s1|dash": 256,
+  "control_s1|long_range_cruise": 256,
+  "control_s2|endurance_hover": 256,
+  "control_s2|dash": 256,
+  "control_s2|long_range_cruise": 256
+ },
+ "predicted_performance_is_weak": {
+  "reason": "geometry->performance held-out R^2 is 0.12-0.31, so S on generated geometry is a scored surrogate, not a measured flight performance",
+  "r2": {
+   "Hover_Time": 0.2804525944143411,
+   "Max_Speed": 0.12111648202182013,
+   "Mass": 0.302682329281566,
+   "Power_MFD": 0.11897108314841076,
+   "Distance_MxSpd": 0.3134801737717917
+  }
+ },
+ "T2_level": {
+  "endurance_hover": {
+   "cond_mean": 0.6892830415534276,
+   "control_mean": 0.5697432369714739,
+   "delta": 0.11953980458195368,
+   "ci95": [
+    0.10577201703261284,
+    0.1333424335722108
+   ],
+   "ci_excludes_zero": true,
+   "auc_cond_vs_control": 0.7285664876302084,
+   "n_cond": 768,
+   "n_control": 768
+  },
+  "dash": {
+   "cond_mean": 0.7486404191282284,
+   "control_mean": 0.6328933498812109,
+   "delta": 0.1157470692470175,
+   "ci95": [
+    0.10084019140339884,
+    0.1308820895557874
+   ],
+   "ci_excludes_zero": true,
+   "auc_cond_vs_control": 0.7285580105251737,
+   "n_cond": 768,
+   "n_control": 768
+  },
+  "long_range_cruise": {
+   "cond_mean": 0.6776925037598206,
+   "control_mean": 0.33615442545337165,
+   "delta": 0.34153807830644894,
+   "ci95": [
+    0.32350102371151707,
+    0.3594128407376804
+   ],
+   "ci_excludes_zero": true,
+   "auc_cond_vs_control": 0.89337158203125,
+   "n_cond": 768,
+   "n_control": 768
+  }
+ },
+ "T3_specificity": {
+  "endurance_hover": {
+   "vs_requested_dash": {
+    "mean_when_requested_self": 0.6892830415534276,
+    "mean_when_requested_other": 0.5315216207044308,
+    "delta": 0.1577614208489968,
+    "auc": 0.8341844346788193,
+    "correct": true
+   },
+   "vs_requested_long_range_cruise": {
+    "mean_when_requested_self": 0.6892830415534276,
+    "mean_when_requested_other": 0.6497467935874689,
+    "delta": 0.03953624796595867,
+    "auc": 0.5889383951822916,
+    "correct": true
+   }
+  },
+  "dash": {
+   "vs_requested_endurance_hover": {
+    "mean_when_requested_self": 0.7486404191282284,
+    "mean_when_requested_other": 0.478523084001172,
+    "delta": 0.27011733512705643,
+    "auc": 0.8929358588324652,
+    "correct": true
+   },
+   "vs_requested_long_range_cruise": {
+    "mean_when_requested_self": 0.7486404191282284,
+    "mean_when_requested_other": 0.33227497853642846,
+    "delta": 0.4163654405918,
+    "auc": 0.9591420491536459,
+    "correct": true
+   }
+  },
+  "long_range_cruise": {
+   "vs_requested_endurance_hover": {
+    "mean_when_requested_self": 0.6776925037598206,
+    "mean_when_requested_other": 0.5816816528409258,
+    "delta": 0.09601085091889483,
+    "auc": 0.6465182834201388,
+    "correct": true
+   },
+   "vs_requested_dash": {
+    "mean_when_requested_self": 0.6776925037598206,
+    "mean_when_requested_other": 0.28921500913572423,
+    "delta": 0.38847749462409636,
+    "auc": 0.9441121419270834,
+    "correct": true
+   }
+  }
+ },
+ "diversity": {
+  "cond_s0": 0.3489055335521698,
+  "cond_s1": 0.3104967176914215,
+  "cond_s2": 0.31298479437828064,
+  "control_s0": 0.16522856056690216,
+  "control_s1": 0.18544219434261322,
+  "control_s2": 0.17080146074295044
+ },
+ "latent_norm": {
+  "cond_s0": 3.0666465759277344,
+  "cond_s1": 3.0942795276641846,
+  "cond_s2": 3.0074875354766846,
+  "control_s0": 4.29704475402832,
+  "control_s1": 4.287306308746338,
+  "control_s2": 4.345696926116943
+ },
+ "verdict": {
+  "T2_conditioning_raises_target_score": true,
+  "T3_conditioning_is_regime_specific": true,
+  "diagonal_mean": 0.7052053214804923,
+  "offdiag_mean": 0.4771605231343583
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "res": 48,
+ "shape": [
+  96,
+  6,
+  6,
+  6
+ ],
+ "N": 20736,
+ "n_train": 1966,
+ "participation_ratio": 42.92,
+ "no_truncation_iou": 0.94,
+ "n_eval": 64,
+ "rows": [
+  {
+   "K": 32,
+   "iou": 0.5982,
+   "frac_var_kept": 0.448,
+   "rel_iou_drop": 0.3417
+  },
+  {
+   "K": 64,
+   "iou": 0.673,
+   "frac_var_kept": 0.5619,
+   "rel_iou_drop": 0.267
+  },
+  {
+   "K": 128,
+   "iou": 0.7508,
+   "frac_var_kept": 0.6694,
+   "rel_iou_drop": 0.1892
+  },
+  {
+   "K": 256,
+   "iou": 0.8257,
+   "frac_var_kept": 0.7775,
+   "rel_iou_drop": 0.1143
+  },
+  {
+   "K": 384,
+   "iou": 0.8637,
+   "frac_var_kept": 0.8411,
+   "rel_iou_drop": 0.0762
+  },
+  {
+   "K": 512,
+   "iou": 0.8836,
+   "frac_var_kept": 0.8789,
+   "rel_iou_drop": 0.0563
+  }
+ ],
+ "note": "K is chosen as the smallest basis whose decode IoU stays within 0.01 of the untruncated round trip; the diffusion prior is then fitted in that K-dimensional whitened space instead of the 20,736-dimensional latent."
+}

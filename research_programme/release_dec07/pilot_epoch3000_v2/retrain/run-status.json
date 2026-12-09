@@ -1,0 +1,15 @@
+{
+  "finished_utc": "2026-12-08T20:47:07+00:00",
+  "planned_epochs": 400,
+  "completed_epochs": 237,
+  "stop_reason": "stopped by budget inside epoch 237",
+  "ema_n": 58144,
+  "gpu_after": {
+    "used_mib": 1949,
+    "total_mib": 8188,
+    "utilization_percent": 1
+  },
+  "ram_free_after": 533905408,
+  "checkpoint": "D:\\CodeProjects\\research-paper-codex-release-dec06\\research_programme\\release_dec07\\pilot_epoch3000_v2\\retrain\\diff_retrain.pt",
+  "checkpoint_sha256": "9674ae3b36c842014dfd6baa10e8a0a04c845a30bf043ed39562b945e5c3f6b7"
+}

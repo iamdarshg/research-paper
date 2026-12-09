@@ -1,0 +1,85 @@
+{
+  "pid": 45036,
+  "status": "complete",
+  "returncode": 0,
+  "elapsed_s": 34.48500000004424,
+  "peak_observed_rss": 717586432,
+  "watchdog_interval_s": 0.025,
+  "detail": null,
+  "launches": 1,
+  "cases": {
+    "endurance_hover": {
+      "status": "complete",
+      "output": "endurance_hover.npy",
+      "sha256": "fdb7855911d88c5f39ba3b4dd35fe756f87010527605cde7a9a03c250cd259e2",
+      "shape": [
+        48,
+        48,
+        48
+      ],
+      "dtype": "uint8",
+      "occupied_count": 74,
+      "occupancy": 0.0006691261574074075,
+      "elapsed_s": 4.422000000020489
+    },
+    "dash": {
+      "status": "complete",
+      "output": "dash.npy",
+      "sha256": "7f37c1fba94f8213115539855b86a56d063820a3a81662e54ad7f789ad0eb3fd",
+      "shape": [
+        48,
+        48,
+        48
+      ],
+      "dtype": "uint8",
+      "occupied_count": 209,
+      "occupancy": 0.0018898292824074073,
+      "elapsed_s": 4.0939999999827705
+    },
+    "long_range_cruise": {
+      "status": "complete",
+      "output": "long_range_cruise.npy",
+      "sha256": "13854ccd51ff2c686e836c0ad541d21e50cb71d6e473c6966b256e64443fbfab",
+      "shape": [
+        48,
+        48,
+        48
+      ],
+      "dtype": "uint8",
+      "occupied_count": 80,
+      "occupancy": 0.0007233796296296296,
+      "elapsed_s": 4.0310000000172295
+    }
+  },
+  "competition_after": {
+    "top_processes": [
+      {
+        "name": "node",
+        "pid": 40000,
+        "rss": 1631199232
+      },
+      {
+        "name": "ChatGPT",
+        "pid": 40756,
+        "rss": 1147265024
+      },
+      {
+        "name": "Taskmgr",
+        "pid": 10052,
+        "rss": 756584448
+      },
+      {
+        "name": "MsMpEng",
+        "pid": 5388,
+        "rss": 591663104
+      },
+      {
+        "name": "python",
+        "pid": 3976,
+        "rss": 572329984
+      }
+    ],
+    "vmmem": null
+  },
+  "free_memory_after": 5504057344
+}

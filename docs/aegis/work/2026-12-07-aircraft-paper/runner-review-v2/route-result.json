@@ -1,0 +1,24 @@
+{
+  "session": "ses_aircraft_runner_review_v2",
+  "model": {
+    "id": "deepseek-v4.1-flash-1017",
+    "providerID": "surplus",
+    "variant": "default"
+  },
+  "cost": 0.01111392,
+  "tokens": {
+    "input": 57320,
+    "output": 3926,
+    "reasoning": 17614,
+    "cache": {
+      "read": 0,
+      "write": 0
+    }
+  },
+  "time": {
+    "created": 1796748004449,
+    "updated": 1796748143129,
+    "idle": 1796748143160
+  },
+  "status": "complete"
+}

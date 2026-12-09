@@ -1,0 +1,23 @@
+{
+  "standing": "Working-build receipt v8 (current PDF pair). Not submission-ready; no scientific confirmation.",
+  "manuscript": {
+    "pdf": "research_programme/release_dec07/build-working-attempt10/manuscript-working.pdf",
+    "sha256": "57f5127e30c5123d5e43612f4388fba61fef6e3db0e5184c007f978e1a449dd6",
+    "bytes": 82362,
+    "pages": 8,
+    "source_sha256": "11f6d45336dfe8e226926b8068a6b57f396ab3e0c3b7e7d8997fb22c027aa299"
+  },
+  "supplement": {
+    "pdf": "research_programme/release_dec07/build-working-attempt7/supplement-working.pdf",
+    "sha256": "f8e5a688a04f052f73a368ee244905d1ca519645b5992bf93d8109b1684edc5e",
+    "bytes": 55363,
+    "pages": 4,
+    "source_sha256": "4f2285af0beb1482e4a54a7fa646dbf86f1e3eea99a7f4e3d9f8928f0a8ae825",
+    "unchanged_since_v5": true
+  },
+  "supersedes": "working-build-receipt-v7.json for the manuscript PDF; supplement byte-identical",
+  "added_citation": {
+    "shukla2018": "Drones 2(4)43, doi10.3390/drones2040043; title/authors/doi verified from MDPI citation_* metadata; body not read"
+  },
+  "checks": "5 normalized-text checks true (rotor interaction, topology limit, no-added-evidence caveat, entry, no unresolved refs)"
+}

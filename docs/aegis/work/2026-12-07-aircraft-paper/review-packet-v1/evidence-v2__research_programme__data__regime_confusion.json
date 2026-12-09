@@ -1,0 +1,40 @@
+{
+ "names": [
+  "endurance_hover",
+  "dash",
+  "long_range_cruise"
+ ],
+ "auc_matrix_requested_vs_population": {
+  "endurance_hover": {
+   "dash": 0.9863190085305006,
+   "long_range_cruise": 0.7102295211713494
+  },
+  "dash": {
+   "endurance_hover": 0.9733623048446806,
+   "long_range_cruise": 0.9804097399461957
+  },
+  "long_range_cruise": {
+   "endurance_hover": 0.7930022424482258,
+   "dash": 0.9792370835345244
+  }
+ },
+ "support_sizes": {
+  "endurance_hover": 114,
+  "dash": 109,
+  "long_range_cruise": 133
+ },
+ "support_jaccard": {
+  "endurance_hover|dash": 0.0,
+  "endurance_hover|long_range_cruise": 0.1875,
+  "dash|long_range_cruise": 0.0
+ },
+ "mutually_separated": {
+  "endurance_hover|dash": true,
+  "endurance_hover|long_range_cruise": true,
+  "dash|long_range_cruise": true
+ },
+ "min_offdiag_auc": 0.7102295211713494,
+ "mean_offdiag_auc": 0.9037599834125793,
+ "criterion": "every off-diagonal AUC > 0.65; diagonal excluded because it compares a set with itself and is 0.5 by construction",
+ "passes": true
+}

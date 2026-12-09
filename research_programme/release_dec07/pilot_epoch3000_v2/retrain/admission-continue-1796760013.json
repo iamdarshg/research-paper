@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-12-08T20:00:10+00:00",
+  "gate": {
+    "freeGiB": 3.89,
+    "tier": "pressure",
+    "newHeavyJobs": 0,
+    "newLightJobs": 1,
+    "runningJobs": "checkpoint normally; never kill or restart automatically"
+  },
+  "ram_free_bytes": 4271337472,
+  "gpu": {
+    "used_mib": 1694,
+    "total_mib": 8188,
+    "utilization_percent": 2
+  },
+  "budget": {
+    "max_minutes": 45.0,
+    "epochs": 400,
+    "bs": 8,
+    "seed": 0
+  }
+}

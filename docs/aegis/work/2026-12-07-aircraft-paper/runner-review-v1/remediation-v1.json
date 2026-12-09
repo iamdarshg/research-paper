@@ -1,0 +1,54 @@
+{
+  "advisory_review": "docs\\aegis\\work\\2026-12-07-aircraft-paper\\runner-review-v1\\review-results.md",
+  "route": {
+    "session": "ses_aircraft_pilot_review_v1",
+    "model": {
+      "id": "deepseek-v4.1-flash-1017",
+      "providerID": "surplus",
+      "variant": "default"
+    },
+    "assistant_models": [
+      {
+        "id": "deepseek-v4.1-flash-1017",
+        "providerID": "surplus",
+        "variant": "default"
+      }
+    ],
+    "outcome": "succeeded",
+    "time": {
+      "created": 1796739604978,
+      "updated": 1796739753059,
+      "idle": 1796739753077
+    },
+    "client_timed_out": true,
+    "recovery": "Exported same completed session; no new generation; final text extracted without reasoning/user payload. Backend attestation beyond OpenCode metadata not available."
+  },
+  "remediation": {
+    "C1_watchdog_temp_race": "fixed: directory_size skips vanished entries (FileNotFoundError); regression test added",
+    "C2_null_projection": "fixed: sheet renders a panel only when records status is complete",
+    "I1_import_isolation": "partially fixed: resolved __file__ equality plus non-frozen gd-module rejection; transitive sibling imports beyond those are not fully prevented",
+    "I2_mutation_window": "fixed: pre-load stability check before model/prior/vae/targets",
+    "I3_terminal_receipt": "fixed: parent body wrapped with finally that emits terminal.json on watchdog and JSON-parse exceptions; disk failure not guaranteed",
+    "I4_ema_presence": "pre-checkpoint inspection shows final prior pickle literals include floating EMA shadow expected; real merge still requires strict key/shape/finiteness and parent will null any case on refusal (no raw fallback)",
+    "I5_timestep": "accepted residual: the reference implementation reproduces the sampler selection; receipt does not independently prove selected schedule",
+    "I6_admission_scope": "open: admission uses global gate + Win32 available memory; vmmemWSL and top working sets not yet recorded by runner",
+    "M_minor": "manifest excludes itself and terminal (now labelled); cache whiten double-read remains; child_main closure still untested at runtime"
+  },
+  "tests": {
+    "observed": "23 pilot tests passed after C1/C2/I3 fixes; full analysis suite 42 passed before these edits",
+    "not_proven": "real Torch CPU path, 1536 MiB RSS against model, true process memory acquisition"
+  },
+  "files_sha256": {
+    "pilot_safety.py": "cf32f297b461b2cabbeca24bb248a027bc5315c3a71312179ca60605b20fbc9d",
+    "pilot_runner.py": "8480c0f7c6b8edc5402db7a9f1645197f3f5ddd34fc64fbd6b5565e9d0b95d96",
+    "test_pilot_safety.py": "8d8e15b2557593b61275427bd46e3c9ff9bab2810d16786b9bd48dfee3aa66e0",
+    "test_pilot_runner.py": "23fb97d1e6e5b7ec15ab29cf6c764eef02f0a352dead54b89e6dbc0410f9bd8f"
+  },
+  "admission_at_this_round": {
+    "gate": "2.87 GiB pressure; newHeavyJobs 0",
+    "free_KiB": 2989916,
+    "wsl_working_set": 1014890496
+  },
+  "model_execution": "queued: below sealed 4 GiB minimum and heavy admission absent",
+  "standing": "advisory review only; no whole-paper acceptance"
+}

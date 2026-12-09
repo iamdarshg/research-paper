@@ -1,0 +1,16 @@
+{
+  "real_val_occupancy": 0.0177188441157341,
+  "samples": {
+    "epoch3000/unconditional_w0/seed17": 0.000280309614026919,
+    "epoch3000/unconditional_w0/seed99": 8.138021075865254e-05,
+    "epoch3000/conditional_w1/seed17": 0.0018898292910307646,
+    "epoch3000/conditional_w1/seed99": 0.007441767957061529,
+    "retrain89/unconditional_w0/seed17": 0.0005787037080153823,
+    "retrain89/unconditional_w0/seed99": 0.00011754919250961393,
+    "retrain89/conditional_w1/seed17": 0.0026493777986615896,
+    "retrain89/conditional_w1/seed99": 0.00038881655200384557
+  },
+  "regime_target_abs_mean": 0.9696811384511739,
+  "offset_note": "training used c_eff = c + drop*(t/steps) where c is the normalised 5-vector; at p_drop=0.15 the null branch sees c~0. Compare unconditional_w0 (null-conditioned) against conditional_w1.",
+  "hypothesis": "H1 supported if unconditional_w0 occupancy >> conditional_w1; H2 supported if both are sparse relative to real_val_occupancy"
+}

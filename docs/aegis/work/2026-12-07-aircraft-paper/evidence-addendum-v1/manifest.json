@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "capturedUtc": "2026-12-07T17:38:04.3942626Z",
+  "basisHead": "dbb9ed19ca873c3e5d90508d241f5b1b955dd327",
+  "purpose": "CFD and provenance source addendum to evidence-v2; no claim of physical validation",
+  "records": [
+    {
+      "relativePath": "CLI/advanced_lbm_solver.py",
+      "source": "D:\\CodeProjects\\research-paper-codex-release-dec06\\CLI\\advanced_lbm_solver.py",
+      "snapshot": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\evidence-addendum-v1\\CLI\\advanced_lbm_solver.py",
+      "bytes": 132796,
+      "sha256": "3b47df226d5029e775006c2f76be416e711b26c68689ecccd2411c111f685bd0"
+    },
+    {
+      "relativePath": "CLI/lbm_utils.py",
+      "source": "D:\\CodeProjects\\research-paper-codex-release-dec06\\CLI\\lbm_utils.py",
+      "snapshot": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\evidence-addendum-v1\\CLI\\lbm_utils.py",
+      "bytes": 7221,
+      "sha256": "02f6f8f99ae7abd07820158a0fa4bf5a6f7d9bda61e5c4134d81ff784a267b44"
+    },
+    {
+      "relativePath": "research_programme/DATASET_PROVENANCE.md",
+      "source": "D:\\CodeProjects\\research-paper-codex-release-dec06\\research_programme\\DATASET_PROVENANCE.md",
+      "snapshot": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\evidence-addendum-v1\\research_programme\\DATASET_PROVENANCE.md",
+      "bytes": 5792,
+      "sha256": "d24109cca5e71783c077c7d0f80f337d8d41556321403545b5b54b2fc3714dbf"
+    },
+    {
+      "relativePath": "research_programme/gd/gate_g7_resolution.py",
+      "source": "D:\\CodeProjects\\research-paper-codex-release-dec06\\research_programme\\gd\\gate_g7_resolution.py",
+      "snapshot": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\evidence-addendum-v1\\research_programme\\gd\\gate_g7_resolution.py",
+      "bytes": 18291,
+      "sha256": "0cc6ed0747fd441f97763a3415150a0371d882c5e66cf3750d64da33396d2aea"
+    },
+    {
+      "relativePath": "research_programme/gd/gate_g7_convergence.py",
+      "source": "D:\\CodeProjects\\research-paper-codex-release-dec06\\research_programme\\gd\\gate_g7_convergence.py",
+      "snapshot": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\evidence-addendum-v1\\research_programme\\gd\\gate_g7_convergence.py",
+      "bytes": 6542,
+      "sha256": "c4078ad9f63549a8ff852f0e6b1cd264fbecbd12e9c9fcebdaa147600767ca5f"
+    },
+    {
+      "relativePath": "research_programme/data/gate_g7_resolution.json",
+      "source": "D:\\CodeProjects\\research-paper-codex-release-dec06\\research_programme\\data\\gate_g7_resolution.json",
+      "snapshot": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\evidence-addendum-v1\\research_programme\\data\\gate_g7_resolution.json",
+      "bytes": 7841,
+      "sha256": "dd2a7c4e181b9698fe4caf08b35315c0ec4c9a71ea42c8730d6f85727cd4185b"
+    },
+    {
+      "relativePath": "research_programme/data/gate_g7_reference.json",
+      "source": "D:\\CodeProjects\\research-paper-codex-release-dec06\\research_programme\\data\\gate_g7_reference.json",
+      "snapshot": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\evidence-addendum-v1\\research_programme\\data\\gate_g7_reference.json",
+      "bytes": 6616,
+      "sha256": "3bbf7f7d7b256c57c0c2bcf1e91a004ad0ba15838e5ad8aa0a71dbd102fc7b31"
+    },
+    {
+      "relativePath": "research_programme/data/gate_g7_convergence.json",
+      "source": "D:\\CodeProjects\\research-paper-codex-release-dec06\\research_programme\\data\\gate_g7_convergence.json",
+      "snapshot": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\evidence-addendum-v1\\research_programme\\data\\gate_g7_convergence.json",
+      "bytes": 2503,
+      "sha256": "94b21dcf89b76e207158743db2091f7e29aa915503517e25d36c17004bc3f9b7"
+    },
+    {
+      "relativePath": "research_programme/data/gate_g7_simplefoam.json",
+      "source": "D:\\CodeProjects\\research-paper-codex-release-dec06\\research_programme\\data\\gate_g7_simplefoam.json",
+      "snapshot": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\evidence-addendum-v1\\research_programme\\data\\gate_g7_simplefoam.json",
+      "bytes": 6779,
+      "sha256": "cfd8880237ae8782085a35bcfcf4350dfabf4e5ff8377e5e511ca9aec4421a0a"
+    },
+    {
+      "relativePath": "docs/benchmarks/low_mach_openfoam_lbm_sweep_20260613/README.md",
+      "source": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\benchmarks\\low_mach_openfoam_lbm_sweep_20260613\\README.md",
+      "snapshot": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\evidence-addendum-v1\\docs\\benchmarks\\low_mach_openfoam_lbm_sweep_20260613\\README.md",
+      "bytes": 2024,
+      "sha256": "764e4dc65e0c49aaae9b453ed4741b987b87710bba9f51a2703fcfc9cb6f742f"
+    },
+    {
+      "relativePath": "docs/benchmarks/low_mach_openfoam_lbm_sweep_20260613/grid_speed_study_summary.json",
+      "source": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\benchmarks\\low_mach_openfoam_lbm_sweep_20260613\\grid_speed_study_summary.json",
+      "snapshot": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\evidence-addendum-v1\\docs\\benchmarks\\low_mach_openfoam_lbm_sweep_20260613\\grid_speed_study_summary.json",
+      "bytes": 75855,
+      "sha256": "2ff8c7ebd7a117d859a847d6f5d6c017364942569fee6181642c096c811ed8de"
+    },
+    {
+      "relativePath": "docs/benchmarks/low_mach_openfoam_lbm_sweep_20260613/comparison_rows.csv",
+      "source": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\benchmarks\\low_mach_openfoam_lbm_sweep_20260613\\comparison_rows.csv",
+      "snapshot": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\evidence-addendum-v1\\docs\\benchmarks\\low_mach_openfoam_lbm_sweep_20260613\\comparison_rows.csv",
+      "bytes": 5030,
+      "sha256": "ab8608a15d3753d1dda59daa92ed7fdbe652931fd8de32071be1d7365e688ab3"
+    }
+  ]
+}

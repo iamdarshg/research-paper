@@ -1,0 +1,11 @@
+{
+  "upstream_commit": "375810970100ccd9626ee2e08f2b8b332afd32cd",
+  "source_url": "https://raw.githubusercontent.com/SRI-CSL/AircraftVerse/375810970100ccd9626ee2e08f2b8b332afd32cd/data/design_14/design_low_level.json",
+  "response_sha256": "e5986bcc6c89c861b17a834db25c0aeff270f4096a919a229617e663603c810e",
+  "upstream_example_folder": "design_14",
+  "upstream_internal_name": "design_10054_c28152b452e64121969debf230093c2e_s",
+  "local_source_id": "design_14",
+  "local_internal_name": "design_1008_67ace7c924c94c2a8d63f7372a6f0749_s",
+  "same_internal_design_name": false,
+  "interpretation": "Different internal design names establish that this shared folder identifier is not a valid same-design label anchor. Do not present the field differences as evidence of corrupted local labels. A matched internal design identity or original archive-member provenance is needed."
+}

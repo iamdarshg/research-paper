@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "C:/Users/Darsh Gupta/AppData/Roaming/npm/node_modules/@opencode/cli/bin/opencode.exe",
+    "run",
+    "--model",
+    "surplus/deepseek-v4.1-flash-1017",
+    "--format",
+    "json",
+    "--session",
+    "ses_aircraft_pilot_review_v1",
+    "--title",
+    "Aircraft pilot runner review v1",
+    "--file",
+    "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\runner-review-v1\\input.md",
+    "Review the attached runner-only packet. Follow its advisory review request. Do not use tools or modify files. Lead with findings and finish with GO or NO-GO for one bounded attempt."
+  ],
+  "gate": {
+    "freeGiB": 3.56,
+    "tier": "pressure",
+    "newHeavyJobs": 0,
+    "newLightJobs": 1,
+    "runningJobs": "checkpoint normally; never kill or restart automatically"
+  },
+  "shared_service": "Existing OpenCode service left untouched. Client watchdog does not bound shared-service memory. No duplicate review session on timeout.",
+  "memory_cap_bytes": 402653184,
+  "timeout_s": 150
+}

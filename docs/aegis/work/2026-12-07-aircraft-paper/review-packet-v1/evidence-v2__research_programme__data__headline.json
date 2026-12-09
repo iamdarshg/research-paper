@@ -1,0 +1,96 @@
+{
+ "alphas": [
+  0.4,
+  0.6,
+  0.8,
+  1.0,
+  1.2,
+  1.5,
+  2.0
+ ],
+ "regimes": {
+  "endurance_hover": {
+   "best_alpha_from_controls": 0.4,
+   "control_mean_by_alpha": {
+    "0.4": 0.6221880291856968,
+    "0.6": 0.6176342022256757,
+    "0.8": 0.6049140163938079,
+    "1.0": 0.5857835326598931,
+    "1.2": 0.5626982162197612,
+    "1.5": 0.5369727397945661,
+    "2.0": 0.5016851339052502
+   },
+   "cond_native_mean": 0.6141845967886869,
+   "control_rescaled_mean": 0.6221880291856968,
+   "cond_beats_rescaled": {
+    "delta": -0.008003432397009866,
+    "ci": [
+     -0.01778029043437507,
+     0.001782332058831908
+    ],
+    "excludes_zero": false,
+    "n": 768
+   },
+   "n_per_arm": 768
+  },
+  "dash": {
+   "best_alpha_from_controls": 0.4,
+   "control_mean_by_alpha": {
+    "0.4": 0.6851980774406985,
+    "0.6": 0.6630052203293196,
+    "0.8": 0.6486169113102789,
+    "1.0": 0.6394936382427006,
+    "1.2": 0.6349505822545073,
+    "1.5": 0.6285430393570187,
+    "2.0": 0.6254420079215727
+   },
+   "cond_native_mean": 0.6553911202481544,
+   "control_rescaled_mean": 0.6851980774406985,
+   "cond_beats_rescaled": {
+    "delta": -0.029806957192544142,
+    "ci": [
+     -0.04093430116226923,
+     -0.01884044024806202
+    ],
+    "excludes_zero": true,
+    "n": 768
+   },
+   "n_per_arm": 768
+  },
+  "long_range_cruise": {
+   "best_alpha_from_controls": 0.6,
+   "control_mean_by_alpha": {
+    "0.4": 0.3773031881023279,
+    "0.6": 0.3782423814473786,
+    "0.8": 0.36474645612081186,
+    "1.0": 0.35315656891980524,
+    "1.2": 0.33418425529846824,
+    "1.5": 0.3094346862687889,
+    "2.0": 0.28375467072492094
+   },
+   "cond_native_mean": 0.3221060483161458,
+   "control_rescaled_mean": 0.3782423814473786,
+   "cond_beats_rescaled": {
+    "delta": -0.056136333131232785,
+    "ci": [
+     -0.06865840094284843,
+     -0.043106832809770186
+    ],
+    "excludes_zero": true,
+    "n": 768
+   },
+   "n_per_arm": 768
+  }
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "verdict": {
+  "regimes_where_conditioning_wins": 0,
+  "regimes_where_rescaling_wins": 2,
+  "regimes_not_separable": 1,
+  "reading": "conditioning's measured benefit is not separable from, or is smaller than, a single scalar rescaling of the unguided baseline, so the paper must not credit the conditioning signal for the score gain"
+ }
+}

@@ -1,0 +1,69 @@
+{
+  "standing": "Working-build receipt v4. Not submission-ready; no scientific confirmation.",
+  "build_dir": "research_programme/release_dec07/build-working-attempt6",
+  "engine": "tectonic --only-cached; guarded run_owned child, 150 s, 1536 MiB sampled-RSS cap, no GPU",
+  "first_attempt_error": "--offline unsupported; no PDF produced; retained stderr",
+  "pages": {
+    "manuscript-working": 7,
+    "supplement-working": 4
+  },
+  "pdf_text_checks": "7/7 revision strings present; no ?? references; PyMuPDF extraction",
+  "files": {
+    "research_programme\\release_dec07\\manuscript-working.tex": {
+      "bytes": 23245,
+      "sha256": "01f06528a670cf42d196e7135b181a6306dfe993061744627961c8890aa93c18"
+    },
+    "research_programme\\release_dec07\\build-working-attempt6\\manuscript-working.pdf": {
+      "bytes": 77814,
+      "sha256": "c6f3e5d4ea7d1d9cefdf1b397de81baaa2624b3a982d101c9044865c3b9c1cef"
+    },
+    "research_programme\\release_dec07\\build-working-attempt6\\manuscript-working.log": {
+      "bytes": 14280,
+      "sha256": "a57d9ca9f7bff7c842436135464dd44afa52a26ef0cd2651397d490bae371963"
+    },
+    "research_programme\\release_dec07\\build-working-attempt6\\manuscript-working.receipt.json": {
+      "bytes": 576,
+      "sha256": "f3789ed6389fb16a1d4f64ca4edbc566af36b1c14beaad32029b7a8b1c736f98"
+    },
+    "research_programme\\release_dec07\\supplement-working.tex": {
+      "bytes": 12665,
+      "sha256": "4f2285af0beb1482e4a54a7fa646dbf86f1e3eea99a7f4e3d9f8928f0a8ae825"
+    },
+    "research_programme\\release_dec07\\build-working-attempt6\\supplement-working.pdf": {
+      "bytes": 55362,
+      "sha256": "eb127e5b8b750757ce644dc3620a761a14376fe4b8e06c62f0c995321cdcb2c3"
+    },
+    "research_programme\\release_dec07\\build-working-attempt6\\supplement-working.log": {
+      "bytes": 14697,
+      "sha256": "57cac19f883db34886d4e028d997b619159093fd687bda62b495206255e861e4"
+    },
+    "research_programme\\release_dec07\\build-working-attempt6\\supplement-working.receipt.json": {
+      "bytes": 578,
+      "sha256": "8e10e16f704c10a750f9e77e3498bda484aeaf8ff6c925242510ab3b3b0cd9c9"
+    },
+    "research_programme\\release_dec07\\tests\\test_evidence_audit.py": {
+      "bytes": 13805,
+      "sha256": "f769cb19d45e8ace867aecf823ddc481250d2ef8d883b8e2d021aca408603107"
+    },
+    "research_programme\\release_dec07\\evidence_audit.py": {
+      "bytes": 16945,
+      "sha256": "0c6584d18f06ad93b413b5da086f171503f564926ed4e2e316bb9c77082f44d8"
+    },
+    "research_programme\\release_dec07\\pilot_runner.py": {
+      "bytes": 19388,
+      "sha256": "ea88180949efe33e56b6912461669f8bbcf08b67f45b06af913f6a0f0535635a"
+    },
+    "research_programme\\release_dec07\\pilot_safety.py": {
+      "bytes": 7965,
+      "sha256": "cf32f297b461b2cabbeca24bb248a027bc5315c3a71312179ca60605b20fbc9d"
+    },
+    "research_programme\\release_dec07\\generated\\run004\\cfd_table.tex": {
+      "bytes": 308,
+      "sha256": "86780909b645f16f379a4992b19a1130f7e6883cbe4e2e689898474712e66e21"
+    },
+    "research_programme\\release_dec07\\generated\\upstream-anchor-v2\\anchor_macros.tex": {
+      "bytes": 101,
+      "sha256": "31dedbb83a3acb1affb7dc5dc38733ab051f8d18a1f17d3bd92e3f626b8a058b"
+    }
+  }
+}

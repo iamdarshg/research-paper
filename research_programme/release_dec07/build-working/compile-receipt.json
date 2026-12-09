@@ -1,0 +1,10 @@
+{
+  "pid": 21928,
+  "startedUtc": "2026-12-07T18:06:04.0529629Z",
+  "exitCode": 1,
+  "timeoutSeconds": 60,
+  "offline": true,
+  "input": "manuscript-working.tex",
+  "inputSha256": "5771e6ee5c73c8436fb8fbb131aafd1e347aed8269c2494e3bf032fea935140c",
+  "pdfExists": false
+}

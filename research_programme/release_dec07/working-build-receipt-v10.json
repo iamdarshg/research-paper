@@ -1,0 +1,31 @@
+{
+  "standing": "Working-build receipt v10 (current PDF pair). Contains a real NEGATIVE untuned pilot result; not submission-ready; no positive generation claim.",
+  "manuscript": {
+    "pdf": "research_programme/release_dec07/build-working-attempt13/manuscript-working.pdf",
+    "sha256": "8107a11d721877940bc47ead622a2537a3dfd00c26bd732cfd42f2d9b7998572",
+    "bytes": 88268,
+    "pages": 8,
+    "source_sha256": "0d4d2e3076061d33930393dfae9c3589d0e6d22938e3303b9830b13083dce055"
+  },
+  "supplement": {
+    "pdf": "research_programme/release_dec07/build-working-attempt7/supplement-working.pdf",
+    "sha256": "f8e5a688a04f052f73a368ee244905d1ca519645b5992bf93d8109b1684edc5e",
+    "bytes": 55363,
+    "pages": 4,
+    "source_sha256": "4f2285af0beb1482e4a54a7fa646dbf86f1e3eea99a7f4e3d9f8928f0a8ae825",
+    "unchanged_since_v5": true
+  },
+  "supersedes": "working-build-receipt-v9.json for the manuscript PDF; supplement byte-identical",
+  "pilot": {
+    "dir": "research_programme\\release_dec07\\pilot_epoch3000_v2",
+    "terminal": "complete",
+    "cases": {
+      "endurance_hover": 74,
+      "dash": 209,
+      "long_range_cruise": 80
+    },
+    "outputs_sha256": "8931e7d1136ff0a5a9fbc7e31fc564c4ba7df6d7a9794ab8bfaa0fefecd3d5e7"
+  },
+  "deferred_note": "Prior-art citations (Wagenaar/Wei/AirfoilGen/review/Shukla) are present in source and earlier builds but were NOT verified in THIS build; tokened build guard verifies actual claims and no literal LaTeX leak.",
+  "checks": "negative result, occupancy, not-aircraft, separate preregistered question, no ??, no placeholder, no literal LaTeX token"
+}

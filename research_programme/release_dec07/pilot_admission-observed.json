@@ -1,0 +1,14 @@
+{
+  "gate": {
+    "freeGiB": 2.66,
+    "tier": "pressure",
+    "newHeavyJobs": 0,
+    "newLightJobs": 1,
+    "runningJobs": "checkpoint normally; never kill or restart automatically"
+  },
+  "free_bytes": 3025649664,
+  "minimum_free_bytes": 4294967296,
+  "pilot_memory_bytes": 4294967296,
+  "total_bytes": 24917946368,
+  "status": "denied"
+}

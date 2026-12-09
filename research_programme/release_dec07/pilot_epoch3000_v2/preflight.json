@@ -1,0 +1,105 @@
+{
+  "config": {
+    "regimes": [
+      "endurance_hover",
+      "dash",
+      "long_range_cruise"
+    ],
+    "seed": 17,
+    "n": 1,
+    "sampler": "ddim",
+    "n_steps": 20,
+    "w": 1.0,
+    "s_max": 6.0,
+    "t_start": null,
+    "a_floor": 0.01,
+    "prediction": "v",
+    "threshold": 0.0,
+    "use_ema": true,
+    "timeout_s": 120,
+    "memory_bytes": 1610612736
+  },
+  "sources": {
+    "prior": {
+      "path": "D:\\CodeProjects\\research-paper\\research_programme\\runs_ldm\\diff_s0.pt",
+      "bytes": 69644255,
+      "mtime_ns": 1796697973797286600,
+      "sha256": "7c4ada716b43441299e0c77f944774e4d5147a23dc976f8c2cea324b7d18835b"
+    },
+    "vae": {
+      "path": "D:\\CodeProjects\\research-paper\\research_programme\\runs_ldm\\vae.pt",
+      "bytes": 28146307,
+      "mtime_ns": 1796614992239933300,
+      "sha256": "cd81db42ec3d2f6ca75c857fe0d180b670e686468fd0232cee3f6c79ff32c973"
+    },
+    "normalization": {
+      "path": "D:\\CodeProjects\\research-paper\\research_programme\\runs_ldm\\latents.npz",
+      "bytes": 359221666,
+      "mtime_ns": 1796616945026317100,
+      "sha256": "e056cfe3f447a3e6663aa4892e3d99fcddae227121db16d680828cc14abd666c"
+    },
+    "model": {
+      "path": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\evidence-v2\\research_programme\\gd\\ldm.py",
+      "bytes": 22617,
+      "mtime_ns": 1796628101607672900,
+      "sha256": "131c502d04232e40b9b2decb2d248c3b2f6781a16d8a856e3d9b2793a3dcb472"
+    },
+    "targets": {
+      "path": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\evidence-v2\\research_programme\\data\\regime_targets.json",
+      "bytes": 34294,
+      "mtime_ns": 1796567315855322600,
+      "sha256": "649b9d5a361fe87ac13fef1291b37c62f83299fd78e73a581338e6663e33a10c"
+    },
+    "protocol": {
+      "path": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\pilot-protocol-v2.md",
+      "bytes": 7944,
+      "mtime_ns": 1796738412475842600,
+      "sha256": "d60dc907c29ed68b6467689d186f6d912a330dd7e6ab301f32ba7c22c0b086a3"
+    }
+  },
+  "admission": {
+    "gate": {
+      "freeGiB": 5.03,
+      "tier": "normal",
+      "newHeavyJobs": 1,
+      "newLightJobs": 2,
+      "runningJobs": "checkpoint normally; never kill or restart automatically"
+    },
+    "free_bytes": 5452488704
+  },
+  "admission_evidence": {
+    "gate_tier": "normal",
+    "new_heavy_jobs": 1,
+    "free_bytes": 5452488704,
+    "top_processes": [
+      {
+        "name": "node",
+        "pid": 40000,
+        "rss": 1684078592
+      },
+      {
+        "name": "ChatGPT",
+        "pid": 40756,
+        "rss": 1146814464
+      },
+      {
+        "name": "Taskmgr",
+        "pid": 10052,
+        "rss": 755912704
+      },
+      {
+        "name": "MsMpEng",
+        "pid": 5388,
+        "rss": 621232128
+      },
+      {
+        "name": "python",
+        "pid": 3976,
+        "rss": 572329984
+      }
+    ],
+    "vmmem": null,
+    "basis": "observations only; not a reservation"
+  },
+  "parent_pid": 40196
+}

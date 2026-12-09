@@ -1,0 +1,128 @@
+{
+  "standing": "held-out guidance selection; threshold not tuned",
+  "epochs": 217,
+  "held_out_seeds": [
+    9001,
+    9002,
+    9003
+  ],
+  "real_val": {
+    "aircraft_like": 63,
+    "of": 64
+  },
+  "by_w": {
+    "3.0": {
+      "aircraft_like": 4,
+      "of": 9,
+      "median_occupancy": 0.00014467592592592592
+    },
+    "4.0": {
+      "aircraft_like": 4,
+      "of": 9,
+      "median_occupancy": 0.0004249855324074074
+    },
+    "5.0": {
+      "aircraft_like": 4,
+      "of": 9,
+      "median_occupancy": 0.0008228443287037037
+    },
+    "6.0": {
+      "aircraft_like": 3,
+      "of": 9,
+      "median_occupancy": 0.00047019675925925923
+    }
+  },
+  "selected_w": 4.0,
+  "selected_detail": [
+    {
+      "seed": 9001,
+      "regime": "endurance_hover",
+      "occupied": 1,
+      "occupancy": 9.04224537037037e-06,
+      "components": 1,
+      "big_components": 0,
+      "largest": 1,
+      "aircraft_like": false
+    },
+    {
+      "seed": 9001,
+      "regime": "dash",
+      "occupied": 28,
+      "occupancy": 0.00025318287037037036,
+      "components": 14,
+      "big_components": 0,
+      "largest": 4,
+      "aircraft_like": false
+    },
+    {
+      "seed": 9001,
+      "regime": "long_range_cruise",
+      "occupied": 975,
+      "occupancy": 0.008816189236111112,
+      "components": 24,
+      "big_components": 1,
+      "largest": 882,
+      "aircraft_like": true
+    },
+    {
+      "seed": 9002,
+      "regime": "endurance_hover",
+      "occupied": 47,
+      "occupancy": 0.0004249855324074074,
+      "components": 4,
+      "big_components": 0,
+      "largest": 41,
+      "aircraft_like": false
+    },
+    {
+      "seed": 9002,
+      "regime": "dash",
+      "occupied": 40,
+      "occupancy": 0.0003616898148148148,
+      "components": 9,
+      "big_components": 0,
+      "largest": 21,
+      "aircraft_like": false
+    },
+    {
+      "seed": 9002,
+      "regime": "long_range_cruise",
+      "occupied": 611,
+      "occupancy": 0.005524811921296296,
+      "components": 41,
+      "big_components": 1,
+      "largest": 382,
+      "aircraft_like": true
+    },
+    {
+      "seed": 9003,
+      "regime": "endurance_hover",
+      "occupied": 0,
+      "occupancy": 0.0,
+      "components": 0,
+      "big_components": 0,
+      "largest": 0,
+      "aircraft_like": false
+    },
+    {
+      "seed": 9003,
+      "regime": "dash",
+      "occupied": 1747,
+      "occupancy": 0.01579680266203704,
+      "components": 23,
+      "big_components": 1,
+      "largest": 1679,
+      "aircraft_like": true
+    },
+    {
+      "seed": 9003,
+      "regime": "long_range_cruise",
+      "occupied": 1514,
+      "occupancy": 0.013689959490740741,
+      "components": 37,
+      "big_components": 2,
+      "largest": 1257,
+      "aircraft_like": true
+    }
+  ]
+}

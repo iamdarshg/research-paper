@@ -1,0 +1,54 @@
+{
+  "status": "working drafts; scientific and independent review gates unresolved",
+  "python": "3.12.2",
+  "scoped_tests": {
+    "command": "python -m unittest discover -s research_programme/release_dec07/tests -p test_evidence_audit.py -v",
+    "passed": 17
+  },
+  "files": [
+    {
+      "path": "evidence_audit.py",
+      "bytes": 14127,
+      "sha256": "3d11967441da2bc67ee7a5b7e447109d79b2d7a6d17a1ea6bffc767225f71956"
+    },
+    {
+      "path": "tests/test_evidence_audit.py",
+      "bytes": 10254,
+      "sha256": "9a8667ec555217034125b3aa33d57379af2588d1db6bba51a8bd696713ac96cd"
+    },
+    {
+      "path": "manuscript-working.tex",
+      "bytes": 20642,
+      "sha256": "adb658c45c75f062bc9a91a9d964328e6f0c06dd61905b2d2342360a1c7b7576"
+    },
+    {
+      "path": "supplement-working.tex",
+      "bytes": 10972,
+      "sha256": "99fbbb99131d79554d1e52c1a1d2dcf446f224cb13c34f723f4459a7e4fbb4ab"
+    },
+    {
+      "path": "generated/run003/analysis.json",
+      "bytes": 29300,
+      "sha256": "06fc3675229a7bf33db7ec19276167ea1ee1db2bd5594528d64632602373a448"
+    },
+    {
+      "path": "generated/run003/cfd_table.tex",
+      "bytes": 308,
+      "sha256": "86780909b645f16f379a4992b19a1130f7e6883cbe4e2e689898474712e66e21"
+    },
+    {
+      "path": "build-working-attempt3/manuscript-working.pdf",
+      "bytes": 74742,
+      "sha256": "75c116ac1867439c382b78dac2ff177ace46ef14d5bee790333bbcd5265ee02f",
+      "pages": 7,
+      "generated_table_and_reference_text_checks": "passed"
+    },
+    {
+      "path": "build-working-attempt3/supplement-working.pdf",
+      "bytes": 51665,
+      "sha256": "bcaa23c0a6355cbd386428383452ca3a359c1414e39b6ab4662e7a291148c7fa",
+      "pages": 4,
+      "generated_table_and_reference_text_checks": "passed"
+    }
+  ]
+}

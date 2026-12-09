@@ -1,0 +1,23 @@
+{
+  "inputSha256": "11f6d45336dfe8e226926b8068a6b57f396ab3e0c3b7e7d8997fb22c027aa299",
+  "watchdog": {
+    "pid": 17920,
+    "status": "complete",
+    "returncode": 0,
+    "elapsed_s": 6.563000000023749,
+    "peak_observed_rss": 201383936,
+    "watchdog_interval_s": 0.025,
+    "detail": null,
+    "launches": 1
+  },
+  "pages": 8,
+  "pdfBytes": 82362,
+  "pdfSha256": "57f5127e30c5123d5e43612f4388fba61fef6e3db0e5184c007f978e1a449dd6",
+  "checks": {
+    "rotor_interaction": true,
+    "topology_limit": true,
+    "adds_no_evidence_yet": true,
+    "entry": true,
+    "no_unresolved": true
+  }
+}

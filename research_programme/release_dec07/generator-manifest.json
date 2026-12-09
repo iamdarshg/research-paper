@@ -1,0 +1,120 @@
+{
+  "created": "2026-12-09T18:57:03+0530",
+  "runs": {
+    "fastrun": {
+      "present": true,
+      "purpose": "early conditional runs, superseded (conditioning dropped after mode cycling)",
+      "files": {
+        "cond_rows.npy": {
+          "bytes": 39448,
+          "sha256": "39eba146260beb2114953bbf13c7b581d4fc06095747a2d0fd34b1067761c946"
+        },
+        "fast_prior-cond413-archived.pt": {
+          "bytes": 98943086,
+          "sha256": "71f9a90299991afd9fc98111aea2403baaf580f1b4b22372df53bc4aa3601e3a"
+        },
+        "fast_prior-lr3e4-regressed.pt": {
+          "bytes": 98935662,
+          "sha256": "e37dfb92d0f79d440bf71594dcc1fc72c03c2d88fff3b3e3e020e206565589c7"
+        },
+        "train-status.json": {
+          "bytes": 151,
+          "sha256": "0ad146f024ec300737b8749b043e24eee82545d7710f496f51048c976ab4da70"
+        }
+      }
+    },
+    "fastrun-uncond": {
+      "present": true,
+      "purpose": "unconditional, dihedral augmentation OFF, 2,650 epochs, loss 1.063 -> 0.249; held-out validation recorded at epoch 2,437 (V1/V3/V4 pass, V2 connectivity fails). The bf16-augmentation A/B runs are named in the main text by their loss floors (0.723 vs 0.399), not by directory.",
+      "files": {
+        "fast_prior.pt": {
+          "bytes": 99039598,
+          "sha256": "d784ed40ab5d5d3f12986c0dbc88b0953d03cbea8bbe9f6ba22662b2436f81c2"
+        },
+        "validation-heldout.json": {
+          "bytes": 1210,
+          "sha256": "edf0ab082bc97f3f45cb0e5ce06f8de9ef8063aef1721cd40fe205512fafabdc"
+        }
+      },
+      "checkpoint_meta": {
+        "epoch": 2650,
+        "n_params": 8236325,
+        "last_loss": 0.24883466586470604
+      }
+    },
+    "fastrun-conn": {
+      "present": true,
+      "purpose": "x0 smoothness regulariser, stopped at 538 epochs (produced filaments; refuted)",
+      "files": {
+        "fast_prior.pt": {
+          "bytes": 98946670,
+          "sha256": "492419e35e256cea0f01534e2f3b3647d4109d2846d1f44eaad18080786ace90"
+        },
+        "train-status.json": {
+          "bytes": 177,
+          "sha256": "48b06b00e7a0dd6aeb4a45a5a77db7e018b048aae4f35dc22162741e942a3966"
+        }
+      },
+      "checkpoint_meta": {
+        "epoch": 538,
+        "n_params": 8236325,
+        "last_loss": 0.8812589980661869
+      }
+    },
+    "fastrun-arm": {
+      "present": true,
+      "purpose": "arm-count conditioning, 4,840 epochs, loss 1.063 -> 0.227; steering-test.json",
+      "files": {
+        "arm-classes.json": {
+          "bytes": 114,
+          "sha256": "49fdda33a3fee7f3a8605f7c347a2bb84a1e5d02e050cb786428d64950d4b22a"
+        },
+        "arm_labels.json": {
+          "bytes": 528,
+          "sha256": "ad611695fb749e8ceb5a992d914855b98d9b340dd0d0348a5414b5e351f9248d"
+        },
+        "arm_labels.npy": {
+          "bytes": 4060,
+          "sha256": "bd904b8bb209cd18d73d15a8cf3dbe14a44ddd6ec42306ad095eed1dc4a5db2c"
+        },
+        "connectivity-n40-20261209T184111.json": {
+          "bytes": 5843,
+          "sha256": "32e84866e9faf62ba55320a8654a35939a3d0eca74e451ed992ed21b2d9e0b5d"
+        },
+        "fast_prior.pt": {
+          "bytes": 99154414,
+          "sha256": "7f5682e2a32e07990232220da35f2d99671f2b0d89a7aa8ca3c8bbf5cbee75af"
+        },
+        "forward-band-20261209T185323.json": {
+          "bytes": 701,
+          "sha256": "e152f5515878bfb2faec9559c72a48d70b52ae8870fee6faee663462bcc1ec8d"
+        },
+        "steering-test.json": {
+          "bytes": 3569,
+          "sha256": "d221dc65936719053e431af9572268e642e7c10fd15fd03f144fef76096470af"
+        },
+        "train-status.json": {
+          "bytes": 180,
+          "sha256": "c3e33cd846c30e2a2a49c58000e40e62fa273f15886845afe86a9d69b39ab112"
+        }
+      },
+      "checkpoint_meta": {
+        "epoch": 4840,
+        "n_params": 8237867,
+        "last_loss": 0.23984095361083746
+      }
+    }
+  },
+  "scripts": {
+    "fast_prior.py": "8e90d2064d27efe961d64856ad1811be6377513d7f2170576bd8b4c5b2b0d355",
+    "train_fast_prior.py": "72bda7417cce988548279ceea18506dd7d231ceedb60965473373db76aa05eca",
+    "render_fast_validation.py": "37af983c2002b2bf25a887078a76e480330caecb2cbb33108926e9c32ab5af94",
+    "validate_fast_prior.py": "a5362c7ce5d13ec58796e6bb5b89ccfaa2e7a65c853041bab3d79927e2d1215d",
+    "test_steering.py": "d4f9c7791889c90d38301c73cca140ad87f5bcf6f6d2cdf63b469b1687efb3a1",
+    "build_arm_labels.py": "36843d1f334b9f7179a0c71884264bb1f26fdd1a2067995be66dfb32cff28cb2",
+    "build_cond_rows.py": "917536abce632caaece82af26d05ba9a4fe48f4ebfd113bfc480ab1f71d1c210",
+    "evaluate_retrain.py": "1921b9e2fc15830e8ae5d0c5834b5f55c45657ddbf3cc2616b9e4597fb5252c3",
+    "diag_decode_space.py": "1108f2fedc0e8738946f301eaf24d1ab27effe8714312c4a89b101d705d51c70",
+    "connectivity_n40.py": "94e2bd0f099a7cc888ffe59a037f7747c14554f1bc1b04736491afb83d6a1bfe"
+  }
+}

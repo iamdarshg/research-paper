@@ -1,0 +1,9 @@
+{
+  "added_for_retrain": {
+    "gd/descriptors.py": {
+      "sha256": "2176f8cda487fd16267b8338c99f2f00fd714f8163fe7a2a546e05713c267981",
+      "bytes": 6551,
+      "source": "live gd/descriptors.py; required by gd.regime._descriptor_block and absent from evidence-v2 copy"
+    }
+  }
+}

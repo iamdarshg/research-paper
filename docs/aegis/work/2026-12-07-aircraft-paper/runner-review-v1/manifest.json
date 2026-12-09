@@ -1,0 +1,37 @@
+[
+  {
+    "path": "docs\\aegis\\work\\2026-12-07-aircraft-paper\\runner-review-request-v1.md",
+    "bytes": 4263,
+    "sha256": "174f409f851f34d21f1f5033f568bbdf211bddd750251f36f0ff6f7f1b00870f"
+  },
+  {
+    "path": "docs\\aegis\\work\\2026-12-07-aircraft-paper\\pilot-runner-spec.md",
+    "bytes": 2094,
+    "sha256": "a05e4c823aec663bc2ebc7fa616e80f609df30c34e7560a06e1e9667e5dbe798"
+  },
+  {
+    "path": "docs\\aegis\\work\\2026-12-07-aircraft-paper\\pilot-protocol-v2.md",
+    "bytes": 7944,
+    "sha256": "d60dc907c29ed68b6467689d186f6d912a330dd7e6ab301f32ba7c22c0b086a3"
+  },
+  {
+    "path": "research_programme\\release_dec07\\pilot_safety.py",
+    "bytes": 7649,
+    "sha256": "77707d8a34b0f86881b271f92266b865e07b8b465e0b6a040304d68b03a7ed7b"
+  },
+  {
+    "path": "research_programme\\release_dec07\\pilot_runner.py",
+    "bytes": 15196,
+    "sha256": "1ed2b1b973eaefe93f6ad541b9a68f86467554dc335d5baac1c4c2bc0bf337f2"
+  },
+  {
+    "path": "research_programme\\release_dec07\\tests\\test_pilot_safety.py",
+    "bytes": 6115,
+    "sha256": "be825669396beff45b8bc010b87d8a1b439925f454ffdd0b22d542101b895ede"
+  },
+  {
+    "path": "research_programme\\release_dec07\\tests\\test_pilot_runner.py",
+    "bytes": 5615,
+    "sha256": "27fc186e2d2d8393e9677844c85a849c5154ff4c5ab5824c4a658a7afca5f02b"
+  }
+]

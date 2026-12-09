@@ -1,0 +1,45 @@
+# Submission go/no-go — generator line, 2026-12-09
+
+Candid verdict. "Go" would require every gate below to pass; each gate names the artefact that decides it.
+
+## Verdict: **NO-GO**
+
+## Gate 1 — The central claim is reproducible under a preregistered test
+
+| requirement | status | evidence |
+|---|---|---|
+| Steering responds to a target-derived condition | **PARTIAL, WEAKENED** | `fastrun-arm/steering-test.json`: **80.0 %** (16/20) at 4,840 epochs vs 25 % chance; measured with the label's own estimator, so it is label round-trip fidelity rather than verified steering |
+| …while staying inside the corpus density band | **FAIL at that checkpoint** | occupancy 0.84 % vs corpus 1.05-3.45 %; the full test passes only at 858 epochs (61.1 %) |
+| Generated shapes are aircraft-like bodies | **FAIL** | 27.5 % single-component (11/40, interval 14.6-43.9 %) against a matched control of 77.5 % (31/40, 61.5-89.2 %); intervals disjoint; held-out grid contains rings, discs and loose fragments |
+
+Steering and density are now demonstrated together, narrowly, on one reproducible checkpoint. No configuration produces connected bodies at the rate real shapes do (27.5 % against 77.5 %). The manuscript is written around this limitation, but a paper whose headline capability is not demonstrated cannot be submitted as a positive result.
+
+## Gate 2 — Numerical claims are pinned and re-derived
+
+Pass for the defect findings: the guidance effect (0.016 % -> 0.877 %), the autocast slowdown (387 ms vs 2.3 ms), the augmentation A/B (0.723 vs 0.399) and the corpus statistics are each backed by a script and a saved record in this branch. Fail for the steering and connectivity claims if presented as successes.
+
+## Gate 3 — Compiled artefacts exist
+
+| artefact | status |
+|---|---|
+| Working manuscript PDF, 9 pages, no undefined references | **PASS** (`manuscript-working.pdf`) |
+| Supplement PDF, 5 pages, generator runs + preregistered criteria | **PASS** (`supplement-working.pdf`) |
+| Reproducible manifest binding runs, checkpoints and scripts | **PASS** (`generator-manifest.json`, SHA-256 per file) |
+
+The manifest earned its place: on first build it reported one listed run as missing, which exposed that two directories had been swapped - the "no-augmentation" run was sitting under the name `fastrun-uncond-plateau` and produced the held-out validation record at epoch 2,437. The directory was renamed, the superseded early conditional checkpoint moved to `archive/`, and the manifest and supplement table rebuilt to match.
+
+## Gate 4 — Independent review
+
+**Ran, and it failed the work.** Three lanes were dispatched to `surplus/deepseek-v4.1-flash-1017` on the new generator packet (`review-packet-v2-generator/`). The generative-methods lane recomputed every number from the shipped JSON and found three criticals: the steering denominator dropped out-of-class draws (84.2 % -> 80.0 %), the corpus baseline mixed measurement spaces (matched control 77.5 %, not 100 %), and the steering test is circular with respect to its own label estimator. All three are corrected in the manuscript, supplement, claim table and this file, and the manuscript was recompiled and re-verified.
+
+Two remedies are **not** closed: the circularity cannot be removed without an independent estimator (my attempt returned 0 for half the real shapes and was rejected), the connectivity comparison has been redone at n=40 (27.5 % against 77.5 %, disjoint intervals), which closes that finding.
+
+## What would change the verdict
+
+1. A config that passes steering *and* the occupancy band together, then a retest on seeds never used.
+2. Connectivity raised toward the corpus's 100 %, or the claim narrowed to "layout-class steering without connected geometry" and the paper re-scoped as a **negative/methodological result** rather than a positive generator.
+3. An **independent arm-count estimator** that agrees with the harmonic labels on real data before it is applied to generated ones.
+
+## Honest summary in one paragraph
+
+The work established, and can defend, four concrete pipeline defects that each cost an earlier attempt: disabled classifier-free guidance, a 168x slower autocast kernel path, an invalid dihedral augmentation, and an over-strong learning rate. It established a fast retraining loop (~2,300 epochs/hour) and a partial, preregistered steering effect. It did **not** produce connected aircraft-like airframes, so no generated geometry entered the fluid-evaluation stage and the paper's central generative claim remains unestablished. The correction path is a connectivity objective that can be evaluated at training time, which was priced out at ~370x a training step on this GPU but is affordable on larger hardware.

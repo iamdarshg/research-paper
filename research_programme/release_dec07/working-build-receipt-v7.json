@@ -1,0 +1,24 @@
+{
+  "standing": "Working-build receipt v7 (current PDF pair). Not submission-ready; no scientific confirmation.",
+  "manuscript": {
+    "pdf": "research_programme/release_dec07/build-working-attempt9/manuscript-working.pdf",
+    "sha256": "55497a3c49bec1c5e167a0e34eefc97bba7d1f5f566f6ddf4a689c8bcf7cc40f",
+    "bytes": 81684,
+    "pages": 8,
+    "source_sha256": "c7900b1222ef0e714370b61969e067cf676ef47576a18414660f4be446bccad8"
+  },
+  "supplement": {
+    "pdf": "research_programme/release_dec07/build-working-attempt7/supplement-working.pdf",
+    "sha256": "f8e5a688a04f052f73a368ee244905d1ca519645b5992bf93d8109b1684edc5e",
+    "bytes": 55363,
+    "pages": 4,
+    "source_sha256": "4f2285af0beb1482e4a54a7fa646dbf86f1e3eea99a7f4e3d9f8928f0a8ae825",
+    "unchanged_since_v5": true
+  },
+  "supersedes": "working-build-receipt-v6.json for the manuscript PDF; supplement verified byte-identical",
+  "added_citations": {
+    "yang2026": "arXiv2605.20303 metadata: Yang,Tang,Du,Zou; secondary valid-by-construction constrained latent diffusion",
+    "zhao2026": "Crossref10.1007/s11831-026-10534-6: Zhao,Li,Zhang,Luo,Shu,Gong,Li; coverage inferred from title/metadata only. Springer HTML returned no metadata"
+  },
+  "checks": "all6 normalized-text checks true; raw extraction hyphen line-breaks do not affect content"
+}

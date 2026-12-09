@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\title{Toward Generative Design of Aircraft-Like Structures with Diffusion Models and CFD-Informed Evaluation}
+\author{Darsh Gupta\\Working manuscript for internal scientific review}
+\date{7 December 2026}
+\input{generated/upstream-anchor-v2/anchor_macros.tex}
+\begin{document}
+\maketitle
+\begin{center}\small\textbf{Working draft, not submission-ready.} Independent review and confirmatory validation are outstanding. No publication or submission is authorized.\end{center}
+
+\begin{abstract}
+An aerospace designer needs more than geometrically plausible samples: a requested operating objective must change the generated designs in a way that survives independent evaluation. We describe a voxel-based latent generative pipeline that separates shape encoding, conditional latent diffusion, geometry decoding, a learned mission-performance score, and computational-fluid-dynamics-informed evaluation. The development corpus comprises multirotor-like designs derived from AircraftVerse, whose performance entries originate in physics-model evaluation rather than flight measurements. We distinguish development reconstruction, free generation, target-specific surrogate response, and physically supported design improvement. Existing records support implementation and reconstruction evidence, but they do not yet establish the final claim. Saved spatial sample metadata does not match the current checkpoint configuration, while the available generated-geometry CFD study belongs to an earlier global-latent model. Reanalysis of that study separates unique geometries from deterministic solver repeats and reports drag coefficient alongside a reference-area diagnostic. A favorable coefficient difference can reverse direction under the latter normalization, without establishing a dimensional drag or mission-performance benefit. We provide a reproducible evidence-analysis command and a prospective confirmation protocol. The result is a bounded account of what this pipeline delivers today and which tests are necessary before using its conditioned outputs for aircraft design decisions.
+\end{abstract}
+
+\section{Introduction: the design question}
+A useful generative design system would let a civilian aircraft designer ask for a longer-endurance hovering vehicle, a faster vehicle, or a vehicle with greater range, and receive geometries whose relevant characteristics move in the requested direction. This is a stronger task than reconstructing an input shape or producing a distribution of aircraft-like silhouettes. It requires a meaningful condition, a responsive generator, and an evaluation instrument that does not merely repeat the preferences built into the generator's labels.
+
+Our subject is a latent-diffusion pipeline for aircraft-like voxel geometry with CFD-informed evaluation. We retain that subject even when an experiment is negative. We do not claim that a representational or measurement limitation is itself successful conditioned aircraft design. Rather, those limitations determine the validation necessary for the proposed use.
+
+The intended interface accepts a structured performance target and sampling controls, returns binary occupancy geometry, and attaches separate geometric, learned-score, and fluid-evaluation records. It does not return a flightworthy or manufacturable aircraft. Component selection, rotor operation, structures, battery sizing, and flight dynamics cannot be recovered reliably from exterior occupancy alone.
+
+This working paper has three aims: specify the pipeline and its evidence boundaries; assess existing development evidence without conflating model versions or uncertainty units; and state falsifiable confirmation tests before further experiments. A claim of a new generally effective aircraft generator remains contingent on independent review and those experiments. In particular, a high reconstruction score is not offered as evidence that free-running diffusion produces useful aircraft.
+
+\section{Background and scope}
+Latent diffusion trains a denoising model in an autoencoder's representation rather than directly in the original high-dimensional data space. Rombach et al. demonstrate this construction and conditioning for image synthesis~\cite{rombach2022}. Diffusion for three-dimensional shape generation also predates this work: Luo and Hu model point-cloud generation through a reverse diffusion process conditioned on a shape latent~\cite{luo2021}, and LION combines a hierarchical VAE representation with latent point-diffusion models~\cite{zeng2022}. These methods use different geometric representations, but establish that diffusion, latent shape generation and conditional shape synthesis are not new in isolation. Adapting the representation to three-dimensional occupancy does not by itself establish architectural novelty or engineering usefulness. A novelty claim must distinguish the contribution from established latent generation and from prior aerospace generative-design work; that broader independent assessment is pending.
+
+Aerodynamic design in particular has already combined simulation-derived labels with conditional generation. Wagenaar et al. condition diffusion on lift, drag and moment coefficients of Bernstein-parameterized airfoils evaluated with XFOIL~\cite{wagenaar2024}; Wei et al. pair a learned auto-decoder latent space with a diffusion sampler and add constraint guidance through energy-based conditioning for airfoil and turbomachinery-blade cases~\cite{wei2026}. These are different representations and objectives from volumetric multirotor occupancy and mission-performance targets, but the general combination of latent diffusion, aerodynamic conditioning and geometric constraints is not itself new. A contribution claim for this work therefore cannot rest on that combination; it must come from a demonstrated, fairly controlled result that is not already reported by prior methods. Related airfoil models go further in explicit geometric-validity control: AirfoilGen constrains generation to a valid-by-construction representation while conditioning on aerodynamic targets~\cite{yang2026}. A recent review also surveys direct, inverse and generative aerodynamic configuration design and the coupling of generative models with physics-informed surrogates~\cite{zhao2026}. Those works concern conceptual and component aerodynamic geometry under simulation-derived objectives. Multirotor configurations raise a distinct problem: many rotors on a shared frame interact aerodynamically, so rotor placement and wakes matter~\cite{shukla2018}, and an external occupancy volume does not contain the internal topology needed to verify those relationships. Existing aerodynamic work therefore does not directly establish the usefulness of volumetric multirotor generation; it constrains how such a claim may be made. The present study still has to show that its volumetric, mission-conditioned pipeline adds evidence these works do not, and it does not yet do so. A neutral search result cannot be evidence of novelty, and the coverage of that survey was inferred from metadata rather than a full read.
+
+AircraftVerse provides symbolic component designs, CAD and other geometric representations, together with physics-model evaluations of aerial-vehicle performance~\cite{cobb2023,aircraftverseData}. It also provides surrogate-model baselines. These labels should therefore be described as upstream simulated evaluations, not wind-tunnel or flight measurements. Our local corpus is a subset dominated by multirotor-like geometries; the present study does not establish generalization to transport-aircraft configuration design or a broader class of fixed-wing aircraft.
+
+The engineering distinction used throughout is between \emph{CFD-informed} and \emph{CFD-validated}. A solver may supply a repeatable score while its discretization, physical regime, boundary conditions, force normalization or reference solution remain inadequate for an absolute claim. Incorporating that score into a design loop does not remove those uncertainties.
+
+\section{Data and experimental populations}
+The local manifest joins source-design identifiers to geometry, component specifications and performance fields. A streamed census of the frozen manifest finds numeric values rather than the null labels described in an older local provenance document. This discrepancy is preserved in the reproducibility record instead of treating either document as a substitute for the data. Label presence alone does not establish correct extraction, units or physical accuracy. Upstream documentation closes several conventional units, but the complete local field and geometry-scale mapping still requires verification.
+
+We also checked an upstream illustrative subset by full internal design name rather than folder label. For \AnchorDesigns{} distinct matching designs, the structured specifications agree and \AnchorEqualFields{} of \AnchorFields{} numeric performance entries match exactly. Repeated illustrative aliases count once. A reused folder identifier can refer to a different design, so matching that identifier alone is not a valid label check. This small convenience subset supports selected extraction records, not full-corpus fidelity, voxelization accuracy or physical validation.
+
+Some available geometry rows do not have a manifest label. They cannot quietly enter a measured-label conditioning experiment. If surrogate-imputed labels are used for them, that is a separate declared experimental arm, not additional physical data.
+
+There are distinct historical and spatial-model splits. Although each stored train/validation index pair is disjoint internally, cross-version intersections exist, and both validation populations have been used in development. The performance surrogate and spatial generator do not currently share a demonstrated untouched evaluation population. Moreover, the historical ``family'' construction clusters coarse normalized shape signatures with moving centroids; this is not equivalent to semantic component-design ancestry and does not guarantee separation of every near-duplicate pair. We consequently withhold a confirmatory family-generalization claim.
+
+All results below must be read with their population and model version. Older conditional global-latent samples, newer spatial reconstruction records and saved spatial free samples are not interchangeable evidence.
+
+\section{Pipeline and designer-facing outputs}
+\subsection{Geometry representation and autoencoding}
+An input is a binary occupancy volume $x\in\{0,1\}^{R\times R\times R}$ in a specified coordinate frame. A geometry transform must record scale, orientation and pooling. Block-max pooling preserves occupied thin features differently from averaging and thresholding, so the transform is part of the experiment, not incidental preprocessing.
+
+The encoder produces a mean field $\mu_\phi(x)$ and a log-variance field $\ell_\phi(x)$. The spatial implementation uses a convolutional latent field $z\in\mathbb{R}^{C\times L\times L\times L}$ and a decoder $D_\psi$. Historical experiments also use a small global latent vector. We keep those representations as distinct arms rather than attributing their results to a common model.
+
+The inspected spatial training path decodes the encoder mean directly and adds a Gaussian KL regularizer. It should not be described as sampling a stochastic posterior during reconstruction when that path does not do so. Its objective has the form
+\begin{equation}
+\mathcal{L}_{\mathrm{AE}}=\mathcal{L}_{\mathrm{BCE},w}(D_\psi(\mu_\phi(x)),x)+\beta\,\mathcal{L}_{\mathrm{KL}}(\mu_\phi(x),\ell_\phi(x)),
+\end{equation}
+where $w$ weights occupied voxels and $\beta$ weights the regularizer. Strong development reconstruction verifies a representation capability on that evaluated population; it neither verifies a learned prior nor establishes novelty.
+
+\subsection{Conditional latent generation}
+Latent whitening parameters are estimated on training representations. A denoising network receives a noisy latent, diffusion time and continuous condition vector. Noise-prediction and velocity-prediction checkpoints require consistent training and sampling parameterizations; their shared filename is not a compatibility guarantee. The decoder converts a sampled latent to logits, and a fixed threshold produces occupancy.
+
+The current spatial checkpoint and the available sample archive have different recorded latent configurations. The saved sampling path writes latent means from the latent it decodes, but the archive does not carry a receipt establishing its relationship to the current checkpoint. Accordingly, this draft does not present the archive as verified free generation from that checkpoint. A reproducible sampling receipt must bind source, weights, EMA choice, whitening, sampler, guidance, noise seeds, threshold and output digest.
+
+The spatial prior training log reaches 3,000 of 3,000 epochs, and the checkpoint metadata records 3,000 epochs, a v-prediction parameterization and 8,681,669 parameters. These are recorded, metadata-cross-checked training observations; they are not evidence of generative quality. Terminal training loss is not a metric of aircraft realism or of conditioning efficacy, and tensor validity was not independently verified. Free generation from this checkpoint and a matched unconditional comparison remain missing experiments. A guarded, CPU-only technical pilot with fixed hash-pinned sources and explicit failure receipts was run once at the pinned epoch-3000 checkpoint (DDIM 20 steps, velocity prediction, no guidance, fixed shared noise). All three cases
+\footnote{The outputs are the audited artifacts in the isolated release, not a claimed result.} completed with hashed receipts. Their occupancy is 0.07--0.19\% of voxels, far below the roughly 1.7--2.1\% recorded in the development corpus, and bounding boxes are large and diffuse rather than rotor-bearing bodies. We report this as a negative generation result: at this checkpoint and threshold, the samples are not aircraft-like. The pilot does not separate a thresholding mismatch, a prior-quality failure, and a sampling mismatch; three samples cannot establish any of these, and it does not show that a re-tuned threshold would help. That is a separate preregistered question.
+
+\subsection{Requested performance and learned score}
+The condition is a vector over hover time, maximum speed, mass, power at maximum flight distance, and distance at maximum speed. Let $p_j$ denote a performance field and let $m_j,s_j$ be its training-set mean and standard deviation. The standardized field is $z_j=(p_j-m_j)/s_j$. A target vector $t$ is defined using training support, not selected from the confirmation population. The recorded proximity score is
+\begin{equation}
+ S(z,t)=\exp\!\left[-\tfrac12\,\operatorname{mean}_j (z_j-t_j)^2\right].
+\end{equation}
+For generated geometry, the fields are predicted by a geometry-to-performance surrogate. The score therefore measures proximity according to that instrument. Its historical real-validation predictive accuracy is weak to modest across the fields; its behavior on generated, potentially off-distribution shapes is not established by those real-data results.
+
+A designer-facing record must label this distinction explicitly: requested target, predicted fields and errors, geometry validity observations, and independent physical evidence are different outputs. A scalar score does not certify that an airframe can attain its requested mission.
+
+\subsection{CFD-informed evaluation}
+The internal evaluation path uses a D3Q27 lattice-Boltzmann solver and reports coefficients on fixed voxel grids. An external OpenFOAM route supplies a potential independent comparison, but a trustworthy reference has not yet been established for the present generated geometries.
+
+With freestream speed $U$, density $\rho$, reference area $A_{\mathrm{ref}}$ and drag force $D$, the coefficient convention is
+\begin{equation}C_d=\frac{D}{\tfrac12\rho U^2 A_{\mathrm{ref}}}.\end{equation}
+The inspected evaluator uses each shape's own projected frontal area. Comparing $C_d$ across different shapes is consequently not the same as comparing $D$. We also report a same-grid diagnostic $C_d A_{\mathrm{cells}}$, where $A_{\mathrm{cells}}$ is projected area in lattice cells. This diagnostic is not a force in newtons and does not close the geometry's physical scale.
+
+\section{Development evidence and limitations of inference}
+\subsection{Reconstruction and free generation}
+The spatial reconstruction record is consistent with the selected autoencoder checkpoint's recorded score and configuration. We treat it as development evidence because validation selected the checkpoint. The saved free-generation archive cannot presently be bound to the same model. Thus the available record supports neither an end-to-end unseen-test result nor a current-checkpoint free-generation figure. Those are missing experiments, not successful gates inferred from reconstruction.
+
+\subsection{Conditioning and simple controls}
+Historical global-vector experiments include conditioned and capacity-matched zero-condition models trained with multiple seeds. Their learned-score comparisons are relevant but exploratory. A later scalar-rescaling control weakens the attribution of score gains to the condition itself. The conditional means in different records also differ materially, and their common sample lineage is not established here. We therefore do not merge the favorable conditioning record with the later control record into a single numerical conclusion.
+
+A confirmatory comparison must freeze the same decoder, data, training updates, seed budget and sample count, then compare target conditioning against a separately trained zero-condition model, wrong-target interventions, retrieval and a development-selected simple control. A null-guidance branch of a conditionally trained network is an intervention within that model; it is not a separately trained unconditional ablation.
+
+\subsection{Reanalysis of the older generated CFD population}
+Table~\ref{tab:cfd} is generated by the packaged analysis command from the frozen raw case and diagnostic records. It pertains to the earlier global-latent conditional/control populations, not to the newer spatial checkpoint. Each geometry was solved repeatedly with deterministic initialization; identical repeats measure reproducibility rather than adding independent designs. The table uses unique geometries for its denominator.
+
+\begin{table}[ht]
+\centering\small
+\resizebox{\linewidth}{!}{\input{generated/run004/cfd_table.tex}}
+\caption{Exploratory older-model CFD comparison. C/U denotes conditioned/control. Each percentage is the relative difference between arm medians. $A$ denotes projected frontal-area cells, not a dimensional area. The pooled row combines regimes. No row is an independently validated mission improvement.}
+\label{tab:cfd}
+\end{table}
+
+The long-range coefficient comparison and the reference-area diagnostic have opposite signs. This demonstrates dependence on the reported endpoint and normalization; it does not prove that dimensional drag worsened. Physical scaling and flight operating point remain unresolved. A control case also reaches the evaluator's minimum reference-area floor and must be retained and investigated, rather than silently omitted.
+
+The real-geometry ranking is fairly stable between the available grids, but the realized Reynolds number changes under the solver's relaxation floor. The grid difference therefore mixes geometry, discretization and physics and cannot be called an isolated discretization-uncertainty interval. The intended mission-power corroboration is weak and inconclusive. Its absence is not proof that the solver contains no aerodynamic information, since total mission power is not a direct measurement of external-body drag.
+
+\subsection{Reference and convergence status}
+The recorded OpenFOAM refinement ladder uses a substitute biplane rather than the original missing sweep geometry, and its meshes fail a concavity check. It demonstrates unresolved sensitivity in that study, not a known physical reference value for generated multirotors. Similarly, a temporal test on a substitute slab cannot certify every generated geometry. Internal convergence flags and return codes do not replace case-specific force histories, mesh quality, domain independence and matched-physics refinement.
+
+\section{Retraining the spatial prior: four defects and one measured limit}
+The spatial generator previously recorded no usable free-generation figure. We therefore rebuilt and retrained the prior from the frozen inputs and report the outcome here, including the defects found in the inherited pipeline. Each claim below is stated at the level the evidence supports.
+
+\subsection{Defects found in the inherited pipeline}
+Three defects each accounted for a large share of the earlier failure. (i) Classifier-free guidance was disabled: the sampling call passed a guidance weight of exactly one, which short-circuits the extrapolation the conditional prior was trained to support (dropout probability 0.15, learned null code), so the trained signal was never used. Driving all sampling arguments from the declared configuration, and adding a regression test that the weight exceeds one, raised decoded occupancy on unchanged weights from 0.016\% to 0.877\% (a factor of 54). (ii) Bfloat16 autocast made $3\times3\times3$ three-dimensional convolutions 168 times slower on the study GPU through a library kernel fallback (387 ms against 2.3 ms), which alone converted an epoch from 1.4 s to 97 s. No model property was involved; the measurement, not an assumption, identified it. (iii) Dihedral augmentation was inherited with the justification that the corpus is axially symmetric. Measured on the latents, a rotated copy correlates with the original at 0.088, so mirroring and rotation produce a different object rather than another draw from the distribution; in a controlled comparison with identical data and seed, the augmented objective plateaued at a loss of 0.72 while the unaugmented objective reached 0.399 and continued to fall.
+
+\subsection{The corpus target}
+The target was measured rather than assumed. Across 200 training shapes every member is a single $26$-connected component, with median extent $37\times39\times13$ voxels (flatness 0.33) and occupancy between 1.05\% and 3.45\%. The dominant rotational harmonic of the planform is six-fold for 41\% of shapes, four-fold for 25\%, two-fold for 17\% and three-fold for 12\%. We therefore condition on that harmonic, a property of the target rather than a prediction; the earlier conditioning used a surrogate-predicted performance vector whose held-out coefficient of determination is 0.12 to 0.31.
+
+\subsection{Measured outcome}
+Guidance raised decoded occupancy from 0.016\% to 0.877\% with unchanged weights. A retrained unconditional prior reached a held-out median occupancy inside the corpus range with full coverage and a seed spread below a factor of three. Conditioning on arm count produced a preregistered steering result that improved with training: 52.6\%, 61.1\%, 73.7\% and 84.2\% agreement between the requested and measured dominant harmonic at four successive checkpoints, against a chance level of 25\%. We report all four rather than the peak. The full preregistered test, which also requires the median occupancy to remain inside the corpus band, passes only at the second checkpoint: every later one reproduces the requested layout more accurately while sampling slightly below the corpus occupancy range (0.84\% against 1.05-3.45\%). Layout steering and density control are therefore not yet achieved together.
+
+Connectivity remains unresolved. Only 10\% to 20\% of generated shapes are a single connected body, against 100\% of corpus members. Six independent remedies were tested and refuted, namely guidance sweeps, decoder-threshold sweeps, latent rescaling, ensemble averaging, a smoothness regulariser on the implied clean volume (which produced filament-like artefacts), and longer training with layout conditioning. A loss acting on the binarised volume was priced at roughly 370 times the cost of a training step on this hardware, because the decoder expands three octaves to $48^3$, and was not run. We therefore do not claim that this pipeline produces aircraft-like airframes, and no generated geometry has been submitted to the fluid-evaluation stage.
+
+\section{Prospective validation framework}
+The sealed prospective protocol separates four claims: executable lineage, geometric free generation, computational steering under a stated proxy, and independently supported physical usefulness. Historical observations are not retrospectively labeled preregistered confirmation.
+
+First, freeze immutable source/checkpoint/data/sample identities and a common genuinely unexposed evaluation population. Reshuffling already inspected development rows does not create an untouched test. State whether separation is by source-design ancestry, geometry cluster or row, and audit near duplicates across the boundary.
+
+Second, evaluate free samples alongside real held-out designs, reconstructions and simple generative controls. Report empty/failed outputs, feature legibility, diversity, exact duplication and nearest-training-neighbor similarity together. Blinded visual selection must include failures and use a fixed rubric; similarity to a nearest real shape is not by itself realism, novelty or airworthiness.
+
+Third, treat model-training seeds, geometry draws and deterministic solver repeats as different uncertainty units. The protocol declares training-seed-level paired comparisons, multiplicity control across requested regimes and a computational effect margin. If resources support only a fixed checkpoint, the inference must be explicitly conditional on that checkpoint. It cannot be upgraded to population-wide robustness by resampling its draws.
+
+Finally, identify a suitable civilian canonical physical reference with matched realized Reynolds/Mach conditions, force conventions, scale and valid systematically refined meshes. Record temporal stability, sensitivity to domain and geometry resolution, and uncertainty assumptions. A drag-only result cannot validate rotor thrust, hover endurance, structures, payload or full-mission optimization.
+
+\section{Discussion and current submission decision}
+The pipeline offers a clear research interface: specify a target, sample geometry, and evaluate it with instruments whose provenance and limits are visible. Its engineering promise is not established by the strongest reconstruction number or the most favorable coefficient statistic. A designer needs the requested response to persist under fair controls and a physical assessment appropriate to the intended use.
+
+The present defensible conclusion is bounded. Implementation and development reconstruction exist; exploratory conditional and CFD records can be analyzed; current-checkpoint free generation, common untouched evaluation and independent physical improvement remain unestablished. The validation framework states what would distinguish success from these weaker outcomes. Its utility and scientific novelty still require adversarial independent assessment.
+
+This working release is \textbf{no-go for claims of validated mission-conditioned aircraft design}. It is also not yet an internally approved submission package: a source-complete insulated review of this manuscript, full source/result reconciliation, final manuscript/supplement inspection and author/venue/license decisions are outstanding. An earlier set of internal reviews examined selected records and lead analyses but not this manuscript; their critiques do not substitute for reviewing the paper. Negative results will remain in any revised version, and a narrower exploratory paper must state its scope rather than imply the missing confirmation succeeded.
+
+\section*{Reproducibility and assistance}
+The isolated release package contains a claim-to-evidence table, frozen input manifests, a standard-library analysis command, its regression tests, a prospective protocol and an independent-review ledger. The analysis reproduces stored-record arithmetic; it does not rerun training or solvers and is not scientific confirmation. External weights and large arrays are inventoried rather than silently redistributed. Live-research preservation is reported with one exception: a continuation run wrote the trainer's reusable checkpoint path. Its original pre-continuation copy is retained and its recorded hash was re-verified in this review; live research was not otherwise modified.
+
+This draft and its analysis tooling were prepared with AI assistance under an evidence-first workflow. The final authorship, disclosure and venue policy statement require author confirmation. No claim of actual venue peer review or acceptance is made.
+
+\begin{thebibliography}{9}
+\bibitem{rombach2022} R. Rombach, A. Blattmann, D. Lorenz, P. Esser, and B. Ommer, ``High-Resolution Image Synthesis with Latent Diffusion Models,'' CVPR, 2022. \url{https://arxiv.org/abs/2112.10752}.
+\bibitem{luo2021} S. Luo and W. Hu, ``Diffusion Probabilistic Models for 3D Point Cloud Generation,'' CVPR, 2021. \url{https://arxiv.org/abs/2103.01458}.
+\bibitem{zeng2022} X. Zeng et al., ``LION: Latent Point Diffusion Models for 3D Shape Generation,'' NeurIPS, 2022. \url{https://arxiv.org/abs/2210.06978}.
+\bibitem{cobb2023} A. D. Cobb et al., ``AircraftVerse: A Large-Scale Multimodal Dataset of Aerial Vehicle Designs,'' 2023. \url{https://arxiv.org/abs/2306.05562}.
+\bibitem{aircraftverseData} A. D. Cobb, A. Roy, D. Elenius, F. Swenson, et al., ``AircraftVerse: A Large-Scale Multimodal Dataset of Aerial Vehicle Designs,'' version 1.0.0, Zenodo, 2023. \url{https://doi.org/10.5281/zenodo.6525446}.
+\bibitem{wagenaar2024} T. Wagenaar, S. Mancini, and A. Mateo-Gab\'{\i}n, ``Generative Aerodynamic Design with Diffusion Probabilistic Models,'' DLRK 2024; arXiv:2409.13328. \url{https://arxiv.org/abs/2409.13328}.
+\bibitem{wei2026} Z. Wei, E. Dufour, C. Pelletier, M. Bauerheim, and P. Fua, ``Aerodynamic Shape Design Space Exploration with Deep Latent Diffusion Model,'' AIAA Journal, 2026; arXiv:2609.00812. \url{https://arxiv.org/abs/2609.00812}.
+\bibitem{yang2026} Z. Yang, M. Tang, P. Du, and Q. Zou, ``AirfoilGen: A Valid-by-Construction and Performance-Aware Latent Diffusion Model for Airfoil Generation,'' arXiv:2605.20303, 2026. \url{https://arxiv.org/abs/2605.20303}.
+\bibitem{zhao2026} H. Zhao, C. Li, X. Zhang, Y. Luo, B. Shu, Z. Gong, and Y. Li, ``A Comprehensive Review of the State of the Art in Generative Models for Aerodynamic Configuration Design of Aircraft,'' Archives of Computational Methods in Engineering, 2026. \url{https://doi.org/10.1007/s11831-026-10534-6}.
+\bibitem{shukla2018} D. Shukla and N. Komerath, ``Multirotor Drone Aerodynamic Interaction Investigation,'' Drones, 2(4), 43, 2018. \url{https://doi.org/10.3390/drones2040043}.
+\end{thebibliography}
+\end{document}

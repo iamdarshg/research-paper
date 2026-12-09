@@ -1,0 +1,10 @@
+{
+  "pid": 33344,
+  "status": "timeout",
+  "returncode": 1,
+  "elapsed_s": 150.03200000000652,
+  "peak_observed_rss": 111751168,
+  "watchdog_interval_s": 0.025,
+  "detail": null,
+  "launches": 1
+}

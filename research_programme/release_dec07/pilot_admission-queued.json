@@ -1,0 +1,8 @@
+{
+  "attempts": 3,
+  "status": "denied",
+  "free_bytes": 3025649664,
+  "minimum_free_bytes": 4294967296,
+  "last_observation": "pilot_admission-observed.json",
+  "note": "Receipt of the latest refusal only; full observations are overwritten each attempt"
+}

@@ -1,0 +1,44 @@
+{
+  "endurance_hover": {
+    "status": "complete",
+    "output": "endurance_hover.npy",
+    "sha256": "fdb7855911d88c5f39ba3b4dd35fe756f87010527605cde7a9a03c250cd259e2",
+    "shape": [
+      48,
+      48,
+      48
+    ],
+    "dtype": "uint8",
+    "occupied_count": 74,
+    "occupancy": 0.0006691261574074075,
+    "elapsed_s": 4.422000000020489
+  },
+  "dash": {
+    "status": "complete",
+    "output": "dash.npy",
+    "sha256": "7f37c1fba94f8213115539855b86a56d063820a3a81662e54ad7f789ad0eb3fd",
+    "shape": [
+      48,
+      48,
+      48
+    ],
+    "dtype": "uint8",
+    "occupied_count": 209,
+    "occupancy": 0.0018898292824074073,
+    "elapsed_s": 4.0939999999827705
+  },
+  "long_range_cruise": {
+    "status": "complete",
+    "output": "long_range_cruise.npy",
+    "sha256": "13854ccd51ff2c686e836c0ad541d21e50cb71d6e473c6966b256e64443fbfab",
+    "shape": [
+      48,
+      48,
+      48
+    ],
+    "dtype": "uint8",
+    "occupied_count": 80,
+    "occupancy": 0.0007233796296296296,
+    "elapsed_s": 4.0310000000172295
+  }
+}

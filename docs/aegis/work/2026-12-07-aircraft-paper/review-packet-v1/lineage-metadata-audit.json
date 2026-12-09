@@ -1,0 +1,235 @@
+{
+  "method": "stream hashes plus pickletools opcode inspection and npy headers; no unpickling or tensor/model loading",
+  "checkpoints": [
+    {
+      "relative_path": "research_programme/runs_ldm/vae.pt",
+      "sha256": "cd81db42ec3d2f6ca75c857fe0d180b670e686468fd0232cee3f6c79ff32c973",
+      "matches_pin": true,
+      "bytes": 28146307,
+      "scalar_metadata": {
+        "iou": 0.9579294545506194,
+        "ch": 96,
+        "base": 160,
+        "hi": 16,
+        "lat": 6,
+        "res": 48,
+        "epoch": 85,
+        "n_params": 7029473
+      },
+      "pickle_bytes_inspected": 14809
+    },
+    {
+      "relative_path": "research_programme/runs_ldm/diff_s0.pt",
+      "sha256": "ffe3c33b9502647481938dafa0ddfcd53bc7653c39e60d05947d05ae16fea4cc",
+      "matches_pin": true,
+      "bytes": 69521055,
+      "scalar_metadata": {
+        "ch": 96,
+        "lat": 6,
+        "steps": 500,
+        "cond_dim": 5,
+        "emb": 192,
+        "n_params": 8681669,
+        "epochs": 200,
+        "p_drop": 0.15,
+        "pred": "v",
+        "epoch": 1
+      },
+      "pickle_bytes_inspected": 29659
+    },
+    {
+      "relative_path": "research_programme/runs_ldm/diff_s0_eps_v1.pt",
+      "sha256": "3646f040861ff419ae83ad1da91831d134c7e431b586dc4feac6622f283da745",
+      "matches_pin": true,
+      "bytes": 69512351,
+      "scalar_metadata": {
+        "ch": 96,
+        "lat": 6,
+        "steps": 500,
+        "cond_dim": 5,
+        "emb": 192,
+        "n_params": 8681669,
+        "epochs": 600,
+        "p_drop": 0.15
+      },
+      "pickle_bytes_inspected": 20983
+    }
+  ],
+  "samples": {
+    "relative_path": "research_programme/data/ldm_samples.npz",
+    "sha256": "457c9c62aa7b20abe6ddfbab58d68300018bebb69b78d16f334a011d3460d1ad",
+    "matches_pin": true,
+    "bytes": 11407959,
+    "array_headers": [
+      {
+        "key": "w1/endurance_hover",
+        "shape": [
+          192,
+          48,
+          48,
+          48
+        ],
+        "fortran_order": false,
+        "dtype": "uint8",
+        "uncompressed_bytes": 21233792
+      },
+      {
+        "key": "w1/endurance_hover/latent_mean",
+        "shape": [
+          32,
+          12,
+          12,
+          12
+        ],
+        "fortran_order": false,
+        "dtype": "float32",
+        "uncompressed_bytes": 221312
+      },
+      {
+        "key": "w1/dash",
+        "shape": [
+          192,
+          48,
+          48,
+          48
+        ],
+        "fortran_order": false,
+        "dtype": "uint8",
+        "uncompressed_bytes": 21233792
+      },
+      {
+        "key": "w1/dash/latent_mean",
+        "shape": [
+          32,
+          12,
+          12,
+          12
+        ],
+        "fortran_order": false,
+        "dtype": "float32",
+        "uncompressed_bytes": 221312
+      },
+      {
+        "key": "w1/long_range_cruise",
+        "shape": [
+          192,
+          48,
+          48,
+          48
+        ],
+        "fortran_order": false,
+        "dtype": "uint8",
+        "uncompressed_bytes": 21233792
+      },
+      {
+        "key": "w1/long_range_cruise/latent_mean",
+        "shape": [
+          32,
+          12,
+          12,
+          12
+        ],
+        "fortran_order": false,
+        "dtype": "float32",
+        "uncompressed_bytes": 221312
+      },
+      {
+        "key": "w3/endurance_hover",
+        "shape": [
+          192,
+          48,
+          48,
+          48
+        ],
+        "fortran_order": false,
+        "dtype": "uint8",
+        "uncompressed_bytes": 21233792
+      },
+      {
+        "key": "w3/endurance_hover/latent_mean",
+        "shape": [
+          32,
+          12,
+          12,
+          12
+        ],
+        "fortran_order": false,
+        "dtype": "float32",
+        "uncompressed_bytes": 221312
+      },
+      {
+        "key": "w3/dash",
+        "shape": [
+          192,
+          48,
+          48,
+          48
+        ],
+        "fortran_order": false,
+        "dtype": "uint8",
+        "uncompressed_bytes": 21233792
+      },
+      {
+        "key": "w3/dash/latent_mean",
+        "shape": [
+          32,
+          12,
+          12,
+          12
+        ],
+        "fortran_order": false,
+        "dtype": "float32",
+        "uncompressed_bytes": 221312
+      },
+      {
+        "key": "w3/long_range_cruise",
+        "shape": [
+          192,
+          48,
+          48,
+          48
+        ],
+        "fortran_order": false,
+        "dtype": "uint8",
+        "uncompressed_bytes": 21233792
+      },
+      {
+        "key": "w3/long_range_cruise/latent_mean",
+        "shape": [
+          32,
+          12,
+          12,
+          12
+        ],
+        "fortran_order": false,
+        "dtype": "float32",
+        "uncompressed_bytes": 221312
+      }
+    ]
+  },
+  "aero_recalculation": {
+    "case_rows": 216,
+    "unique_source_regime_grid_id_groups": 72,
+    "source_groups": {
+      "real": 48,
+      "cond": 12,
+      "uncond": 12
+    },
+    "generated_unique_groups_by_source_regime": {
+      "('cond', 'dash')": 4,
+      "('cond', 'endurance_hover')": 4,
+      "('cond', 'long_range_cruise')": 4,
+      "('uncond', 'dash')": 4,
+      "('uncond', 'endurance_hover')": 4,
+      "('uncond', 'long_range_cruise')": 4
+    },
+    "groups_with_multiple_distinct_cd": 0,
+    "source_npz_record": {
+      "path": "cond_samples.npz",
+      "sha256_before_read": "049a287456a2ccc8c22afb5fa976b9b4b32ef75721ce11d2a3b66d7074d72373",
+      "sha256_after_read": "049a287456a2ccc8c22afb5fa976b9b4b32ef75721ce11d2a3b66d7074d72373",
+      "verified_stable_during_read": true,
+      "note": "an earlier attempt died with zipfile.BadZipFile: Bad magic number for file header because this archive was rewritten mid-read; this run hashes before and after and refuses on mismatch"
+    }
+  }
+}

@@ -1,0 +1,536 @@
+{
+  "unique_matched_designs": 6,
+  "matched_pair_rows": 7,
+  "folder_name_collisions": 1,
+  "numeric_fields_compared": 96,
+  "numeric_fields_equal": 96,
+  "full_design_specs_equal": 6,
+  "matches": [
+    {
+      "internal_name": "design_12028_e437c0c4835841a99d48808aa8734bc7_s",
+      "local_source_id": "design_15474",
+      "design_spec_equal": true,
+      "fields": {
+        "Interferences": {
+          "local": 2,
+          "upstream": 2,
+          "equal": true
+        },
+        "Mass": {
+          "local": 3.4330805367769828,
+          "upstream": 3.4330805367769828,
+          "equal": true
+        },
+        "Batt_amps_ratio_MFD": {
+          "local": 0.72659409,
+          "upstream": 0.72659409,
+          "equal": true
+        },
+        "Batt_amps_ratio_MxSpd": {
+          "local": 0.906760275,
+          "upstream": 0.906760275,
+          "equal": true
+        },
+        "Distance_MxSpd": {
+          "local": 1228.10852,
+          "upstream": 1228.10852,
+          "equal": true
+        },
+        "Max_Distance": {
+          "local": 1268.38354,
+          "upstream": 1268.38354,
+          "equal": true
+        },
+        "Hover_Time": {
+          "local": 83.8901367,
+          "upstream": 83.8901367,
+          "equal": true
+        },
+        "Max_Speed": {
+          "local": 29.0,
+          "upstream": 29.0,
+          "equal": true
+        },
+        "Max_uc_at_MFD": {
+          "local": 0.738918006,
+          "upstream": 0.738918006,
+          "equal": true
+        },
+        "Mot_amps_ratio_MFD": {
+          "local": 0.602965593,
+          "upstream": 0.602965593,
+          "equal": true
+        },
+        "Mot_amps_ratio_MxSpd": {
+          "local": 0.807905734,
+          "upstream": 0.807905734,
+          "equal": true
+        },
+        "Mot_power_ratio_MFD": {
+          "local": 0.310742617,
+          "upstream": 0.310742617,
+          "equal": true
+        },
+        "Mot_power_ratio_MxSpd": {
+          "local": 0.416359991,
+          "upstream": 0.416359991,
+          "equal": true
+        },
+        "Power_MFD": {
+          "local": 872.750122,
+          "upstream": 872.750122,
+          "equal": true
+        },
+        "Power_MxSpd": {
+          "local": 1350.86023,
+          "upstream": 1350.86023,
+          "equal": true
+        },
+        "Speed_MFD": {
+          "local": 24.0,
+          "upstream": 24.0,
+          "equal": true
+        }
+      }
+    },
+    {
+      "internal_name": "design_10148_f470b53049274ab985a69503c9531c37_dw",
+      "local_source_id": "design_15080",
+      "design_spec_equal": true,
+      "fields": {
+        "Interferences": {
+          "local": 0,
+          "upstream": 0,
+          "equal": true
+        },
+        "Mass": {
+          "local": 6.8654205498774825,
+          "upstream": 6.8654205498774825,
+          "equal": true
+        },
+        "Batt_amps_ratio_MFD": {
+          "local": 0.539557874,
+          "upstream": 0.539557874,
+          "equal": true
+        },
+        "Batt_amps_ratio_MxSpd": {
+          "local": 0.633446753,
+          "upstream": 0.633446753,
+          "equal": true
+        },
+        "Distance_MxSpd": {
+          "local": 2546.07031,
+          "upstream": 2546.07031,
+          "equal": true
+        },
+        "Max_Distance": {
+          "local": 2633.26709,
+          "upstream": 2633.26709,
+          "equal": true
+        },
+        "Hover_Time": {
+          "local": 112.704437,
+          "upstream": 112.704437,
+          "equal": true
+        },
+        "Max_Speed": {
+          "local": 42.0,
+          "upstream": 42.0,
+          "equal": true
+        },
+        "Max_uc_at_MFD": {
+          "local": 0.926002979,
+          "upstream": 0.926002979,
+          "equal": true
+        },
+        "Mot_amps_ratio_MFD": {
+          "local": 0.541011691,
+          "upstream": 0.541011691,
+          "equal": true
+        },
+        "Mot_amps_ratio_MxSpd": {
+          "local": 0.605845511,
+          "upstream": 0.605845511,
+          "equal": true
+        },
+        "Mot_power_ratio_MFD": {
+          "local": 0.281495154,
+          "upstream": 0.281495154,
+          "equal": true
+        },
+        "Mot_power_ratio_MxSpd": {
+          "local": 0.315228969,
+          "upstream": 0.315228969,
+          "equal": true
+        },
+        "Power_MFD": {
+          "local": 3830.323,
+          "upstream": 3830.323,
+          "equal": true
+        },
+        "Power_MxSpd": {
+          "local": 4926.9834,
+          "upstream": 4926.9834,
+          "equal": true
+        },
+        "Speed_MFD": {
+          "local": 37.0,
+          "upstream": 37.0,
+          "equal": true
+        }
+      }
+    },
+    {
+      "internal_name": "design_10245_5b8d0b983bb642fca43810f7d070e61f_s",
+      "local_source_id": "design_15106",
+      "design_spec_equal": true,
+      "fields": {
+        "Interferences": {
+          "local": 0,
+          "upstream": 0,
+          "equal": true
+        },
+        "Mass": {
+          "local": 5.493994010021447,
+          "upstream": 5.493994010021447,
+          "equal": true
+        },
+        "Batt_amps_ratio_MFD": {
+          "local": 0.312672615,
+          "upstream": 0.312672615,
+          "equal": true
+        },
+        "Batt_amps_ratio_MxSpd": {
+          "local": 0.312672615,
+          "upstream": 0.312672615,
+          "equal": true
+        },
+        "Distance_MxSpd": {
+          "local": 2456.24316,
+          "upstream": 2456.24316,
+          "equal": true
+        },
+        "Max_Distance": {
+          "local": 2456.24316,
+          "upstream": 2456.24316,
+          "equal": true
+        },
+        "Hover_Time": {
+          "local": 144.288696,
+          "upstream": 144.288696,
+          "equal": true
+        },
+        "Max_Speed": {
+          "local": 20.0,
+          "upstream": 20.0,
+          "equal": true
+        },
+        "Max_uc_at_MFD": {
+          "local": 0.993840814,
+          "upstream": 0.993840814,
+          "equal": true
+        },
+        "Mot_amps_ratio_MFD": {
+          "local": 0.816467702,
+          "upstream": 0.816467702,
+          "equal": true
+        },
+        "Mot_amps_ratio_MxSpd": {
+          "local": 0.816467702,
+          "upstream": 0.816467702,
+          "equal": true
+        },
+        "Mot_power_ratio_MFD": {
+          "local": 0.39982903,
+          "upstream": 0.39982903,
+          "equal": true
+        },
+        "Mot_power_ratio_MxSpd": {
+          "local": 0.39982903,
+          "upstream": 0.39982903,
+          "equal": true
+        },
+        "Power_MFD": {
+          "local": 1401.47046,
+          "upstream": 1401.47046,
+          "equal": true
+        },
+        "Power_MxSpd": {
+          "local": 1401.47046,
+          "upstream": 1401.47046,
+          "equal": true
+        },
+        "Speed_MFD": {
+          "local": 20.0,
+          "upstream": 20.0,
+          "equal": true
+        }
+      }
+    },
+    {
+      "internal_name": "design_10009_07d7658bf5404991b6b772d7ef409673_s",
+      "local_source_id": "design_15052",
+      "design_spec_equal": true,
+      "fields": {
+        "Interferences": {
+          "local": 0,
+          "upstream": 0,
+          "equal": true
+        },
+        "Mass": {
+          "local": 4.19883477644018,
+          "upstream": 4.19883477644018,
+          "equal": true
+        },
+        "Batt_amps_ratio_MFD": {
+          "local": 0.137702227,
+          "upstream": 0.137702227,
+          "equal": true
+        },
+        "Batt_amps_ratio_MxSpd": {
+          "local": 0.137702227,
+          "upstream": 0.137702227,
+          "equal": true
+        },
+        "Distance_MxSpd": {
+          "local": 4461.80176,
+          "upstream": 4461.80176,
+          "equal": true
+        },
+        "Max_Distance": {
+          "local": 4461.80176,
+          "upstream": 4461.80176,
+          "equal": true
+        },
+        "Hover_Time": {
+          "local": 316.489136,
+          "upstream": 316.489136,
+          "equal": true
+        },
+        "Max_Speed": {
+          "local": 16.0,
+          "upstream": 16.0,
+          "equal": true
+        },
+        "Max_uc_at_MFD": {
+          "local": 1.0,
+          "upstream": 1.0,
+          "equal": true
+        },
+        "Mot_amps_ratio_MFD": {
+          "local": 0.29215619,
+          "upstream": 0.29215619,
+          "equal": true
+        },
+        "Mot_amps_ratio_MxSpd": {
+          "local": 0.29215619,
+          "upstream": 0.29215619,
+          "equal": true
+        },
+        "Mot_power_ratio_MFD": {
+          "local": 0.133532554,
+          "upstream": 0.133532554,
+          "equal": true
+        },
+        "Mot_power_ratio_MxSpd": {
+          "local": 0.133532554,
+          "upstream": 0.133532554,
+          "equal": true
+        },
+        "Power_MFD": {
+          "local": 670.2453,
+          "upstream": 670.2453,
+          "equal": true
+        },
+        "Power_MxSpd": {
+          "local": 670.2453,
+          "upstream": 670.2453,
+          "equal": true
+        },
+        "Speed_MFD": {
+          "local": 16.0,
+          "upstream": 16.0,
+          "equal": true
+        }
+      }
+    },
+    {
+      "internal_name": "design_10016_ff8dd1db6cbf46c79334b2c8965c81d1_s",
+      "local_source_id": "design_15056",
+      "design_spec_equal": true,
+      "fields": {
+        "Interferences": {
+          "local": 5,
+          "upstream": 5,
+          "equal": true
+        },
+        "Mass": {
+          "local": 6.096821831584433,
+          "upstream": 6.096821831584433,
+          "equal": true
+        },
+        "Batt_amps_ratio_MFD": {
+          "local": 0.394206852,
+          "upstream": 0.394206852,
+          "equal": true
+        },
+        "Batt_amps_ratio_MxSpd": {
+          "local": 0.394206852,
+          "upstream": 0.394206852,
+          "equal": true
+        },
+        "Distance_MxSpd": {
+          "local": 389.643158,
+          "upstream": 389.643158,
+          "equal": true
+        },
+        "Max_Distance": {
+          "local": 389.643158,
+          "upstream": 389.643158,
+          "equal": true
+        },
+        "Hover_Time": {
+          "local": 100.930267,
+          "upstream": 100.930267,
+          "equal": true
+        },
+        "Max_Speed": {
+          "local": 4.0,
+          "upstream": 4.0,
+          "equal": true
+        },
+        "Max_uc_at_MFD": {
+          "local": 0.996614575,
+          "upstream": 0.996614575,
+          "equal": true
+        },
+        "Mot_amps_ratio_MFD": {
+          "local": 0.835960507,
+          "upstream": 0.835960507,
+          "equal": true
+        },
+        "Mot_amps_ratio_MxSpd": {
+          "local": 0.835960507,
+          "upstream": 0.835960507,
+          "equal": true
+        },
+        "Mot_power_ratio_MFD": {
+          "local": 0.467659265,
+          "upstream": 0.467659265,
+          "equal": true
+        },
+        "Mot_power_ratio_MxSpd": {
+          "local": 0.467659265,
+          "upstream": 0.467659265,
+          "equal": true
+        },
+        "Power_MFD": {
+          "local": 1740.33044,
+          "upstream": 1740.33044,
+          "equal": true
+        },
+        "Power_MxSpd": {
+          "local": 1740.33044,
+          "upstream": 1740.33044,
+          "equal": true
+        },
+        "Speed_MFD": {
+          "local": 4.0,
+          "upstream": 4.0,
+          "equal": true
+        }
+      }
+    },
+    {
+      "internal_name": "design_10685_95918bf147234d3898f54a92c8fa5f65_s",
+      "local_source_id": "design_15200",
+      "design_spec_equal": true,
+      "fields": {
+        "Interferences": {
+          "local": 2,
+          "upstream": 2,
+          "equal": true
+        },
+        "Mass": {
+          "local": 6.620919136755595,
+          "upstream": 6.620919136755595,
+          "equal": true
+        },
+        "Batt_amps_ratio_MFD": {
+          "local": 0.996397018,
+          "upstream": 0.996397018,
+          "equal": true
+        },
+        "Batt_amps_ratio_MxSpd": {
+          "local": 1.36428773,
+          "upstream": 1.36428773,
+          "equal": true
+        },
+        "Distance_MxSpd": {
+          "local": 5488.57812,
+          "upstream": 5488.57812,
+          "equal": true
+        },
+        "Max_Distance": {
+          "local": 5780.82812,
+          "upstream": 5780.82812,
+          "equal": true
+        },
+        "Hover_Time": {
+          "local": 232.453079,
+          "upstream": 232.453079,
+          "equal": true
+        },
+        "Max_Speed": {
+          "local": 39.0,
+          "upstream": 39.0,
+          "equal": true
+        },
+        "Max_uc_at_MFD": {
+          "local": 0.624113917,
+          "upstream": 0.624113917,
+          "equal": true
+        },
+        "Mot_amps_ratio_MFD": {
+          "local": 0.654968262,
+          "upstream": 0.654968262,
+          "equal": true
+        },
+        "Mot_amps_ratio_MxSpd": {
+          "local": 0.713214397,
+          "upstream": 0.713214397,
+          "equal": true
+        },
+        "Mot_power_ratio_MFD": {
+          "local": 0.501507342,
+          "upstream": 0.501507342,
+          "equal": true
+        },
+        "Mot_power_ratio_MxSpd": {
+          "local": 0.546106219,
+          "upstream": 0.546106219,
+          "equal": true
+        },
+        "Power_MFD": {
+          "local": 3040.77539,
+          "upstream": 3040.77539,
+          "equal": true
+        },
+        "Power_MxSpd": {
+          "local": 4995.56006,
+          "upstream": 4995.56006,
+          "equal": true
+        },
+        "Speed_MFD": {
+          "local": 30.0,
+          "upstream": 30.0,
+          "equal": true
+        }
+      }
+    }
+  ],
+  "scope": "illustrative identity/label anchors only; not full-corpus or physical validation",
+  "local_manifest_sha256": "4a81921837bef4b7c9934b493d32848ea1b9c3000e7b2e7c917599080f7e1b8f",
+  "source_receipt_sha256": "f49fed9837a79176e6eba95ec5203577e2f0718f41f07367b161aa0fd0ce5320",
+  "analyzer_sha256": "0c6584d18f06ad93b413b5da086f171503f564926ed4e2e316bb9c77082f44d8"
+}

@@ -1,0 +1,97 @@
+{
+  "basis": "pinned evidence-v2; recorded metrics not independently rerun",
+  "split_sizes": {
+    "split_train": 1482,
+    "split_val": 831,
+    "split_train_48": 1966,
+    "split_val_48": 347
+  },
+  "spatial_val_in_old_train": 180,
+  "old_val_in_spatial_train": 664,
+  "spatial_train_val_overlap": 0,
+  "old_train_val_overlap": 0,
+  "vae_record": {
+    "stage": "vae",
+    "best_val_iou": 0.9579294545506194,
+    "n_params": 7029473,
+    "epochs": 120,
+    "bs": 24,
+    "lr": 0.0006,
+    "beta": 1e-05,
+    "pos_weight": 20.0
+  },
+  "diff_record": {
+    "stage": "diff",
+    "n_params": 8681669,
+    "t_steps": 500,
+    "epochs": 600,
+    "bs": 32,
+    "lr": 0.0002,
+    "p_drop": 0.15,
+    "ema": 0.999,
+    "n_train_latents": 1966
+  },
+  "diff_last_history": {
+    "epoch": 600,
+    "loss": 0.06573830211475011,
+    "sec": 10.8
+  },
+  "aero_top_keys": [
+    "cases",
+    "config",
+    "ram_guard",
+    "grid_delta",
+    "ranking_proxy",
+    "selection",
+    "diagnostics",
+    "counts",
+    "caveats",
+    "ranking_robustness",
+    "replay_verification",
+    "generated_comparison"
+  ],
+  "aero_case_count": 216,
+  "unavailable_records": [
+    {
+      "relativePath": "research_programme/data/ldm_diff2.log",
+      "source": "D:\\CodeProjects\\research-paper\\research_programme\\data\\ldm_diff2.log",
+      "bytes": 18185,
+      "lastWriteUtc": "2026-12-07T05:12:37.2381281Z",
+      "status": "unavailable-busy",
+      "sha256": null,
+      "copied": false,
+      "reason": "Sharing or lock violation; source writer left untouched."
+    },
+    {
+      "relativePath": "research_programme/runs_ldm/latents.npz",
+      "source": "D:\\CodeProjects\\research-paper\\research_programme\\runs_ldm\\latents.npz",
+      "bytes": 359221666,
+      "lastWriteUtc": "2026-12-07T04:15:45.0263171Z",
+      "status": "metadata-only",
+      "sha256": null,
+      "copied": false
+    },
+    {
+      "relativePath": "research_programme/data/cache48.npy",
+      "source": "D:\\CodeProjects\\research-paper\\research_programme\\data\\cache48.npy",
+      "bytes": 255799424,
+      "lastWriteUtc": "2026-11-27T21:41:17.7717454Z",
+      "status": "metadata-only",
+      "sha256": null,
+      "copied": false
+    },
+    {
+      "relativePath": "research_programme/data/cache32.npy",
+      "source": "D:\\CodeProjects\\research-paper\\research_programme\\data\\cache32.npy",
+      "bytes": 75792512,
+      "lastWriteUtc": "2026-11-28T04:40:59.7488327Z",
+      "status": "metadata-only",
+      "sha256": null,
+      "copied": false
+    },
+    {
+      "relativePath": "research_programme/data/corpus96_packed.npy",
+      "status": "missing"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "sha256": "4a81921837bef4b7c9934b493d32848ea1b9c3000e7b2e7c917599080f7e1b8f",
+  "matches_pin": true,
+  "rows": 2000,
+  "unique_source_ids": 2000,
+  "duplicate_source_ids": 0,
+  "top_level_keys_counts": {
+    "design_spec": 2000,
+    "performance": 2000,
+    "source_id": 2000,
+    "voxel_hash": 2000,
+    "geometry_path": 2000
+  },
+  "performance_value_type_counts": {
+    "Batt_amps_ratio_MFD": {
+      "float": 2000
+    },
+    "Batt_amps_ratio_MxSpd": {
+      "float": 2000
+    },
+    "Distance_MxSpd": {
+      "float": 2000
+    },
+    "Hover_Time": {
+      "float": 2000
+    },
+    "Interferences": {
+      "int": 2000
+    },
+    "Mass": {
+      "float": 2000
+    },
+    "Max_Distance": {
+      "float": 2000
+    },
+    "Max_Speed": {
+      "float": 2000
+    },
+    "Max_uc_at_MFD": {
+      "float": 2000
+    },
+    "Mot_amps_ratio_MFD": {
+      "float": 2000
+    },
+    "Mot_amps_ratio_MxSpd": {
+      "float": 2000
+    },
+    "Mot_power_ratio_MFD": {
+      "float": 2000
+    },
+    "Mot_power_ratio_MxSpd": {
+      "float": 2000
+    },
+    "Power_MFD": {
+      "float": 2000
+    },
+    "Power_MxSpd": {
+      "float": 2000
+    },
+    "Speed_MFD": {
+      "float": 2000
+    }
+  },
+  "first_design_spec_keys": [
+    "components",
+    "connections",
+    "extra",
+    "name",
+    "parameters"
+  ],
+  "top_level_provenance_field_names": [
+    "source_id"
+  ],
+  "interpretation": "Numeric manifest values are dataset labels; this census does not establish experimental measurement, correct units, or simulation fidelity."
+}

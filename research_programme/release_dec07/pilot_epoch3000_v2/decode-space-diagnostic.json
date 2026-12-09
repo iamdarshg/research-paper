@@ -1,0 +1,38 @@
+{
+  "standing": "decode-space diagnostic; no training",
+  "latent_global_mean_norm_max": 2.087129592895508,
+  "decode_global_mean": {
+    "occ": 0.010235821828246117,
+    "per_sample_occ": [
+      0.0102
+    ]
+  },
+  "decode_real_val": {
+    "occ": 0.015166105702519417,
+    "per_sample_occ": [
+      0.0127,
+      0.0219,
+      0.0139,
+      0.0209,
+      0.0208,
+      0.0194,
+      0.0059,
+      0.0059
+    ]
+  },
+  "decode_random_train_latents": {
+    "occ": 0.027972185984253883,
+    "per_sample_occ": [
+      0.0168,
+      0.0335,
+      0.0299,
+      0.0316
+    ]
+  },
+  "mean_threshold_sweep_occ": {
+    "-2.0": 0.011049623601138592,
+    "-1.0": 0.010588468983769417,
+    "0.0": 0.010235821828246117,
+    "1.0": 0.009783709421753883
+  }
+}

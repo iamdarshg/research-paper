@@ -1,0 +1,25 @@
+{
+ "n_rows": 2313,
+ "n_families": 852,
+ "saved": {
+  "train": 1482,
+  "val": 831,
+  "val_fraction": 0.35927367055771725
+ },
+ "straddling_families": 51,
+ "straddling_rows": 1169,
+ "family_disjoint": false,
+ "largest_family": 191,
+ "family_size_percentiles": {
+  "p50": 1,
+  "p90": 3,
+  "p99": 35,
+  "max": 191
+ },
+ "fifteen_pct_of_families": {
+  "n_families_held_out": 128,
+  "val_rows": 493,
+  "val_fraction": 0.21314310419368784,
+  "matches_saved_balance": false
+ }
+}

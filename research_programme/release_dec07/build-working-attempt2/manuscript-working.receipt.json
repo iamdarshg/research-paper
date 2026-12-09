@@ -1,0 +1,11 @@
+{
+  "pid": 7920,
+  "startedUtc": "2026-12-07T18:09:29.0736846Z",
+  "exitCode": 0,
+  "timeoutSeconds": 60,
+  "offline": false,
+  "resourceDownloads": "missing public TeX resources allowed; no manuscript upload",
+  "input": "manuscript-working.tex",
+  "inputSha256": "adb658c45c75f062bc9a91a9d964328e6f0c06dd61905b2d2342360a1c7b7576",
+  "pdfExists": true
+}

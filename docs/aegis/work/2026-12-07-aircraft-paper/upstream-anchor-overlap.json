@@ -1,0 +1,44 @@
+{
+  "local_manifest_sha256": "4a81921837bef4b7c9934b493d32848ea1b9c3000e7b2e7c917599080f7e1b8f",
+  "upstream_illustrative_ids_checked": [
+    "design_1",
+    "design_10",
+    "design_11",
+    "design_12",
+    "design_13",
+    "design_14",
+    "design_15",
+    "design_2",
+    "design_3",
+    "design_4",
+    "design_5",
+    "design_6",
+    "design_7",
+    "design_8",
+    "design_9"
+  ],
+  "local_matches": [
+    {
+      "source_id": "design_14",
+      "performance": {
+        "Batt_amps_ratio_MFD": 0.333611637,
+        "Batt_amps_ratio_MxSpd": 0.333611637,
+        "Distance_MxSpd": 13236.9482,
+        "Hover_Time": 840.471252,
+        "Interferences": 0,
+        "Mass": 4.843780866042913,
+        "Max_Distance": 13236.9482,
+        "Max_Speed": 23.0,
+        "Max_uc_at_MFD": 0.978021145,
+        "Mot_amps_ratio_MFD": 0.520646334,
+        "Mot_amps_ratio_MxSpd": 0.520646334,
+        "Mot_power_ratio_MFD": 0.25685221,
+        "Mot_power_ratio_MxSpd": 0.25685221,
+        "Power_MFD": 1050.68665,
+        "Power_MxSpd": 1050.68665,
+        "Speed_MFD": 23.0
+      }
+    }
+  ],
+  "limit": "Only overlap with the upstream illustrative subset; not an exhaustive upstream extraction validation."
+}

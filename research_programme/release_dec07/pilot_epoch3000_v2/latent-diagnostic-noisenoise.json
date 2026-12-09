@@ -1,0 +1,93 @@
+{
+  "standing": "read-only diagnosis; does not replace or re-run the pilot",
+  "sources_still_match": {
+    "prior": {
+      "path": "D:\\CodeProjects\\research-paper\\research_programme\\runs_ldm\\diff_s0.pt",
+      "sha256": "7c4ada716b43441299e0c77f944774e4d5147a23dc976f8c2cea324b7d18835b"
+    },
+    "vae": {
+      "path": "D:\\CodeProjects\\research-paper\\research_programme\\runs_ldm\\vae.pt",
+      "sha256": "cd81db42ec3d2f6ca75c857fe0d180b670e686468fd0232cee3f6c79ff32c973"
+    },
+    "normalization": {
+      "path": "D:\\CodeProjects\\research-paper\\research_programme\\runs_ldm\\latents.npz",
+      "sha256": "e056cfe3f447a3e6663aa4892e3d99fcddae227121db16d680828cc14abd666c"
+    },
+    "model": {
+      "path": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\evidence-v2\\research_programme\\gd\\ldm.py",
+      "sha256": "131c502d04232e40b9b2decb2d248c3b2f6781a16d8a856e3d9b2793a3dcb472"
+    },
+    "targets": {
+      "path": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\evidence-v2\\research_programme\\data\\regime_targets.json",
+      "sha256": "649b9d5a361fe87ac13fef1291b37c62f83299fd78e73a581338e6663e33a10c"
+    },
+    "protocol": {
+      "path": "D:\\CodeProjects\\research-paper-codex-release-dec06\\docs\\aegis\\work\\2026-12-07-aircraft-paper\\pilot-protocol-v2.md",
+      "sha256": "d60dc907c29ed68b6467689d186f6d912a330dd7e6ab301f32ba7c22c0b086a3"
+    }
+  },
+  "replay_matches_pilot": {
+    "endurance_hover": {
+      "occupied": 74,
+      "identical_to_stored": true,
+      "latent_mean_abs": 1.3070627450942993,
+      "latent_max_abs": 11.486268997192383
+    },
+    "dash": {
+      "occupied": 313,
+      "identical_to_stored": false,
+      "latent_mean_abs": 1.3602901697158813,
+      "latent_max_abs": 14.03941535949707
+    },
+    "long_range_cruise": {
+      "occupied": 9,
+      "identical_to_stored": false,
+      "latent_mean_abs": 1.347272276878357,
+      "latent_max_abs": 12.608901023864746
+    }
+  },
+  "shared_draw_check": {
+    "max_abs_diff_0_1": 21.18918228149414,
+    "max_abs_diff_0_2": 20.765533447265625,
+    "interpretation": "near-zero difference means all regimes share one noise draw"
+  },
+  "varied_noise_occupied": {
+    "endurance_hover@seed=17": {
+      "occupied": 74
+    },
+    "dash@seed=17": {
+      "occupied": 209
+    },
+    "long_range_cruise@seed=17": {
+      "occupied": 80
+    },
+    "endurance_hover@seed=1234": {
+      "occupied": 131
+    },
+    "dash@seed=1234": {
+      "occupied": 44
+    },
+    "long_range_cruise@seed=1234": {
+      "occupied": 465
+    },
+    "endurance_hover@seed=99": {
+      "occupied": 25
+    },
+    "dash@seed=99": {
+      "occupied": 823
+    },
+    "long_range_cruise@seed=99": {
+      "occupied": 847
+    },
+    "endurance_hover@seed=2024": {
+      "occupied": 5
+    },
+    "dash@seed=2024": {
+      "occupied": 60
+    },
+    "long_range_cruise@seed=2024": {
+      "occupied": 98
+    }
+  },
+  "note": "changing only the noise seed tests whether the artifact varies with noise at all"
+}

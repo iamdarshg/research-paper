@@ -1,0 +1,21 @@
+{
+  "standing": "Working-build receipt v9 (current PDF pair). Not submission-ready; no scientific confirmation.",
+  "manuscript": {
+    "pdf": "research_programme/release_dec07/build-working-attempt11/manuscript-working.pdf",
+    "sha256": "57ac6088f00537e865e84b7e98d153d6b29d619aa8ca119fa8e126e890311e80",
+    "bytes": 82482,
+    "pages": 8,
+    "source_sha256": "258ecca509cc04be212c26767046ee2ff362230eb0f4b1c5e9187b75fc417276"
+  },
+  "supplement": {
+    "pdf": "research_programme/release_dec07/build-working-attempt7/supplement-working.pdf",
+    "sha256": "f8e5a688a04f052f73a368ee244905d1ca519645b5992bf93d8109b1684edc5e",
+    "bytes": 55363,
+    "pages": 4,
+    "source_sha256": "4f2285af0beb1482e4a54a7fa646dbf86f1e3eea99a7f4e3d9f8928f0a8ae825",
+    "unchanged_since_v5": true
+  },
+  "supersedes": "working-build-receipt-v8.json for the manuscript PDF; supplement byte-identical",
+  "citation_audit": "docs/aegis/work/2026-12-07-aircraft-paper/citation-audit-v1.json (10 entries, each checked against arXiv abs metadata or DOI resolver)",
+  "checks": "dataset attribution present; no unresolved refs; single dataset bibliography title"
+}

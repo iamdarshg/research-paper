@@ -1,0 +1,51 @@
+{
+  "standing": "held-out statistical validation; criteria fixed before the run",
+  "checkpoint_epoch": 2437,
+  "real": {
+    "n": 40,
+    "occupancy_mean": 0.01744723849826389,
+    "occupancy_min": 0.00587745949074074,
+    "occupancy_max": 0.054497612847222224,
+    "single_component_fraction": 0.775
+  },
+  "generated": [
+    {
+      "seed": 10001,
+      "occupied": 621,
+      "occupancy": 0.005615234375,
+      "components": 3
+    },
+    {
+      "seed": 10002,
+      "occupied": 654,
+      "occupancy": 0.005913628472222222,
+      "components": 1
+    },
+    {
+      "seed": 10003,
+      "occupied": 678,
+      "occupancy": 0.006130642361111111,
+      "components": 13
+    },
+    {
+      "seed": 10004,
+      "occupied": 1198,
+      "occupancy": 0.010832609953703705,
+      "components": 7
+    },
+    {
+      "seed": 10005,
+      "occupied": 416,
+      "occupancy": 0.003761574074074074,
+      "components": 4
+    }
+  ],
+  "generated_median_occupancy": 0.005913628472222222,
+  "checks": {
+    "V1_occupancy_in_real_range": true,
+    "V2_connectivity_ge_50pct": false,
+    "V3_coverage_ge_80pct": true,
+    "V4_spread_lt_10x": true
+  },
+  "verdict": "FAIL"
+}

@@ -1,0 +1,22 @@
+{
+  "watchdog": {
+    "pid": 43188,
+    "status": "complete",
+    "returncode": 0,
+    "elapsed_s": 4.969000000040978,
+    "peak_observed_rss": 202035200,
+    "watchdog_interval_s": 0.025,
+    "detail": null,
+    "launches": 1
+  },
+  "pages": 8,
+  "sha256": "8107a11d721877940bc47ead622a2537a3dfd00c26bd732cfd42f2d9b7998572",
+  "checks": {
+    "negative_result": true,
+    "occ": true,
+    "not_aircraft": true,
+    "sep_question": true,
+    "no_unresolved": true,
+    "no_placeholder": true
+  }
+}

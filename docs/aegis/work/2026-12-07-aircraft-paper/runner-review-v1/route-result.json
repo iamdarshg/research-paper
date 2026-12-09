@@ -1,0 +1,23 @@
+{
+  "session": "ses_aircraft_pilot_review_v1",
+  "model": {
+    "id": "deepseek-v4.1-flash-1017",
+    "providerID": "surplus",
+    "variant": "default"
+  },
+  "assistant_models": [
+    {
+      "id": "deepseek-v4.1-flash-1017",
+      "providerID": "surplus",
+      "variant": "default"
+    }
+  ],
+  "outcome": "succeeded",
+  "time": {
+    "created": 1796739604978,
+    "updated": 1796739753059,
+    "idle": 1796739753077
+  },
+  "client_timed_out": true,
+  "recovery": "Exported same completed session; no new generation; final text extracted without reasoning/user payload. Backend attestation beyond OpenCode metadata not available."
+}

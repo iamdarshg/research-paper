@@ -1,0 +1,36 @@
+{
+  "manuscript-working": {
+    "inputSha256": "01f06528a670cf42d196e7135b181a6306dfe993061744627961c8890aa93c18",
+    "watchdog": {
+      "pid": 28980,
+      "status": "complete",
+      "returncode": 0,
+      "elapsed_s": 8.51600000000326,
+      "peak_observed_rss": 201207808,
+      "watchdog_interval_s": 0.025,
+      "detail": null,
+      "launches": 1
+    },
+    "pdfBytes": 77814,
+    "pdfSha256": "c6f3e5d4ea7d1d9cefdf1b397de81baaa2624b3a982d101c9044865c3b9c1cef",
+    "engine": "tectonic --only-cached",
+    "firstBuildError": "attempt6 initial run used unsupported --offline and produced no PDF; retained"
+  },
+  "supplement-working": {
+    "inputSha256": "4f2285af0beb1482e4a54a7fa646dbf86f1e3eea99a7f4e3d9f8928f0a8ae825",
+    "watchdog": {
+      "pid": 19172,
+      "status": "complete",
+      "returncode": 0,
+      "elapsed_s": 6.0310000000172295,
+      "peak_observed_rss": 201121792,
+      "watchdog_interval_s": 0.025,
+      "detail": null,
+      "launches": 1
+    },
+    "pdfBytes": 55362,
+    "pdfSha256": "eb127e5b8b750757ce644dc3620a761a14376fe4b8e06c62f0c995321cdcb2c3",
+    "engine": "tectonic --only-cached",
+    "firstBuildError": "attempt6 initial run used unsupported --offline and produced no PDF; retained"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "finished": "2026-12-09T05:37:59",
+  "epochs": 65,
+  "n_params": 8236325,
+  "device": "cuda",
+  "unconditional": true,
+  "amp": false,
+  "last_sec_per_epoch": 0.36
+}

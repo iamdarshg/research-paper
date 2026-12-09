@@ -1,0 +1,27 @@
+{
+  "standing": "Working-build receipt v11 (current PDF pair, both built in one verified pass). Contains a real NEGATIVE untuned pilot result; not submission-ready; no positive generation claim.",
+  "manuscript": {
+    "pages": 8,
+    "pdfBytes": 88268,
+    "pdfSha256": "6467143eb5bf708a3451a30f2ffd19db987b693a3dddc70f97d76fbc302433c0",
+    "source_sha256": "0d4d2e3076061d33930393dfae9c3589d0e6d22938e3303b9830b13083dce055",
+    "pdf": "research_programme/release_dec07/build-working-attempt14/manuscript-working.pdf"
+  },
+  "supplement": {
+    "pages": 5,
+    "pdfBytes": 57490,
+    "pdfSha256": "7033563c6a022b1bb92b8b6ec0ec2b684fcfe27b4abfb2a189ccebd9b64f43c5",
+    "source_sha256": "50962dbc74c29b12f6ea6f185a08cff1fd3882c8267cbf9fba9fba694e13556d",
+    "pdf": "research_programme/release_dec07/build-working-attempt14/supplement-working.pdf"
+  },
+  "supersedes": "working-build-receipt-v10.json; prior-art citation presence re-verified in this build",
+  "verified": {
+    "citations_present": true,
+    "dataset_authors": true,
+    "rotor_paragraph": true,
+    "negative_result_claimed": true,
+    "supplement_lanes_ran": true,
+    "no_literal_latex_tokens": true,
+    "no_unresolved_refs": true
+  }
+}

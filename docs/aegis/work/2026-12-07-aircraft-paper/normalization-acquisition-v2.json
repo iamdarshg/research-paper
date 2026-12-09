@@ -1,0 +1,16 @@
+{
+  "protocol": "pilot-protocol-v2.md",
+  "path": "D:/CodeProjects/research-paper/research_programme/runs_ldm/latents.npz",
+  "bytes": 359221666,
+  "sha256": "e056cfe3f447a3e6663aa4892e3d99fcddae227121db16d680828cc14abd666c",
+  "mtimeUtc": "2026-12-07T04:15:45.0263171Z",
+  "method": "Native Get-FileHash streaming SHA256; explicit 512 MiB per-file cap from prospective protocol; stable size/mtime before and after. No array payload decompression or tensor loads.",
+  "scope": "Content identity of compressed normalization source only; does not validate statistics, source-training membership, numeric finiteness, strict-positive sd or model compatibility.",
+  "remaining_pre_inference_checks": [
+    "Rehash and require this identity before inference; refuse mutation",
+    "Read only mu/sd entries under 64 KiB decompressed cap each",
+    "Require floating finite arrays of shape (1,96,1,1,1) and strictly positive sd",
+    "Verify all other source locks, tested runner guards and global resource admission"
+  ],
+  "model_or_sampling_launched": false
+}

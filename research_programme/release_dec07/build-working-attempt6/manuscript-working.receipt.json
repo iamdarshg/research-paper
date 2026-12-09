@@ -1,0 +1,17 @@
+{
+  "inputSha256": "01f06528a670cf42d196e7135b181a6306dfe993061744627961c8890aa93c18",
+  "watchdog": {
+    "pid": 28980,
+    "status": "complete",
+    "returncode": 0,
+    "elapsed_s": 8.51600000000326,
+    "peak_observed_rss": 201207808,
+    "watchdog_interval_s": 0.025,
+    "detail": null,
+    "launches": 1
+  },
+  "pdfBytes": 77814,
+  "pdfSha256": "c6f3e5d4ea7d1d9cefdf1b397de81baaa2624b3a982d101c9044865c3b9c1cef",
+  "engine": "tectonic --only-cached",
+  "firstBuildError": "attempt6 initial run used unsupported --offline and produced no PDF; retained"
+}
