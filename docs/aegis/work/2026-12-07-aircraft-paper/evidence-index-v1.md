@@ -54,7 +54,7 @@ Two classes of file, stated so reproduction is not overstated:
 
 **Hash-only** - model checkpoints (`*.pt`, about 99 MB each) and one 6.3 MB voxel sample. These are identified by SHA-256 in `generator-manifest.json` and are excluded from git by `research_programme/release_dec07/.gitignore`. Their hashes are checked by the build gate, so a local copy cannot drift unnoticed, but a fresh clone does **not** contain the weights and cannot regenerate a sample without them.
 
-A reader therefore can: re-run every analysis over the committed result records, and verify every claim against them. A reader cannot, from the repository alone: retrain, resample, or rerun the fluid evaluation, because those need the checkpoints.
+**This was tested, not asserted.** A fresh clone of the repository was made and `claim-audit.py` run from it alone; it reproduced the pooled figures exactly - connectivity 0.7857 (55/70), six-arm steering 0.9375 (30/32), four-arm steering 0.875 (28/32), identical to the working tree. A reader therefore can: re-run every analysis over the committed result records, and verify every claim against them. A reader cannot, from the repository alone: retrain, resample, or rerun the fluid evaluation, because those need the checkpoints.
 
 ## Known gaps in this index
 
