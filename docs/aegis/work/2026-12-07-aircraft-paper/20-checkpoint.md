@@ -248,6 +248,23 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 74 — the aggregate mean was hiding two sampling modes
+
+Retrieving each sample's nearest real latent and comparing **decoded shapes**:
+
+| mode | n of 8 | mean aligned IoU to its nearest real design |
+|---|---|---|
+| near-copy (latent cosine >= 0.9) | 4 | **0.938** (0.80-0.99) |
+| novel (cosine < 0.9) | 4 | **0.262** (0.13-0.38) |
+
+The sampler **alternates between recalling a real design and inventing one**. Every aggregate mean this line has quoted (0.241, 0.352) averages the two modes and describes neither. This also explains the run-to-run variance the review flagged - it is not noise around one mean but two populations.
+
+The near-copy mode is a defect in its own right: with fewer than two thousand corpus designs, reproducing a training shape at 0.94 IoU is the opposite of what a generative design tool is for.
+
+**My first version of this diagnostic was wrong** and said so loudly - it reconstructed the neighbour from its normalised direction rather than the stored latent, returning exactly 0.000 overlap for all eight samples. A zero that uniform is a bug signature, not a result; the corrected retrieval is what is reported.
+
+Propagated to manuscript (28 gate strings), claim table and go/no-go. Committed as `2e80a6c`.
+
 ## Goal round 73 — preregistered confirmation on fresh seeds
 
 Temperature 0.7 and every criterion were frozen **before** sampling, and seeds 95000-95029 were used for no prior measurement.

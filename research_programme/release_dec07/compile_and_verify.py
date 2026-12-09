@@ -31,6 +31,7 @@ DOCS = {
         '56.3', '0.71', 'not equivalence', 'only differences near twenty-five',
         '0.424', '0.412', '76.7', '57.7', '0.352',
         'near-copies', 'two modes', 'mode-aware reporting',
+        '0.479', 'would be worse at higher guidance',
         'stated convention, not a derived threshold', 'too few draws to establish',
     ],
     'supplement-working': [

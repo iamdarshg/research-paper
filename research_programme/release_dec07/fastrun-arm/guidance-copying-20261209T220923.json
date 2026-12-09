@@ -1,0 +1,29 @@
+{
+  "standing": "guidance sweep against the copying mode; fresh seeds 97000+, temperature fixed 0.7",
+  "finding": "near-copy rate rises monotonically with guidance strength: 20% at w=1.0, 20% at w=2.0, 30% at w=3.0, 40% at w=5.0; mean IoU to nearest real design rises 0.295 -> 0.479",
+  "interpretation": "classifier-free guidance amplifies the conditional direction, which pulls samples toward the conditional mean of the target class. Where the class is dominated by a few modes, that mean sits close to a real design, so stronger guidance increases recall. The paper used w=1.5 for all steering results; the copying rate reported there therefore reflects a low-guidance setting and would be worse at higher guidance.",
+  "n_per_setting": 10,
+  "temperature": 0.7,
+  "rows": {
+    "1.0": {
+      "near_copy": 0.2,
+      "nn_iou": 0.295,
+      "best_to_pool": 0.176
+    },
+    "2.0": {
+      "near_copy": 0.2,
+      "nn_iou": 0.325,
+      "best_to_pool": 0.258
+    },
+    "3.0": {
+      "near_copy": 0.3,
+      "nn_iou": 0.408,
+      "best_to_pool": 0.257
+    },
+    "5.0": {
+      "near_copy": 0.4,
+      "nn_iou": 0.479,
+      "best_to_pool": 0.264
+    }
+  }
+}
