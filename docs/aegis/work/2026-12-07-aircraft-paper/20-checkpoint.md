@@ -248,6 +248,31 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 132 — the bibliography was sound, so it became a check
+
+Audited the compiled PDFs as artefacts rather than as text: fonts, unresolved references, placeholders, and citation resolution.
+
+| property | result |
+|---|---|
+| fonts | all subsetted and embedded (Computer Modern, one DejaVuSans fallback) |
+| unresolved `??` / `[?]` | none |
+| placeholder text (TODO/TBD/XXX) | none |
+| references | 10 listed, 10 cited, 10 keys resolving |
+
+**My first pass reported references 4 and 5 as uncited.** That was my own error: I split the body from the bibliography on the literal `[1] `, which also occurs inside typeset citation lists, so citations past the first were attributed to the bibliography. Checking the source, where `\cite{}` is explicit, showed all ten cited exactly once and each in a sensible context.
+
+**So the bibliography was fine - and that is exactly when a manual check is worth converting to a gate.** `citations_resolve()` now fails the build if a `\bibitem` is never cited or a `\cite` key has no entry. LaTeX only warns about these, and a warning in a 40-line log is not read.
+
+Proved both directions:
+
+| mutation | result |
+|---|---|
+| remove a `\cite{shukla2018}` call | exit 2, "listed but never cited" |
+| replace a key with `nonexistent2020` | exit 2, names the orphaned entry |
+| restore | exit 0 |
+
+Committed as `589bf65`.
+
 ## Goal round 131 — "reproducible" needed a boundary stated, not just a passing gate
 
 Rounds 128 to 130 made the build reproducible on another machine. This round asked the harder question: **what does a reviewer actually reproduce?**
