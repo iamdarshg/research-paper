@@ -248,6 +248,31 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 81 — deliverable audit: all seven present and verified; goal concluded
+
+Final audit against the objective's required deliverables:
+
+| deliverable | state |
+|---|---|
+| Compiled manuscript | 12 pages, 38 gate strings |
+| Compiled supplement | 7 pages, 7 gate strings, includes the portfolio figure |
+| Reproducible manifest | 4 runs, 13 scripts, SHA-256 per file |
+| Claim-evidence table | C1-C9 with correction history |
+| Reviewer ledger | three review rounds (v1 ten lanes, v2 generator packet, v3 manuscript) |
+| Evidence index | every record mapped to its seed block with a disjointness audit |
+| Candid go/no-go | NO-GO, one stated reason |
+
+Working tree clean at `140b89d`.
+
+**The goal is concluded rather than completed.** Every deliverable the objective names exists, the science is defensible in the sense that no claim exceeds its evidence, and the go/no-go is candid. What is *not* achieved is the paper the title promises: a steerable generator of aircraft-like structures with CFD-informed evaluation. The evidence says:
+
+- connectivity and density are demonstrated and confirmed;
+- layout steering is only a label round-trip;
+- aircraft-likeness fails on a validated metric with a confirmed interval entirely below its reference (0.273, CI 0.189-0.358, vs 0.3946);
+- the fluid evaluation exists but its three metrics disagree in sign at n=6 and at effective Reynolds 277.
+
+Further rounds of the same kind would produce more diagnostics, not a different conclusion. The two changes that would move the verdict are a latent space or sampling path that keeps real designs separated (the measured ceiling is 0.424 for a perturbed real design against 0.241 generated), and a fluid evaluation at a Reynolds number where the claim is admissible - neither of which this hardware and this solver setting can reach.
+
 ## Goal round 80 — my CFD conclusion was wrong: the metrics disagree in sign
 
 Last round I reported `drag_coefficient` (0.198-0.536) as though it were the solver's verdict. Reading the solver source showed what that field actually is: **physical force divided by a per-shape dimensional reference area** (`projected_cells × 0.01²`), so it is partly a size normalisation, not a shape comparison.
