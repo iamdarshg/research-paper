@@ -248,6 +248,18 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 116 — the abstract carried the same unqualified density claim
+
+Last round I fixed "decodes to corpus density" in the conclusion after finding it contradicted the body. Rather than assume that was the only site, I searched the *claim* rather than the sentence: every place the generator is described as decoding to corpus density.
+
+**The abstract had it too**: "Correcting these gives a fast prior that decodes to corpus-scale density." Unqualified, in the most-read paragraph of the paper, contradicting the body's twice-stated position that density is marginal.
+
+Qualified in place ("decodes near corpus-scale density, though that is marginal rather than established: one twenty-seed retest falls inside the decoded-real band and an independent forty-draw run falls outside it") and guarded. Proved the guard: reverting to the unqualified wording fails with exit 1 naming `decodes near corpus-scale density`.
+
+Then checked every other document for the phrase - go/no-go, claim table, evidence index, supplement. All clean, so the manuscript was the only carrier.
+
+**This is the pattern in its fifth form this session**: the same defect in abstract, conclusion, body, and formerly the supplement. Searching for the *claim* rather than fixing the *instance* is what finally closed it. Committed as `30d3134`; gate at 97/15 strings.
+
 ## Goal round 115 — the conclusion contradicted the body on density
 
 Re-ran the result-sentence coverage check and found 45 of 48 guarded, down from 48 of 48. Chasing the three found a real defect rather than a guard gap.
