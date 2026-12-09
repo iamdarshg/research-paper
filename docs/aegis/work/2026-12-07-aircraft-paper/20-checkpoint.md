@@ -248,6 +248,26 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 109 — the exclusion analysis propagated to the decision documents
+
+The last three rounds produced the most useful science of the session - the deficit is located (weaker peaks), and five sampling-side remedies are excluded - but that analysis lived only in the manuscript. The claim table and the go/no-go, the two documents a reader or reviewer goes to first, still described the failure as unexamined.
+
+Both now carry:
+
+| intervention | result |
+|---|---|
+| Temperature away from 0.7 | craft and connectivity both degrade |
+| Guidance 1.0 -> 5.0 | copying 20 -> 40 %, trades fidelity for copying |
+| Latent blend toward nearest real (0 -> 75 %) | occupancy 1.22 -> 1.25 % |
+| Uniform latent gain (1.0 -> 2.0) | occupancy 0.89 -> 1.20 % against real 2.21 % |
+| Decoder-linearity control | decoder convex; dip is latent-side |
+
+plus the positive characterisation (peak logit 30.8 vs 37.7, planform flatness 0.27 vs 0.36, occupancy 1.19 vs 2.21 %), and an explicit statement of what remains open - a non-straight latent route or a decode-time objective - rather than implying the question is closed.
+
+Also worth noting: the claim table section was written with `pct` spellings on the first attempt because a heredoc quoting problem stripped the percent signs. Caught and fixed before commit; no `%`-free artifact reached the repository.
+
+Gate at 75/15 strings. Committed as `9eda696` and `77ae936`.
+
 ## Goal round 108 — post-hoc latent gain is not a remedy either
 
 Closed the last cheap post-processing route. Scaling the sampled latent before decoding:
