@@ -248,6 +248,23 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 94 — Gate 1 numbers traced to records, and the trace is now gated
+
+Gate 1 was the last status section relying on periodic manual sweeps. Wrote a **claim-to-record trace** into the evidence index: every Gate 1 figure mapped to the record that produced it and to the stored value it renders.
+
+| gate row | quoted | stored in record |
+|---|---|---|
+| Density | 0.95 % median | `median_occupancy` 0.00949 |
+| Connectivity | 76.7 % (57.7-90.1 %) | `fraction` 0.7667, `ci95` [0.5773, 0.9007] |
+| Aircraft-likeness | 0.273 (0.189-0.358) | `mean` 0.2733, `ci95_mean` [0.1890, 0.3576] |
+| Fluid evaluation | Reynolds 277, 0.621 vs 0.450 | `effective_reynolds` 277.13, `claim_bearing_cfd` 0.0 |
+
+**The gate now enforces the trace**: it re-reads the confirmation and craft records and fails if the index stops quoting their values.
+
+**On its first run it caught my own error.** I had written `0.7666` for 23/30, which rounds to **0.7667**. The exact fraction is 0.76666..., so the record was right and my trace was wrong. Fixed, manifest rebuilt, and the check was then proved able to fail: mutating the value to 0.7660 gives `exit 2` naming the missing value; restoring it returns `exit 0`.
+
+That is the ninth self-caught defect, and the third in a row where the *checking apparatus* rather than the science was at fault. The pattern is worth stating plainly: in this session the evidence has been more reliable than the tools and prose built to certify it. Committed as `043488e`.
+
 ## Goal round 93 — Gate 3 brought up to date with evidence
 
 Checked the go/no-go's Gate 3 against reality and found it stale: it still said **12 pages** (artefacts are 13 and 7), and it described the manifest and build gate as PASS without mentioning the two checks added in the last two rounds — hash verification and coverage enforcement.
