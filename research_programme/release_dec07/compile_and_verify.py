@@ -31,7 +31,7 @@ DOCS = {
         '56.3', '0.71', 'not equivalence', 'only differences near twenty-five',
         '0.424', '0.412', '76.7', '57.7', '0.352',
         'near-copies', 'two modes', 'mode-aware reporting',
-        '0.536', 'not physical validation', '277', 'geometry-dependent loads', 'precondition for any CFD-informed claim',
+        '0.621', '0.450', 'reverses the ordering', 'not physical validation', 'geometry-dependent loads', 'misleading in either direction',
         '0.479', 'would be worse at higher guidance', '0.273', '96500',
         'stated convention, not a derived threshold', 'too few draws to establish',
     ],

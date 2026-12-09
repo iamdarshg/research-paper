@@ -248,6 +248,26 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 79 — first fluid evaluation of generated geometry
+
+The paper's largest hole was that no generated geometry had ever reached the CFD stage. It now has, in the most bounded form available: the repository's own D3Q27 lattice-Boltzmann solver, 32^3 grid, 200 steps, twelve shapes (six generated at the confirmed settings, six real designs as control), identical settings.
+
+| population | drag coefficient |
+|---|---|
+| generated | 0.198 - 0.536 (mean 0.285) |
+| real | 0.210 - 0.387 (mean 0.305) |
+| difference | Mann-Whitney p = 0.24 at n=6 — a statement about power, not equivalence |
+
+**What it establishes:** generated geometry produces finite, geometry-dependent loads in an actual fluid solver instead of failing, diverging, or being rejected as degenerate. That is the precondition for any CFD-informed claim.
+
+**What it does not establish, and the manuscript says so:** the solver's own provenance flags return `claim_bearing_cfd: 0.0`, and the effective Reynolds number is **277 against 10^6 requested** — a 32^3 lattice at this viscosity cannot reach the flight regime. No physical comparison between generated and real populations is made on this evidence.
+
+**A gate weakness exposed and fixed.** Two attempts to register the new needles silently failed (anchor strings did not match), so the gate ran with 32 old needles and reported ALL CHECKS PASSED while never looking for the new claims. It now **refuses to verify** when the registered count falls below a floor; on the first run it immediately refused with "only 32 needles, expected >= 40". Thresholds were then set to the real counts after the needles were genuinely added.
+
+That is the third time this session a "verification passed" claim needed checking. A pass that does not exercise the thing you just changed is not evidence.
+
+Committed as `ec1bb53`.
+
 ## Goal round 78 — the go/no-go had drifted into a stale, self-contradicting file
 
 Reading the submission decision against the actual evidence found it had rotted: a malformed table row, page counts still at 11 and 6 against the real 12 and 7, the withdrawn 0.462 perturbation baseline still cited, and a closing paragraph claiming connectivity was never achieved — directly contradicting the confirmed 76.7 % result.

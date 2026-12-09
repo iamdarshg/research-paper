@@ -14,8 +14,7 @@ The verdict is not a tooling problem and not a formatting problem. It is one sci
 | Generated shapes are single connected bodies | **PASS, confirmed** | development 32/40 = 80.0 %; confirmation 23/30 = 76.7 % (95 % CI 57.7-90.1 %) on unused seeds with settings frozen; real reference 77.5 % |
 | Steering responds to a target-derived condition | **PARTIAL** | 16/20 = 80.0 % (95 % CI 56.3-94.3 %) arm-count round-trip; measured with the label's own estimator, so it is **label round-trip fidelity, not verified steering** |
 | Generated shapes are aircraft-like | **FAIL, confirmed** | confirmation on unused seeds: mean 0.273 (95 % CI 0.189-0.358) against a 0.3946 self-test; 85 % of samples below the reference. The whole interval lies under it |
-| Generated geometry reaches the fluid stage | **ATTEMPTED, non-claim-bearing** | `cfd-generated/cfd-first-*.json`: 12 shapes through the D3Q27 LBM at 32^3 / 200 steps. Generated Cd 0.198-0.536 (mean 0.285); real Cd 0.210-0.387 (mean 0.305); p=0.24 at n=6, a power statement not equivalence. Solver flags `claim_bearing_cfd: 0.0`; effective Reynolds 277 vs 10^6 requested |
-| Generated geometry shows a physically valid drag difference | **NOT ESTABLISHED** | the bounded run cannot reach the flight regime and its own provenance flags forbid the claim |
+| Generated geometry reaches the fluid stage | **ATTEMPTED, three metrics disagree** | D3Q27 LBM, 32^3, 200 steps, 6 generated vs 6 real. Raw momentum exchange: no separation (p=1.00). Area-normalised Cd: generated better (0.450 vs 0.621, p=0.009). Physical Cd: reverses (0.285 vs 0.305, p=0.24). Solver flags `claim_bearing_cfd: 0.0`; effective Reynolds 277 vs 10^6 |
 
 Supporting diagnostics that explain the last two rows rather than excuse them:
 
