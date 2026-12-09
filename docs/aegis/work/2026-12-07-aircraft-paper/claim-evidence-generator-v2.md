@@ -29,15 +29,17 @@ Interpolating linearly between two real training latents does **not** morph one 
 
 Consequence: the C9 gap is an encoder/training-data property, not a sampler setting. Closing it needs a latent space that keeps training modes separated, or a generation path that snaps to real modes rather than interpolating between them.
 
-## The perturbation control: the ceiling is the sampler, not the latent space
+## The perturbation control (re-scored on the v3 metric)
 
-| mode | mean best IoU to a real shape | single-component | occupancy |
+| mode | mean best IoU | median | n |
 |---|---|---|---|
-| diffusion, temperature 0.7 | **0.350** | 100 % | 1.39 % |
-| real latent + 5 % noise | **0.462** | 100 % | 1.75 % |
-| real latent + 2 % noise | **0.462** | 100 % | 1.75 % |
+| self-test, real vs real pool | **0.395** | - | 4 |
+| real latent + 5 % noise | **0.424** | 0.412 | 40 |
+| generated, temperature 0.7 | **0.241** | 0.193 | 8 |
 
-A perturbed real design reaches **0.462**, equal to the corpus's own nearest-neighbour statistic (0.461). So a latent-space neighbourhood of a real design *does* yield a typical novel airframe; the decoder and the latent space can express the answer. The learned sampler returns 0.350, i.e. it does not find that neighbourhood - consistent with the non-convexity measurement. This is the most actionable result of the line: the bottleneck is in generation, not representation.
+A perturbed real design scores at or above the corpus's own self-similarity, so the decoder and latent space can express a typical novel airframe at full connectivity, and the learned sampler does not return to that neighbourhood. The earlier version of this control (0.462 against the withdrawn 0.461 baseline) is superseded.
+
+Two related review findings are now stated as limits in the text: the 80 % comparability floor is a stated convention rather than a derived threshold, and the retrieval-variance comparison rests on two draws.
 
 ## A second measurement error, caught by a self-test
 

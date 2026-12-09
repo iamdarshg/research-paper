@@ -1,0 +1,8 @@
+{
+  "standing": "perturbation control re-scored on the v3 translation-searched metric",
+  "selftest": 0.39463461401264976,
+  "n": 40,
+  "perturbed_mean": 0.42404401258653923,
+  "perturbed_median": 0.41239430479099176,
+  "generated_mean": 0.24075033274111024
+}
