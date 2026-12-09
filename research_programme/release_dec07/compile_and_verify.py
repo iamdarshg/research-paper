@@ -49,6 +49,32 @@ def unescaped_percent(src: str) -> list[int]:
 REQUIRED = {'manuscript-working': 50, 'supplement-working': 13}
 
 
+def index_trace_values() -> list[str]:
+    """The evidence index records raw stored values; check they still match."""
+    import json as _json
+    root = HERE
+    arms = root / 'fastrun-arm'
+    idx = (root.parent.parent / 'docs' / 'aegis' / 'work' /
+           '2026-12-07-aircraft-paper' / 'evidence-index-v1.md')
+    if not idx.exists():
+        return []
+    text = idx.read_text(encoding='utf-8')
+    problems = []
+    conf = sorted(arms.glob('confirmation-*.json'))
+    if conf:
+        d = _json.loads(conf[-1].read_text())
+        for lit in (f"{d['fraction']:.4f}", f"{d['ci95'][0]:.4f}", f"{d['ci95'][1]:.4f}"):
+            if lit not in text:
+                problems.append(f'index missing confirmation value {lit}')
+    craft = sorted(arms.glob('craft-confirmation-*.json'))
+    if craft:
+        d = _json.loads(craft[-1].read_text())
+        for lit in (f"{d['mean']:.4f}", f"{d['selftest']:.4f}"):
+            if lit not in text:
+                problems.append(f'index missing craft value {lit}')
+    return problems
+
+
 def manifest_coverage() -> list[str]:
     """Fail if any script or result record on disk is absent from the manifest."""
     import json as _json
@@ -104,6 +130,8 @@ def main() -> int:
         failures.append(f'manifest: {gap} not pinned')
     for gap in manifest_hash_mismatches():
         failures.append(f'manifest: {gap}')
+    for gap in index_trace_values():
+        failures.append(f'index: {gap}')
     for name, n in REQUIRED.items():
         if len(DOCS[name]) < n:
             failures.append(f'{name}: only {len(DOCS[name])} needles, expected >= {n} (a needle edit silently failed)')

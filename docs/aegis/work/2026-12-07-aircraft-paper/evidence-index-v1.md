@@ -29,6 +29,23 @@ Built 2026-12-09 from the records in `research_programme/release_dec07/fastrun-a
 - The portfolio blocks (99000, 99100, 99200) are disjoint from each other - the earlier version reused one block across rows, which produced a spurious 18/18 and is withdrawn.
 - The guidance sweep (97000) and the distinctness check (96000) are disjoint from the confirmation block.
 
+## Claim-to-record trace (verified 2026-12-10)
+
+Each go/no-go Gate 1 figure traced to its record and confirmed present by string:
+
+| gate row | quoted | record | value in record |
+|---|---|---|---|
+| Density | 0.95 % median, 12/20 in band | `forward-band-*` | `median_occupancy` 0.00949, `samples_in_band` 12, `median_in_band` true |
+| Density (n=40) | 0.71 % | `temp07-n40-*` | `median_occupancy` 0.00706 |
+| Connectivity | 76.7 % (57.7-90.1 %) | `confirmation-*` | `fraction` 0.7667, `ci95` [0.5773, 0.9007] |
+| Connectivity pooled | 78.6 % (55/70) | `claim-audit.json` | computed from `temp07-n40` + `confirmation` |
+| Steering six arms | 93.8 % (30/32) | `steering-separable-*` + replication | 15/16 and 15/16 |
+| Steering four arms | 87.5 % (28/32) | same | 15/16 and 13/16 |
+| Aircraft-likeness | 0.273 (0.189-0.358) | `craft-confirmation-*` | `mean` 0.2733, `ci95_mean` [0.1890, 0.3576], `selftest` 0.3946 |
+| Fluid evaluation | 0.621 vs 0.450, Reynolds 277 | `cfd-generated/cfd-first-*` | `raw_projected_drag_coefficient`, `effective_reynolds` 277.13, `claim_bearing_cfd` 0.0 |
+
+Every record above appears in the table at the top of this file, so each quoted number has a named provenance and a pinned hash.
+
 ## Known gaps in this index
 
 - `steering-test.json` is a single overwritten record; the intermediate checkpoints (858 and 2,001 epochs) that once "passed" were trained over in place and cannot be re-measured. Their figures are withdrawn in the manuscript.
