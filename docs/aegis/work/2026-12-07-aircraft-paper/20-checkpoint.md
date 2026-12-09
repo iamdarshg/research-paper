@@ -248,6 +248,18 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 114 — the supplement had the same decorative needles; now zero remain
+
+Last round fixed 23 bare numeric needles in the manuscript and I closed the loop by saying the gate was now load-bearing. It was - for the manuscript only. The supplement still carried **7** bare numeric needles (80.0, 27.5, 0.241, 0.395, 0.511, 93.8, 87.5), each pinning nothing.
+
+Scoped all seven with the same method, matched against the supplement's own tabular spacing (`93.8 % (30/32)` has a space before the percent sign, unlike prose). Proved it fires: mutating 93.8 to 93.1 fails with exit 1 naming `Steering, six-arm class 93.8 %`; restoring returns exit 0.
+
+**Zero bare numeric needles now remain across both documents** - 90 in the manuscript, 15 in the supplement, all sentence-scoped.
+
+**The recurring lesson, now stated for the fourth time in different clothes:** a fix applied at one site does not propagate itself. This has happened with the withdrawn 84.2 % figure, with the pooled evidence, with the abstract figures, and now with the needles themselves. Each time the check was "did I fix it everywhere?" and each time the answer was no until something measured it.
+
+Committed as `e5505f9`.
+
 ## Goal round 113 — the gate was decorative for 23 claims, and now it is not
 
 Started by raising result-sentence coverage from 73 % to 100 % (48 of 48) by registering the recent diagnostics. Then tested whether the guards actually work.
