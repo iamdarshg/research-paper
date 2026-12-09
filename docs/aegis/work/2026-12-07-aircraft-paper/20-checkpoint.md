@@ -248,6 +248,20 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 112 — a superseded figure survived in the discussion, unguarded
+
+Traced every decimal in the conclusion into the claim table. The reference DOIs were noise; one real gap and one real error emerged.
+
+**The error:** the discussion still read "aircraft-like by a metric that passes its own self-test (**0.241 against 0.395**)" - the figures superseded by 0.273 against 0.3946. Corrected, with the interval added.
+
+**Why nothing failed, and why that matters:** that sentence carried **no needle**. The build had no reason to complain, because the guard had never been placed. It was found by a separate sweep for superseded values, not by the gate. That is the honest limit of the gate: it catches changes to text it guards, and says nothing about text it does not.
+
+**The systematic sweep.** Searched the whole manuscript for every withdrawn figure this session - 0.241, 0.395, 84.2, 61.1, 73.7, 0.268 - and read each surviving occurrence in context. All six are accounted for: either explicitly labelled as superseded ("an earlier checkpoint appeared to pass while reporting 61.1 %"), or describing a genuinely different measurement (0.424 is the perturbation ceiling, not generated performance).
+
+**The gap:** 1.19 % occupancy, quoted in the conclusion, was absent from the claim table. Added.
+
+Committed as `76686ff`; gate at 77/15 strings.
+
 ## Goal round 111 — the paper had no conclusion, so its go/no-go was never stated
 
 Checked the end of the manuscript. The discussion runs **one paragraph**, then acknowledgements, then the bibliography. A paper whose entire purpose is a submission decision never stated that decision in its own text - it lived only in the separate go/no-go document.
