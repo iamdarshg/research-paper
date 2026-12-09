@@ -248,6 +248,21 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 85 — replication halves the previous claim: six arms holds, four does not
+
+Last round's separable-class result used seeds that overlapped an earlier sweep. Replicated on a **fully fresh block (110000-110031)** with settings frozen:
+
+| requested arms | latent gap | first block | **replication** |
+|---|---|---|---|
+| 6 (n=884) | 0.144 | 15/16 = 94 % | **15/16 = 94 %** (exact repeat) |
+| 4 (n=425) | 0.065 | 15/16 = 94 % | **13/16 = 81 %** (CI 0.54-0.96) |
+
+**Only the most separable class replicates.** The four-arm figure was optimistic on the first block, and its replication interval does not exclude chance. So the defensible claim narrows again: **steering replicates for the six-arm class**, not for both separable classes.
+
+This is the fourth time in this session that a favourable number failed to survive replication or a control. The pattern is now predictable enough to state as a rule: single-block results in this line have repeatedly been 5-15 points optimistic, and only replication settles them.
+
+The gate caught two stale needles during the edit - "15 of 16 on each" no longer matched because the two classes no longer share a figure. Committed as `511c815`; manuscript now 13 pages.
+
 ## Goal round 84 — restricting to separable classes raises steering from 80 % to 94 %
 
 The round-83 prediction was tested directly rather than left as an explanation.
