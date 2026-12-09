@@ -46,6 +46,16 @@ Each go/no-go Gate 1 figure traced to its record and confirmed present by string
 
 Every record above appears in the table at the top of this file, so each quoted number has a named provenance and a pinned hash.
 
+## What is in git and what is hash-only
+
+Two classes of file, stated so reproduction is not overstated:
+
+**Committed** - every script, every result JSON, `claim-audit.json`, `class-separation.json`, the small arrays that a number depends on (`arm_labels.npy` 4 KB: the arm-count class assignment every steering figure is computed against; `cond_rows.npy`), the manifest, the PDFs and this file.
+
+**Hash-only** - model checkpoints (`*.pt`, about 99 MB each) and one 6.3 MB voxel sample. These are identified by SHA-256 in `generator-manifest.json` and are excluded from git by `research_programme/release_dec07/.gitignore`. Their hashes are checked by the build gate, so a local copy cannot drift unnoticed, but a fresh clone does **not** contain the weights and cannot regenerate a sample without them.
+
+A reader therefore can: re-run every analysis over the committed result records, and verify every claim against them. A reader cannot, from the repository alone: retrain, resample, or rerun the fluid evaluation, because those need the checkpoints.
+
 ## Known gaps in this index
 
 - `steering-test.json` is a single overwritten record; the intermediate checkpoints (858 and 2,001 epochs) that once "passed" were trained over in place and cannot be re-measured. Their figures are withdrawn in the manuscript.

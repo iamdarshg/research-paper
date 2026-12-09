@@ -17,3 +17,10 @@ debug-tiny/
 *.out
 *.toc
 *.synctex.gz
+
+# Small load-bearing arrays are NOT excluded by the blanket rule above: arm_labels.npy
+# is the arm-count class assignment every steering figure is computed against, and
+# cond_rows.npy is the frozen conditioning table. Both are kilobytes and both are
+# needed to reproduce a number rather than a checkpoint.
+!fastrun-arm/arm_labels.npy
+!fastrun/cond_rows.npy

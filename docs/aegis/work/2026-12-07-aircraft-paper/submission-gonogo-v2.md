@@ -47,6 +47,7 @@ Every row below has been **exercised to failure** at least once, not merely asse
 | Manuscript PDF, 13 pages | **PASS** | rendered text missing a required string (caught three times) |
 | Supplement PDF, 7 pages, with the portfolio figure and pooled table | **PASS** | same gate |
 | Manifest: 25 scripts, 56 pinned files, all hashes verified | **PASS** | a one-byte change to a result record gives exit 2 naming the file |
+| Committed coverage: every script, every result record, and the small arrays numbers depend on are in git | **PASS** | checkpoints and one 6.3 MB sample are hash-only by stated policy (see evidence index) |
 | Manifest coverage: every script and result record on disk is pinned | **PASS** | an untracked probe record gives exit 2 naming it |
 | Build gate: unescaped `%`, LaTeX errors, needle-count floor, stale needles | **PASS** | unescaped `%` caught before compilation; a needle list below floor refuses to verify |
 | Evidence index with seed-block disjointness | **PASS** | covered the gap that craft had no confirmation run |
