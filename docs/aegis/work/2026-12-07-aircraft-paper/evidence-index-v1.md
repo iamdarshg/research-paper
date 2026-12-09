@@ -16,6 +16,7 @@ Built 2026-12-09 from the records in `research_programme/release_dec07/fastrun-a
 | `perturbation-control-v3-*` | 89000+, 92000+ | T=0.7, translation-searched | perturbed real design 0.424 vs generated 0.241 | current |
 | `distinctness-*` | 96000+ | T=0.7 | two sampling modes: near-copy 0.938 vs novel 0.262 | current |
 | `guidance-copying-*` | 97000+ | w in {1,2,3,5}, T=0.7 | near-copy rate rises 20 % -> 40 % with guidance | current |
+| `cfd-generated/cfd-first-*` | 97000+, real 500-505 | D3Q27 LBM 32^3, 200 steps | first fluid run on generated geometry; non-claim-bearing | current |
 | portfolio figure | 99000+, 99100+, 99200+ | three guidance rows | 12/18 connected, rows independent | current |
 
 ## Disjointness audit
@@ -28,4 +29,4 @@ Built 2026-12-09 from the records in `research_programme/release_dec07/fastrun-a
 
 - `steering-test.json` is a single overwritten record; the intermediate checkpoints (858 and 2,001 epochs) that once "passed" were trained over in place and cannot be re-measured. Their figures are withdrawn in the manuscript.
 - Craft now has a dedicated confirmation: `craft-confirmation-*` on seeds 96500-96519 gives 0.273 (95 % CI 0.189-0.358) against a 0.3946 self-test, with 85 % of samples below the reference. The whole interval lies under the reference.
-- No record exists for a fluid evaluation of generated geometry, because none has been attempted.
+- A fluid evaluation of generated geometry now exists (`cfd-generated/cfd-first-*`) but is **non-claim-bearing**: effective Reynolds 277 against 10^6 requested, solver flag 0.0. It establishes feasibility, not physical validity.

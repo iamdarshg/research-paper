@@ -31,6 +31,7 @@ DOCS = {
         '56.3', '0.71', 'not equivalence', 'only differences near twenty-five',
         '0.424', '0.412', '76.7', '57.7', '0.352',
         'near-copies', 'two modes', 'mode-aware reporting',
+        '0.536', 'not physical validation', '277', 'geometry-dependent loads', 'precondition for any CFD-informed claim',
         '0.479', 'would be worse at higher guidance', '0.273', '96500',
         'stated convention, not a derived threshold', 'too few draws to establish',
     ],
@@ -44,8 +45,19 @@ def unescaped_percent(src: str) -> list[int]:
     return [src.count('\n', 0, m.start()) + 1 for m in re.finditer(r'(?<!\\)%', src)]
 
 
+REQUIRED = {'manuscript-working': 37, 'supplement-working': 7}
+
+
 def main() -> int:
     failures = []
+    for name, n in REQUIRED.items():
+        if len(DOCS[name]) < n:
+            failures.append(f'{name}: only {len(DOCS[name])} needles, expected >= {n} (a needle edit silently failed)')
+    if failures:
+        print('REFUSING TO VERIFY:')
+        for f in failures:
+            print('  -', f)
+        return 2
     for name, needles in DOCS.items():
         tex = HERE / f'{name}.tex'
         src = tex.read_text(encoding='utf-8')

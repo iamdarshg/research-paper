@@ -14,7 +14,8 @@ The verdict is not a tooling problem and not a formatting problem. It is one sci
 | Generated shapes are single connected bodies | **PASS, confirmed** | development 32/40 = 80.0 %; confirmation 23/30 = 76.7 % (95 % CI 57.7-90.1 %) on unused seeds with settings frozen; real reference 77.5 % |
 | Steering responds to a target-derived condition | **PARTIAL** | 16/20 = 80.0 % (95 % CI 56.3-94.3 %) arm-count round-trip; measured with the label's own estimator, so it is **label round-trip fidelity, not verified steering** |
 | Generated shapes are aircraft-like | **FAIL, confirmed** | confirmation on unused seeds: mean 0.273 (95 % CI 0.189-0.358) against a 0.3946 self-test; 85 % of samples below the reference. The whole interval lies under it |
-| Generated geometry holds up under CFD | **NOT ATTEMPTED** | no record exists; this is the paper's defining claim and it has no evidence |
+| Generated geometry reaches the fluid stage | **ATTEMPTED, non-claim-bearing** | `cfd-generated/cfd-first-*.json`: 12 shapes through the D3Q27 LBM at 32^3 / 200 steps. Generated Cd 0.198-0.536 (mean 0.285); real Cd 0.210-0.387 (mean 0.305); p=0.24 at n=6, a power statement not equivalence. Solver flags `claim_bearing_cfd: 0.0`; effective Reynolds 277 vs 10^6 requested |
+| Generated geometry shows a physically valid drag difference | **NOT ESTABLISHED** | the bounded run cannot reach the flight regime and its own provenance flags forbid the claim |
 
 Supporting diagnostics that explain the last two rows rather than excuse them:
 
@@ -65,4 +66,4 @@ Every figure in this file is a decimal rounding of a value stored in the corresp
 
 The work established and can defend: four concrete pipeline defects that each cost an earlier attempt (disabled classifier-free guidance, a 168x autocast kernel fallback, an invalid dihedral augmentation, an over-strong learning rate); a fast retraining loop at roughly 2,300 epochs per hour; density and connectivity demonstrated on a corrected prior with confirmation on unused seeds; and a set of negative findings with located causes - non-convex latent space, two sampling modes, and a guidance knob that trades copying against class fidelity.
 
-It did **not** produce aircraft-like designs at a confirmed rate, and it never evaluated a generated geometry with CFD. A paper about aircraft-like generative design cannot be submitted while those two rows read F AIL and NOT ATTEMPTED, however honest the rest of the account is. The correct next step is the fluid evaluation, not more generation tuning.
+It did **not** produce aircraft-like designs at a confirmed rate. It has now run generated geometry through the repository's LBM solver, which shows generated shapes yield finite geometry-dependent loads rather than failing - but at effective Reynolds 277 with the solver's own non-claim-bearing flag, so no physical comparison is established. A paper about aircraft-like generative design cannot be submitted while those two rows read F AIL and NOT ATTEMPTED, however honest the rest of the account is. The correct next step is the fluid evaluation, not more generation tuning.

@@ -248,6 +248,16 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 78 — the go/no-go had drifted into a stale, self-contradicting file
+
+Reading the submission decision against the actual evidence found it had rotted: a malformed table row, page counts still at 11 and 6 against the real 12 and 7, the withdrawn 0.462 perturbation baseline still cited, and a closing paragraph claiming connectivity was never achieved — directly contradicting the confirmed 76.7 % result.
+
+Rewritten around four gates, every status traced to a record in `evidence-index-v1.md`. The verdict stays **NO-GO**, and now for one stated reason rather than a list: craft is **FAIL** (confirmed 0.273, CI 0.189-0.358, against a 0.3946 self-test) and CFD evaluation of generated geometry is **NOT ATTEMPTED**, so the paper's defining claim has no evidence.
+
+**A provenance gap found while checking.** Tracing each quoted figure back to a record showed five did not match by string search. All five were present but **rounded** (stored 0.7666... quoted 76.7 %; stored [0.5773, 0.9007] quoted 57.7-90.1 %). That is legitimate but makes automated verification impossible, so the file now carries an explicit note that quoted figures are roundings and the index names the source record for each claim.
+
+Writing this also settled the near-term priority: the correct next step is **the fluid evaluation**, not more generation tuning. Committed as `13a6b81`.
+
 ## Goal round 77 — evidence index built; it exposed a gap, and the gap is now closed
 
 Wrote `evidence-index-v1.md`: every result record mapped to its seed block, its setting, what it supports and whether it is development or confirmation, plus a disjointness audit.
