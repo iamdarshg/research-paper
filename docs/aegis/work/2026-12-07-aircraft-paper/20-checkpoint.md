@@ -248,6 +248,23 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 105 — last round's "global non-convexity" was one path, not a property
+
+Round 103 reported that real-to-real interpolation dips in occupancy and concluded the latent space is non-convex in general. That conclusion rested on **one pair**. Measured twenty random real pairs:
+
+| | midpoint occupancy | endpoint mean |
+|---|---|---|
+| 20 random pairs | **2.03 %** | **2.47 %** |
+| correlation with pair distance | **-0.05** | |
+
+The loss is modest and essentially independent of how far apart the pair is. So the severe dip (0.70 -> 0.64 -> **0.55** -> 0.82 -> 1.04 %) was **one particular path, not a general property**. Real-to-real interpolation degrades gracefully on average and fails badly on specific pairs.
+
+**The claim is therefore withdrawn in part.** Last round said the finding "rules out both 'the sampler misses the manifold' and 'a pull toward real designs'". Only the second survives: the blend experiment does show directly that a straight pull toward the nearest neighbour does not repair occupancy. The first does not - the sampler could in principle reach corpus-like occupancy by a route that is not a straight line.
+
+That is the fourth time this session that a large-effect finding from one or a few samples shrank when sampled properly, and the second time in three rounds for exactly this claim. The pattern is now unmissable: **the severe instances get noticed first and generalised too fast.**
+
+The gate caught the stale needle left behind by the softened sentence, which is the mechanism working as intended. Committed as `7489c6f`; gate at 63/15 strings.
+
 ## Goal round 104 — the decoder is ruled out, so the dip is latent-side
 
 Last round's finding - that real-to-real interpolation dips in occupancy - had an obvious alternative explanation: the decoder is nonlinear, so a mid-latent need not decode to mid-occupancy. Tested it.
