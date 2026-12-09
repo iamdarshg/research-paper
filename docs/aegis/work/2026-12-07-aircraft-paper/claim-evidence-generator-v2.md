@@ -163,6 +163,19 @@ Restricting the request to the two classes that are separable in latent directio
 
 These are the numbers the paper should quote. Every single-block figure in the earlier sections of this table was at least as favourable as, and sometimes more favourable than, the pooled value.
 
+## Claims that are suggestive, not established
+
+An interval audit of the manuscript found several small-sample claims stated without uncertainty. The largest is the guidance-copying trend:
+
+| guidance weight | near-copy | exact 95 % CI |
+|---|---|---|
+| 1.0 | 2/10 | 0.03-0.56 |
+| 2.0 | 2/10 | 0.03-0.56 |
+| 3.0 | 3/10 | 0.07-0.65 |
+| 5.0 | 4/10 | 0.12-0.74 |
+
+**Every interval overlaps every other**, so the monotonic rise is a direction of motion, not a separation between settings. It is now reported as suggestive. The temperature-control connectivity values (8/8, 7/8, 2/8 at n=8) are wide for the same reason but their extremes still separate.
+
 ## How to read C7
 
 C7 is the only positive generation-side claim available, and it is deliberately narrow: the model **responds to an arm-count condition**, measured against a fixed estimator, with chance at 25 %. It is not a claim that conditioned samples are good aircraft, and it does not survive alone for a "steerable generative design" headline until C8 is resolved.

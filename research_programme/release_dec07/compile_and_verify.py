@@ -31,7 +31,7 @@ DOCS = {
         '56.3', '0.71', 'not equivalence', 'only differences near twenty-five',
         '0.424', '0.412', '76.7', '57.7', '0.352',
         'near-copies', 'two modes', 'mode-aware reporting',
-        '0.621', '0.450', 'Pooling every block', '67.1', '30 of 32', 'repeats at 15 of 16', 'understates performance on the separable', '0.432 for eleven', 'not linearly separable', 'no temperature at which samples', '0.318', 'reverses the ordering', 'not physical validation', 'geometry-dependent loads', 'misleading in either direction',
+        '0.621', '0.450', 'Pooling every block', '67.1', '30 of 32', 'repeats at 15 of 16', 'reported as suggestive, not established', '12–74', '3–56', 'understates performance on the separable', '0.432 for eleven', 'not linearly separable', 'no temperature at which samples', '0.318', 'reverses the ordering', 'not physical validation', 'geometry-dependent loads', 'misleading in either direction',
         '0.479', 'would be worse at higher guidance', '0.273', '96500',
         'stated convention, not a derived threshold', 'too few draws to establish',
     ],
@@ -45,7 +45,7 @@ def unescaped_percent(src: str) -> list[int]:
     return [src.count('\n', 0, m.start()) + 1 for m in re.finditer(r'(?<!\\)%', src)]
 
 
-REQUIRED = {'manuscript-working': 37, 'supplement-working': 7}
+REQUIRED = {'manuscript-working': 50, 'supplement-working': 7}
 
 
 def main() -> int:
