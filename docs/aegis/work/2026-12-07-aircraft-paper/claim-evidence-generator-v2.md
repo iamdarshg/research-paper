@@ -186,6 +186,18 @@ Decoding 200 real designs: median 2.09 %, p10 0.68 %, p90 3.64 %, min 0.24 %, ma
 
 So the 0.82-2.64 % band used in the density test excludes one real design in five by construction. A generated sample at 0.24 % is unusual but not outside what real designs do. This weakens the density criterion in both directions: passing it is less impressive, and failing it is less damning.
 
+## Planform metrics: close but not equal
+
+Twelve generated designs (seeds 120000+) against a hundred real designs:
+
+| metric | generated | real |
+|---|---|---|
+| planform flatness, median | 0.27 | 0.36 |
+| occupancy, median | 1.10 % | 2.11 % |
+| flatter than 0.4 | 10/12 | 70/100 |
+
+An earlier sentence called flatness a match, on a small sample (0.321 against 0.333). The larger comparison shows generated planforms are **somewhat flatter** and about **half the occupancy**. The paper now qualifies rather than claims the match.
+
 ## How to read C7
 
 C7 is the only positive generation-side claim available, and it is deliberately narrow: the model **responds to an arm-count condition**, measured against a fixed estimator, with chance at 25 %. It is not a claim that conditioned samples are good aircraft, and it does not survive alone for a "steerable generative design" headline until C8 is resolved.

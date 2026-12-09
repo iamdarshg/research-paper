@@ -1,0 +1,11 @@
+{
+  "standing": "planform flatness and occupancy, generated vs real, seeds 120000+",
+  "gen": {
+    "median_flatness": 0.2692307692307692,
+    "median_occ": 1.096824363425926
+  },
+  "real": {
+    "median_flatness": 0.358974358974359,
+    "median_occ": 2.1104600694444446
+  }
+}

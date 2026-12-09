@@ -22,6 +22,7 @@ Built 2026-12-09 from the records in `research_programme/release_dec07/fastrun-a
 | `steering-separable-*` | 97000-97015 | w=1.5, T=0.7, classes 4 and 6 | 15/16 = 94 % each on separable classes | current (seed block overlaps the guidance sweep) |
 | `steering-separable-replication-*` | **110000-110031** | w=1.5, T=0.7, classes 4 and 6 | six arms 15/16 replicates; four arms 13/16 | **replication** |
 | `real-occupancy-distribution-*` | corpus, N=200 | decoded occupancy spread | density band covers bulk, not population | current |
+| `planform-metrics-*` | 120000+ gen, 100 real | flatness and occupancy | generated flatter, half occupancy | current |
 | portfolio figure | 99000+, 99100+, 99200+ | three guidance rows | 12/18 connected, rows independent | current |
 
 ## Disjointness audit
