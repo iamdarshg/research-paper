@@ -248,6 +248,22 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 120 — the go/no-go had drifted from the manuscript on three points
+
+Checked the decision document against the manuscript it decides about, since the last several rounds corrected the manuscript only.
+
+| site | stale | now |
+|---|---|---|
+| Gate 1 steering row | 16/20 = 80.0 % (56.3-94.3 %) single block | **pooled 30/32 = 93.8 % (79.2-99.2 %)**, single block noted |
+| Confirmation fraction | 0.7666 | **0.7667** |
+| What would change the verdict | fluid evaluation "not attempted", "the paper's largest hole" | attempted; the requirement is now flight-regime Reynolds |
+
+**The rounding error propagated.** 0.7666 was corrected in the evidence index in round 94; the same figure in the go/no-go was not, so the correction never reached the document that cites the index as its source of truth. A correction applied to the authority does not reach its dependants automatically.
+
+**The fluid row was the same defect as round 118, in the other document.** The manuscript's "no generated geometry has been passed" was fixed there; the go/no-go's "not attempted" is the same stale belief. Both documents were written before the CFD run and neither was revisited after it.
+
+Gate 1's other rows were already current, and the status vocabulary is consistent. Verdict remains **NO-GO**. Committed as `3e3de6d`.
+
 ## Goal round 119 — two different measurements were being quoted as one population
 
 Audited figure provenance rather than figure value. The similarity score 0.273 rests on **twenty** shapes; the flatness 0.27 rests on **twelve** and is exactly 7/26 of a deterministic descriptor. The conclusion had placed them side by side - "reach 0.273 over twenty shapes... and they are somewhat flatter than real planforms (0.27 against 0.36)" - which reads as one sample measured variously. It is two samples on two metrics.
