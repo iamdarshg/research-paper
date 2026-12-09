@@ -1,0 +1,14 @@
+{
+  "M01-claim-consistency": {
+    "rc": 0,
+    "bytes": 15216
+  },
+  "M02-statistics": {
+    "rc": 0,
+    "bytes": 15914
+  },
+  "M03-reject-report": {
+    "rc": 0,
+    "bytes": 13574
+  }
+}

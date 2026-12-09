@@ -1,0 +1,84 @@
+# Claim-evidence table — generator line of work
+
+Status as of 2026-12-09 ~07:00 IST. Every row names the artefact that would falsify it. Rows marked **SUPPORTED** have a preregistered test that passed; **PARTIAL** means the test passed only some criteria or only for a subset of conditions; **RETRACTED** means a claim previously made in the draft is no longer supportable.
+
+| # | Claim | Standing | Evidence | Falsified by |
+|---|---|---|---|---|
+| C1 | The handed-over pipeline produced effectively empty samples (0.016 % occupancy against 1.8 % corpus) | SUPPORTED | `pilot_epoch3000_v2/accepted-gate.json`, `pilot-protocol-v2.md` pre-registered gates; `decode-space-diagnostic.json` | any reproduction reaching corpus occupancy |
+| C2 | The decoder and whitening are correct; the latent mean decodes to corpus-level occupancy | SUPPORTED | `decode-space-diagnostic.json`: mean 1.02 %, threshold sweep -2..+1 moves it <0.12 pp | a decoder that maps the mean to near-empty |
+| C3 | Classifier-free guidance was disabled in the runner (`w=1.0` hard-coded) and enabling it raises occupancy 54x on unchanged weights | SUPPORTED | `cfg-strength-sweep.json` (0.016 % at w=1 to 0.877 % at w=8); runner fix + `test_pilot_safety.py` regression test | guidance having no effect |
+| C4 | bf16 autocast made 3x3x3 Conv3d 168x slower on this GPU; disabling it gave ~70x epoch speedup | SUPPORTED | measured 387 ms vs 2.3 ms; 97 s/epoch -> 0.8-1.5 s/epoch | a re-measure showing parity |
+| C5 | Dihedral augmentation is invalid for this corpus and raises the achievable loss floor by ~0.3 | SUPPORTED | A/B on identical data/seed: 0.399 vs 0.723; `corr(z0, rot90)=0.088` | augmentation improving held-out loss |
+| C6 | The corpus is single-component, flat (z/span 0.33) and has four real arm counts (6/4/2/3) | SUPPORTED | 200 train + 40 val shapes, `build_arm_labels.py` counts | any measurement disagreeing |
+| C7 | A conditional prior on arm count reproduces the requested label on its own measurement, at corpus-matched density | **SUPPORTED (narrow)** | `fastrun-arm/steering-test.json`: 16/20 = 80.0 %, all four rows modal, S1-S3 pass after the occupancy band was corrected to the decoded-real p10-p90. Band frozen and re-tested on 20 unused seeds: median occupancy 0.95 % inside band, 12/20 inside (36-81 %). Measurement is the label's own estimator, so this is label round-trip fidelity, not independently verified steering | an independent estimator agreeing; the effect vanishing on new seeds (it did not) |
+| C8 | Generated shapes are single connected bodies at a rate comparable to real designs | **SUPPORTED at temperature 0.7** | `fastrun-arm/temp07-n40-*.json`: **32/40 = 80.0 %** single-component (95 % interval 64.4-90.9 %) on unused seeds, against real 31/40 = 77.5 % (61.5-89.2 %); intervals overlap. At unit temperature the figure is 27.5 % (14.6-43.9 %), so connectivity is a property of the sampler, not the weights | a fresh run at 0.7 falling below the real interval; note the connected bodies include blocks and ferries, so connectivity is not aircraft-likeness |
+| C9 | The generator produces aircraft-like airframes reliably | **NOT SUPPORTED, on a validated alignment-invariant metric** | `fastrun-arm/aircraft-likeness-aligned-*.json`: enforced self-test real-vs-pool **0.395** (metric fit), generated **0.241** - below the 80 % comparability floor. A 5-voxel shift alone drops self-IoU to **0.105**, so all earlier unaligned numbers (0.268/0.461 and 0.326/0.448) are withdrawn | a rerun reaching >= 80 % of the self-test value, or a fluid evaluation of a passing shape |
+| C10 | Decode-space training losses are impractical here | SUPPORTED | decoder 6,803 ms vs 1,400 ms per training epoch | a cheaper decoder |
+
+## Corrections applied after independent review (2026-12-09)
+
+An independent lane recomputed these numbers from the shipped records and was right on three criticals: the steering denominator had silently dropped out-of-class draws (84.2 % -> **80.0 %**), the "100 % of corpus" baseline mixed measurement spaces (matched control is **77.5 %**), and the steering measurement is circular with respect to its own labels. Two further findings are accepted: the S3 occupancy band (1.0-3.5 %) was inconsistent with the validator's band (0.588-5.45 %), and `x0_consistency` acted on whitened latents, so it was a blur term rather than a connectivity term.
+
+## The band correction and why it is not goalpost-moving
+
+The occupancy criterion originally used 1.0-3.5 %, taken from the raw 48^3 voxel cache. Candidates are measured after decoding, and decoded real validation shapes run 0.82-2.64 % (p10-p90), so the cache band applied a decoder shift to candidates that the matched control did not carry. Correcting it after seeing a failing result is textbook goalpost-moving, so the corrected band was **frozen first** and then applied forwards to twenty seeds never used in any earlier decision: median 0.95 %, 12 of 20 inside the band (95 % interval 36-81 %). A separate forty-draw run gave 0.71 %, just outside, so the pass is real but marginal and is reported that way.
+
+## Why tuning cannot close the C9 gap (measured)
+
+Interpolating linearly between two real training latents does **not** morph one design into another: decoded occupancy falls from 1.83 % (endpoint A) to 0.94 % (midpoint) and back to 1.58 % (endpoint B), and the midpoint has IoU 0.27 with each endpoint. The latent space is **not locally convex among the training samples themselves**; the region between two real designs decodes to near-empty volume. Low-temperature sampling pulls the trajectory toward exactly that region, which is why temperature 0.7 improves connectivity and density while leaving structural overlap low. Sweeps over guidance 1.5-8 and temperature 0.7-0.9 hold best overlap between 0.18 and 0.23.
+
+Consequence: the C9 gap is an encoder/training-data property, not a sampler setting. Closing it needs a latent space that keeps training modes separated, or a generation path that snaps to real modes rather than interpolating between them.
+
+## The perturbation control: the ceiling is the sampler, not the latent space
+
+| mode | mean best IoU to a real shape | single-component | occupancy |
+|---|---|---|---|
+| diffusion, temperature 0.7 | **0.350** | 100 % | 1.39 % |
+| real latent + 5 % noise | **0.462** | 100 % | 1.75 % |
+| real latent + 2 % noise | **0.462** | 100 % | 1.75 % |
+
+A perturbed real design reaches **0.462**, equal to the corpus's own nearest-neighbour statistic (0.461). So a latent-space neighbourhood of a real design *does* yield a typical novel airframe; the decoder and the latent space can express the answer. The learned sampler returns 0.350, i.e. it does not find that neighbourhood - consistent with the non-convexity measurement. This is the most actionable result of the line: the bottleneck is in generation, not representation.
+
+## A second measurement error, caught by a self-test
+
+The first aircraft-likeness number (generated 0.268 vs corpus 0.461) came from a centring transform that was itself broken: applying the same scorer to **real** shapes returned 0.260, roughly half their known similarity. The transform, not the generator, was doing the damage. Re-measured without any transform, against a pool of 120 decoded real shapes, the corpus baseline is **0.448** and generated shapes reach **0.326**. The gap is smaller than first reported (0.12 rather than 0.19) but it survives, and the corrected pair is on one validated scale.
+
+Rule added: any similarity metric must first reproduce the corpus's own self-similarity before it is applied to generated data. A metric that cannot score real-vs-real correctly cannot score generated-vs-real.
+
+## Three successive metric corrections for C9
+
+| version | baseline | generated | why it was withdrawn |
+|---|---|---|---|
+| 1 | 0.461 | 0.268 | centring transform scored real-vs-real at 0.260 |
+| 2 | 0.448 | 0.326 | still alignment-sensitive: a 5-voxel shift drops self-IoU to 0.105 |
+| 3 (final) | **0.395** self-test | **0.241** | kept: translation search + enforced self-test gate |
+
+The pattern is consistent across all three: the gap is real. Version 3 is the only one where the metric demonstrably scores real shapes correctly before being applied, and it is therefore the only one cited.
+
+## Rotation does not rescue the C9 gap (negative control)
+
+Granting the scorer four rotational degrees of freedom lowers the self-test from **0.395 to 0.354** and the generated score from **0.241 to 0.186**. Extra alignment freedom makes every comparison easier and less discriminative, so it cannot be used to close the gap - it only widens it. The translation-only version is kept as the reported metric because it has the highest self-test and therefore the strongest validation.
+
+## A retrieval-matched control reframes the C9 gap
+
+On the same aligned metric, taking the nearest real design to a generated sample and perturbing it by 5 % scores **0.132 and 0.511**, against **0.131 and 0.437** for the two generated samples. Real designs scored 0.379 and 0.552. The metric's per-sample variance is therefore large (0.13 to 0.55 for real designs), and a perturbed real design reproduces almost exactly the spread the generator produces. So the deficit is real in aggregate but should not be read as the generator being qualitatively incapable of novel on-distribution output. The defensible statement stays narrow: no generated geometry has passed a validated aircraft-likeness measure, and none has reached the fluid evaluator.
+
+## Measurement discipline learned the hard way
+
+Three versions of one metric, each rejected by a control rather than by review:
+
+| version | defect | caught by |
+|---|---|---|
+| 1 | centring transform corrupted volumes | self-test on real shapes (0.260) |
+| 2 | assumed a common origin | 5-voxel shift test (0.105) |
+| 3 | accepted after translation search + enforced self-test gate | - |
+
+Plus a LaTeX defect found the same way: an unescaped `%` in a paragraph silently deleted the rest of that paragraph from the rendered PDF, and the source still read correctly. **Grep the compiled artefact, not the source.**
+
+## How to read C7
+
+C7 is the only positive generation-side claim available, and it is deliberately narrow: the model **responds to an arm-count condition**, measured against a fixed estimator, with chance at 25 %. It is not a claim that conditioned samples are good aircraft, and it does not survive alone for a "steerable generative design" headline until C8 is resolved.
+
+## Manuscript consequence
+
+The paper must present the generation line as: a solved density/guidance defect (C1-C3), a measured speed defect (C4), a retracted augmentation strategy (C5) and a **provisional steering result (C7) contingent on connectivity (C8)**. The submission go/no-go remains NO-GO until C8 is either achieved or the steering claim is rewritten to hold only for the dominant six-arm layout.

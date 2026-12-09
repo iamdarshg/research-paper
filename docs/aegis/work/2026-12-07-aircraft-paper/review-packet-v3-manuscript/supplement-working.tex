@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\title{Supplement to Toward Generative Design of Aircraft-Like Structures with Diffusion Models and CFD-Informed Evaluation}
+\author{Working reproducibility supplement}
+\date{7 December 2026}
+\input{generated/upstream-anchor-v2/anchor_macros.tex}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} This is a working supplement to an incomplete scientific release. It describes recorded data, reproducible arithmetic and unclosed evidence gates. It is not a report of completed confirmatory generation, validated aircraft optimization or actual venue acceptance.
+
+\section{Evidence hierarchy and file identities}
+The release worktree is separate from the dirty live research tree. Frozen small inputs are held under
+\path{docs/aegis/work/2026-12-07-aircraft-paper/evidence-v2/}
+and the CFD/provenance addendum under
+\path{docs/aegis/work/2026-12-07-aircraft-paper/evidence-addendum-v1/}.
+Their manifest SHA256 identities are, respectively,
+\begin{quote}\ttfamily\footnotesize
+\nolinkurl{b8a5ba2e5f091b9f3d31a0a169d17d82698862ee1ea86e365bc0016c2674ae52}\\
+\nolinkurl{22179355d3861ba312c9d49b0ab617ebb4fac3c4075ccfc244f70d2366009046}.
+\end{quote}
+The initial manifest distinguishes copied content, external hash-only artifacts, metadata-only arrays, a sharing-locked log and an attempted missing path. These are different evidence states. A file's presence in the inventory is not a content check, and a content hash is not physical or statistical validation. The initial failed partial snapshot is not used as evidence.
+
+The manifest points to large model and data artifacts without copying them. Reuse requires matching their frozen digests and preserving provenance; it does not authorize tensor loading, retraining, redistribution or replacing the live files. The current package does not resolve the discrepancy between the upstream paper's share-alike license statement and the dataset landing page's attribution-license statement. Nothing has been uploaded.
+
+\section{Reproducible arithmetic}
+The standard-library analyzer is supplied at:
+\begin{quote}\small\path{research_programme/release_dec07/evidence_audit.py}\end{quote}
+It verifies copied input hashes, reads bounded integer split arrays, recomputes CFD summaries by geometry/grid, and emits a JSON analysis record and a LaTeX table. It does not import Torch, load a model, fit a predictor, train, sample or solve fluid flow.
+
+From the worktree root, the command is:
+\begin{verbatim}
+cd research_programme/release_dec07
+python evidence_audit.py --output-dir generated/NEW_RUN
+\end{verbatim}
+Choose a fresh output directory. Existing output is refused, as is output inside frozen evidence. The README gives the separate manifest-identity checks and the exact Python command used locally. Copied-path confinement, content mutation, malformed records and source errors are checked rather than silently replaced with fallback values.
+
+The analyzer exposes header-only NPZ inspection and literal-only checkpoint inspection using ZIP and pickle opcodes. It never executes pickle reductions. Those observations do not reconstruct a checkpoint object, validate tensor dimensions or establish that an archive payload can be decoded. The analysis tests include a serialized reduction that would fail if executed; metadata inspection does not execute it.
+
+The scoped unit and integration tests are run by:
+\begin{verbatim}
+python -m unittest discover \
+  -s research_programme/release_dec07/tests \
+  -p test_evidence_audit.py -v
+\end{verbatim}
+These tests verify analysis behavior. They do not stand in for the repository's model/solver suite or the paper's scientific acceptance criteria. Red/green implementation records are retained in the workstream evidence document.
+
+\section{Selected upstream identity anchors}
+An upstream illustrative folder and a local source row can share the same short identifier while their internal design names and labels differ. We resolved one such apparent mismatch by checking the full structured design identity; it was not a valid same-design comparison and must not be called evidence of corrupted local labels.
+
+A bounded capture of the upstream illustrative subset was pinned to commit:
+\begin{quote}\footnotesize\nolinkurl{375810970100ccd9626ee2e08f2b8b332afd32cd}\end{quote}
+The examples were joined to the frozen local manifest by full internal name. After deduplicating illustrative aliases, \AnchorDesigns{} distinct designs match in their complete structured specifications, and \AnchorEqualFields{} of \AnchorFields{} numeric performance entries agree exactly. The source-derived numbers are generated from the tested identity-join analysis, not entered as prose constants. The capture receipt retains every URL, response hash and failure status. Its coverage is a convenience subset, not a random sample or full-corpus validation, and it does not validate CAD-to-voxel transforms or the upstream physics models.
+
+The upstream examples and code are available from \url{https://github.com/SRI-CSL/AircraftVerse}. Local receipts are under:
+\begin{quote}\footnotesize\path{docs/aegis/work/2026-12-07-aircraft-paper/upstream-anchor-v2/}\end{quote}
+The archive-range probe for recovering additional source-member provenance timed out without downloading an archive; no multi-gigabyte dataset download was attempted.
+
+\section{Checkpoint-to-sample lineage}
+The checkpoint metadata and recorded best-reconstruction score agree for the spatial autoencoder. Its development validation was used to select the checkpoint. This is not an untouched-test result.
+
+The current prior records a different completed training duration and prediction parameterization from the older completed-run JSON. A separate older checkpoint is also present. It is invalid to combine the latest file at a shared checkpoint path with whichever run JSON reports the most favorable result.
+
+The saved free-sample archive carries latent-mean dimensions from an older spatial configuration rather than the current checkpoint's configuration. The sampling code writes those latent means from the latent used for decoding. No parent receipt or declared conversion closes that difference. The working release therefore withholds a current-checkpoint free-generation figure rather than presenting an older model's samples under the new configuration.
+
+For new sampling, the required receipt contains: exact source revision and dirty-source patch, architecture/configuration, decoder and prior checkpoint digests, latent normalization, EMA choice, diffusion parameterization, sampler and schedule, conditioning vector, guidance, clipping, noise seed, binary threshold, output shape and output digest. A receipt also states whether the output is a reconstruction, a posterior draw, an unconditional free sample or a conditioned free sample.
+
+\section{Split exposure and uncertainty units}
+Internally disjoint train/validation index pairs do not establish a common clean end-to-end evaluation. The old surrogate split and the newer spatial split have cross-version intersections, and their validation populations were inspected during development. Index arithmetic assumes common corpus ordering; row/geometry/label ancestry must be checked separately before making a physical identity claim.
+
+The shape-cluster construction normalizes a coarse occupancy signature and updates centroids during greedy assignment. Its similarity criterion is not literal per-voxel IoU or a semantic aircraft-family identifier. A partition produced this way must be named accurately and checked for near-duplicate straddling rather than called family-disjoint by assertion.
+
+Four experimental units must remain distinct: real held-out design families, independent model-training seeds, geometry draws from a fixed model, and repeated deterministic solves on one geometry. Resampling a model's draws estimates only part of its uncertainty. Repeating a deterministic solver does not add designs or independent physical models.
+
+\section{CFD population and normalization}
+The existing generated CFD population is identified in its record as belonging to the older conditional/control sample archive. It is not linked to the current spatial checkpoint. Repeated solver seeds reproduce the coefficient exactly in this record; the analysis collapses their contribution to the geometry-level denominator while retaining every recorded row and failed case.
+
+\begin{table}[ht]
+\centering\small
+\resizebox{\linewidth}{!}{\input{generated/run004/cfd_table.tex}}
+\caption{Recomputed older-population diagnostic. C/U denotes conditioned/control. The coefficient and area-product columns compare different endpoints. Area is measured in lattice-cell units, not square meters. The pooled comparison is descriptive, not a confirmatory test across independent trained models.}
+\end{table}
+
+For geometry $i$, the coefficient convention is
+\begin{equation}
+C_{d,i}=D_i/(q A_i),\qquad q=\tfrac12\rho U^2.
+\end{equation}
+A lower median $C_d$ does not necessarily imply a lower median $D$, since $A_i$ differs across shapes and medians do not commute with multiplication. We therefore compute each geometry's product first and then take arm medians. The reported same-grid product uses projected frontal-area cells and is not a dimensional force. A direction reversal is evidence of endpoint dependence, not physical proof that the conditioned vehicle is better or worse.
+
+A case reaching the solver's minimum projected-area floor remains in the record. Establishing whether it is empty, degenerate or otherwise invalid requires its source geometry; it must not be removed retrospectively for a favorable result. The protocol declares any future exclusion before confirmation and reports both the attempted and valid populations.
+
+\section{Numerical and physical validation still required}
+The requested Reynolds number is not the realized value when a stability floor clamps relaxation. Under the current grid change, the realized Reynolds number changes as well. Consequently, a coefficient difference combines altered discretization, represented geometry and physical regime. Two such grids do not support an isolated grid-convergence uncertainty bound.
+
+The external reference ladder uses a substitute body and meshes with failed concavity checks. It can document a failure to obtain a trusted reference in that study. It cannot establish the physical drag of generated multirotors or prove that a future valid CFD comparison is impossible.
+
+An internal solver-converged flag is weaker than a validation study. A representative-case temporal check must retain force histories and separate numerical transients, stationary averaging and genuinely unsteady flow. Mesh/domain independence and a matching reference require additional evidence. A substitute slab's transit test cannot certify every generated body.
+
+The prospectively registered protocol requires units/geometry/condition closure, a suitable civilian canonical reference in the realized regime, valid systematically refined grids, case-specific temporal checks, correct force integration and uncertainty assumptions. The canonical reference and engineering tolerances are not yet frozen, so absolute aerodynamic confirmation is blocked rather than retrospectively assigned a convenient threshold.
+
+\section{Prospective protocol and review state}
+The prospective protocol's SHA256 identity is
+\begin{quote}\ttfamily\footnotesize
+\nolinkurl{13ecfeaf5a5876abb0e2f025d232824b1eca2ddf5102211f85802998afd71f02}.
+\end{quote}
+It is an internal prospective registration, not a claim that historical results were registered in advance or an independent public registration. It separates lineage, free generation, computational steering and independent physical usefulness; declares the units of replication, fair controls, multiplicity treatment and computational effect margin; and lists unresolved prerequisites. Amendments must preserve the prior version and disclose whether confirmation outcomes had already been observed.
+
+Ten specialist review lanes ran on the approved route (OpenCode \texttt{surplus/deepseek-v4.1-flash-1017}), each returning a rejection of the evidence packet. That packet excluded the manuscript, supplement, figures and raw CFD rows while including lead conclusions and every lane brief, so the lanes are \emph{not} an insulated review of this paper and their independence is not established. The lead's reconciliation is not one of these reviews. Final acceptance must retain findings, remedies, disagreements and re-review outcomes, with an explicit submission go/no-go. This supplement supplies neither actual venue acceptance nor authority to submit.
+
+\section{Reproducing the fast-prior generator results}
+Every number in the main-text generator section is produced by scripts in \texttt{research\_programme/release\_dec07/}, using the frozen VAE decoder and the frozen normalisation file. The training path avoids bfloat16 autocast deliberately, because a measured $168\times$ kernel-fallback slowdown applies to $3\times3\times3$ convolutions on the study GPU. Table~\ref{tab:gen} lists the recorded runs.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llll}
+\toprule
+Run & Purpose & Outcome & Record \\
+\midrule
+\texttt{fastrun-uncond} & unconditional, augmentation off & 2,650 epochs, loss 0.249; V1/V3/V4 pass, V2 fails & \texttt{validation-heldout.json} \\
+\texttt{fastrun-conn} & $x_0$ smoothness regulariser & stopped at 538 epochs, filaments, refuted & archived \\
+\texttt{fastrun-arm} & arm-count conditioning & 4,840 epochs, 80.0 \% label round-trip, 27.5 \% connected (n=40) & \texttt{steering-test.json} \\
+\bottomrule
+\end{tabular}
+\caption{Recorded generator runs, matching \texttt{generator-manifest.json}, which hashes every checkpoint, loss history and result record. No run is deleted when it is superseded.}
+\label{tab:gen}
+\end{table}
+
+\subsection{Preregistered criteria}
+The steering test fixes four arm counts, five held-out seeds and three criteria (diagonal accuracy at least 50 \%, every requested class the row maximum, median occupancy inside the corpus band). The criteria were written into \texttt{test\_steering.py} before the first conditioned sample existed.
+
+Three qualifications were added after independent review and must travel with any number quoted from this test. First, the denominator originally summed only the four target-class rows, so a draw whose spurious harmonic fell outside those classes was silently dropped; the corrected denominator counts every draw, and the final checkpoint scores \textbf{16 of 20 = 80.0 \%}, not the 84.2 \% first reported. Second, the measurement uses the same harmonic estimator that produced the training labels, so it establishes label round-trip fidelity rather than independently verified steering; an outline-based independent estimator was implemented and rejected because it returned zero for 30 of 60 real corpus shapes. Third, the intermediate checkpoints that produced 61.1 \% and 73.7 \% were written over in place during training and cannot be re-measured, so those two figures are withdrawn rather than cited. On the one reproducible checkpoint the composite test passes, after the occupancy band was corrected from the raw voxel cache (1.0--3.5 \%) to the decoded-real 10th--90th percentile (0.82--2.64 \%); because that correction came after seeing the result, it was frozen and re-tested forwards on twenty unused seeds, where the median decoded occupancy was 0.95 \% (12 of 20 draws inside the band, 95 \% interval 36--81 \%). A separate forty-draw run gave a 0.71 \% median, just under the band, so the margin is thin.
+
+The remedies tried against fragmentation were each compared on few draws, which cannot support a claim of refutation, so they are reported as not demonstrated rather than closed.
+
+\subsection{Known non-reproductions}
+No generated geometry has been submitted to the fluid-evaluation stage, so no CFD number in this supplement pertains to the fast prior. Connectivity depends on the sampling temperature. At unit temperature the generated population is 27.5\% single-component (11 of 40, 95\% interval 14.6--43.9\%) against 77.5\% for real latents decoded the same way (31 of 40, 61.5--89.2\%). At temperature 0.7 the figure is 32 of 40 = 80.0\% (95\% interval 64.4--90.9\%) on forty unused seeds, mean 1.58 components, median occupancy 0.98\% inside the decoded band; a sweep gives 17/20, 15/20, 15/20 and 3/20 at temperatures 0.7, 0.5, 0.3 and 1.0. The intervals now overlap, so connectivity is in the real range. Aircraft-likeness was then tested against the corpus itself rather than by eye. Each generated shape was centred and scored by its best intersection-over-union with 60 centred real training shapes, alongside flatness, dominant rotational harmonic and connectivity, with the criteria fixed before the run. Only 12 of 40 shapes pass in the first version of this test, with a mean best overlap of 0.268 against a baseline of 0.461. This figure was first computed with a centring transform that was itself broken: applying the same scorer to real shapes gave 0.260, so the original 0.268 and 0.461 were not on a comparable scale. Re-measured without any transform, against a pool of 120 decoded real shapes, the corpus baseline is 0.448 and the generated population is 0.326 - a smaller gap than first reported, but not yet correct. Both earlier pairs were also alignment-sensitive: shifting a decoded shape by five voxels drops its IoU with itself to 0.105, so a comparison that assumes a common origin measures placement as much as shape. The final measurement therefore searches translations over a bounded grid and is preceded by an enforced self-test: real shapes scored against the real pool must reproduce the pool's own similarity, otherwise the metric is declared unfit and no generated figure is reported. The self-test gives 0.395, so the metric is fit, and the generated population reaches 0.241 - below the comparability floor of 80\% of the self-test value - with 34 of 40 connected and median occupancy 1.04\%. On that scale the generated population sits below the self-test. A same-metric comparison changes how this gap should be read. Taking the nearest real design to a generated sample and perturbing it by five per cent scores 0.132 and 0.511 on the same aligned metric, against 0.131 and 0.437 for the generated samples themselves. The generated shapes are therefore about as similar, and about as different, from the corpus as a perturbed real design would be on this metric, and the metric returns a wide spread even for real designs (0.379 and 0.552 in the same sample). The absolute deficit is real but the metric carries large per-sample variance, so the gap should not be read as evidence that the generator is qualitatively incapable of producing novel on-distribution designs. What the evidence does support is narrower: no generated geometry has been shown to be aircraft-like by any measure with a validated self-test, and none has been passed to the fluid evaluator. The failures localise precisely: flatness matches the corpus (median 0.321 against 0.333), every sample carries a radial harmonic of at least two so no sample is an undifferentiated blob, and 34 of 40 are connected. What fails is structural overlap, meaning the generated shapes are flat radial objects of the right overall character but are not the particular arrangements real designs take. C9 therefore remains unsupported, and no generated geometry has been passed to the fluid evaluator. A latent-level diagnostic explains why tuning did not help. Interpolating linearly between two real training latents does not morph one design into the other: decoded occupancy falls from 1.83\% at one endpoint to 0.94\% at the midpoint, and the midpoint resembles neither endpoint (IoU 0.27 with each). The latent space is not locally convex - the region between two real designs is empty - and a low-temperature sampler pulls the trajectory toward exactly that region. Sweeps over guidance 1.5-8 and temperature 0.7-0.9 leave the best overlap between 0.18 and 0.23, so this is not a tuning deficiency. A control settles what "aircraft-like" should mean in practice. Taking a real design and perturbing its latent slightly, which yields a novel but on-mode shape, reaches a best overlap of 0.462 - equal to the corpus's own nearest-neighbour statistic of 0.461 - with 100\% connectivity. The diffusion sampler at its best setting reaches 0.350. So the ceiling is not imposed by the decoder or by the latent space in isolation: a latent-space neighbourhood of a real design does produce a typical novel airframe. What the learned sampler does not do is return to that neighbourhood, which is consistent with the non-convexity finding above. The earlier remedies were each compared on few draws and are reported as not established rather than refuted.
+
+\end{document}

@@ -9,11 +9,11 @@ Candid verdict. "Go" would require every gate below to pass; each gate names the
 | requirement | status | evidence |
 |---|---|---|
 | Steering responds to a target-derived condition | **PARTIAL, WEAKENED** | `fastrun-arm/steering-test.json`: **80.0 %** (16/20) at 4,840 epochs vs 25 % chance; measured with the label's own estimator, so it is label round-trip fidelity rather than verified steering |
-| …while staying inside the corpus density band | **FAIL at that checkpoint** | occupancy 0.84 % vs corpus 1.05-3.45 %; the full test passes only at 858 epochs (61.1 %) |
+| …while staying inside the density band | **MARGINAL, band-dependent** | 0.84 % against the decoded-real band 0.82-2.64 % (pass); forward retest on 20 unused seeds 0.95 % median (pass, 12/20 in band); but a separate n=40 run gives 0.71 %, below the band. Note the earlier 1.05-3.45 % cache band is invalid for decoded candidates |
 | Generated shapes are single connected bodies | **PASS at temperature 0.7** | 32/40 = 80.0 % (interval 64.4-90.9 %) on unused seeds vs real 77.5 %; 27.5 % at unit temperature |
 | Those bodies are aircraft-like | **FAIL, on a gated metric** | Enforced self-test 0.395 (translation-searched), generated 0.241 - below the 80 % floor. Adding rotational freedom lowers the self-test to 0.354 and the generated score to 0.186, so alignment cannot close the gap. Earlier pairs withdrawn for centring and alignment defects. No fluid evaluation of any generated geometry |
 
-Steering, density and connectivity are now each demonstrated on unused seeds. The remaining gap is specific: connected output is not yet reliably aircraft-like, and nothing generated has been evaluated by the CFD stage. The manuscript is written around this limitation, but a paper whose headline capability is not demonstrated cannot be submitted as a positive result.
+Steering and connectivity are demonstrated on unused seeds; density passes on one 20-seed retest but fails on an independent n=40 run, so it is marginal rather than demonstrated. The remaining gap is specific: connected output is not yet reliably aircraft-like, and nothing generated has been evaluated by the CFD stage. The manuscript is written around this limitation, but a paper whose headline capability is not demonstrated cannot be submitted as a positive result.
 
 ## Gate 2 — Numerical claims are pinned and re-derived
 
@@ -38,7 +38,7 @@ Two remedies are **not** closed: the circularity cannot be removed without an in
 
 ## What would change the verdict
 
-1. A config that passes steering *and* the occupancy band together, then a retest on seeds never used.
+1. A config that passes steering and the occupancy band together with a retest that replicates at n=40, since the 20-seed forward test passed and the 40-seed run did not.
 2. Connectivity raised toward the corpus's 100 %, or the claim narrowed to "layout-class steering without connected geometry" and the paper re-scoped as a **negative/methodological result** rather than a positive generator.
 3. An **independent arm-count estimator** that agrees with the harmonic labels on real data before it is applied to generated ones.
 4. A generator that returns to the neighbourhood of real designs. Measured ceiling: a real latent plus 5 % noise scores 0.462 best-IoU (equal to the corpus's own 0.461), while the diffusion sampler scores 0.350 - so the representation can express a typical novel airframe and the sampler does not find it. That is the specific, addressable defect.

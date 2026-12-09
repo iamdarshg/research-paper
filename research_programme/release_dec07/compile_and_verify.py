@@ -28,6 +28,7 @@ DOCS = {
         'label round-trip', 'locally convex',
         '168 times slower', 'retrieval-matched control',
         'free generation from a', 'three critical errors',
+        '56.3', '0.71', 'not equivalence', 'only differences near twenty-five',
     ],
     'supplement-working': [
         '80.0', '27.5', '0.241', '0.395', '0.511',

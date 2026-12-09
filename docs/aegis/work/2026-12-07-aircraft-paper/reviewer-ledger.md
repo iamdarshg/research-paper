@@ -90,3 +90,33 @@ This does not overturn any lane finding - the lane was right that the earlier fi
 ## Aircraft-likeness quantified (same round)
 
 C9 was checked against the corpus instead of by eye, with criteria fixed before running: best IoU against 60 centred real shapes, flatness, dominant harmonic and connectivity. **12 of 40 pass; mean best IoU 0.268 against the corpus's nearest-neighbour mean of 0.461.** Flatness (0.321 vs 0.333), harmonic and connectivity all pass, so the remaining gap is specifically that generated shapes are flat radial objects of the right kind but not the arrangements real designs take. Recorded so that "connectivity achieved" is not silently promoted into "aircraft produced".
+
+
+---
+
+# Review round v3 — manuscript-level review (2026-12-09)
+
+Three lanes (M01 claim consistency, M02 statistics, M03 reject report) reviewed the **manuscript itself** rather than the generator packet, on `surplus/deepseek-v4.1-flash-1017`. M01 and M02 returned structured findings; M03 returned narration with no findings list and is recorded as **no-signal**.
+
+## Findings accepted and remedied
+
+| # | finding | disposition |
+|---|---|---|
+| C1 | The go/no-go declared density **FAIL** against the 1.05-3.45 % cache band while the manuscript claimed corpus-scale density on the corrected band - opposite verdicts on one number | contradiction confirmed and reconciled; density now recorded as **marginal, band-dependent**, and the manuscript names the failing 40-draw run |
+| C2 | "The composite test passes" was stated without saying it fails at n=40 | manuscript now states both runs and that neither resolves the difference |
+| C3 | Steering given as "80.0 % of twenty draws" with no interval | interval added: 56.3-94.3 %, with the exact binomial tail |
+| C4 | Density presented as demonstrated on a single 20-draw median | qualified as marginal, with the n=40 failure named |
+| C5 | Interval overlap treated as equivalence for connectivity | corrected: at 40 per arm the design resolves only ~25 pp, so overlap is consistent with a 15 pp deficit |
+| C6 | "Comparable to real designs" silently compares against decoded-real 77.5 %, not the 100 % corpus, because the decoder breaks ~25 % of real designs | stated explicitly in the manuscript |
+| C7 | "All four classes modal" is near-vacuous at five draws per class | now stated as such |
+
+## Findings accepted as limitations, not yet remedied
+
+- **Post-hoc temperature selection**: 0.7 came from a sweep. The n=40 run is a different seed block, which is a guard, not a correction for having picked the value.
+- **The 80 % comparability floor** for aircraft-likeness is not derived; a distributional statistic would be better than a mean-vs-mean threshold.
+- **The perturbation control** was scored against the withdrawn 0.461 baseline and needs re-scoring on the v3 metric.
+- **The retrieval-variance claim rests on n=2.**
+
+## Standing
+
+The review is complete and it found real defects, including one direct contradiction between two deliverables. All CRITICAL items were remedied in the manuscript, the go/no-go and this ledger, and the manuscript was recompiled with the new claims added to the build gate (18 required strings). The unremedied items are recorded above and are the honest remaining work.

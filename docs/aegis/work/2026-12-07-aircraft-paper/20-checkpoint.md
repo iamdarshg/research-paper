@@ -248,6 +248,18 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 71 — abstract and discussion brought into line with the evidence
+
+The gate made this cheap to do safely, and doing it found two stale claims the earlier edits had missed.
+
+**Abstract — rewritten.** It still opened from the pre-rewrite state ("saved spatial sample metadata does not match the current checkpoint") and contained none of this line's results. It now states the three defects, the corrections, and the four measured outcomes with sample sizes and intervals, ending on the specific gap. The status banner ("independent review outstanding") was also false by now and was replaced; the date moved to 9 December.
+
+**Discussion — one clause contradicted the evidence.** It said "current-checkpoint free generation ... remain unestablished", which is no longer true: free generation at corpus density and 80 % connectivity are established. Rewritten to separate what *is* established from what is not (aircraft-likeness on a self-tested metric, untouched evaluation, physical improvement, any CFD of generated geometry), and "review outstanding" replaced with the fact that three lanes reviewed the generator packet and found three critical errors, all corrected.
+
+The gate needles were extended to cover each new load-bearing sentence (14 for the manuscript now), so a future truncation of any of these claims fails the build. All checks pass; committed as `afb7d0d` and `007647e`.
+
+The general lesson: correcting numbers in one section leaves the abstract and discussion quietly asserting the old world. Those are the two places a reader looks first, and they need the same sweep.
+
 ## Goal round 70 — build gate added and proved capable of failing
 
 The silent-truncation bug from last round was fixed as an instance; this round closes the class. `compile_and_verify.py` now:
