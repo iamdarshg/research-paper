@@ -248,6 +248,18 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 129 — two scripts wrote result records in the machine's default encoding
+
+Following the line-ending bug, I checked the neighbouring portability class: does anything depend on the platform's default text encoding?
+
+Ran the gate from a cold clone with `PYTHONIOENCODING=ascii` and `PYTHONUTF8=0` - passes. Then scanned every script that writes JSON records: **`connectivity_n40.py` and `cfd_first_generated.py` wrote with no encoding argument**, so on a machine whose ANSI code page is not UTF-8 those records either fail to write or differ byte-for-byte, changing the manifest hash for reasons unrelated to the science.
+
+**My first automated fix was itself defective.** A regex pass reported eight unencoded writes, of which four already had `encoding`; applying it blindly added a second keyword and broke `audit_sampler.py` with a syntax error. Reverted, then fixed the two genuine cases individually and confirmed every script in the directory parses.
+
+That is the sixth time this session that a repair introduced a defect, and the first where the defect was caught by the repair's own compile check rather than by later review - which is the reason the fixer compiled its output.
+
+Both scripts now specify `encoding='utf-8'`. Verified: cold clone, forced non-UTF-8 console, gate exits 0. Committed as `5788cbd`.
+
 ## Goal round 128 — the gate could not pass in a fresh clone, for a reason that was not the gate's fault
 
 Tested the gate the way an outside reader would use it: fresh clone, run the build. It failed.
