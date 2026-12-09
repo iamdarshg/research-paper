@@ -248,6 +248,22 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 119 — two different measurements were being quoted as one population
+
+Audited figure provenance rather than figure value. The similarity score 0.273 rests on **twenty** shapes; the flatness 0.27 rests on **twelve** and is exactly 7/26 of a deterministic descriptor. The conclusion had placed them side by side - "reach 0.273 over twenty shapes... and they are somewhat flatter than real planforms (0.27 against 0.36)" - which reads as one sample measured variously. It is two samples on two metrics.
+
+| figure | measurement | n |
+|---|---|---|
+| 0.273 (0.189-0.358) | alignment-invariant overlap | **20** |
+| 0.27 vs 0.36 | planform flatness descriptor | **12 vs 100** |
+| 1.19 % vs 2.21 % | decoded occupancy | **12 vs 100** |
+
+Both the conclusion and the body now name the sample each figure comes from and state that the two must not be quoted as one population. Guarded: removing the sample-size disambiguation fails with exit 1.
+
+**This is a subtler class than the earlier contradictions.** Nothing was false - every number is correct and correctly measured. What was wrong is the **implication that they came from one population**, which no individual figure check would catch and which the needles could not catch either, because the sentence was grammatical and every number in it was right.
+
+Committed as `dc12dd4`; gate at 104/15 strings.
+
 ## Goal round 118 — three sentences denied a result the paper reports
 
 Applied the claim-search method to CFD, and found the worst contradiction of the session - worse than the density one, because it cuts the other way.
