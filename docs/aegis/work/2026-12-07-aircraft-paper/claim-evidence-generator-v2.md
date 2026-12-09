@@ -180,6 +180,12 @@ An interval audit of the manuscript found several small-sample claims stated wit
 
 **Every interval overlaps every other**, so the monotonic rise is a direction of motion, not a separation between settings. It is now reported as suggestive. The temperature-control connectivity values (8/8, 7/8, 2/8 at n=8) are wide for the same reason but their extremes still separate.
 
+## The density band describes the corpus bulk, not its population
+
+Decoding 200 real designs: median 2.09 %, p10 0.68 %, p90 3.64 %, min 0.24 %, max 6.03 %. **8 of 200 below 0.5 %, 35 of 200 below 1.0 %.**
+
+So the 0.82-2.64 % band used in the density test excludes one real design in five by construction. A generated sample at 0.24 % is unusual but not outside what real designs do. This weakens the density criterion in both directions: passing it is less impressive, and failing it is less damning.
+
 ## How to read C7
 
 C7 is the only positive generation-side claim available, and it is deliberately narrow: the model **responds to an arm-count condition**, measured against a fixed estimator, with chance at 25 %. It is not a claim that conditioned samples are good aircraft, and it does not survive alone for a "steerable generative design" headline until C8 is resolved.

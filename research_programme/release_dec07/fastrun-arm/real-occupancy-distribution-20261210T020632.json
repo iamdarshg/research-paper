@@ -1,0 +1,12 @@
+{
+  "standing": "real-latent decoded occupancy distribution, N=200 corpus designs, frozen VAE",
+  "median": 2.09,
+  "p10": 0.68,
+  "p90": 3.64,
+  "min": 0.24,
+  "max": 6.03,
+  "below_0.5pct": 8,
+  "below_1.0pct": 35,
+  "finding": "the corpus is not a tight density band: 1 in 25 real designs decode below 0.5% occupancy and 1 in 6 below 1.0%. The p10-p90 band (0.82-2.64%) used for the density test therefore describes the bulk, not the population. A generated sample at 0.24% is unusual but not outside what real designs do, so low-occupancy generated samples should not be read as failures without checking which mode they belong to.",
+  "implication": "the density criterion is weaker than stated: it excludes 20% of real designs by construction."
+}
