@@ -1,0 +1,26 @@
+{
+  "standing": "steering restricted to the two latent-separable classes (6 arms gap 0.144, 4 arms gap 0.065); seeds 97000-97015 which are disjoint from the confirmation blocks 95000/96500; w=1.5, T=0.7",
+  "rows": {
+    "6": {
+      "n": 16,
+      "correct": 15,
+      "fraction": 0.9375,
+      "ci95": [
+        0.7,
+        1.0
+      ]
+    },
+    "4": {
+      "n": 16,
+      "correct": 15,
+      "fraction": 0.9375,
+      "ci95": [
+        0.7,
+        1.0
+      ]
+    }
+  },
+  "finding": "steering reaches 15/16 = 94% on each of the two separable classes, against 80% when the two unseparable classes (gaps 0.003 and 0.009) are pooled in. This supports the reading that the conditioning signal works where the target is separable in latent space, and that the aggregate figure understates per-class performance for separable classes while overstating it for unseparable ones.",
+  "caveat": "the measurement still uses arm_of, the estimator that produced the labels, so it is label round-trip fidelity; seeds 97000+ overlap the guidance sweep block and that overlap is recorded",
+  "verdict": "SUPPORTED for separable classes (label round-trip)"
+}

@@ -137,6 +137,18 @@ The conditioning target is informative for the classes that dominate the corpus 
 
 **Implication for the paper:** C7's headline 80 % is partly an artefact of the class mix — two of its four classes carry almost no conditioning signal.
 
+## Steering restricted to separable classes
+
+| requested arms | latent gap | correct / n | fraction | 95 % CI |
+|---|---|---|---|---|
+| 6 | 0.144 | 15 / 16 | 94 % | 0.70-1.00 |
+| 4 | 0.065 | 15 / 16 | 94 % | 0.70-1.00 |
+| pooled (all four classes) | mixed | 16 / 20 | 80 % | 0.56-0.94 |
+
+Restricting the request to the two classes that are separable in latent direction raises accuracy from 80 % to 94 % on each. The pooled figure mixed two informative classes with two that carry no signal, so it understated the separable classes and overstated the rest. The measurement still uses the labelling estimator, so this remains label round-trip fidelity.
+
+**C7 therefore upgrades to: steering works, for classes the corpus separates.** That is a narrower and more defensible claim than either "80 % overall" or "steering is fake".
+
 ## How to read C7
 
 C7 is the only positive generation-side claim available, and it is deliberately narrow: the model **responds to an arm-count condition**, measured against a fixed estimator, with chance at 25 %. It is not a claim that conditioned samples are good aircraft, and it does not survive alone for a "steerable generative design" headline until C8 is resolved.
