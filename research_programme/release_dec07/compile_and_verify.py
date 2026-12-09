@@ -37,6 +37,7 @@ DOCS = {
     ],
     'supplement-working': [
         '80.0', '27.5', '0.241', '0.395', '0.511', 'Twelve of the eighteen', 'earlier count is withdrawn',
+        'Pooled evidence', '55/70', '30/32', '28/32', '93.8', '87.5',
     ],
 }
 
@@ -45,7 +46,7 @@ def unescaped_percent(src: str) -> list[int]:
     return [src.count('\n', 0, m.start()) + 1 for m in re.finditer(r'(?<!\\)%', src)]
 
 
-REQUIRED = {'manuscript-working': 50, 'supplement-working': 7}
+REQUIRED = {'manuscript-working': 50, 'supplement-working': 13}
 
 
 def main() -> int:

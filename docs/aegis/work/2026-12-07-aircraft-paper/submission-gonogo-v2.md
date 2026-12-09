@@ -22,14 +22,14 @@ Supporting diagnostics that explain the last two rows rather than excuse them:
 - The sampler has **two modes**: 4 of 8 samples are near-copies of a real design (0.94 IoU), 4 are novel but dissimilar (0.26).
 - **Copying is set by guidance strength**: near-copy rate rises 20 % -> 40 % from weight 1.0 to 5.0, so class-fidelity and copying trade against one knob.
 
-## Pooled headline figures
+## Pooled headline figures (computed by `claim-audit.py`, not transcribed)
 
 | claim | pooled | 95 % CI |
 |---|---|---|
 | Connectivity T=0.7 | 78.6 % (55/70) | 67.1-87.5 % |
-| Connectivity T=1.0 | 27.5 % (11/40) | 14.6-43.9 % |
 | Steering, six arms | 93.8 % (30/32) | 79.2-99.2 % |
 | Steering, four arms | 87.5 % (28/32) | 71.0-96.5 % |
+| Connectivity T=1.0 | 27.5 % (11/40) | 14.6-43.9 % |
 | Aircraft-likeness | 0.273 (n=20) | 0.189-0.358 |
 
 ## Gate 2 — Are the numerical claims pinned?
