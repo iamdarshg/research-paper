@@ -248,6 +248,20 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 66 — perturbation control puts the defect in the sampler, not the latent space
+
+Added the control that separates "the representation cannot express aircraft" from "the sampler cannot find them". A real design whose latent is perturbed is still novel but on-mode.
+
+| mode | mean best IoU to a real shape | single-component | occupancy |
+|---|---|---|---|
+| diffusion, temperature 0.7 | **0.350** | 100 % | 1.39 % |
+| real latent + 5 % noise | **0.462** | 100 % | 1.75 % |
+| real latent + 2 % noise | **0.462** | 100 % | 1.75 % |
+
+The perturbed design reaches **0.462**, equal to the corpus's own nearest-neighbour statistic (0.461). So the decoder and the latent space **can** express a typical novel airframe at full connectivity; the diffusion sampler simply does not return to that neighbourhood, which matches the non-convexity measurement two rounds ago.
+
+This is the most actionable result of the line and it changes the recommended fix. Not "replace the encoder" (the earlier guess) but "make generation return to the latent neighbourhood of real designs" - a strictly smaller, testable engineering problem. Recorded in the manuscript, supplement, claim table and go/no-go; committed as `0abf256`.
+
 ## Goal round 65 — the C9 gap explained: real latents do not interpolate
 
 Rather than tuning blind, I asked what the low-temperature sampler is actually converging to.
