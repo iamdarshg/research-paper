@@ -72,6 +72,18 @@ Two classes of file, stated so reproduction is not overstated:
 
 The file hash covers the torch container (pickle framing, key order, metadata), the state-dict hash covers only the numbers. Neither is a substitute for the other, and a reviewer who computes the second and finds it differs from the first has found the container, not an error.
 
+## Recorded flags a reader should not have to discover
+
+Two fields in the result records contradict a casual reading of the tables above:
+
+| record | field | value | meaning |
+|---|---|---|---|
+| `cfd-generated/cfd-first-*` | `lbm_converged` | **0.0** | the fluid run is a fixed-200-step state, not a converged solution |
+| `craft-confirmation-*` | `median` | **0.211** (mean 0.273) | left-skewed; the typical sample is well below the mean |
+| `forward-band-*` | `values` | 8 of 20 below the band, **0 above** | the density misses are one-sided (too sparse, never too dense) - the run is marginal, not established |
+
+Both are now stated in the manuscript, the claim table and the go/no-go. They are repeated here because anyone reading the index alone would otherwise see only the summary statistics.
+
 ## Known gaps in this index
 
 - `steering-test.json` is a single overwritten record; the intermediate checkpoints (858 and 2,001 epochs) that once "passed" were trained over in place and cannot be re-measured. Their figures are withdrawn in the manuscript.
