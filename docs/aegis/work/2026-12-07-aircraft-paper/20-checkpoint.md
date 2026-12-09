@@ -248,6 +248,22 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 98 — the paper's own framing was still describing a version that had not run its experiments
+
+Read the introduction's aims statement against what the paper now contains.
+
+**It was stale in a way none of the previous sweeps caught**, because it is not a number and not a claim - it is a description of the paper's own purpose:
+
+> "This working paper has three aims: ... and **state falsifiable confirmation tests before further experiments**."
+
+That was true when the paper was a protocol. It is no longer true: the generator was rebuilt, retrained, and its confirmation tests were **executed** on disjoint seed blocks. The framing has been updated to four aims, including "rebuild and retrain the spatial generator so that its failures can be measured rather than asserted", and now states the outcome directly (density and connectivity reached, aircraft-likeness not).
+
+**The related fix.** The "Prospective validation framework" section correctly remains a protocol, but a reader arriving after the generator section would not know which of its four claims had since been tested. It now says so - free generation and steering have been tested, the framework remains prospective for an untouched evaluation population and independent physical usefulness, and "the results reported here do not retroactively satisfy it."
+
+That last sentence matters most. It is the difference between a paper that ran experiments and one that quietly reframes a protocol as if it had been met.
+
+Gate at 56 manuscript strings. Committed as `77e563b`.
+
 ## Goal round 97 — claim-language sweep finds the last unhedged density claim
 
 Scanned the rendered manuscript for unhedged claim verbs (`passes`, `demonstrates`, `proves`, `confirms`, `achieves`, `validates`) and read each hit in context. Most are correctly qualified - "it does not prove that dimensional drag worsened", "has to show ... and it does not yet do so". One was not:
