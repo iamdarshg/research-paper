@@ -248,6 +248,26 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 80 — my CFD conclusion was wrong: the metrics disagree in sign
+
+Last round I reported `drag_coefficient` (0.198-0.536) as though it were the solver's verdict. Reading the solver source showed what that field actually is: **physical force divided by a per-shape dimensional reference area** (`projected_cells × 0.01²`), so it is partly a size normalisation, not a shape comparison.
+
+All three quantities the solver returns, six generated versus six real:
+
+| quantity | generated | real | p |
+|---|---|---|---|
+| raw bounce-back momentum exchange | 0.941 | 0.861 | **1.00** (no separation) |
+| projected-area-normalised Cd | **0.450** | 0.621 | **0.009** (generated better) |
+| physical Cd | 0.285 | 0.305 | 0.24 (ordering **reverses**, n.s.) |
+
+So the honest statement is not "no difference" and not "generated wins" - it is that **the direction depends on the normalisation**, with the raw momentum exchange showing no separation at all. A single-number drag comparison would have misled in either direction, which is a more useful result than the one I posted.
+
+Still non-claim-bearing: effective Reynolds 277 against 10^6 requested.
+
+**The gate caught the rewrite.** Replacing the paragraph removed two strings that were registered as needles, and the build failed with `rendered text missing ['0.536', 'precondition for any CFD-informed claim']`. That is the gate doing exactly what round 79 hardened it to do - a pass can no longer survive a changed claim. Needles updated to the corrected claims; 38 strings pass.
+
+Committed as `f082efc`.
+
 ## Goal round 79 — first fluid evaluation of generated geometry
 
 The paper's largest hole was that no generated geometry had ever reached the CFD stage. It now has, in the most bounded form available: the repository's own D3Q27 lattice-Boltzmann solver, 32^3 grid, 200 steps, twelve shapes (six generated at the confirmed settings, six real designs as control), identical settings.
