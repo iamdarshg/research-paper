@@ -30,7 +30,7 @@ Supporting diagnostics that explain the last two rows rather than excuse them:
 | Steering, six arms | 93.8 % (30/32) | 79.2-99.2 % |
 | Steering, four arms | 87.5 % (28/32) | 71.0-96.5 % |
 | Connectivity T=1.0 | 27.5 % (11/40) | 14.6-43.9 % |
-| Aircraft-likeness | 0.273 (n=20) | 0.189-0.358 |
+| Aircraft-likeness | 0.273 (n=20) | 0.189-0.358; planform flatter (0.27 vs 0.36) |
 
 ## Gate 2 — Are the numerical claims pinned?
 

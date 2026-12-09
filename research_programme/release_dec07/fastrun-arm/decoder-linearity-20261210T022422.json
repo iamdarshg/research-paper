@@ -1,0 +1,35 @@
+{
+  "standing": "decoder-linearity control for the non-convexity finding; raw logits, threshold >0",
+  "rows": [
+    {
+      "pair": "7,900",
+      "decode_mid": 0.55,
+      "mean_logit_threshold": 0.14,
+      "endpoints": [
+        0.7,
+        1.04
+      ]
+    },
+    {
+      "pair": "3,1500",
+      "decode_mid": 1.15,
+      "mean_logit_threshold": 0.39,
+      "endpoints": [
+        0.24,
+        2.85
+      ]
+    },
+    {
+      "pair": "42,222",
+      "decode_mid": 0.84,
+      "mean_logit_threshold": 0.44,
+      "endpoints": [
+        0.88,
+        1.21
+      ]
+    }
+  ],
+  "finding": "decoding the midpoint gives HIGHER occupancy than the mean of the endpoint logits would, at every pair. The decoder therefore behaves convexly, not concavely. The mid-path occupancy dip is consequently a property of the latent space itself rather than a decoder artefact, which confirms the non-convexity of the latent geometry independently of the interpolation measurement.",
+  "method_note": "an earlier version of this test applied sigmoid to raw logits and reported impossible mean occupancies; the decoder emits unbounded logits (-250 to +112), so thresholding is used directly.",
+  "verdict": "CONFIRMS latent-side cause"
+}

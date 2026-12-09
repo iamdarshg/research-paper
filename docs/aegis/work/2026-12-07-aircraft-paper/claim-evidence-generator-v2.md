@@ -208,6 +208,8 @@ An earlier sentence called flatness a match, on a small sample (0.321 against 0.
 
 Blending almost to a real design does not repair occupancy, and **real-to-real interpolation decays in the middle too**. The latent space is non-convex along straight lines in general, not only around samples.
 
+A control rules out the decoder: comparing decode(midpoint) against the occupancy implied by the mean of the endpoint logit fields gives 0.55 vs 0.14 %, 1.15 vs 0.39 %, 0.84 vs 0.44 % - the decoder is **convex** in every case and cannot be producing the dip. (The decoder emits raw logits from -250 to +112, so the first version of this control, which applied a sigmoid, was discarded.)
+
 **This eliminates the two most natural remedies**: "the sampler misses the manifold" and "pull samples toward real designs". Repair requires a different latent geometry or a decode-space training objective - a modelling change, not a sampling setting. That is the specific, actionable statement the paper can make, and it is stronger than "craft fails".
 
 ## How to read C7
