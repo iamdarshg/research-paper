@@ -1,0 +1,27 @@
+{
+  "standing": "INDEPENDENT replication of separable-class steering; fresh seed block 110000-110031; settings frozen (w=1.5, T=0.7); classes 4 and 6 only",
+  "seeds": [
+    110000,
+    110031
+  ],
+  "rows": {
+    "6": {
+      "n": 16,
+      "correct": 15,
+      "fraction": 0.9375,
+      "ci95": [
+        0.697679261565468,
+        0.9984188882772341
+      ]
+    },
+    "4": {
+      "n": 16,
+      "correct": 13,
+      "fraction": 0.8125,
+      "ci95": [
+        0.5435434537683882,
+        0.9595262660940541
+      ]
+    }
+  }
+}

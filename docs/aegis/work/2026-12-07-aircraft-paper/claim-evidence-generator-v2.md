@@ -141,13 +141,15 @@ The conditioning target is informative for the classes that dominate the corpus 
 
 | requested arms | latent gap | correct / n | fraction | 95 % CI |
 |---|---|---|---|---|
-| 6 | 0.144 | 15 / 16 | 94 % | 0.70-1.00 |
-| 4 | 0.065 | 15 / 16 | 94 % | 0.70-1.00 |
+| 6 | 0.144 | 15 / 16, **15 / 16 on replication** | **94 %** | 0.70-1.00 |
+| 4 | 0.065 | 15 / 16, **13 / 16 on replication** | 94 % -> **81 %** | 0.54-0.96 |
 | pooled (all four classes) | mixed | 16 / 20 | 80 % | 0.56-0.94 |
+
+**Replication matters.** On a fully fresh block (110000-110031) the six-arm class repeats at 15/16 while the four-arm class falls from 15/16 to 13/16. Only the most separable class replicates; the four-arm figure was optimistic on the first block. The defensible claim is therefore **"steering replicates for the six-arm class (94 %)"**, not for both.
 
 Restricting the request to the two classes that are separable in latent direction raises accuracy from 80 % to 94 % on each. The pooled figure mixed two informative classes with two that carry no signal, so it understated the separable classes and overstated the rest. The measurement still uses the labelling estimator, so this remains label round-trip fidelity.
 
-**C7 therefore upgrades to: steering works, for classes the corpus separates.** That is a narrower and more defensible claim than either "80 % overall" or "steering is fake".
+**C7: steering replicates for the most separable class (94 %), and is not established for the other separable class (81 % on replication, interval 0.54-0.96).** Narrower than "80 % overall" and supported by an independent seed block.
 
 ## How to read C7
 

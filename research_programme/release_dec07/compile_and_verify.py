@@ -31,7 +31,7 @@ DOCS = {
         '56.3', '0.71', 'not equivalence', 'only differences near twenty-five',
         '0.424', '0.412', '76.7', '57.7', '0.352',
         'near-copies', 'two modes', 'mode-aware reporting',
-        '0.621', '0.450', '15 of 16 on each', 'understates performance on the separable', '0.432 for eleven', 'not linearly separable', 'no temperature at which samples', '0.318', 'reverses the ordering', 'not physical validation', 'geometry-dependent loads', 'misleading in either direction',
+        '0.621', '0.450', 'repeats at 15 of 16', 'understates performance on the separable', '0.432 for eleven', 'not linearly separable', 'no temperature at which samples', '0.318', 'reverses the ordering', 'not physical validation', 'geometry-dependent loads', 'misleading in either direction',
         '0.479', 'would be worse at higher guidance', '0.273', '96500',
         'stated convention, not a derived threshold', 'too few draws to establish',
     ],

@@ -20,6 +20,7 @@ Built 2026-12-09 from the records in `research_programme/release_dec07/fastrun-a
 | `temperature-craft-control-*` | 99500+ | T in {0.7,0.85,1.0} | no temperature recovers craft; both degrade | current |
 | `class-separation.json` | corpus labels | cosine within vs between arm classes | steering is class-dependent, explains copying | current |
 | `steering-separable-*` | 97000-97015 | w=1.5, T=0.7, classes 4 and 6 | 15/16 = 94 % each on separable classes | current (seed block overlaps the guidance sweep) |
+| `steering-separable-replication-*` | **110000-110031** | w=1.5, T=0.7, classes 4 and 6 | six arms 15/16 replicates; four arms 13/16 | **replication** |
 | portfolio figure | 99000+, 99100+, 99200+ | three guidance rows | 12/18 connected, rows independent | current |
 
 ## Disjointness audit
