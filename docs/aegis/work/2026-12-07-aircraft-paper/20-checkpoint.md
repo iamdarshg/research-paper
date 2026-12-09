@@ -248,6 +248,20 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 127 — the reviewer ledger stopped before the work that changed the verdict
+
+Having gated three decision documents last round, I checked the fourth: the reviewer ledger. Its `## Standing` section still said "18 required strings" and its last finding predated the retraining, the confirmation runs and the fluid attempt.
+
+**Its verdict was right and its evidence base was not current.** That is the precise failure a ledger of independent findings is supposed to guard against.
+
+Added a post-review section recording the five findings that came afterwards - bimodality, median 0.211, one-sided density, the non-converged fluid run, and the five excluded sampling remedies - and **labelled them explicitly as author measurements, not independent-lane findings**. Writing them in without that label would have been the same drift in the opposite direction: borrowing the authority of an independent review for work it never saw.
+
+**The gate caught my own inventiveness.** Adding the ledger to `decision_docs_consistent`, I listed an `'acknowledged'` token that does not exist in the ledger - a requirement I imagined rather than derived. The build refused immediately. Removed it and the check passed on substance.
+
+Proved the gating works: altering `median 0.211` in the ledger fails with exit 2 naming the file and flag; restoring returns 0.
+
+All four documents - manuscript, supplement, go/no-go, claim table, evidence index, reviewer ledger - are now under one gate. Committed as `a0a1984`.
+
 ## Goal round 126 — the decision documents were never under the build gate at all
 
 Asked a structural question instead of checking prose: **does the build verify the go/no-go, the claim table and the evidence index?** It did not. Grepping the gate for those filenames returned nothing; only the index was touched, and only by the earlier value-trace check.
