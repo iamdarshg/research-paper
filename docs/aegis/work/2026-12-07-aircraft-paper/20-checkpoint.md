@@ -248,6 +248,24 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 68 — C9 now rests on a gated, alignment-invariant metric (third and final revision)
+
+The round-67 correction was itself still wrong: it assumed a common origin. Measured directly, **shifting a decoded shape by five voxels drops its IoU with itself to 0.105**, so any unaligned comparison scores placement rather than shape.
+
+`aircraft_likeness_aligned.py` fixes the class of error rather than the instance:
+1. IoU is maximised over a bounded translation search (+-6 voxels, step 2), so the score is position-invariant.
+2. An **enforced self-test runs first**: real shapes scored against a pool of real shapes must reproduce the pool's own similarity. If it does not, the script refuses to report a generated number at all.
+
+Result: self-test **0.395** (metric fit), generated **0.241**, below the 80 % comparability floor. So the C9 gap is real, and it is now measured by a metric that demonstrably scores real designs correctly before being pointed at generated ones.
+
+| version | baseline | generated | withdrawal reason |
+|---|---|---|---|
+| 1 | 0.461 | 0.268 | centring corrupted volumes (real-vs-real 0.260) |
+| 2 | 0.448 | 0.326 | alignment-sensitive (5-voxel shift -> 0.105) |
+| **3** | **0.395 self-test** | **0.241** | kept |
+
+Three revisions of one metric, each caught by a control on real data rather than by reading code. The claim table now lists all three so a reader can see the correction history instead of a single number with unknown provenance. Manuscript and supplement recompiled (10 and 6 pages) with 0.241, 0.395 and 0.105 verified present. Committed as `7a9a8c8`.
+
 ## Goal round 67 — my aircraft-likeness metric was broken; corrected
 
 Two rounds of measurement contradicted each other: generated latents had cosine 0.98 to their nearest real latent and decoded at 0.81-0.95 IoU with it, yet the aircraft-likeness score said 0.268 against a 0.461 baseline. One of them had to be wrong.

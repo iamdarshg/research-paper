@@ -55,6 +55,10 @@ Rule added: any similarity metric must first reproduce the corpus's own self-sim
 
 The pattern is consistent across all three: the gap is real. Version 3 is the only one where the metric demonstrably scores real shapes correctly before being applied, and it is therefore the only one cited.
 
+## Rotation does not rescue the C9 gap (negative control)
+
+Granting the scorer four rotational degrees of freedom lowers the self-test from **0.395 to 0.354** and the generated score from **0.241 to 0.186**. Extra alignment freedom makes every comparison easier and less discriminative, so it cannot be used to close the gap - it only widens it. The translation-only version is kept as the reported metric because it has the highest self-test and therefore the strongest validation.
+
 ## How to read C7
 
 C7 is the only positive generation-side claim available, and it is deliberately narrow: the model **responds to an arm-count condition**, measured against a fixed estimator, with chance at 25 %. It is not a claim that conditioned samples are good aircraft, and it does not survive alone for a "steerable generative design" headline until C8 is resolved.
