@@ -248,6 +248,20 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 92 — hash verification added; and my audit of it was wrong first
+
+The manifest recorded 56 hashes but nothing verified them. Running an independent audit reported **32 mismatches** - alarming, and wrong.
+
+**The 32 were my bug.** Run files are stored as `{"bytes", "sha256"}` dicts; scripts are stored as bare hash strings. My checker compared a dict to a hash string, so every dict entry "failed". Checked correctly, **55 of 56 matched**, and the single genuine failure was `compile_and_verify.py` - a file I edited after building the manifest.
+
+So the manifest was sound and my audit was not. That is the eighth self-caught defect this session and the first where the *checker* was the thing at fault rather than the data - worth recording precisely because a false alarm of 32 failures is the kind of result that would otherwise trigger a needless rebuild and hide nothing.
+
+**Fixes:** manifest rebuilt (0/56 mismatches); the gate now verifies every pinned hash as well as coverage, with the entry-shape hazard documented in the function so the mistake is not repeated; and the insertion was done via a script file (`apply_gate_hashcheck.py`) after an inline edit silently failed an assert, so the audit trail shows exactly what changed.
+
+**Proved the check fails:** a one-byte change to a result record gives `exit 2` with `fastrun-arm/claim-audit.json hash mismatch (rebuild the manifest)`; restoring the byte returns exit 0.
+
+Committed as `8b54b9d`.
+
 ## Goal round 91 — the manifest covered 13 of 25 scripts
 
 The reproducibility manifest was described in the go/no-go as pinning "runs, checkpoints and scripts". It pinned **13 of the 25 scripts on disk**. Missing were `cfd_first_generated.py`, `render_portfolio.py`, `claim-audit.py`, `retrain_prior.py`, `evaluate_guidance.py`, `diagnose_latents.py` and six others - that is, the scripts behind the fluid evaluation, the portfolio figure and the pooled audit.
