@@ -248,6 +248,25 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 128 — the gate could not pass in a fresh clone, for a reason that was not the gate's fault
+
+Tested the gate the way an outside reader would use it: fresh clone, run the build. It failed.
+
+First failure: 15 of 31 scripts "hash mismatch". Verified the diffs were purely line endings - every file identical after normalising CRLF. The cause was **`core.autocrlf=true` with no `.gitattributes`**: git converted text to CRLF on checkout while the manifest had been built from local bytes.
+
+Second failure, after adding `.gitattributes`: JSON result records, still mismatch. Those files **do use CRLF** in the working tree (written by the trainer on Windows), while git stored LF, so byte-exact hashing could never agree across a checkout.
+
+**The fix was not to relax the check but to define the canonical form.** `.gitattributes` forces LF for text; both the manifest builder and the gate hash the LF-normalised bytes for text files and raw bytes for binaries; and checkpoints, absent by stated policy, are no longer reported as failures while present ones are still hash-checked.
+
+| step | fresh-clone result |
+|---|---|
+| before | exit 2, 15 scripts then all JSON records |
+| after | **exit 0, all checks passed** |
+
+**This is the most consequential defect of the session** in terms of reproducibility: for 127 rounds the manifest would have failed for anyone who cloned the repository, and I had tested reproducibility end to end exactly once - in round 99, against the *analysis*, not the *manifest*. The claim audit reproduced; the build did not.
+
+Committed as `22bff1c`, `0db8b8f`, `8abaade`.
+
 ## Goal round 127 — the reviewer ledger stopped before the work that changed the verdict
 
 Having gated three decision documents last round, I checked the fourth: the reviewer ledger. Its `## Standing` section still said "18 required strings" and its last finding predated the retraining, the confirmation runs and the fluid attempt.
