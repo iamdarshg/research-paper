@@ -248,6 +248,20 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 122 — the craft result reports its mean and hides its median
+
+Read every field of the confirmation records, as last round did for CFD.
+
+`craft-confirmation-*.json` records `mean: 0.2733`, **`median: 0.2113`**, `fraction_below_selftest: 0.85`. A gap of 0.06 between mean and median on a 0-0.4 scale is a strongly left-skewed distribution: a few samples score near the reference and the typical shape scores far below.
+
+**The median appeared nowhere in the manuscript.** Every one of the eight places quoting craft used the mean 0.273.
+
+Now stated in three places - the result sentence ("mean 0.273 but median 0.211, so the distribution is left-skewed and a typical generated shape scores well below the mean"), the abstract, and the conclusion - and recorded in the claim table as C9.
+
+**This is the fifth consecutive round where the defect is an omission that flatters the paper.** Mean instead of median, no CFD claim row, no convergence statement, "no geometry evaluated" when it was, pooled-and-single-block side by side. Each was individually true and jointly misleading.
+
+Also worth recording: adding the median invalidated two needles and the gate refused until they were retired - the mechanism doing what it should when a guarded figure changes. Committed as `0252efc`; gate at 106/15 strings.
+
 ## Goal round 121 — the CFD run was never converged, and the paper did not say so
 
 Rather than re-checking prose, I read **every field** of `cfd-first-*.json` and compared it to what the manuscript says.
