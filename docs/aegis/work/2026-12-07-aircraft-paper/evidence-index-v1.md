@@ -25,6 +25,7 @@ Built 2026-12-09 from the records in `research_programme/release_dec07/fastrun-a
 | `planform-metrics-*` | 120000+ gen, 100 real | flatness and occupancy | generated flatter, half occupancy | current |
 | `recall-blend-*` | 130000+ | latent blend alpha 0-0.75 | blending does not repair occupancy | current |
 | `decoder-linearity-*` | corpus pairs | decode(mid) vs mean logits | decoder convex; dip is latent-side | current |
+| `interp-distance-*` | 20 random real pairs | midpoint occupancy vs distance | dip local, not global | current |
 | portfolio figure | 99000+, 99100+, 99200+ | three guidance rows | 12/18 connected, rows independent | current |
 
 ## Disjointness audit
