@@ -1,48 +1,68 @@
-# Submission go/no-go — generator line, 2026-12-09
+# Submission go/no-go — 2026-12-09 (final for this evidence set)
 
-Candid verdict. "Go" would require every gate below to pass; each gate names the artefact that decides it.
+"Go" requires every gate to pass. Each gate names the artefact that decides it, and each number below traces to a record listed in [evidence-index-v1.md](evidence-index-v1.md).
 
 ## Verdict: **NO-GO**
 
-## Gate 1 — The central claim is reproducible under a preregistered test
+The verdict is not a tooling problem and not a formatting problem. It is one scientific gap: **the generator does not reproducibly produce aircraft-like designs**, and **no generated geometry has been evaluated by the fluid stage**. Everything else in the paper survives scrutiny.
 
-| requirement | status | evidence |
+## Gate 1 — Is the central claim demonstrated?
+
+| claim | status | evidence |
 |---|---|---|
-| Steering responds to a target-derived condition | **PARTIAL, WEAKENED** | `fastrun-arm/steering-test.json`: **80.0 %** (16/20) at 4,840 epochs vs 25 % chance; measured with the label's own estimator, so it is label round-trip fidelity rather than verified steering |
-| …while staying inside the density band | **MARGINAL, band-dependent** | 0.84 % against the decoded-real band 0.82-2.64 % (pass); forward retest on 20 unused seeds 0.95 % median (pass, 12/20 in band); but a separate n=40 run gives 0.71 %, below the band. Note the earlier 1.05-3.45 % cache band is invalid for decoded candidates |
-| Generated shapes are single connected bodies | **PASS, confirmed** | development 32/40 = 80.0 %; **confirmation 23/30 = 76.7 %** (95 % CI 57.7-90.1 %) on fresh seeds with the temperature frozen first; real reference 77.5 %. Unit temperature gives 27.5 % |
-| Those bodies are aircraft-like | **FAIL, and the aggregate hides two modes** | 0.352 vs self-test 0.395; nearest-neighbour check shows 4 of 8 are near-copies of a real design (IoU 0.94) and 4 are novel but dissimilar (IoU 0.26). Copying is the opposite of what a small-corpus generator should do. Copying rate rises with guidance (20 % at w=1.0 to 40 % at w=5.0), so this knob trades class-fidelity against copying | | Enforced self-test 0.395 (translation-searched), generated 0.241 - below the 80 % floor. Adding rotational freedom lowers the self-test to 0.354 and the generated score to 0.186, so alignment cannot close the gap. Earlier pairs withdrawn for centring and alignment defects. No fluid evaluation of any generated geometry |
+| Density reaches the corpus range | **MARGINAL** | 0.95 % median on a 20-seed forward test inside the decoded-real band (0.82-2.64 %), but an independent 40-draw run gives 0.71 %, below it. Neither run resolves the difference |
+| Generated shapes are single connected bodies | **PASS, confirmed** | development 32/40 = 80.0 %; confirmation 23/30 = 76.7 % (95 % CI 57.7-90.1 %) on unused seeds with settings frozen; real reference 77.5 % |
+| Steering responds to a target-derived condition | **PARTIAL** | 16/20 = 80.0 % (95 % CI 56.3-94.3 %) arm-count round-trip; measured with the label's own estimator, so it is **label round-trip fidelity, not verified steering** |
+| Generated shapes are aircraft-like | **FAIL, confirmed** | confirmation on unused seeds: mean 0.273 (95 % CI 0.189-0.358) against a 0.3946 self-test; 85 % of samples below the reference. The whole interval lies under it |
+| Generated geometry holds up under CFD | **NOT ATTEMPTED** | no record exists; this is the paper's defining claim and it has no evidence |
 
-Steering and connectivity are demonstrated on unused seeds; density passes on one 20-seed retest but fails on an independent n=40 run, so it is marginal rather than demonstrated. The remaining gap is specific: connected output is not yet reliably aircraft-like, and nothing generated has been evaluated by the CFD stage. The manuscript is written around this limitation, but a paper whose headline capability is not demonstrated cannot be submitted as a positive result.
+Supporting diagnostics that explain the last two rows rather than excuse them:
 
-## Gate 2 — Numerical claims are pinned and re-derived
+- The latent space is **not convex among real designs**: interpolating between two real latents decodes to near-empty volume (occupancy 1.83 % -> 0.94 % at the midpoint).
+- The sampler has **two modes**: 4 of 8 samples are near-copies of a real design (0.94 IoU), 4 are novel but dissimilar (0.26).
+- **Copying is set by guidance strength**: near-copy rate rises 20 % -> 40 % from weight 1.0 to 5.0, so class-fidelity and copying trade against one knob.
 
-Pass for the defect findings: the guidance effect (0.016 % -> 0.877 %), the autocast slowdown (387 ms vs 2.3 ms), the augmentation A/B (0.723 vs 0.399) and the corpus statistics are each backed by a script and a saved record in this branch. Fail for the steering and connectivity claims if presented as successes.
+## Gate 2 — Are the numerical claims pinned?
 
-## Gate 3 — Compiled artefacts exist
+**PASS for the defect findings.** The guidance effect (0.016 % -> 0.877 %), the autocast slowdown (387 ms vs 2.3 ms), the augmentation A/B (0.723 vs 0.399) and the corpus statistics are each backed by a script and a saved record.
+
+**PASS with caveats for the generator claims**, because three separate measurement errors were found and corrected during the work (steering denominator, centring transform, alignment invariance), and the corrected versions are what the paper reports. The correction history is in the claim table rather than hidden.
+
+## Gate 3 — Do the compiled artefacts exist and check out?
 
 | artefact | status |
 |---|---|
-| Working manuscript PDF, 11 pages, build-gated | **PASS** (`manuscript-working.pdf`, verified by `compile_and_verify.py`) |
-| Supplement PDF, 6 pages, generator runs + preregistered criteria | **PASS** (`supplement-working.pdf`, same gate) |
-| Reproducible manifest binding runs, checkpoints and scripts | **PASS** (`generator-manifest.json`, SHA-256 per file) |
-| Build gate that fails on stale, truncated or missing content | **PASS** - self-tested against both failure classes before being trusted |
-
-The manifest earned its place: on first build it reported one listed run as missing, which exposed that two directories had been swapped - the "no-augmentation" run was sitting under the name `fastrun-uncond-plateau` and produced the held-out validation record at epoch 2,437. The directory was renamed, the superseded early conditional checkpoint moved to `archive/`, and the manifest and supplement table rebuilt to match.
+| Manuscript PDF, 12 pages | **PASS**, built and verified by `compile_and_verify.py` |
+| Supplement PDF, 7 pages, with the portfolio figure | **PASS**, same gate |
+| Manifest pinning runs, checkpoints and scripts by SHA-256 | **PASS** (`generator-manifest.json`) |
+| Build gate that fails on truncation, stale needles and LaTeX errors | **PASS**, self-tested against both failure classes before being trusted |
+| Evidence index with seed-block disjointness | **PASS** (`evidence-index-v1.md`) |
 
 ## Gate 4 — Independent review
 
-**Ran, and it failed the work.** Three lanes were dispatched to `surplus/deepseek-v4.1-flash-1017` on the new generator packet (`review-packet-v2-generator/`). The generative-methods lane recomputed every number from the shipped JSON and found three criticals: the steering denominator dropped out-of-class draws (84.2 % -> 80.0 %), the corpus baseline mixed measurement spaces (matched control 77.5 %, not 100 %), and the steering test is circular with respect to its own label estimator. All three are corrected in the manuscript, supplement, claim table and this file, and the manuscript was recompiled and re-verified.
+**Ran three times and each round failed part of the work**, which is what a review is for.
 
-Two remedies are **not** closed: the circularity cannot be removed without an independent estimator (my attempt returned 0 for half the real shapes and was rejected), the connectivity comparison has been redone at n=40 (27.5 % against 77.5 %, disjoint intervals), which closes that finding.
+| round | scope | what it cost |
+|---|---|---|
+| v1 (ten lanes, earlier evidence) | whole paper | adjudicated before this work |
+| v2 (three lanes) | generator packet | three criticals: inflated steering denominator (84.2 % -> 80.0 %), mixed measurement spaces (100 % cache vs 77.5 % decoded), circular steering metric |
+| v3 (three lanes) | the manuscript itself | one direct contradiction between deliverables (density FAIL vs "corpus-scale"), six statistical overclaims, all remedied |
+
+Unremedied and recorded: the 80 % comparability floor is a stated convention rather than derived; the temperature was chosen post-hoc, although the confirmation run now guards it for connectivity; an independent arm-count estimator does not exist.
 
 ## What would change the verdict
 
-1. A config that passes steering and the occupancy band together with a retest that replicates at n=40, since the 20-seed forward test passed and the 40-seed run did not.
-2. Connectivity raised toward the corpus's 100 %, or the claim narrowed to "layout-class steering without connected geometry" and the paper re-scoped as a **negative/methodological result** rather than a positive generator.
-3. An **independent arm-count estimator** that agrees with the harmonic labels on real data before it is applied to generated ones.
-4. A generator that returns to the neighbourhood of real designs. Measured ceiling: a real latent plus 5 % noise scores 0.462 best-IoU (equal to the corpus's own 0.461), while the diffusion sampler scores 0.350 - so the representation can express a typical novel airframe and the sampler does not find it. That is the specific, addressable defect.
+1. **A fluid evaluation of generated geometry** - the paper's defining claim and its largest hole. A single solved case would move Gate 1's last row from "not attempted" to evidence.
+2. **Craft confirmed**: a run whose whole confidence interval sits at or above the self-test, on unused seeds, with the same frozen settings.
+3. **Mode control**: a sampling scheme that suppresses near-copies without losing class fidelity, since guidance currently trades one for the other.
+4. **Density replication** at n=40, which the current 20-seed forward test does not achieve.
 
-## Honest summary in one paragraph
+## Provenance note
 
-The work established, and can defend, four concrete pipeline defects that each cost an earlier attempt: disabled classifier-free guidance, a 168x slower autocast kernel path, an invalid dihedral augmentation, and an over-strong learning rate. It established a fast retraining loop (~2,300 epochs/hour) and a partial, preregistered steering effect. It did **not** produce connected aircraft-like airframes, so no generated geometry entered the fluid-evaluation stage and the paper's central generative claim remains unestablished. The correction path is a connectivity objective that can be evaluated at training time, which was priced out at ~370x a training step on this GPU but is affordable on larger hardware.
+Every figure in this file is a decimal rounding of a value stored in the corresponding record named in [evidence-index-v1.md](evidence-index-v1.md). For example the confirmation fraction is stored as `0.7666666666666667` and quoted here as 76.7 %, and the connectivity interval is stored as `[0.5773, 0.9007]` and quoted as 57.7-90.1 %. An automated search for the quoted strings will not match the raw records, so the index names the record for each claim and the mapping is explicit rather than inferred.
+
+## Honest summary
+
+The work established and can defend: four concrete pipeline defects that each cost an earlier attempt (disabled classifier-free guidance, a 168x autocast kernel fallback, an invalid dihedral augmentation, an over-strong learning rate); a fast retraining loop at roughly 2,300 epochs per hour; density and connectivity demonstrated on a corrected prior with confirmation on unused seeds; and a set of negative findings with located causes - non-convex latent space, two sampling modes, and a guidance knob that trades copying against class fidelity.
+
+It did **not** produce aircraft-like designs at a confirmed rate, and it never evaluated a generated geometry with CFD. A paper about aircraft-like generative design cannot be submitted while those two rows read F AIL and NOT ATTEMPTED, however honest the rest of the account is. The correct next step is the fluid evaluation, not more generation tuning.

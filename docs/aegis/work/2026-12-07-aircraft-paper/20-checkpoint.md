@@ -248,6 +248,25 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 77 — evidence index built; it exposed a gap, and the gap is now closed
+
+Wrote `evidence-index-v1.md`: every result record mapped to its seed block, its setting, what it supports and whether it is development or confirmation, plus a disjointness audit.
+
+**Writing the index found a real gap**: craft (aircraft-likeness) had *no* confirmation separate from development - the confirmation block measured it at n=10 as a side-effect. Every other headline number had a proper confirmation.
+
+Closed it with `craft-confirmation-*` on **unused seeds 96500-96519**, settings frozen:
+
+| | value |
+|---|---|
+| mean best IoU | **0.273** |
+| 95 % CI | **0.189 - 0.358** |
+| self-test reference | 0.3946 |
+| samples below reference | 85 % |
+
+The **entire interval lies below the reference**, so the craft shortfall is not a sampling accident. That is now the firmest negative result in the paper, and it is a confirmation rather than a development figure.
+
+The gate caught a failed insertion again (anchor had already been extended by an earlier edit); corrected and verified at 32 manuscript strings. Committed as `68c2248`.
+
 ## Goal round 76 — portfolio figure added, and my own figure was inflating the result
 
 Added a figure to the supplement (`render_portfolio.py` -> `figures/final-portfolio.pdf`): three guidance rows, six samples per row, three orthographic projections each, at the confirmed temperature.
