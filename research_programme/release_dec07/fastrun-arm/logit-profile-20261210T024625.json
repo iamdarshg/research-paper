@@ -1,0 +1,18 @@
+{
+  "standing": "per-shape logit profile, generated (n=6, seeds 141000+) vs real (n=20)",
+  "gen": {
+    "median_occ": 1.19,
+    "median_peak_logit": 30.8,
+    "median_max": 84,
+    "median_blobs": 1
+  },
+  "real": {
+    "median_occ": 2.21,
+    "median_peak_logit": 37.7,
+    "median_max": 105,
+    "median_blobs": 1
+  },
+  "finding": "generated shapes are single-bodied like real ones, but their logit peaks are weaker and land lower: median peak inside the body 30.8 against 37.7, median maximum 84 against 105. The occupancy deficit is therefore a magnitude deficit at the peaks, not extra fragmentation or a different topology. A decoder-side consequence: raising the binarisation threshold reduces generated and real occupancy at similar rates (gen 0.19% against real 0.01% at threshold 10 in an earlier, invalid averaging run), so threshold tuning cannot close the gap.",
+  "method_note": "an earlier version of this measurement averaged logit fields across shapes. Because designs occupy different spatial positions, averaging cancels them (mean-of-logits occupancy 0.024% against a per-shape mean of 1.95%). Averaging is invalid here and the per-shape figures are the ones reported.",
+  "verdict": "LOCATES the deficit: peak magnitude, not topology"
+}

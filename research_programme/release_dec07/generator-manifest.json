@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-10T02:39:48+0530",
+  "created": "2026-12-10T02:51:32+0530",
   "runs": {
     "fastrun": {
       "present": true,
@@ -133,6 +133,10 @@
           "bytes": 180,
           "sha256": "d850860d72782c2095fb36c33fe80a4cff0be70ab7e32d2b433680475720f97c"
         },
+        "logit-profile-20261210T024625.json": {
+          "bytes": 1276,
+          "sha256": "1d7c122053ea2f5a3951af5d87262b35006135236f777a408f1badbe1add808b"
+        },
         "perturbation-control-v3-20261209T213909.json": {
           "bytes": 266,
           "sha256": "5d50a4f5640751265d88d2403d76ee142646b9bafab38207f7991637152ac8fe"
@@ -196,7 +200,7 @@
     "build_generator_manifest.py": "5422bd55bcdae5e4e0ddabe8f6bc68366c0e8b430a392ae7cb92b4b25b8a28ea",
     "cfd_first_generated.py": "189a51d3ae87b1eb33bf512e5678e28688cf6cb2dbed606c2ebccf68b48bad57",
     "claim-audit.py": "24e574ed91cc90e92d67fc474fa934b652ae099b03ba792bc8ba6ece7803c4ec",
-    "compile_and_verify.py": "8b3b6968574ba021889f109f2d1b56ff13f27e74623528f10087128c12bcad1f",
+    "compile_and_verify.py": "196b341bb4438fa0adc355608c611b5f4ad702c7606555216e423b18e06e0da6",
     "connectivity_n40.py": "94e2bd0f099a7cc888ffe59a037f7747c14554f1bc1b04736491afb83d6a1bfe",
     "diag_conditioning.py": "4232b10912e3d4bb098b71cb43164f4f8f12bdd07ae1a9a1a910c710805042d1",
     "diag_decode_space.py": "1108f2fedc0e8738946f301eaf24d1ab27effe8714312c4a89b101d705d51c70",
@@ -207,6 +211,7 @@
     "fast_prior.py": "fbeecac94c9f1a0314396a8b2180e7a0dd4282dcb55cb688c5a42acb07f86fd9",
     "pilot_runner.py": "7b7cca7973575990d0d2c3dc3e504c0489da5e10496666a85b985c0911bf87bf",
     "pilot_safety.py": "168c3f5183bb0dba8fcf29894428d334d136162c77f5531543a4ce26d123a899",
+    "register_needles.py": "14687a91e7ceb9a72be51672ac04e1dba684ff8336dcde10a41ffa7e69ec3156",
     "render_fast_validation.py": "37af983c2002b2bf25a887078a76e480330caecb2cbb33108926e9c32ab5af94",
     "render_portfolio.py": "b5a63a34108383332145e16f45ce793b25cc078310bf88988f34f13fde1ab7f9",
     "retrain_prior.py": "ccecd050f2daaa881421f1b364e3975e4924f636e19b6eb6d9d4cc03b8889f06",
