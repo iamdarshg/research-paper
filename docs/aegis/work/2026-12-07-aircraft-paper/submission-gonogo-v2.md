@@ -11,7 +11,7 @@ Candid verdict. "Go" would require every gate below to pass; each gate names the
 | Steering responds to a target-derived condition | **PARTIAL, WEAKENED** | `fastrun-arm/steering-test.json`: **80.0 %** (16/20) at 4,840 epochs vs 25 % chance; measured with the label's own estimator, so it is label round-trip fidelity rather than verified steering |
 | …while staying inside the corpus density band | **FAIL at that checkpoint** | occupancy 0.84 % vs corpus 1.05-3.45 %; the full test passes only at 858 epochs (61.1 %) |
 | Generated shapes are single connected bodies | **PASS at temperature 0.7** | 32/40 = 80.0 % (interval 64.4-90.9 %) on unused seeds vs real 77.5 %; 27.5 % at unit temperature |
-| Those bodies are aircraft-like | **FAIL, now quantified** | 12/40 pass corpus-derived criteria; mean best IoU 0.268 vs corpus nearest-neighbour 0.461. Flatness, harmonic and connectivity pass, so the gap is structural overlap. No fluid evaluation of any generated geometry |
+| Those bodies are aircraft-like | **FAIL, now quantified and explained** | 12/40 pass; mean best IoU 0.268 vs corpus 0.461. Real latents interpolate to near-empty volume (occupancy 1.83 % -> 0.94 % at midpoint), so the latent space is not convex among training designs and low-temperature sampling lands between them. No fluid evaluation of any generated geometry |
 
 Steering, density and connectivity are now each demonstrated on unused seeds. The remaining gap is specific: connected output is not yet reliably aircraft-like, and nothing generated has been evaluated by the CFD stage. The manuscript is written around this limitation, but a paper whose headline capability is not demonstrated cannot be submitted as a positive result.
 
@@ -40,6 +40,7 @@ Two remedies are **not** closed: the circularity cannot be removed without an in
 1. A config that passes steering *and* the occupancy band together, then a retest on seeds never used.
 2. Connectivity raised toward the corpus's 100 %, or the claim narrowed to "layout-class steering without connected geometry" and the paper re-scoped as a **negative/methodological result** rather than a positive generator.
 3. An **independent arm-count estimator** that agrees with the harmonic labels on real data before it is applied to generated ones.
+4. A latent space or sampling path that keeps real designs separated, since interpolation between real latents decodes to empty volume; until then C9 cannot be closed by tuning.
 
 ## Honest summary in one paragraph
 

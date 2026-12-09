@@ -248,6 +248,21 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 64 — aircraft-likeness quantified: 12 of 40 (C9 stays unsupported)
+
+The temperature grid showed blocks and ferries, so C9 was tested against the corpus instead of by eye. Criteria were fixed before the run (`aircraft_likeness.py`): best IoU against 60 centred real training shapes, flatness, dominant rotational harmonic, connectivity.
+
+| criterion | corpus reference | generated | result |
+|---|---|---|---|
+| best IoU to a real shape | nearest-neighbour mean **0.461** (p10 threshold 0.300) | **mean 0.268**, median 0.169, max 0.823 | **28 of 40 fail** |
+| flatness | median 0.333 | median **0.321** | pass |
+| radial harmonic >= 2 | corpus harmonic 6/4/2/3 | 6 (14), 3 (11), 2 (9), 4 (6) | pass, no blobs |
+| single component | 77.5 % decoded | **34 of 40** | pass |
+
+**Verdict: 12 of 40 pass, NOT SUPPORTED.** The useful part is that the failures localise. The shapes are flat, radial and connected - the global character is right - but their structural overlap with real designs is poor. So the remaining gap is no longer "connectivity" or "density" or "layout class"; it is that the specific arrangements are not the ones real designs take.
+
+This is the first time the paper can say precisely what is wrong instead of listing general failure modes. Propagated to manuscript (10 pp), supplement (6 pp), claim table, go/no-go and reviewer ledger, all recompiled and searched for the new figures. Committed as `86a9023`.
+
 ## Goal round 63 — connectivity solved by sampling temperature (80.0 % at n=40)
 
 Chasing the reviewer's n=5 objection produced a result none of the lanes had: **connectivity is controlled by the sampling temperature**, not only by the weights.

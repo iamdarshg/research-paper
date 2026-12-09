@@ -23,6 +23,12 @@ An independent lane recomputed these numbers from the shipped records and was ri
 
 The occupancy criterion originally used 1.0-3.5 %, taken from the raw 48^3 voxel cache. Candidates are measured after decoding, and decoded real validation shapes run 0.82-2.64 % (p10-p90), so the cache band applied a decoder shift to candidates that the matched control did not carry. Correcting it after seeing a failing result is textbook goalpost-moving, so the corrected band was **frozen first** and then applied forwards to twenty seeds never used in any earlier decision: median 0.95 %, 12 of 20 inside the band (95 % interval 36-81 %). A separate forty-draw run gave 0.71 %, just outside, so the pass is real but marginal and is reported that way.
 
+## Why tuning cannot close the C9 gap (measured)
+
+Interpolating linearly between two real training latents does **not** morph one design into another: decoded occupancy falls from 1.83 % (endpoint A) to 0.94 % (midpoint) and back to 1.58 % (endpoint B), and the midpoint has IoU 0.27 with each endpoint. The latent space is **not locally convex among the training samples themselves**; the region between two real designs decodes to near-empty volume. Low-temperature sampling pulls the trajectory toward exactly that region, which is why temperature 0.7 improves connectivity and density while leaving structural overlap low. Sweeps over guidance 1.5-8 and temperature 0.7-0.9 hold best overlap between 0.18 and 0.23.
+
+Consequence: the C9 gap is an encoder/training-data property, not a sampler setting. Closing it needs a latent space that keeps training modes separated, or a generation path that snaps to real modes rather than interpolating between them.
+
 ## How to read C7
 
 C7 is the only positive generation-side claim available, and it is deliberately narrow: the model **responds to an arm-count condition**, measured against a fixed estimator, with chance at 25 %. It is not a claim that conditioned samples are good aircraft, and it does not survive alone for a "steerable generative design" headline until C8 is resolved.
