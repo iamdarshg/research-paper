@@ -36,8 +36,8 @@ DOCS = {
         'stated convention, not a derived threshold', 
     ],
     'supplement-working': [
-        '80.0', '27.5', '0.241', '0.395', '0.511', 'Twelve of the eighteen', 'earlier count is withdrawn',
-        'Pooled evidence', '55/70', 'Density is marginal rather than pooled', 'not one, because density does not replicate', '30/32', '28/32', '93.8', '87.5'
+        '4,840 epochs, 80.0 % label round-trip', '27.5 % connected (n=40)', 'the generated population reaches 0.241', 'The self-test gives 0.395', 'scores 0.132 and 0.511 on the same aligned metric', 'Twelve of the eighteen', 'earlier count is withdrawn',
+        'Pooled evidence', '55/70', 'Density is marginal rather than pooled', 'not one, because density does not replicate', '30/32', '28/32', 'Steering, six-arm class 93.8 %', '(55/70) 67.1–87.5 %'
     ],
 }
 
