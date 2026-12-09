@@ -248,6 +248,30 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 126 — the decision documents were never under the build gate at all
+
+Asked a structural question instead of checking prose: **does the build verify the go/no-go, the claim table and the evidence index?** It did not. Grepping the gate for those filenames returned nothing; only the index was touched, and only by the earlier value-trace check.
+
+That explains rounds 120 and 125: the decision documents drifted because nothing was watching them. Twenty rounds of hand-correction on documents with no verification is the systemic version of the same mistake the round-113 needle audit exposed one level down.
+
+**Added `decision_docs_consistent()`** to the gate. It:
+
+1. re-reads the backing records and sanity-checks they still say what the prose claims (`cfd lbm_converged == 0`, craft `median == 0.211`), so a changed record fails until the prose follows;
+2. requires each decision document to carry the corresponding flag;
+3. matches case-insensitively, because `MARGINAL` and `marginal` pin the same status and a gate that fails on capitalisation is noise.
+
+**The check found a defect on its first run** - my own: the go/no-go writes `MARGINAL` in capitals, which my case-sensitive check rejected. Fixed to match on substance.
+
+**Proved it catches real drift:**
+
+| mutation | result |
+|---|---|
+| remove `lbm_converged` from the go/no-go | exit 2, names the file and flag |
+| change `median 0.211` to `0.250` | exit 2, names the missing flag |
+| restore | exit 0 |
+
+Committed as `263b798`.
+
 ## Goal round 125 — only two of seven corrections had reached the decision documents
 
 Rounds 118 to 124 corrected seven omissions, all in the manuscript. Rather than assume they propagated - the lesson of round 120 - I built a matrix: for each correction, does it appear in the go/no-go, claim table and evidence index?
