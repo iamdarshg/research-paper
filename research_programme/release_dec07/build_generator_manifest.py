@@ -21,12 +21,9 @@ RUNS = {
     'fastrun-conn': 'x0 smoothness regulariser, stopped at 538 epochs (produced filaments; refuted)',
     'fastrun-arm': 'arm-count conditioning, 4,840 epochs, loss 1.063 -> 0.227; steering-test.json',
 }
-SCRIPTS = [
-    'fast_prior.py', 'train_fast_prior.py', 'render_fast_validation.py',
-    'validate_fast_prior.py', 'test_steering.py', 'build_arm_labels.py',
-    'build_cond_rows.py', 'evaluate_retrain.py', 'diag_decode_space.py',
-    'connectivity_n40.py', 'aircraft_likeness.py', 'aircraft_likeness_aligned.py', 'compile_and_verify.py',
-]
+# Discovered, not hand-listed: a hand-maintained list silently fell 12 scripts
+# behind, including the ones behind the CFD run and the claim audit.
+SCRIPTS = sorted(p.name for p in HERE.glob('*.py'))
 
 
 def sha256(path: Path) -> str:

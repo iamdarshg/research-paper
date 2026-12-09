@@ -49,8 +49,28 @@ def unescaped_percent(src: str) -> list[int]:
 REQUIRED = {'manuscript-working': 50, 'supplement-working': 13}
 
 
+def manifest_coverage() -> list[str]:
+    """Fail if any script or result record on disk is absent from the manifest."""
+    import json as _json
+    here = HERE
+    man = _json.loads((here / 'generator-manifest.json').read_text())
+    missing = []
+    for script in sorted(p.name for p in here.glob('*.py')):
+        if script not in man['scripts']:
+            missing.append(f'script {script}')
+    tracked = set()
+    for run in man['runs'].values():
+        tracked |= {str(k) for k in run.get('files', {})}
+    for rec in sorted(p.name for p in (here / 'fastrun-arm').glob('*.json')):
+        if rec not in tracked:
+            missing.append(f'record {rec}')
+    return missing
+
+
 def main() -> int:
     failures = []
+    for gap in manifest_coverage():
+        failures.append(f'manifest: {gap} not pinned')
     for name, n in REQUIRED.items():
         if len(DOCS[name]) < n:
             failures.append(f'{name}: only {len(DOCS[name])} needles, expected >= {n} (a needle edit silently failed)')

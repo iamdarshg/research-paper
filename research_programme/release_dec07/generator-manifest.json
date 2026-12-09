@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-09T21:05:02+0530",
+  "created": "2026-12-10T00:43:55+0530",
   "runs": {
     "fastrun": {
       "present": true,
@@ -89,9 +89,29 @@
           "bytes": 6635648,
           "sha256": "256a4503b9917c88857e694390bdac2af71c1e3c515abb2e92848012cfac781e"
         },
+        "claim-audit.json": {
+          "bytes": 2480,
+          "sha256": "af393328a5ea2d2a2d12d068f495a4e8968c729430219fc9dd88df79944fe1e9"
+        },
+        "class-separation.json": {
+          "bytes": 638,
+          "sha256": "e96113fafe291378c933af5d5fc2b2deb8e778615b9cdf20800c7e810410f7f2"
+        },
+        "confirmation-20261209T215014.json": {
+          "bytes": 621,
+          "sha256": "772c9c4fd0c13fcd7c31981b96c39039bc04ac33a64009ee62ecbc1fbd589218"
+        },
         "connectivity-n40-20261209T184111.json": {
           "bytes": 5843,
           "sha256": "32e84866e9faf62ba55320a8654a35939a3d0eca74e451ed992ed21b2d9e0b5d"
+        },
+        "craft-confirmation-20261209T224224.json": {
+          "bytes": 365,
+          "sha256": "b4d8ae8fc29ee84cd0dd08b788822d1e24c6e4a2a8bd07e453a7f04fe91e4125"
+        },
+        "distinctness-20261209T215731.json": {
+          "bytes": 939,
+          "sha256": "6dbe612a5d0021be9850b5a3937448a595710e55b280e43a4a9c01912b4638d8"
         },
         "fast_prior.pt": {
           "bytes": 99154414,
@@ -101,6 +121,22 @@
           "bytes": 701,
           "sha256": "e152f5515878bfb2faec9559c72a48d70b52ae8870fee6faee663462bcc1ec8d"
         },
+        "guidance-copying-20261209T220923.json": {
+          "bytes": 1192,
+          "sha256": "ae2ee13918f9d4f2722fa711e724c5fa34aa31c8a138dd369178ed96ee4c26ea"
+        },
+        "perturbation-control-v3-20261209T213909.json": {
+          "bytes": 266,
+          "sha256": "5d50a4f5640751265d88d2403d76ee142646b9bafab38207f7991637152ac8fe"
+        },
+        "steering-separable-20261209T235454.json": {
+          "bytes": 1175,
+          "sha256": "a90041c8e2f59406b7569b154c57ebe889a85ed5fc917ef972836448c85bf439"
+        },
+        "steering-separable-replication-20261210T000318.json": {
+          "bytes": 557,
+          "sha256": "43b05659589da38e8adf209d9f5fedabad7a8d49c5863454a67a5b12b069c03e"
+        },
         "steering-test.json": {
           "bytes": 3569,
           "sha256": "d221dc65936719053e431af9572268e642e7c10fd15fd03f144fef76096470af"
@@ -108,6 +144,10 @@
         "temp07-n40-20261209T192754.json": {
           "bytes": 5337,
           "sha256": "e7fb52ab70495eee0f99d723959b94a819bd6cd44298dc347301e57b04919776"
+        },
+        "temperature-craft-control-20261209T234007.json": {
+          "bytes": 776,
+          "sha256": "766261c8e5c35459c2dd28e6683de7f55cba421254b97f4577e613d218c88263"
         },
         "temperature-sweep-20261209T191935.json": {
           "bytes": 616,
@@ -126,18 +166,30 @@
     }
   },
   "scripts": {
-    "fast_prior.py": "fbeecac94c9f1a0314396a8b2180e7a0dd4282dcb55cb688c5a42acb07f86fd9",
-    "train_fast_prior.py": "72bda7417cce988548279ceea18506dd7d231ceedb60965473373db76aa05eca",
-    "render_fast_validation.py": "37af983c2002b2bf25a887078a76e480330caecb2cbb33108926e9c32ab5af94",
-    "validate_fast_prior.py": "a5362c7ce5d13ec58796e6bb5b89ccfaa2e7a65c853041bab3d79927e2d1215d",
-    "test_steering.py": "d4f9c7791889c90d38301c73cca140ad87f5bcf6f6d2cdf63b469b1687efb3a1",
-    "build_arm_labels.py": "36843d1f334b9f7179a0c71884264bb1f26fdd1a2067995be66dfb32cff28cb2",
-    "build_cond_rows.py": "917536abce632caaece82af26d05ba9a4fe48f4ebfd113bfc480ab1f71d1c210",
-    "evaluate_retrain.py": "1921b9e2fc15830e8ae5d0c5834b5f55c45657ddbf3cc2616b9e4597fb5252c3",
-    "diag_decode_space.py": "1108f2fedc0e8738946f301eaf24d1ab27effe8714312c4a89b101d705d51c70",
-    "connectivity_n40.py": "94e2bd0f099a7cc888ffe59a037f7747c14554f1bc1b04736491afb83d6a1bfe",
     "aircraft_likeness.py": "2e6c4e645c4d9abbc81af7a2e2791cc671a3a89ea1a17d3bdfbba707c2bb3522",
     "aircraft_likeness_aligned.py": "67768966dfd16d75903ca4dcb19d6fd19d43be465571ac4666ae6798e20f113e",
-    "compile_and_verify.py": "372df1a1b3abe940f41c7cca0e801cbde1686d5093436e81fdb6bf0f10a8eeea"
+    "audit_sampler.py": "128340852eb84d0a9c85f31bf28296b1530a5d5e0bca79a099e7febd38b9e34c",
+    "build_arm_labels.py": "36843d1f334b9f7179a0c71884264bb1f26fdd1a2067995be66dfb32cff28cb2",
+    "build_cond_rows.py": "917536abce632caaece82af26d05ba9a4fe48f4ebfd113bfc480ab1f71d1c210",
+    "build_generator_manifest.py": "5422bd55bcdae5e4e0ddabe8f6bc68366c0e8b430a392ae7cb92b4b25b8a28ea",
+    "cfd_first_generated.py": "189a51d3ae87b1eb33bf512e5678e28688cf6cb2dbed606c2ebccf68b48bad57",
+    "claim-audit.py": "24e574ed91cc90e92d67fc474fa934b652ae099b03ba792bc8ba6ece7803c4ec",
+    "compile_and_verify.py": "2b34a99bf3b9ae16d866ff53778351bdc74de53f6dc3a5188e9b3cf305ba3ae9",
+    "connectivity_n40.py": "94e2bd0f099a7cc888ffe59a037f7747c14554f1bc1b04736491afb83d6a1bfe",
+    "diag_conditioning.py": "4232b10912e3d4bb098b71cb43164f4f8f12bdd07ae1a9a1a910c710805042d1",
+    "diag_decode_space.py": "1108f2fedc0e8738946f301eaf24d1ab27effe8714312c4a89b101d705d51c70",
+    "diagnose_latents.py": "8845140fcf9003d76eac0d1b39aadd8e173a9d6dacb3ced31e8a5d2a357bcc6c",
+    "evaluate_guidance.py": "199c788c9177609039cc07daf095a0d78fe02a45d8356da8efea51bea134d222",
+    "evaluate_retrain.py": "1921b9e2fc15830e8ae5d0c5834b5f55c45657ddbf3cc2616b9e4597fb5252c3",
+    "evidence_audit.py": "0c6584d18f06ad93b413b5da086f171503f564926ed4e2e316bb9c77082f44d8",
+    "fast_prior.py": "fbeecac94c9f1a0314396a8b2180e7a0dd4282dcb55cb688c5a42acb07f86fd9",
+    "pilot_runner.py": "7b7cca7973575990d0d2c3dc3e504c0489da5e10496666a85b985c0911bf87bf",
+    "pilot_safety.py": "168c3f5183bb0dba8fcf29894428d334d136162c77f5531543a4ce26d123a899",
+    "render_fast_validation.py": "37af983c2002b2bf25a887078a76e480330caecb2cbb33108926e9c32ab5af94",
+    "render_portfolio.py": "b5a63a34108383332145e16f45ce793b25cc078310bf88988f34f13fde1ab7f9",
+    "retrain_prior.py": "ccecd050f2daaa881421f1b364e3975e4924f636e19b6eb6d9d4cc03b8889f06",
+    "test_steering.py": "d4f9c7791889c90d38301c73cca140ad87f5bcf6f6d2cdf63b469b1687efb3a1",
+    "train_fast_prior.py": "72bda7417cce988548279ceea18506dd7d231ceedb60965473373db76aa05eca",
+    "validate_fast_prior.py": "a5362c7ce5d13ec58796e6bb5b89ccfaa2e7a65c853041bab3d79927e2d1215d"
   }
 }
