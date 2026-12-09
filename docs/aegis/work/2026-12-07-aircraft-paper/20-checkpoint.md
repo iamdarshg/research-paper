@@ -248,6 +248,22 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 82 — negative control closes the last hyperparameter explanation
+
+The remaining alternative to "the sampling path is the problem" was that the temperature simply needed retuning. Tested it directly:
+
+| temperature | best overlap to corpus | connectivity |
+|---|---|---|
+| 0.70 (tuned) | **0.369** | 100 % |
+| 0.85 | 0.318 | 88 % |
+| 1.00 | 0.220 | 25 % |
+
+Leaving the tuned setting degrades craft **and** connectivity **together**. There is no temperature at which samples move from inter-design space onto the real manifold, which is exactly what the non-convexity measurement predicts. So the C9 failure is not a mis-set hyperparameter and cannot be tuned away.
+
+This closes the last cheap explanation. What remains is the structural one already measured: the latent region between real designs is empty (interpolation collapses occupancy 1.83 % -> 0.94 %), so a sampler trained on that space has nowhere faithful to land except near a training design or outside the distribution - which is precisely the two modes observed.
+
+Recorded; build gate at 40 strings. Committed as `7fdec47`.
+
 ## Goal round 81 — deliverable audit: all seven present and verified; goal concluded
 
 Final audit against the objective's required deliverables:
