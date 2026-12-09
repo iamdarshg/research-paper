@@ -248,6 +248,23 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 117 — the same treatment applied to steering, and to the sentence that sums up both claims
+
+Rounds 115 and 116 fixed the density claim in the conclusion then the abstract. This round did the same audit for **steering**, searching the claim rather than the sentence.
+
+Two sites asserted steering without the label round-trip caveat:
+
+1. "responds to a target-derived condition on the classes the corpus separates (30 of 32 draws pooled)" - now carries the qualification inline, that it uses the estimator which produced the labels and so is round-trip fidelity rather than independently verified steering.
+2. **The narrow claim in the conclusion**: "produce connected, **corpus-dense, condition-responsive** bodies" - both of the paper's two positive findings asserted in three adjectives, two sentences after the paper had qualified each of them. The worst of the sites, because a reader who stops there has been told the paper succeeded.
+
+Rewritten as: "connected bodies near corpus density and responsive to a target-derived condition on the classes the corpus separates, with both of those properties qualified - density marginal, steering measured as label round-trip - and neither independently confirmed."
+
+Proved the guard: deleting the qualifier fails with exit 1 naming `with both of those properties qualified`.
+
+Gate at 99/15 strings. Committed as `6325374`.
+
+**The pattern across three rounds is now complete for both positive claims**: abstract, conclusion, and narrow-claim sentence each state density and steering with their qualifications attached, and each is guarded against the qualification being removed.
+
 ## Goal round 116 — the abstract carried the same unqualified density claim
 
 Last round I fixed "decodes to corpus density" in the conclusion after finding it contradicted the body. Rather than assume that was the only site, I searched the *claim* rather than the sentence: every place the generator is described as decoding to corpus density.
