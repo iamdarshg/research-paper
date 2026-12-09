@@ -193,6 +193,15 @@ def decision_docs_consistent() -> list[str]:
         if f"{d['median']:.3f}" != '0.211':
             problems.append(f"craft median changed to {d['median']:.3f}; prose is stale")
 
+    inv = HERE / 'SCRIPT-INVENTORY.md'
+    if not inv.exists():
+        problems.append('SCRIPT-INVENTORY.md missing (reproducibility boundary unstated)')
+    else:
+        itext = inv.read_text(encoding='utf-8')
+        for tok in ('Runnable from a clone alone', 'Requires a checkpoint'):
+            if tok not in itext:
+                problems.append(f'SCRIPT-INVENTORY.md lacks {tok!r}')
+
     for name, needles in targets.items():
         path = docs / name
         if not path.exists():

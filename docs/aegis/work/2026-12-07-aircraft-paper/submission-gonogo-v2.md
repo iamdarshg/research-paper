@@ -82,6 +82,22 @@ Every sampling-side remedy has been tested and excluded:
 
 What remains is a training-time change: stronger, better-placed peaks. That is the successor project's starting point, and the paper can state it with the evidence for each exclusion behind it.
 
+### What a reviewer can and cannot reproduce
+
+Verified from a **fresh clone with a non-UTF-8 console** (`PYTHONUTF8=0`, `PYTHONIOENCODING=ascii`):
+
+| check | result |
+|---|---|
+| build gate (`compile_and_verify.py`) | **exit 0**, all checks pass |
+| `claim-audit.py` | **exit 0**, pooled figures identical to this tree |
+| determinism | three consecutive runs produce byte-identical output |
+
+`claim-audit.py` reproduces 0.7857 connectivity, 0.9375 six-arm steering and 0.875 four-arm steering from the committed result records alone.
+
+**What is not reproducible from the repository**: 19 of the 33 scripts require a trained checkpoint (about 99 MB each, pinned by SHA-256 but not stored), and one 6.3 MB voxel sample is likewise hash-only. Those scripts - resampling, retraining and the fluid evaluation - cannot be run from a clone. `SCRIPT-INVENTORY.md` lists which is which.
+
+This is stated because "reproducible" without that boundary would overclaim: the **analysis** reproduces exactly; the **generation** does not, and cannot without releasing the weights.
+
 ## What would change the verdict
 
 1. **A fluid evaluation reaching the flight regime** - one was attempted (six generated shapes, effective Reynolds 277, solver-flagged non-claim-bearing), so the hole is now narrower and more specific: a solved case at a Reynolds number the corpus is meant to fly at, with mesh refinement and stated force conventions. That is what would move Gate 1's last row from "attempted, inconclusive" to evidence.
