@@ -248,6 +248,24 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 104 — the decoder is ruled out, so the dip is latent-side
+
+Last round's finding - that real-to-real interpolation dips in occupancy - had an obvious alternative explanation: the decoder is nonlinear, so a mid-latent need not decode to mid-occupancy. Tested it.
+
+Compare `decode(midpoint)` against the occupancy implied by the **mean of the two endpoint logit fields**:
+
+| pair | decode(midpoint) | mean-of-logits | endpoints |
+|---|---|---|---|
+| 7, 900 | 0.55 % | 0.14 % | 0.70 / 1.04 |
+| 3, 1500 | 1.15 % | 0.39 % | 0.24 / 2.85 |
+| 42, 222 | 0.84 % | 0.44 % | 0.88 / 1.21 |
+
+The decoded midpoint is **higher** than the linear prediction in every case, so the decoder is **convex**, not concave. It cannot be the source of the dip. The dip is a property of the latent geometry itself - which is now established independently of the interpolation measurement that first suggested it.
+
+**My first version of this control was invalid.** The decoder emits raw logits between -250 and +112, not probabilities; I applied a sigmoid, and it produced mean occupancies (0.05 %) that were impossible given endpoints of 0.70 and 1.04 %. The impossibility is what caught it - not review, since the numbers looked plausible in isolation. That failure mode and its correction are now recorded in the paper itself, because a reader recomputing this control would otherwise repeat the mistake.
+
+Manuscript at 14 pages, gate at 64 strings. Committed as `dd3e8ce`.
+
 ## Goal round 103 — the defect is latent geometry, and interpolation cannot reach it
 
 Tested the most natural repair for the occupancy shortfall: move the generated latent toward its nearest real neighbour and see whether occupancy recovers.
