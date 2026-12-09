@@ -1,0 +1,22 @@
+{
+  "standing": "negative control: does leaving the tuned temperature restore craft? seeds 99500+, w=1.5, n=8 each",
+  "rows": {
+    "0.70": {
+      "best_iou": 0.369,
+      "conn": 1.0,
+      "cos": 0.743
+    },
+    "0.85": {
+      "best_iou": 0.318,
+      "conn": 0.88,
+      "cos": 0.75
+    },
+    "1.00": {
+      "best_iou": 0.22,
+      "conn": 0.25,
+      "cos": 0.506
+    }
+  },
+  "conclusion": "the tuned temperature is a local optimum for both craft and connectivity; moving away from it degrades both. There is no temperature setting at which samples leave inter-design space toward the real manifold, consistent with the non-convexity finding rather than with a mis-set hyperparameter.",
+  "verdict": "NEGATIVE - no temperature recovers craft"
+}

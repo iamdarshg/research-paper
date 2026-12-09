@@ -110,6 +110,16 @@ An earlier version of this check reconstructed the neighbour from its normalised
 
 Classifier-free guidance amplifies the conditional direction, and for an imbalanced corpus that pulls samples toward the conditional mean of the requested class; where a class is dominated by a few modes, that mean sits close to a real design. Every steering result above used a weight of 1.5, so it is a low-guidance figure and copying would be worse at higher guidance. Copying and class-fidelity trade against each other with this one knob.
 
+## Negative control: no temperature recovers craft
+
+| temperature | best overlap to corpus | connectivity |
+|---|---|---|
+| 0.70 (tuned) | **0.369** | 100 % |
+| 0.85 | 0.318 | 88 % |
+| 1.00 | 0.220 | 25 % |
+
+Leaving the tuned setting degrades craft **and** connectivity together. There is no temperature at which samples move from inter-design space onto the real manifold, which is what the non-convexity measurement predicts. The remaining explanation for the C9 failure is therefore the sampling path and the latent geometry, not a mis-set hyperparameter.
+
 ## How to read C7
 
 C7 is the only positive generation-side claim available, and it is deliberately narrow: the model **responds to an arm-count condition**, measured against a fixed estimator, with chance at 25 %. It is not a claim that conditioned samples are good aircraft, and it does not survive alone for a "steerable generative design" headline until C8 is resolved.
