@@ -248,6 +248,20 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 121 — the CFD run was never converged, and the paper did not say so
+
+Rather than re-checking prose, I read **every field** of `cfd-first-*.json` and compared it to what the manuscript says.
+
+**The solver's own record:** `lbm_converged: 0.0`, `force_stability: 0.1998`, `claim_bearing_cfd: 0.0`, `effective_reynolds: 277.1`, `requested_reynolds: 1000000`.
+
+**The manuscript said** "run through the solver for 200 steps" and reported the three coefficients. It never said the run **did not converge**. A reader seeing "0.450 against 0.621, p = 0.009" would reasonably assume settled forces; in fact they are the state after a fixed step count, and the solver flagged that itself.
+
+Now stated in the CFD paragraph, with the guard on it: "the solver's own convergence flag is false for this run... so the force values below are the state after a fixed number of steps rather than a converged solution, and no claim here depends on them being converged."
+
+**And the claim table had no CFD row at all.** Ten claims, C1 through C10, and CFD - the paper's second defining claim in its own title - was unrepresented. Added as C11: NOT SUPPORTED, attempted and inconclusive, with Reynolds 277 against a requested 10^6, `claim_bearing_cfd` 0.0, and now `lbm_converged` 0.0.
+
+This is the same shape as the last four rounds: the defect is an **omission**, not an error. Nothing stated was false; what mattered was absent. Committed as `244446b`; gate at 106/15 strings.
+
 ## Goal round 120 — the go/no-go had drifted from the manuscript on three points
 
 Checked the decision document against the manuscript it decides about, since the last several rounds corrected the manuscript only.
