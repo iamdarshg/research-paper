@@ -248,6 +248,25 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 108 — post-hoc latent gain is not a remedy either
+
+Closed the last cheap post-processing route. Scaling the sampled latent before decoding:
+
+| gain | median occupancy |
+|---|---|
+| 1.00 | 0.89 % |
+| 1.50 | 0.98 % |
+| 2.00 | 1.20 % |
+| real reference | **2.21 %** |
+
+Even doubling the latent leaves occupancy at half the real value. Recorded as a **negative control rather than a strong causal test** - raising a signal above a fixed threshold saturates by construction, so this method could not have succeeded - but it does rule out "rescaling the latent" as a fix.
+
+**The needle helper earned its keep three times in this one round.** It refused my first attempt because the text was not yet in the rendered PDF (correct - I had not rebuilt), refused the second because my needle omitted the article "a strong causal test" versus "a **strong** causal test" (correct - my wording was wrong, not the paper's), and a stale entry from the first attempt had to be cleared. Three refusals, three real problems, none of them false alarms.
+
+That is the tooling paying for itself: last round it was built because the silent no-op had bitten four times, and this round it caught three near-misses in under an hour.
+
+Gate at 75/15 strings. Committed as `b3de8ea`.
+
 ## Goal round 107 — the occupancy deficit has a location: weaker peaks, not fragmentation
 
 Asked what *kind* of deficit produces half the real occupancy. Per-shape logit profiles, six generated against twenty real:
