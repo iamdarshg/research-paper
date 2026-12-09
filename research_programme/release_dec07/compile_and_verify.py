@@ -148,6 +148,34 @@ def manifest_hash_mismatches() -> list[str]:
     return bad
 
 
+def citations_resolve() -> list[str]:
+    """Every \\cite key must have a \\bibitem and every \\bibitem must be cited.
+
+    An orphaned reference or a dangling key is a defect pdflatex only warns about;
+    this makes it a build failure. Numbers in the rendered text cannot be checked this
+    way because \\cite{...} is resolved at typeset time.
+    """
+    import re as _re
+    tex = HERE / 'manuscript-working.tex'
+    if not tex.exists():
+        return ['manuscript-working.tex missing']
+    src = tex.read_text(encoding='utf-8')
+    cut = src.find('\\begin{thebibliography}')
+    if cut < 0:
+        return ['manuscript has no bibliography']
+    body, bib = src[:cut], src[cut:]
+    cited = {k.strip() for m in _re.finditer(r'\\cite\{([^}]*)\}', body) for k in m.group(1).split(',')}
+    keys = _re.findall(r'\\bibitem\{([^}]*)\}', bib)
+    problems = []
+    for k in keys:
+        if k not in cited:
+            problems.append(f'reference {k!r} listed but never cited')
+    for k in sorted(cited):
+        if k not in keys:
+            problems.append(f'citation {k!r} has no bibliography entry')
+    return problems
+
+
 def decision_docs_consistent() -> list[str]:
     """The go/no-go, claim table and index must carry the flags their records contain.
 
@@ -225,6 +253,8 @@ def main() -> int:
         failures.append(f'manifest: {gap}')
     for gap in index_trace_values():
         failures.append(f'index: {gap}')
+    for gap in citations_resolve():
+        failures.append(f'citations: {gap}')
     for gap in decision_docs_consistent():
         failures.append(f'decisions: {gap}')
     for name, n in REQUIRED.items():
