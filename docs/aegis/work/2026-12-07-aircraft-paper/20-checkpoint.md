@@ -248,6 +248,26 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 101 — the density criterion is weaker than the paper implies, in both directions
+
+Went looking at the latent geometry (35 % of the energy in eight directions) and found something more useful on the way: **the real corpus is not a tight density band.**
+
+Decoding 200 real designs through the frozen VAE:
+
+| statistic | value |
+|---|---|
+| median | 2.09 % |
+| p10 / p90 | 0.68 % / 3.64 % |
+| min / max | 0.24 % / 6.03 % |
+| below 0.5 % | **8 of 200** |
+| below 1.0 % | **35 of 200** |
+
+The 0.82-2.64 % band used in the density test is the corpus's *bulk*, not its population - it excludes one real design in five by construction. A generated sample at 0.24 % occupancy is unusual but well within what real designs do.
+
+**This weakens the density verdict symmetrically**, and both weaknesses were already latent in the paper: passing the band is less impressive than it reads, and the forty-draw run that missed the band is less damning than it reads. The manuscript now says both, and says the criterion excludes a fifth of real designs.
+
+That is the first finding in several rounds that changes an interpretation rather than a presentation, and it came from an exploratory look rather than from checking a document. Worth noting: the verification sweeps find nothing new in the science; looking at the data does. Committed as `e7b2b7f`; gate at 58 manuscript strings.
+
 ## Goal round 100 — the checkpoint verified two ways, and the two hashes documented
 
 Loaded `fastrun-arm/fast_prior.pt` and checked it both ways:
