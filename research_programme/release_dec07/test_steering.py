@@ -104,8 +104,8 @@ def arm_of_independent(vox: np.ndarray) -> int:
 def main():
     torch.set_num_threads(2)
     torch.set_grad_enabled(False)
-    classes = json.loads((RUN / 'arm-classes.json').read_text())['classes']
-    frozen = json.loads((CONDROWS / 'frozen-inputs.json').read_text())
+    classes = json.loads((RUN / 'arm-classes.json').read_text(encoding='utf-8'))['classes']
+    frozen = json.loads((CONDROWS / 'frozen-inputs.json').read_text(encoding='utf-8'))
     spec = importlib.util.spec_from_file_location('_steer_ldm', frozen['model']['frozen_copy'])
     ldm = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(ldm)

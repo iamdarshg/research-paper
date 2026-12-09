@@ -45,7 +45,7 @@ def structure(vox):
 def main():
     torch.set_num_threads(2)
     torch.set_grad_enabled(False)
-    frozen = json.loads((RETRAIN / 'frozen-inputs.json').read_text())
+    frozen = json.loads((RETRAIN / 'frozen-inputs.json').read_text(encoding='utf-8'))
     ldm = load(frozen['model']['frozen_copy'], '_gv_ldm')
     with np.load(frozen['normalization']['frozen_copy']) as z:
         mu = torch.from_numpy(z['mu'].astype(np.float32))
@@ -69,7 +69,7 @@ def main():
     net.load_state_dict(weights, strict=True)
     net.eval()
 
-    conds = json.loads((PILOT / 'inference-inputs.json').read_text())['conditions']
+    conds = json.loads((PILOT / 'inference-inputs.json').read_text(encoding='utf-8'))['conditions']
     by_w = {}
     for w in CANDIDATE_W:
         rows = []

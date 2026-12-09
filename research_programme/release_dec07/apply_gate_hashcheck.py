@@ -21,7 +21,7 @@ def manifest_hash_mismatches() -> list[str]:
     import json as _json
 
     here = HERE
-    man = _json.loads((here / 'generator-manifest.json').read_text())
+    man = _json.loads((here / 'generator-manifest.json').read_text(encoding='utf-8'))
     bad: list[str] = []
 
     def check(label, path, entry):

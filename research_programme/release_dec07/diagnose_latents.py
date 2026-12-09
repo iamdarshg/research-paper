@@ -37,8 +37,8 @@ def main():
     torch.set_num_threads(1)
     torch.set_grad_enabled(False)
 
-    inputs = json.loads((ROOT / 'inference-inputs.json').read_text())
-    preflight = json.loads((ROOT / 'preflight.json').read_text())
+    inputs = json.loads((ROOT / 'inference-inputs.json').read_text(encoding='utf-8'))
+    preflight = json.loads((ROOT / 'preflight.json').read_text(encoding='utf-8'))
     pins = {k: (v['path'], v['sha256']) for k, v in preflight['sources'].items()}
     verified = {}
     for name, (path, expected) in pins.items():
@@ -49,7 +49,7 @@ def main():
 
     with zipfile.ZipFile(LIVE_RUNS / 'latents.npz') as z:
         def get(n):
-            with z.open(n + '.npy') as f:
+            with z.open(n + '.npy', encoding='utf-8') as f:
                 return np.load(f)
         mu, sd = get('mu').astype(np.float32), get('sd').astype(np.float32)
         train = get('train')

@@ -28,7 +28,7 @@ import fast_prior as fp
 
 
 def load_vae():
-    frozen = json.loads((RETRAIN / 'frozen-inputs.json').read_text())
+    frozen = json.loads((RETRAIN / 'frozen-inputs.json').read_text(encoding='utf-8'))
     spec = importlib.util.spec_from_file_location('_v_ldm', frozen['model']['frozen_copy'])
     ldm = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(ldm)
@@ -78,7 +78,7 @@ def main():
     vae, mu, sd, real_raw = load_vae()
     mu_t = torch.from_numpy(mu)
     sd_t = torch.from_numpy(sd)
-    conds = json.loads((PILOT / 'inference-inputs.json').read_text())['conditions']
+    conds = json.loads((PILOT / 'inference-inputs.json').read_text(encoding='utf-8'))['conditions']
 
     rows, labels = [], []
     for regime, vec in conds.items():

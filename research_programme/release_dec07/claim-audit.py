@@ -25,7 +25,7 @@ def cp(k: int, n: int) -> tuple[float, float]:
 
 def load(glob: str):
     hits = sorted(RUN.glob(glob))
-    return json.loads(hits[-1].read_text()) if hits else None
+    return json.loads(hits[-1].read_text(encoding='utf-8')) if hits else None
 
 
 def main():
@@ -69,7 +69,7 @@ def main():
     records = sorted({p for g in ("steering-separable-*.json", "steering-separable-replication-*.json")
                       for p in RUN.glob(g)})
     for path in records:
-            d = json.loads(path.read_text())
+            d = json.loads(path.read_text(encoding='utf-8'))
             stamp = path.stem.split("-")[-1]
             for arms, row in d["rows"].items():
                 steer.append({"block": f"arms={arms} {stamp}", "k": row["correct"], "n": row["n"],

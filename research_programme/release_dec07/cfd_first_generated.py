@@ -67,7 +67,7 @@ def resample48to(grid: int, vox: np.ndarray) -> np.ndarray:
 def main():
     from cfd_simulator import CFDConfig, AdvancedCFDSimulator
 
-    frozen = json.loads((RETRAIN / 'frozen-inputs.json').read_text())
+    frozen = json.loads((RETRAIN / 'frozen-inputs.json').read_text(encoding='utf-8'))
     spec = importlib.util.spec_from_file_location('_cfd_ldm', frozen['model']['frozen_copy'])
     ldm = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(ldm)
@@ -82,7 +82,7 @@ def main():
 
     sys.path.insert(0, str(HERE))
     import fast_prior as fp
-    classes = json.loads((RUN / 'arm-classes.json').read_text())['classes']
+    classes = json.loads((RUN / 'arm-classes.json').read_text(encoding='utf-8'))['classes']
     ck = load_stable(RUN / 'fast_prior.pt')
     model = fp.Diffusion(ch=96, cond_dim=len(classes), emb=256)
     model.load_state_dict(ck['sd'])

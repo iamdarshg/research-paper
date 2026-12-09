@@ -50,7 +50,7 @@ def load_stable(path, tries=40):
 def main():
     torch.set_num_threads(2)
     torch.set_grad_enabled(False)
-    frozen = json.loads((RETRAIN / 'frozen-inputs.json').read_text())
+    frozen = json.loads((RETRAIN / 'frozen-inputs.json').read_text(encoding='utf-8'))
     spec = importlib.util.spec_from_file_location('_val_ldm', frozen['model']['frozen_copy'])
     ldm = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(ldm)

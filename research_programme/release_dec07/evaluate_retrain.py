@@ -58,7 +58,7 @@ def main():
 
     torch.set_num_threads(2)
     torch.set_grad_enabled(False)
-    frozen = json.loads((RETRAIN / 'frozen-inputs.json').read_text())
+    frozen = json.loads((RETRAIN / 'frozen-inputs.json').read_text(encoding='utf-8'))
     ldm = load_module(frozen['model']['frozen_copy'], '_eval_ldm')
     with np.load(frozen['normalization']['frozen_copy'], allow_pickle=False) as z:
         mu, sd = z['mu'].astype(np.float32), z['sd'].astype(np.float32)
@@ -84,7 +84,7 @@ def main():
         batch = torch.from_numpy(real_rows[i:i + 8])
         real_occ.extend((vae.dec(batch)[:, 0] > 0).float().mean(dim=(1, 2, 3)).tolist())
 
-    targets = json.loads((OUT / 'inference-inputs.json').read_text())['conditions']
+    targets = json.loads((OUT / 'inference-inputs.json').read_text(encoding='utf-8'))['conditions']
     generated = []
     for seed in SESSION_SEEDS:
         for regime, vec in targets.items():

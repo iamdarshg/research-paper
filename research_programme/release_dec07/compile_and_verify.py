@@ -74,13 +74,13 @@ def index_trace_values() -> list[str]:
     problems = []
     conf = sorted(arms.glob('confirmation-*.json'))
     if conf:
-        d = _json.loads(conf[-1].read_text())
+        d = _json.loads(conf[-1].read_text(encoding='utf-8'))
         for lit in (f"{d['fraction']:.4f}", f"{d['ci95'][0]:.4f}", f"{d['ci95'][1]:.4f}"):
             if lit not in text:
                 problems.append(f'index missing confirmation value {lit}')
     craft = sorted(arms.glob('craft-confirmation-*.json'))
     if craft:
-        d = _json.loads(craft[-1].read_text())
+        d = _json.loads(craft[-1].read_text(encoding='utf-8'))
         for lit in (f"{d['mean']:.4f}", f"{d['selftest']:.4f}"):
             if lit not in text:
                 problems.append(f'index missing craft value {lit}')
@@ -91,7 +91,7 @@ def manifest_coverage() -> list[str]:
     """Fail if any script or result record on disk is absent from the manifest."""
     import json as _json
     here = HERE
-    man = _json.loads((here / 'generator-manifest.json').read_text())
+    man = _json.loads((here / 'generator-manifest.json').read_text(encoding='utf-8'))
     missing = []
     for script in sorted(p.name for p in here.glob('*.py')):
         if script not in man['scripts']:
@@ -116,7 +116,7 @@ def manifest_hash_mismatches() -> list[str]:
     import json as _json
 
     here = HERE
-    man = _json.loads((here / 'generator-manifest.json').read_text())
+    man = _json.loads((here / 'generator-manifest.json').read_text(encoding='utf-8'))
     bad: list[str] = []
 
     def check(label, path, entry):
@@ -184,12 +184,12 @@ def decision_docs_consistent() -> list[str]:
     # Sanity: the records backing these flags must actually say what the docs claim.
     cfd = sorted((arms / 'cfd-generated').glob('cfd-first-*.json'))
     if cfd:
-        v = _json.loads(cfd[-1].read_text())['results'][0]['values']
+        v = _json.loads(cfd[-1].read_text(encoding='utf-8'))['results'][0]['values']
         if v.get('lbm_converged') != 0.0:
             problems.append('cfd record now converges; the prose statements are stale')
     craft = sorted(arms.glob('craft-confirmation-*.json'))
     if craft:
-        d = _json.loads(craft[-1].read_text())
+        d = _json.loads(craft[-1].read_text(encoding='utf-8'))
         if f"{d['median']:.3f}" != '0.211':
             problems.append(f"craft median changed to {d['median']:.3f}; prose is stale")
 
@@ -248,7 +248,7 @@ def main() -> int:
         if not pdf.exists():
             failures.append(f'{name}: no PDF produced')
             continue
-        doc = pymupdf.open(pdf)
+        doc = pymupdf.open(pdf)  # binary PDF reader; encoding is not a parameter
         # Page breaks inject the page number mid-line ("0.432 for 9 eleven"), so
         # needles are matched against text with stray page numbers stripped.
         raw = ' '.join(p.get_text() for p in doc)

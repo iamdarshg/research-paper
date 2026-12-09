@@ -32,8 +32,8 @@ def load(path, name):
 def main():
     torch.set_num_threads(2)
     torch.set_grad_enabled(False)
-    frozen = json.loads((RETRAIN / 'frozen-inputs.json').read_text())
-    preflight = json.loads((PILOT / 'preflight.json').read_text())
+    frozen = json.loads((RETRAIN / 'frozen-inputs.json').read_text(encoding='utf-8'))
+    preflight = json.loads((PILOT / 'preflight.json').read_text(encoding='utf-8'))
     prior_path = Path(preflight['sources']['prior']['path'])
 
     ldm = load(frozen['model']['frozen_copy'], '_h_ldm')
@@ -53,7 +53,7 @@ def main():
 
     report = {'real_val_occupancy': float((vae.dec(torch.from_numpy(val_raw))[:, 0] > 0).float().mean())}
 
-    conditions = json.loads((PILOT / 'inference-inputs.json').read_text())['conditions']
+    conditions = json.loads((PILOT / 'inference-inputs.json').read_text(encoding='utf-8'))['conditions']
     dash = torch.from_numpy(np.array(conditions['dash'], dtype=np.float32))[None]
     samples = {}
     for name, ck_path in (('epoch3000', prior_path), ('retrain89', RETRAIN / 'diff_retrain.pt')):
@@ -73,7 +73,7 @@ def main():
     report['samples'] = samples
 
     # Quantitative note on the training-time conditioning offset.
-    tgt = json.loads(Path(frozen['targets']['frozen_copy']).read_text())
+    tgt = json.loads(Path(frozen['targets']['frozen_copy']).read_text(encoding='utf-8'))
     rows = [r['target_normalised'] for r in tgt['regimes'].values()] if 'regimes' in tgt else []
     if rows:
         arr = np.array(rows, dtype=np.float64)

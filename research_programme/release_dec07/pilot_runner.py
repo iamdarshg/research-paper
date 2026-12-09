@@ -230,7 +230,7 @@ def write_projection_sheet(out, projections, records):
 def require_preflight(out):
     p=Path(out)/'preflight.json'
     if not p.is_file():raise ValueError('preflight receipt missing')
-    d=json.loads(p.read_text())
+    d=json.loads(p.read_text(encoding='utf-8'))
     if d.get('config')!=safety.protocol_config():raise ValueError('preflight config mismatch')
     if set(d.get('sources',{}))!=set(SOURCES):raise ValueError('preflight source keys mismatch')
     for k,(path,h) in SOURCES.items():
@@ -243,7 +243,7 @@ def record_case(out, regime, vox):
     import hashlib
     import numpy as np
     p=Path(out)/(regime+'.npy')
-    with p.open('xb') as f:
+    with p.open('xb', encoding='utf-8') as f:
         np.save(f,np.ascontiguousarray(vox,dtype=np.uint8),allow_pickle=False)
     data=p.read_bytes()
     return {'status':'complete','output':p.name,'sha256':hashlib.sha256(data).hexdigest(),
@@ -289,7 +289,7 @@ def child_main():
     launch=OUT/'launch.json'
     deadline=time.monotonic()+2
     while not launch.exists() and time.monotonic()<deadline:time.sleep(0.01)
-    launched=json.loads(launch.read_text())
+    launched=json.loads(launch.read_text(encoding='utf-8'))
     if launched['pid']!=os.getpid() or launched['parent_pid']!=os.getppid():raise ValueError('owned-child identity mismatch')
     if os.environ.get('CUDA_VISIBLE_DEVICES')!='':raise ValueError('CPU environment not isolated')
     # Recheck immediately before Torch import. The external gate ran in the parent.
@@ -328,7 +328,7 @@ def child_main():
     for value in vae.state_dict().values():
         if not bool(torch.isfinite(value).all()):raise ValueError('nonfinite decoder tensor')
     require_stable_sources({'targets':pre['sources']['targets']})
-    targets=json.loads(SOURCES['targets'][0].read_text())
+    targets=json.loads(SOURCES['targets'][0].read_text(encoding='utf-8'))
     conditions={r:targets['regimes'][r]['target_normalised'] for r in safety.protocol_config()['regimes']}
     if any(len(c)!=5 or not all(math.isfinite(float(x)) for x in c) for c in conditions.values()):raise ValueError('condition shape/finiteness mismatch')
     cfg=safety.protocol_config()
@@ -358,7 +358,7 @@ def child_main():
         row['elapsed_s']=time.monotonic()-start
         return row
     code=execute_cases(OUT,sample)
-    write_projection_sheet(OUT,projections,json.loads((OUT/'cases.json').read_text()))
+    write_projection_sheet(OUT,projections,json.loads((OUT/'cases.json').read_text(encoding='utf-8')))
     return code
 
 
@@ -370,7 +370,7 @@ def parent_main():
         write_json(observed,draft,exclusive=not observed.exists())
         history=HERE/'pilot_admission-queued.json'
         if history.exists():
-            prior=json.loads(history.read_text())
+            prior=json.loads(history.read_text(encoding='utf-8'))
             attempts=int(prior.get('attempts',1))+1
         else:
             attempts=1
@@ -394,7 +394,7 @@ def parent_main():
         def started(pid):
             write_json(OUT/'launch.json',{'pid':pid,'parent_pid':os.getpid()})
         child=safety.run_owned([sys.executable,'-B',str(Path(__file__).resolve()),'--child'],timeout_s=120,memory_bytes=memory_thresholds(configured_total_memory_bytes())['pilot_memory_bytes'],cwd=ROOT,log_dir=OUT,on_start=started)
-        cases=json.loads((OUT/'cases.json').read_text()) if (OUT/'cases.json').exists() else {}
+        cases=json.loads((OUT/'cases.json').read_text(encoding='utf-8')) if (OUT/'cases.json').exists() else {}
         result=combine_result(child,cases)
     except BaseException as exc:
         result['status']='parent_error';result['returncode']=1

@@ -272,7 +272,7 @@ def main(argv=None):
 
     latent = np.load(frozen['normalization']['frozen_copy'])
     Z = torch.from_numpy(latent['train'])
-    targets = json.loads(Path(frozen['targets']['frozen_copy']).read_text())
+    targets = json.loads(Path(frozen['targets']['frozen_copy']).read_text(encoding='utf-8'))
     cond_rows = torch.from_numpy(trainer.build_conditioning(targets)[latent['idx_train']])
     L.set_seed(args.seed)
 

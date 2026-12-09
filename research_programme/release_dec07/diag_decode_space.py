@@ -28,7 +28,7 @@ def load(path, name):
 def main():
     torch.set_num_threads(2)
     torch.set_grad_enabled(False)
-    frozen = json.loads((RETRAIN / 'frozen-inputs.json').read_text())
+    frozen = json.loads((RETRAIN / 'frozen-inputs.json').read_text(encoding='utf-8'))
     ldm = load(frozen['model']['frozen_copy'], '_ds_ldm')
     with np.load(frozen['normalization']['frozen_copy']) as z:
         train, mu, sd = z['train'], z['mu'], z['sd']

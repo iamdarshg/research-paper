@@ -88,7 +88,7 @@ def finish_cases(records, reason):
 def working_set_bytes(pid):
     """Query one explicit PID. Failure raises rather than disabling the watchdog."""
     if os.name != 'nt':
-        fields = Path('/proc/' + str(int(pid)) + '/statm').read_text().split()
+        fields = Path('/proc/' + str(int(pid)) + '/statm').read_text(encoding='utf-8').split()
         return int(fields[1]) * os.sysconf('SC_PAGE_SIZE')
     from ctypes import wintypes
     class Counters(ctypes.Structure):
@@ -147,7 +147,7 @@ def run_owned(argv, *, timeout_s, memory_bytes, cwd=None, log_dir=None, on_start
         if log_dir is not None:
             log_dir = Path(log_dir)
             for name in ('child.stdout.log', 'child.stderr.log'):
-                logs.append((log_dir / name).open('xb'))
+                logs.append((log_dir / name).open('xb', encoding='utf-8'))
         child = subprocess.Popen(list(argv), cwd=cwd, env=cpu_environment(),
                                  stdin=subprocess.DEVNULL,
                                  stdout=logs[0] if logs else subprocess.DEVNULL,

@@ -51,7 +51,7 @@ def main():
         print(f'{target} already exists; leaving it untouched')
         return
 
-    frozen = json.loads((RETRAIN / 'frozen-inputs.json').read_text())
+    frozen = json.loads((RETRAIN / 'frozen-inputs.json').read_text(encoding='utf-8'))
     staged = rp.stage_corpus(RETRAIN / 'corpus')
 
     root = rp._pr.FROZEN.resolve()
@@ -67,7 +67,7 @@ def main():
     trainer = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(trainer)
 
-    targets = json.loads(Path(frozen['targets']['frozen_copy']).read_text())
+    targets = json.loads(Path(frozen['targets']['frozen_copy']).read_text(encoding='utf-8'))
     Zall = trainer.build_conditioning(targets)
     with np.load(frozen['normalization']['frozen_copy']) as z:
         idx = z['idx_train']

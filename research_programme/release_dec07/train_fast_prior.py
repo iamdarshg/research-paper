@@ -48,11 +48,11 @@ def main():
         torch.cuda.set_per_process_memory_fraction(0.9)
     OUT.mkdir(exist_ok=True)
 
-    frozen = json.loads((RETRAIN / 'frozen-inputs.json').read_text())
+    frozen = json.loads((RETRAIN / 'frozen-inputs.json').read_text(encoding='utf-8'))
     with np.load(frozen['normalization']['frozen_copy']) as z:
         train = z['train'].astype(np.float32)
         mu, sd = z['mu'].astype(np.float32), z['sd'].astype(np.float32)
-    targets = json.loads(Path(frozen['targets']['frozen_copy']).read_text())
+    targets = json.loads(Path(frozen['targets']['frozen_copy']).read_text(encoding='utf-8'))
     # Conditioning = the per-row surrogate predictions the original trainer used
     # (build_conditioning). Regenerating them requires the live corpus + manifest +
     # voxel cache, so they are produced once by build_cond_rows.py and cached here.

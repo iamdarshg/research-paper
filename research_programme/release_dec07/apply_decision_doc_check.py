@@ -57,12 +57,12 @@ def decision_docs_consistent() -> list[str]:
     # Sanity: the records backing these flags must actually say what the docs claim.
     cfd = sorted((arms / 'cfd-generated').glob('cfd-first-*.json'))
     if cfd:
-        v = _json.loads(cfd[-1].read_text())['results'][0]['values']
+        v = _json.loads(cfd[-1].read_text(encoding='utf-8'))['results'][0]['values']
         if v.get('lbm_converged') != 0.0:
             problems.append('cfd record now converges; the prose statements are stale')
     craft = sorted(arms.glob('craft-confirmation-*.json'))
     if craft:
-        d = _json.loads(craft[-1].read_text())
+        d = _json.loads(craft[-1].read_text(encoding='utf-8'))
         if f"{d['median']:.3f}" != '0.211':
             problems.append(f"craft median changed to {d['median']:.3f}; prose is stale")
 
