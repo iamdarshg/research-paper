@@ -247,6 +247,17 @@ Note 0.27 is exactly 7/26 - a median over twelve even-valued ratios, not a round
 
 The twenty-seed forward test places 12 of 20 inside the decoded-real band. **All eight misses are below the lower edge and none is above the upper edge**; the lowest draw is 0.18 % against a 0.82 % floor. The deficit is a systematic tendency toward sparsity, not symmetric scatter - which is consistent with the located peak-magnitude deficit and is what a "sometimes too sparse, sometimes too dense" reading would have obscured.
 
+## The 0.273 is a mixture of two modes
+
+Consecutive nearest-neighbour retrieval separates the eight diagnostic samples into two modes:
+
+| mode | n | aligned IoU |
+|---|---|---|
+| near-copy of a retrieved real design (latent cos >= 0.9) | 4 | **0.80-0.99** |
+| genuinely novel (cos < 0.5) | 4 | **0.13-0.38** |
+
+A single mean over both conflates recall with invention. The abstract and conclusion now say so; the body already did.
+
 ## How to read C7
 
 C7 is the only positive generation-side claim available, and it is deliberately narrow: the model **responds to an arm-count condition**, measured against a fixed estimator, with chance at 25 %. It is not a claim that conditioned samples are good aircraft, and it does not survive alone for a "steerable generative design" headline until C8 is resolved.
