@@ -24,7 +24,7 @@ PDFLATEX = Path(r'C:\ProgramData\TinyTeX\bin\windows\pdflatex.exe')
 
 DOCS = {
     'manuscript-working': [
-        '80.0', '30 of 32 draws pooled over two disjoint seed blocks', '55 of 70 = 78.6', 'a negative control rather than a strong causal test', 'scaling by 1.5 raises median occupancy', '30.8 against 37.7', 'magnitude deficit at the peaks', '27.5', '77.5', '0.241', '0.395', '0.511', '14.6', '64.4',
+        '80.0', 'submission decision is negative', 'the exclusion list, so that no work is spent', 'not an artefact of sampling settings', '30 of 32 draws pooled over two disjoint seed blocks', '55 of 70 = 78.6', 'a negative control rather than a strong causal test', 'scaling by 1.5 raises median occupancy', '30.8 against 37.7', 'magnitude deficit at the peaks', '27.5', '77.5', '0.241', '0.395', '0.511', '14.6', '64.4',
         'label round-trip', 'locally convex', '96 of 96', '37 × 39 × 13', '0.016% to 0.877%', '41% of shapes', '80% of 20 draws', '17 of 20 at 0.7', 'not globally so', 'degrades gracefully on average',
         '168 times slower', 
         'free generation from a', 'three critical errors',
@@ -58,7 +58,7 @@ def unescaped_percent(src: str) -> list[int]:
     return [src.count('\n', 0, m.start()) + 1 for m in re.finditer(r'(?<!\\)%', src)]
 
 
-REQUIRED = {'manuscript-working': 74, 'supplement-working': 15}
+REQUIRED = {'manuscript-working': 77, 'supplement-working': 15}
 
 
 def index_trace_values() -> list[str]:
