@@ -40,13 +40,18 @@ Supporting diagnostics that explain the last two rows rather than excuse them:
 
 ## Gate 3 — Do the compiled artefacts exist and check out?
 
-| artefact | status |
-|---|---|
-| Manuscript PDF, 12 pages | **PASS**, built and verified by `compile_and_verify.py` |
-| Supplement PDF, 7 pages, with the portfolio figure | **PASS**, same gate |
-| Manifest pinning runs, checkpoints and scripts by SHA-256 | **PASS** (`generator-manifest.json`) |
-| Build gate that fails on truncation, stale needles and LaTeX errors | **PASS**, self-tested against both failure classes before being trusted |
-| Evidence index with seed-block disjointness | **PASS** (`evidence-index-v1.md`) |
+Every row below has been **exercised to failure** at least once, not merely asserted.
+
+| artefact | status | the failure it was proved to catch |
+|---|---|---|
+| Manuscript PDF, 13 pages | **PASS** | rendered text missing a required string (caught three times) |
+| Supplement PDF, 7 pages, with the portfolio figure and pooled table | **PASS** | same gate |
+| Manifest: 25 scripts, 56 pinned files, all hashes verified | **PASS** | a one-byte change to a result record gives exit 2 naming the file |
+| Manifest coverage: every script and result record on disk is pinned | **PASS** | an untracked probe record gives exit 2 naming it |
+| Build gate: unescaped `%`, LaTeX errors, needle-count floor, stale needles | **PASS** | unescaped `%` caught before compilation; a needle list below floor refuses to verify |
+| Evidence index with seed-block disjointness | **PASS** | covered the gap that craft had no confirmation run |
+
+Two of these gates were added only after they caught real defects in the work: the coverage check after the manifest was found to pin 13 of 25 scripts, and the hash check after an independent audit produced 32 apparent mismatches that turned out to be a bug in the audit rather than the manifest.
 
 ## Gate 4 — Independent review
 
