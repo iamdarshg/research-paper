@@ -1,0 +1,19 @@
+# Force LF in the repository so a checkout has the same bytes as the working tree.
+#
+# Without this, core.autocrlf=true converted text files to CRLF on checkout, and the
+# generator manifest - which hashes raw bytes - then failed in every fresh clone with
+# "hash mismatch" on 15 of 31 scripts even though the source was identical. A gate that
+# cannot pass in a clean checkout is checking the checkout, not the work.
+#
+# Binary artefact types are marked so git never touches them.
+* text=auto eol=lf
+
+*.pt   binary
+*.pth  binary
+*.ckpt binary
+*.npy  binary
+*.npz  binary
+*.pdf  binary
+
+# Result records are JSON written by Python; LF keeps their hashes stable too.
+*.json text eol=lf
