@@ -248,6 +248,28 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 125 — only two of seven corrections had reached the decision documents
+
+Rounds 118 to 124 corrected seven omissions, all in the manuscript. Rather than assume they propagated - the lesson of round 120 - I built a matrix: for each correction, does it appear in the go/no-go, claim table and evidence index?
+
+| correction | go/no-go before | index before |
+|---|---|---|
+| the fluid evaluation happened | OK | OK |
+| the solver did not converge | **missing** | **missing** |
+| craft median 0.211 | **missing** | OK |
+| the mean is a mixture | OK | OK |
+| density misses one-sided | **missing** | **missing** |
+| density marginal | OK | **missing** |
+| steering is label round-trip | OK | OK |
+
+**Three of seven were absent from the go/no-go and two from the index.** So the decision document still described a generator whose density was settled, whose craft was 0.273 flat, and whose fluid run had converged - while the manuscript had said otherwise for seven rounds.
+
+All seven are now carried in all three documents, confirmed by re-running the same matrix: seven of seven, no cells empty.
+
+**The generalisable failure**: I treated "fixed in the manuscript" as "fixed". The manuscript is the longest document and the one I was reading; the decision documents are shorter and were treated as downstream summaries that would be correct if their source was. They are not generated - they are hand-maintained copies, and they drift exactly like any other copy.
+
+Committed as `9302407`.
+
 ## Goal round 124 — the headline number is a mixture of copying and invention
 
 Scanned every stored array for a summary hiding structure. `distinctness-*.json` rows span 0.127 to 0.994 - a range no median could represent - and the record explains why: the sampler produces two modes.
