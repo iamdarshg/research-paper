@@ -248,6 +248,24 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 110 — the abstract still reported single-block figures and contradicted itself
+
+Traced every decimal in the abstract to the body and to the claim table. Two were absent from both (56.3, 94.3), which led to the real problem underneath.
+
+**The abstract reported the *development block* while the body reports pooled evidence composed of it and the confirmation block:**
+
+| figure | abstract before | abstract now |
+|---|---|---|
+| steering | 16 of 20 = 80.0 % (56.3-94.3 %) | **30 of 32 = 93.8 % (79.2-99.2 %)** |
+| connectivity | 80.0 % at T=0.7 | **55 of 70 = 78.6 % (67.1-87.5 %)** |
+| similarity | 0.241 | **0.273 (0.189-0.358)** |
+
+Worse, the old abstract contradicted itself: it reported 0.241 and then, one sentence later, the corrected 0.273 - both numbers for the same property, in the same paragraph. A reader would have had to choose which to believe.
+
+**The gate behaved exactly as designed.** Removing those sentences broke four needles, and the build refused until each guard was retired deliberately. Guarding text that no longer exists and removing a guard without noticing are the two failure directions; this run walked through the first and forced the second to be explicit.
+
+Trace is now clean: all twelve decimals in the abstract appear in the body and in the claim table. Gate at 74 manuscript and 15 supplement strings. Committed as `23fffcc`.
+
 ## Goal round 109 — the exclusion analysis propagated to the decision documents
 
 The last three rounds produced the most useful science of the session - the deficit is located (weaker peaks), and five sampling-side remedies are excluded - but that analysis lived only in the manuscript. The claim table and the go/no-go, the two documents a reader or reviewer goes to first, still described the failure as unexamined.
