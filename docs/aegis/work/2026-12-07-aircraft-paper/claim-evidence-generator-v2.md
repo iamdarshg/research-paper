@@ -226,6 +226,10 @@ A control rules out the decoder: comparing decode(midpoint) against the occupanc
 
 **What remains open:** whether a non-straight latent route or a decode-space training objective could reach corpus occupancy. Nothing measured here shows it cannot, only that the obvious sampling-side routes do not.
 
+## Occupancy figures
+
+Generated median occupancy 1.19 % against real 2.21 %; planform flatness 0.27 against 0.36. Both measured on the twelve-versus-hundred comparison of round 102-103.
+
 ## How to read C7
 
 C7 is the only positive generation-side claim available, and it is deliberately narrow: the model **responds to an arm-count condition**, measured against a fixed estimator, with chance at 25 %. It is not a claim that conditioned samples are good aircraft, and it does not survive alone for a "steerable generative design" headline until C8 is resolved.
