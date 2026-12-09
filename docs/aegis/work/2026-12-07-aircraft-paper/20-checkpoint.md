@@ -248,6 +248,22 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 111 — the paper had no conclusion, so its go/no-go was never stated
+
+Checked the end of the manuscript. The discussion runs **one paragraph**, then acknowledgements, then the bibliography. A paper whose entire purpose is a submission decision never stated that decision in its own text - it lived only in the separate go/no-go document.
+
+Wrote the conclusion. It states the verdict and its basis in order:
+
+- **What works**: pooled connectivity 78.6 % (interval containing the 77.5 % reference), pooled steering 93.8 %, density marginal.
+- **What does not**: 0.273 against 0.3946, interval entirely below; flatter than real planforms (0.27 vs 0.36) at about half the occupancy.
+- **Why it is not tuning**: the five tested-and-excluded remedies, plus the decoder control.
+- **What it offers the next study** rather than claims: the exclusion list, the located deficit (peak strength, not topology), and the protocol that has been executed for two of four claims.
+- **The fluid evaluation** stated with its own limits: three metrics disagreeing in sign at n=6, effective Reynolds 277 against 10^6.
+
+**Two defects while writing it, both caught by machinery rather than by reading.** First `78 of 70 draws` - a typo for 55 of 70, impossible arithmetic that I fixed before compiling. Second, literal `\n\n` escapes from the shell layer, which LaTeX read as undefined control sequences; the build failed at line 136 and named it.
+
+Manuscript now 15 pages, gate at 77/15 strings. Committed as `abf5f9a`.
+
 ## Goal round 110 — the abstract still reported single-block figures and contradicted itself
 
 Traced every decimal in the abstract to the body and to the claim table. Two were absent from both (56.3, 94.3), which led to the real problem underneath.
