@@ -248,6 +248,31 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 161 — the supplement's reproduction command did not run
+
+Last round found citations pointing outside the manifest. This round ran the thing the supplement tells a reader to run, from the directory it names:
+
+```
+cd research_programme/release_dec07
+python evidence_audit.py --output-dir generated/NEW_RUN
+```
+
+**It failed.** `FileNotFoundError` on `evidence-v2/research_programme/data/split_train.npy`. The evidence snapshot pins 42 records; **four of them - `split_train`, `split_val`, `split_train_48`, `split_val_48` - were never materialised**, so the analyzer could not read the split arrays it checks.
+
+**This is the worst class of defect in a release**: a reproducibility claim that fails on first use. Every word of it was true about the *script* and false about the *package*.
+
+The four live files match their recorded SHA-256 exactly, so the pinned copies were restored from the repository rather than reconstructed. The command now exits 0 - **54 verified inputs, 72 geometry groups** - and its recomputed CFD table reproduces Table 1 exactly:
+
+| regime | recomputed | paper |
+|---|---|---|
+| dash | -14.18 / -10.92 | -14.18 / -10.92 |
+| endurance hover | -11.11 / -14.50 | -11.11 / -14.50 |
+| ALL | -10.35 / -2.98 | -10.35 / -2.98 |
+
+**Gated**: the build now *executes* the documented command. Proved by removing one restored copy - exit 2 reporting the FileNotFoundError, rather than the claim passing silently.
+
+Committed as `127d381`.
+
 ## Goal round 160 — the manifest pinning went 34 files; the table cited evidence outside it
 
 Tested the weakest point of the reproducibility story rather than reading it again: **is every record the claim table cites actually pinned in the manifest?**
