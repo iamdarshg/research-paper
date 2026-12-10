@@ -228,7 +228,11 @@ def headline_figures_carry_qualifiers() -> list[str]:
     for sent in _re.split(r'(?<=[.!?])\s+', src):
         for fig, quals in required.items():
             if fig in sent and not any(q in sent for q in quals):
-                problems.append(f'{fig} stated without {quals} in: {sent.strip()[:70]}...')
+                # report the fragment around the figure, not the sentence head: the
+                # opening split can begin at the preamble and hide the actual claim
+                at = sent.find(fig)
+                frag = ' '.join(sent[max(0, at - 50):at + 50].split())
+                problems.append(f'{fig} stated without {quals} near: ...{frag}...')
     return problems
 
 
