@@ -248,6 +248,21 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 157 — the claim table had no row for the contribution or the falsifiers
+
+Rounds 154 to 156 added two things to the paper: the falsification conditions (8.2) and the contribution statement for the novelty assessment. The **claim-to-evidence table** is supposed to cover the paper's claims. It had eleven rows, every one a finding, and neither of the two additions.
+
+| row | content |
+|---|---|
+| C12 | the contribution: a measured boundary at the sampling-versus-training split; **stated as the claim, not as a result**; novelty explicitly pending |
+| C13 | the four falsification conditions, with status "stated, and testable" |
+
+The status column matters here: C12 is labelled as a claim rather than a result, so a reader cannot mistake it for something measured. README range updated to C1-C13.
+
+**The build caught my own over-requirement**: I added `'What would falsify'` to the claim table's required strings, but that is a section heading in the paper, not a string in the table. Exit 2 named it, and the requirement was removed rather than the check weakened.
+
+Committed as `2e4fe55`; 13 claim rows, all well-formed.
+
 ## Goal round 156 — the paper said novelty was pending but never said what to assess
 
 The paper is scrupulous about not claiming novelty - six separate statements to that effect - and that is right. But a skeptical venue reviewer's first question is "what is the contribution?", and the paper had no answer: it said the assessment was pending without stating what should be assessed.
