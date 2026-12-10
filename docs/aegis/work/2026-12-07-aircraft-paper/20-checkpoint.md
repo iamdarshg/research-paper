@@ -248,6 +248,18 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 139 — the verdict paragraph still denied the fluid evaluation
+
+Deliverable audit against all eight required outputs: all present. Then read the go/no-go's **verdict paragraph** - the single most important sentence in the set - and found it still said "**no generated geometry has been evaluated by the fluid stage**".
+
+That is the claim corrected in the manuscript in round 118 and propagated to the Gate 1 row in round 125. **It never reached the verdict itself.** Round 125's propagation matrix keyed on the words "fluid|CFD", and this sentence satisfies that pattern with the phrase "fluid stage" - so the check reported OK while the statement remained false, in the most-read sentence of the decision document.
+
+Corrected to: "the one fluid evaluation attempted is non-claim-bearing - six generated shapes at an effective Reynolds number of 277 against a requested 10^6, with the solver's convergence flag false."
+
+**Guarding it took two attempts, and the first repeated a lesson I had already learned.** A bare "non-claim-bearing" token pinned nothing: the phrase occurs three times in the file, so removing it from the verdict changed nothing the check could see. That is exactly the bare-needle defect from round 113, recreated nineteen rounds later in a different file. The token is now the verdict sentence itself, and restoring the stale wording fails with exit 2 naming that exact sentence.
+
+Committed as `109cc5a`.
+
 ## Goal round 138 — swept for unqualified positive claims; found none, and that is the result
 
 Rounds 136 and 137 found the same defect (the headline 0.273 without its median, mixture or interval) in three places. The obvious next question is whether that class has been exhausted or whether I had simply stopped looking in the right way.
