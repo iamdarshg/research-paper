@@ -248,6 +248,25 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 147 — the README's guidance sections were wholly about the old paper
+
+Rounds 145 and 146 fixed the README's pointer tables. This round read the README's **guidance**, and found that both "Start here" and "Reproduce" described only the topology paper:
+
+| section | what it directed a reader to |
+|---|---|
+| Start here | `CLAIMS_EVIDENCE_MATRIX.md` (C1-C26, the topology trail), `FINAL_ACCEPTANCE.md`, `MATH_NOTES.md`, `THEORY.md`, three `REVIEWER_FINDINGS_*.md` |
+| Reproduce | `gd/build_paper.py` only |
+
+So after two rounds of fixing *which paper the README names*, the README still told a reader, in the section headed "Start here", to begin with the retired analysis and never mentioned the current paper's own claims, evidence, ledger or go/no-go.
+
+Added a current-paper Start-here table **first**: the two PDFs, the go/no-go, the C1-C11 claim table, the evidence index, the reviewer ledger, the script inventory, and the nine-check rebuild command. The topology table is retitled "superseded" and kept below, with its `gd/build_paper.py` row renamed to say what it rebuilds.
+
+**The path check caught three errors in what I had just written** - `docs/aegis/...` resolved only against the programme root. That is the check doing its job on its author, one round after being written. Taught it the repository root and proved it still catches a genuinely dead path.
+
+Committed as `848139b`.
+
+**Three rounds on one file.** Pointers, then rows, then guidance. Each was a different layer of the same claim - "this is the paper" - and each required reading a different part of the file.
+
 ## Goal round 146 — the README fix left the supplement pointing at the old file
 
 Checked my own round-145 work rather than trusting it. The README's paper row had been corrected, but **the supplement row still said `manuscript/supplementary.tex`** - the superseded file, one line below the row I had just fixed.
