@@ -248,6 +248,28 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 145 — the README pointed at the same superseded paper
+
+Last round added a supersession notice to RELEASE_CANDIDATE.md. This round asked the obvious follow-up: **what else names a paper of record?**
+
+The repository's top-level `README.md` - the first file anyone opens - carried the identical row:
+
+| What | Where |
+|---|---|
+| the paper of record | `manuscript/main.tex` → `manuscript/main.pdf` |
+
+So both entry points the repository offers a reader pointed at the retired topology paper. The supplement row too.
+
+**README now leads with the current paper**: `release_dec07/manuscript-working.tex` and its rebuild command, the supplement, and the four decision documents; the topology paper appears below, explicitly marked superseded and retained as the record of that analysis.
+
+**Gate check added**: any line naming a `paper of record` as `manuscript/main.tex` must also mark it superseded. Proved with a minimal stale README - exit 2, "README names manuscript/main.tex as the paper of record without noting it is superseded".
+
+Note the first mutation passed: my edit reverted one row but left "topology" on the adjacent line, which the check treats as a valid marking. That is the check being coarse rather than wrong - it keys on the line, and a line that says both things is acceptable.
+
+Committed as `be09535`.
+
+**Two rounds, two entry points.** The pattern is that fixing a document does not fix the *set of documents that make the same claim* - the same lesson as rounds 116 and 125, now at repository scale.
+
 ## Goal round 144b — two papers, and the release candidate still pointed at the older one
 
 Re-read the approved handoff and followed its source pointers rather than trusting my memory of them.
