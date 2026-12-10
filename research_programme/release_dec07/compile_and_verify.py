@@ -236,6 +236,33 @@ def headline_figures_carry_qualifiers() -> list[str]:
     return problems
 
 
+def document_command_runs() -> list[str]:
+    """The command the supplement tells a reader to run must actually run.
+
+    The supplement printed a copy-paste command for evidence_audit.py. It failed with
+    FileNotFoundError because four pinned copies were never materialised in the
+    evidence snapshot. A reproducibility claim that fails on first use is worse than
+    no claim, so it is executed here.
+    """
+    import subprocess as _sp
+    import sys as _sys
+    import tempfile as _tf
+
+    script = HERE / 'evidence_audit.py'
+    if not script.exists():
+        return ['evidence_audit.py missing']
+    with _tf.TemporaryDirectory() as tmp:
+        out = Path(tmp) / 'NEW_RUN'
+        proc = _sp.run([_sys.executable, 'evidence_audit.py', '--output-dir', str(out)],
+                       cwd=str(HERE), capture_output=True, text=True, timeout=1200)
+        if proc.returncode != 0:
+            tail = (proc.stdout + proc.stderr).strip().splitlines()[-1:]
+            return [f'the documented evidence_audit command fails: {tail}']
+        if not (out / 'analysis.json').exists():
+            return ['the documented command ran but produced no analysis.json']
+    return []
+
+
 def claim_citations_are_pinned() -> list[str]:
     """Every record the claim table cites must be pinned by the manifest.
 
@@ -493,6 +520,8 @@ def main() -> int:
         failures.append(f'floats: {gap}')
     for gap in results_table_matches_records():
         failures.append(f'results-table: {gap}')
+    for gap in document_command_runs():
+        failures.append(f'documented-command: {gap}')
     for gap in claim_citations_are_pinned():
         failures.append(f'citations-pinned: {gap}')
     for gap in manuscript_has_a_figure():
