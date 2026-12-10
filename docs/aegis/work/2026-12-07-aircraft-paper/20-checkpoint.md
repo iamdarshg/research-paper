@@ -248,6 +248,24 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 140 — the supplement still denied the fluid evaluation, and the new check was decorative
+
+Swept both compiled documents for **negative existential claims** - statements that something never happened. The manuscript was clean. The supplement still said:
+
+> "C9 therefore remains unsupported, and **no generated geometry has been passed to the fluid evaluator**."
+
+That is the sentence corrected in the manuscript in round 118 and propagated to the go/no-go verdict in round 139. **The supplement was the third document carrying it**, and the one that holds the CFD population section itself - so it contradicted a section eleven pages earlier in the same file.
+
+Corrected with the actual status: six generated shapes against six real, at Reynolds 277, with both the convergence and claim-bearing flags false.
+
+**Added the mirror of the needle check**: phrases asserting a result never happened are now *forbidden* across manuscript, supplement and decision documents. The needle check proves a claim is present; this proves a false one is absent.
+
+**And it was decorative when first written.** A path bug made the check read `manuscript-working.tex` and `supplement-working.tex` from `docs/`, where they do not exist, so it silently skipped both documents and reported nothing. It passed its first mutation test for that reason. Fixed by resolving the `.tex` files against the release directory and failing if they are not found; proved by reinserting the stale claim (exit 2, naming the file and the phrase).
+
+Committed as `6103c8f`.
+
+**This is the eighth check of this session that did nothing when first written**, and the second this round. Every one was found the same way - by mutating the thing and requiring failure - which is the only test that distinguishes a check from a comment.
+
 ## Goal round 139 — the verdict paragraph still denied the fluid evaluation
 
 Deliverable audit against all eight required outputs: all present. Then read the go/no-go's **verdict paragraph** - the single most important sentence in the set - and found it still said "**no generated geometry has been evaluated by the fluid stage**".
