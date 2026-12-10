@@ -137,9 +137,16 @@ def main():
 
     s = open(TEX, encoding="utf-8").read()
     if "\\label{sec:res48}" in s:
-        # replace the existing block so the numbers track the artefacts
+        # Replace only this subsection, not everything up to \section{Discussion}.
+        # The old `end = s.index(ANCHOR, start)` swallowed every section that lived
+        # between this one and the Discussion - it deleted the whole out-of-sample
+        # attacker section and its table on every build, and the build's own comment
+        # already warned that generators must not rewrite across that range.
         start = s.index("\\subsection{The dissociation replicates")
-        end = s.index(ANCHOR, start)
+        # end at the next sectioning command after this subsection, or the anchor
+        nxt = min([k for k in (s.find("\\section{", start + 1), s.find("\\subsection{", start + 1))
+                   if k > 0] or [s.index(ANCHOR, start)])
+        end = min(nxt, s.index(ANCHOR, start))
         s = s[:start] + section + s[end:]
         action = "replaced"
     else:
