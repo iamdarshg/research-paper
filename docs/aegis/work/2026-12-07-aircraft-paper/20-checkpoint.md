@@ -248,6 +248,20 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 146 — the README fix left the supplement pointing at the old file
+
+Checked my own round-145 work rather than trusting it. The README's paper row had been corrected, but **the supplement row still said `manuscript/supplementary.tex`** - the superseded file, one line below the row I had just fixed.
+
+Correcting it then introduced a **duplicate row**, because round 145 had already added a current-supplement line. Both fixed.
+
+Then verified what I should have verified before claiming the fix: **do the paths the README names actually exist?** 29 paths, all resolve. One appeared missing (`build_paper.py`) but my ad-hoc check did not account for the `gd/` prefix - a false positive in the checking, not a dead link.
+
+Added the check to the gate: every path the README names must resolve under the programme root, `gd/`, or the release directory. Proved with a dead pointer - exit 2, naming the missing file.
+
+Committed as `ab7c043`.
+
+**Two rounds of editing the same table and it still had a stale row.** The reason is mundane and worth stating: I edited the row I was looking at, and the table had three rows. Reading the whole artefact after editing it is the discipline I keep having to relearn.
+
 ## Goal round 145 — the README pointed at the same superseded paper
 
 Last round added a supersession notice to RELEASE_CANDIDATE.md. This round asked the obvious follow-up: **what else names a paper of record?**
