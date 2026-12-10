@@ -60,7 +60,7 @@ an unconverged solver. Nothing here is submitted and no order to publish has bee
 |---|---|
 | the paper | `release_dec07/manuscript-working.pdf` (16 pp) and `release_dec07/supplement-working.pdf` (7 pp) |
 | the submission decision and why | `docs/aegis/work/2026-12-07-aircraft-paper/submission-gonogo-v2.md` |
-| the claim-by-claim evidence trail (C1-C13) | `docs/aegis/work/2026-12-07-aircraft-paper/claim-evidence-generator-v2.md` |
+| the claim-by-claim evidence trail for the generator paper (thirteen entries, C1 through C13) | `docs/aegis/work/2026-12-07-aircraft-paper/claim-evidence-generator-v2.md` |
 | every record and what it pins | `docs/aegis/work/2026-12-07-aircraft-paper/evidence-index-v1.md` |
 | the independent review, its findings and remedies | `docs/aegis/work/2026-12-07-aircraft-paper/reviewer-ledger.md` |
 | what a clone can and cannot reproduce | `release_dec07/SCRIPT-INVENTORY.md` |
@@ -70,7 +70,7 @@ an unconverged solver. Nothing here is submitted and no order to publish has bee
 
 | If you want to | Read |
 |---|---|
-| the claim-by-claim evidence trail (C1–C26, plus "claims deliberately NOT made") | `CLAIMS_EVIDENCE_MATRIX.md` |
+| the claim-by-claim evidence trail (C1–C29, plus "claims deliberately NOT made") | `CLAIMS_EVIDENCE_MATRIX.md` |
 | the pre-registered hypotheses and what became of them, what is theorem vs measurement vs audit, and the author's sign-off list | `RELEASE_CANDIDATE.md` |
 | the acceptance classification and its reasoning | `FINAL_ACCEPTANCE.md` |
 | the adversarial review that forced most of the corrections | `REVIEWER_FINDINGS_1.md` |

@@ -1008,6 +1008,8 @@ structural detail. The manifest does not document its units; the kg/m/s reading 
 having median `0.738`, which is order one only under that convention and would be off by
 two to three orders under g/km/h/min.
 
+**Status.** `verified` - a census of every manifest row, recomputed by `gd/verify_numbers.py` (155/155 values, 27/27 predicates).
+
 **Evidence.** `data/design_subtypes.json` (`rows`, 2000 records) via `gd/verify_numbers.py`
 C27; the unit check is the same file's ratio arm. The subsection itself is `sec:physical`.
 
@@ -1031,6 +1033,8 @@ every one of the 2000 airframes** (`Tube`, `Flange`, `Motor`, `Propeller`, `Sens
 vary**, and exactly one of those six clears 70% of the corpus (`Para_Hub_6`, 1426
 airframes). Presence therefore cannot discriminate between designs for 11 of 17 types;
 the discriminative axes are *counts* and *absences*.
+
+**Status.** `verified` - a census of every manifest row, recomputed by `gd/verify_numbers.py` (155/155 values, 27/27 predicates).
 
 **Evidence.** `data/design_subtypes.json` (`component_type_presence`,
 `component_type_instances`), read at pin time by `gd/verify_numbers.py` C28; the table is
@@ -1078,6 +1082,8 @@ k = 2 and k = 4. The absolute level is also not stable: the two runs differ by u
 the raw column. So the matched artefact supports "a Gaussian fitted to the model's own
 posterior beats the model's own sample", which is the falsification test, and supports no
 claim that the centred parameterisation recovers ground.
+
+**Status.** `verified-negative` - a disclosure about two different iteration budgets; the ordering it says survives is the one the artefacts give, and the mechanism it explains was not tested by the direct experiment.
 
 **Evidence.** `data/connectivity.json` and `data/connectivity_s12.json` (nsamp 128, seeds
 0/1/2, pooled into `data/connectivity_all3.json`) for the shipped columns;

@@ -188,6 +188,16 @@ def main():
       "Supplement: `manuscript/supplementary.pdf`.")
     A("The candidate branch is `research/identifiability-gap`. Nothing here is submitted.")
     A("")
+    A("> **Superseded direction.** The approved handoff of 2026-12-07 makes the steerable")
+    A("> latent-diffusion paper the deliverable and states that the topology, metric-blindness")
+    A("> and identifiability findings are **supporting evidence only, not the paper's frame**.")
+    A("> This release candidate and `manuscript/main.tex` predate that decision. The current")
+    A("> paper is `release_dec07/manuscript-working.tex` -> `manuscript-working.pdf`, with the")
+    A("> supplement `release_dec07/supplement-working.tex` -> `supplement-working.pdf`, the claim")
+    A("> table, evidence index, reviewer ledger and go/no-go under")
+    A("> `docs/aegis/work/2026-12-07-aircraft-paper/`. This file is retained unchanged as the")
+    A("> record of what that earlier analysis established.")
+    A("")
     A("---")
     A("")
     A("## 1. The pre-registered hypotheses, and what became of them")
@@ -312,6 +322,10 @@ def main():
         ("C25", "a reference-arm defect, read from a committed suite of runs"),
         ("C26", "a clustering-unit correction to an interval we had already published"),
         ("C18", "withdrawn in full, and retained so the correction is auditable"),
+        ("C27", "an exhaustive census of the manifest, not a sample from a population"),
+        ("C28", "an exhaustive census of the design specification, not a sample"),
+        ("C29", "a disclosure about two different iteration budgets; the mechanism it "
+                "explains was argued, not tested by the direct experiment"),
     ]
     for cid, why in audit:
         if cid in statuses:

@@ -21,6 +21,11 @@ def latex_engine():
     package that only builds on its author's laptop is not a reproducibility package.
     Tectonic is preferred because it fetches packages on demand and needs one pass.
     """
+    # A real TeX distribution beats a store-aliased stub: the WindowsApps tectonic alias
+    # resolves on PATH but the rebuilt PDF carried 'Section ??', so its cross-references
+    # were never resolved. Try an installed distribution first.
+    if TINYTEX.exists():
+        return str(TINYTEX)
     for name in ("tectonic", "pdflatex", "xelatex", "lualatex"):
         found = shutil.which(name)
         if found:
@@ -32,6 +37,10 @@ def latex_engine():
         if cand.exists():
             return str(cand)
     return None
+
+# A WindowsApps alias can resolve on PATH while behaving as a stub. Prefer a real TeX
+# distribution's pdflatex when one is installed but not on PATH.
+TINYTEX = Path(r"C:\ProgramData\TinyTeX\bin\windows\pdflatex.exe")
 
 # Reproducible output. Matplotlib and tectonic both stamp wall-clock creation dates into the
 # PDFs they write, so two builds of identical data differ byte-for-byte and every rebuild

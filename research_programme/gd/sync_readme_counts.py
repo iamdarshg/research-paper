@@ -21,7 +21,11 @@ import sys
 
 import pymupdf
 
-PROG = r"D:\CodeProjects\research-paper\research_programme"
+PROG = os.path.dirname(os.path.abspath(__file__))
+# The path used to be hard-coded to the authoring tree, so in any other worktree this
+# script measured a different repository than the one it was run from - and in the
+# isolated release worktree it silently reported the live tree's census.
+PROG = os.path.dirname(PROG)
 MS = os.path.join(PROG, "manuscript")
 README = os.path.join(PROG, "README.md")
 
