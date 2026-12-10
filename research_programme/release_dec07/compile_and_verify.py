@@ -282,6 +282,16 @@ def decision_docs_consistent() -> list[str]:
         if f"{d['median']:.3f}" != '0.211':
             problems.append(f"craft median changed to {d['median']:.3f}; prose is stale")
 
+    # The programme goal must still describe THIS paper. The approved handoff of
+    # 2026-12-07 supersedes an earlier topology/identifiability pivot; when a pivot
+    # happens the goal text and the release candidate drift apart silently.
+    goal = HERE.parent / 'GOAL.md'
+    if goal.exists():
+        gtext = goal.read_text(encoding='utf-8')
+        for tok in ('aircraft', 'generative'):
+            if tok not in gtext.lower():
+                problems.append(f'GOAL.md no longer describes an aircraft generative-design paper ({tok!r} absent)')
+
     inv = HERE / 'SCRIPT-INVENTORY.md'
     if not inv.exists():
         problems.append('SCRIPT-INVENTORY.md missing (reproducibility boundary unstated)')
