@@ -248,6 +248,25 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 141 — a check that caught the defect and then threw away the report
+
+After eight decorative checks found by mutation, I audited the gate's own structure: is every check defined, wired, and able to report?
+
+Nine checks, all defined, all invoked. Then I mutation-tested the two most basic - `unescaped_percent` and `overescaped_percent` - by removing an escape from a `95\% interval`.
+
+| | before fix | after fix |
+|---|---|---|
+| unescaped `%` inserted | exit **1**, **no message** | exit **2**, names file and line 15 |
+| restored | exit 0 | exit 0 |
+
+The check detected the problem and appended it to `failures` - but it sat **after** the early `return 2` that reports `failures`. So the failure was recorded into a list nobody would ever read, and the process exited with a generic 1.
+
+**A check that catches the defect and discards the report is barely better than no check.** For the operator it is worse: an exit 1 signals "something went wrong somewhere", which invites investigation of the wrong thing.
+
+Reordered so the percent checks run before the early return and join the shared report. Verified all nine checks are wired and return clean on the current tree.
+
+Committed as `7680f35`.
+
 ## Goal round 140 — the supplement still denied the fluid evaluation, and the new check was decorative
 
 Swept both compiled documents for **negative existential claims** - statements that something never happened. The manuscript was clean. The supplement still said:
