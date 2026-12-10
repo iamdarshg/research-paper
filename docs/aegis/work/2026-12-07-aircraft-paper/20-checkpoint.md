@@ -248,6 +248,27 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 150 — sixteen pages, no figure of a generated shape
+
+Read the manuscript as an aerospace engineer: graphs, tables, what the thing looks like. **A generative-design paper contained zero images.** 54 image objects only after the fix; before it, none. Every claim about geometry - connected, multi-lobed, radial, flat - was numeric.
+
+**Added the portfolio as Figure 1**: seventeen draws at each of three guidance weights, from the fixed seed block, described in the caption as real model outputs rather than reconstructions. A short paragraph says what the reader should see and what raising guidance actually does (bulkier and more regular - the copying mode, not a better design).
+
+**Getting one figure in took four failed attempts:**
+
+| attempt | failure |
+|---|---|
+| inline heredoc insert | literal `\n` escapes corrupted the figure environment |
+| repair of the escapes | also doubled every LaTeX command (`\\includegraphics`) |
+| caption | unescaped underscore in a filename broke math mode |
+| placement | landed inside the abstract, because my anchor was the abstract's own sentence |
+
+Each was caught by the LaTeX build at a line number, which is the only reason the sequence was recoverable.
+
+**Gate check added**: at least one `includegraphics` whose file exists, proved to fire on a missing figure.
+
+Committed as `da1136b`; 16 pages, Figure 1 on page 13, gate at 118/15 strings.
+
 ## Goal round 149 — the abstract opened on bugs rather than the design question
 
 The handoff is explicit about audience and framing: *write for aerospace engineers, leading with the design question, what the designer can specify, what the system delivers and what not to trust.* Checked the two places that decide the first impression.
