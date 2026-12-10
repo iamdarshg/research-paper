@@ -340,13 +340,9 @@ def main() -> int:
     for name, n in REQUIRED.items():
         if len(DOCS[name]) < n:
             failures.append(f'{name}: only {len(DOCS[name])} needles, expected >= {n} (a needle edit silently failed)')
-    if failures:
-        print('REFUSING TO VERIFY:')
-        for f in failures:
-            print('  -', f)
-        return 2
     # Percent checks run BEFORE the early return, so their failures are reported with
     # the others rather than silently dropped after `return 2`.
+    checks_run = []
     for name in DOCS:
         tex = HERE / f'{name}.tex'
         psrc = tex.read_text(encoding='utf-8')
@@ -356,6 +352,12 @@ def main() -> int:
         over = overescaped_percent(psrc)
         if over:
             failures.append(f'{name}.tex: over-escaped % on lines {over}')
+    checks_run.append(f'percent-escapes({"+".join(DOCS)})')
+    if failures:
+        print('REFUSING TO VERIFY:')
+        for f in failures:
+            print('  -', f)
+        return 2
     if failures:
         print('REFUSING TO VERIFY:')
         for f in failures:
@@ -401,6 +403,11 @@ def main() -> int:
         for f in failures:
             print('  -', f)
         return 1
+    # Name what ran, so a check that silently stopped being reached is visible in the
+    # success output rather than only in the failures.
+    ran = ['manifest-coverage', 'manifest-hashes', 'index-traces', 'qualifiers', 'abstract-once',
+           'citations', 'decision-documents', 'needle-counts'] + checks_run
+    print(f'checks run ({len(ran)}): ' + ', '.join(ran))
     print('ALL CHECKS PASSED')
     return 0
 
