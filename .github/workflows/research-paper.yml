@@ -44,7 +44,7 @@ jobs:
           python -m pip install --upgrade pip
           # The research suite needs torch/numpy for the numpy-only checks and for
           # tests that skip when a checkpoint is absent.
-          pip install numpy scipy matplotlib pymupdf pytest trimesh tqdm pillow psutil pyyaml
+          pip install numpy scipy matplotlib pymupdf pytest trimesh tqdm click pillow psutil pyyaml
           # CPU-only torch: the suite imports it but skips anything needing a checkpoint.
           pip install torch --index-url https://download.pytorch.org/whl/cpu
 
