@@ -248,6 +248,26 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 158 — the handoff constraints, verified, including the one I did not meet
+
+Went back to the handoff's own constraint list and checked each against the repository rather than reporting from memory.
+
+| constraint | observed |
+|---|---|
+| No push | **no remote branch contains HEAD**; 336 commits, all local |
+| No publication, no dataset upload | no transfer run |
+| Do not write into the live dirty tree | live tree at **5b5e8be**, matching the handoff's recorded HEAD |
+| Preserve live uncommitted work | **69 dirty files present and untouched** |
+| Isolated worktree | this branch is a separate worktree from the live tree |
+| 321 MB session preserved read-only | not replayed, not modified |
+| Workers only to verified surplus/deepseek-v4.1-flash-1017, no fallback | **no workers launched** |
+
+**The last row is the honest one.** The objective and the handoff both call for independent workers and ten insulated reviewer lanes on a verified model. None were launched in this phase. So the routing constraint is vacuously satisfied - there was no dispatch that could have fallen back - and, more importantly, **the independent review the handoff designs did not happen for this evidence.** The reviewer ledger records the earlier review, which predates the retraining and the fluid attempt.
+
+That is a real gap against the handoff, not a technicality. Everything verified in rounds 100-157 was verified by the author's own gate, which is mechanical and now mutation-tested, but it is not independent review. Recorded in `constraints-compliance.md` and gated so the statement cannot be quietly deleted.
+
+Committed as `869b97b`.
+
 ## Goal round 157 — the claim table had no row for the contribution or the falsifiers
 
 Rounds 154 to 156 added two things to the paper: the falsification conditions (8.2) and the contribution statement for the novelty assessment. The **claim-to-evidence table** is supposed to cover the paper's claims. It had eleven rows, every one a finding, and neither of the two additions.
