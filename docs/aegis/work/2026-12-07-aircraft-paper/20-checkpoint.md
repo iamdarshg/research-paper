@@ -248,6 +248,25 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 144 — closing verification of the whole deliverable set
+
+Ran the end-to-end check a reviewer would run, from a cold clone under a non-UTF-8 console:
+
+| check | result |
+|---|---|
+| build gate | exit 0, all nine checks pass, all named |
+| claim-audit | exit 0, pooled figures reproduce |
+| manuscript | 16 pages, 8,804 words |
+| supplement | 7 pages, 3,230 words |
+
+Pooled evidence re-derived from committed records: connectivity 55/70 = 0.7857 (67.1-87.5 %), six-arm steering 30/32 = 0.9375 (79.2-99.2 %), four-arm 28/32 = 0.875.
+
+All eight required deliverables present: compiled manuscript, compiled supplement, generator manifest, claim-evidence table, evidence index, reviewer ledger, go/no-go, and the script inventory that bounds reproducibility.
+
+**The verdict is unchanged and the reason has not moved since round 100**: the generator produces connected, condition-responsive, corpus-dense bodies, but not the arrangements real designs take (mean 0.273, median 0.211, interval entirely below the 0.3946 reference; a mixture of near-copies and novel shapes), and the single fluid evaluation is non-claim-bearing at Reynolds 277 with an unconverged solver. What would change it - a decode-space training objective, a latent space that separates real designs, and a flight-regime fluid solve - is stated in the paper.
+
+Committed as `ccf0ede`.
+
 ## Goal round 143 — all nine checks mutation-tested, individually and in combination
 
 Rounds 140 to 142 kept finding checks that passed for the wrong reason. This round did the exhaustive version: drive **every** check to failure, one at a time and then simultaneously.
