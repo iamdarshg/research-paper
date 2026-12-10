@@ -176,6 +176,30 @@ def citations_resolve() -> list[str]:
     return problems
 
 
+def abstract_states_each_result_once() -> list[str]:
+    """A four-decimal result must not be asserted twice in the abstract.
+
+    The abstract carried the 0.273 similarity result in two consecutive sentences,
+    the second of which dropped the median and mixture caveats. Both sentences were
+    individually pinned, so no needle caught it: duplication between guarded claims
+    is invisible to per-claim checks.
+    """
+    import re as _re
+    from collections import Counter as _Counter
+
+    tex = HERE / 'manuscript-working.tex'
+    if not tex.exists():
+        return ['manuscript-working.tex missing']
+    src = tex.read_text(encoding='utf-8')
+    start = src.find('\\begin{abstract}')
+    end = src.find('\\end{abstract}')
+    if start < 0 or end < start:
+        return ['abstract environment not found']
+    abstract = src[start:end]
+    counts = _Counter(_re.findall(r'\b\d\.\d{3,4}\b', abstract))
+    return [f'abstract asserts {v} {k} times' for k, v in counts.items() if v > 1]
+
+
 def decision_docs_consistent() -> list[str]:
     """The go/no-go, claim table and index must carry the flags their records contain.
 
@@ -253,6 +277,8 @@ def main() -> int:
         failures.append(f'manifest: {gap}')
     for gap in index_trace_values():
         failures.append(f'index: {gap}')
+    for gap in abstract_states_each_result_once():
+        failures.append(f'abstract: {gap}')
     for gap in citations_resolve():
         failures.append(f'citations: {gap}')
     for gap in decision_docs_consistent():
