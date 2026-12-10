@@ -4,7 +4,7 @@
 
 ## Verdict: **NO-GO**
 
-The verdict is not a tooling problem and not a formatting problem. It is one scientific gap: **the generator does not reproducibly produce aircraft-like designs**, and **no generated geometry has been evaluated by the fluid stage**. Everything else in the paper survives scrutiny.
+The verdict is not a tooling problem and not a formatting problem. It is one scientific gap with two parts: **the generator does not reproducibly produce aircraft-like designs**, and **the one fluid evaluation attempted is non-claim-bearing** - six generated shapes at an effective Reynolds number of 277 against a requested 10^6, with the solver's convergence flag false. Everything else in the paper survives scrutiny.
 
 ## Gate 1 — Is the central claim demonstrated?
 
