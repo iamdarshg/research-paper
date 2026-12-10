@@ -200,6 +200,38 @@ def abstract_states_each_result_once() -> list[str]:
     return [f'abstract asserts {v} {k} times' for k, v in counts.items() if v > 1]
 
 
+def headline_figures_carry_qualifiers() -> list[str]:
+    """A headline figure must not be stated in a sentence that drops its qualifier.
+
+    The craft mean 0.273 must sit with its median, mixture or sample size. This
+    caught the title-block summary stating 0.273 alone while the abstract and body
+    qualified it: a claim restated in a shorter form is where caveats disappear.
+    """
+    import re as _re
+
+    tex = HERE / 'manuscript-working.tex'
+    if not tex.exists():
+        return ['manuscript-working.tex missing']
+    src = tex.read_text(encoding='utf-8')
+    # strip the bibliography: references are not claims
+    cut = src.find('\\begin{thebibliography}')
+    if cut > 0:
+        src = src[:cut]
+
+    required = {
+        # an interval or an explicit below-reference statement also qualifies the claim;
+        # what is forbidden is the bare figure with no median, mixture, sample size or interval
+        '0.273': ('0.211', 'median', 'mixture', '0.189', 'interval'),
+    }
+    problems = []
+    # split on sentence ends that are not escaped decimals
+    for sent in _re.split(r'(?<=[.!?])\s+', src):
+        for fig, quals in required.items():
+            if fig in sent and not any(q in sent for q in quals):
+                problems.append(f'{fig} stated without {quals} in: {sent.strip()[:70]}...')
+    return problems
+
+
 def decision_docs_consistent() -> list[str]:
     """The go/no-go, claim table and index must carry the flags their records contain.
 
@@ -277,6 +309,8 @@ def main() -> int:
         failures.append(f'manifest: {gap}')
     for gap in index_trace_values():
         failures.append(f'index: {gap}')
+    for gap in headline_figures_carry_qualifiers():
+        failures.append(f'qualifier: {gap}')
     for gap in abstract_states_each_result_once():
         failures.append(f'abstract: {gap}')
     for gap in citations_resolve():
