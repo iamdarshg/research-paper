@@ -28,7 +28,10 @@ and no order to publish has been placed.
 
 | What | Where |
 |---|---|
-| the paper of record | `manuscript/main.tex` → `manuscript/main.pdf` |
+| the paper of record (current) | `release_dec07/manuscript-working.tex` → `manuscript-working.pdf`, rebuilt by `python release_dec07/compile_and_verify.py` |
+| the supplement (current) | `release_dec07/supplement-working.tex` → `supplement-working.pdf` |
+| claim table, evidence index, reviewer ledger, go/no-go | `docs/aegis/work/2026-12-07-aircraft-paper/` |
+| the earlier topology paper (superseded 2026-12-07) | `manuscript/main.tex` → `manuscript/main.pdf` - retained as the record of that analysis, not the deliverable |
 | the supplement | `manuscript/supplementary.tex` → `manuscript/supplementary.pdf` |
 | rebuild it | `python gd/build_paper.py` (aborts if any pinned value disagrees) |
 | what shipped, verbatim | `FRESH_CLONE.md` — a log of a real `git clone`, not a claim about one |

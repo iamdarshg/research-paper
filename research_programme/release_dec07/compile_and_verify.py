@@ -285,6 +285,15 @@ def decision_docs_consistent() -> list[str]:
     # The programme goal must still describe THIS paper. The approved handoff of
     # 2026-12-07 supersedes an earlier topology/identifiability pivot; when a pivot
     # happens the goal text and the release candidate drift apart silently.
+    # Entry points must not present the superseded topology paper as the deliverable.
+    for entry in (HERE.parent / 'README.md', HERE.parent / 'RELEASE_CANDIDATE.md'):
+        if not entry.exists():
+            continue
+        etext = entry.read_text(encoding='utf-8')
+        line = next((l for l in etext.splitlines() if 'paper of record' in l), '')
+        if 'main.tex' in line and 'superseded' not in line and 'topology' not in line:
+            problems.append(f'{entry.name} names manuscript/main.tex as the paper of record without noting it is superseded')
+
     goal = HERE.parent / 'GOAL.md'
     if goal.exists():
         gtext = goal.read_text(encoding='utf-8')
