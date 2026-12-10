@@ -327,6 +327,7 @@ def decision_docs_consistent() -> list[str]:
     targets = {
         'submission-gonogo-v2.md': [
             'lbm_converged',            # the fluid run did not converge
+            'has not had one',          # the evidence has no independent review
             'the one fluid evaluation attempted is non-claim-bearing',  # verdict sentence, site-specific
             'median 0.211',             # craft median against a mean of 0.273
             'mixture',                  # near-copies vs novel shapes

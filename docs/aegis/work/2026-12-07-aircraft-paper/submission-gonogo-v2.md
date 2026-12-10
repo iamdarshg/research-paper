@@ -6,6 +6,8 @@
 
 The verdict is not a tooling problem and not a formatting problem. It is one scientific gap with two parts: **the generator does not reproducibly produce aircraft-like designs**, and **the one fluid evaluation attempted is non-claim-bearing** - six generated shapes at an effective Reynolds number of 277 against a requested 10^6, with the solver's convergence flag false. Everything else in the paper survives scrutiny.
 
+**A third reason, procedural rather than scientific.** The handoff requires independent reviewers insulated from the authors, and this evidence has not had one. The independent review recorded in the reviewer ledger closed before the retraining, the confirmation runs and the fluid attempt; everything assembled since was checked by the authors' own build gate, which verifies numbers against records but cannot judge whether the paper is worth publishing. Until an independent lane reviews this evidence, the verdict is NO-GO on process as well as on substance.
+
 ## Gate 1 — Is the central claim demonstrated?
 
 | claim | status | evidence |
