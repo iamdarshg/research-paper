@@ -336,6 +336,7 @@ def decision_docs_consistent() -> list[str]:
         ],
         'claim-evidence-generator-v2.md': [
             'lbm_converged', '0.211', 'near-cop', 'one-sided', 'round-trip',
+            'C12', 'C13',                      # the contribution and the falsification conditions
         ],
         'evidence-index-v1.md': [
             'lbm_converged', '0.211', 'one-sided', 'marginal',
