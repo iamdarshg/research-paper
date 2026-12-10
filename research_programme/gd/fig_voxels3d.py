@@ -24,7 +24,7 @@ import numpy as np
 from mpl_toolkits.mplot3d import Axes3D  # noqa: F401  (registers the 3d projection)
 from scipy import ndimage
 
-ROOT = r"D:\CodeProjects\research-paper\research_programme"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 FIG = os.path.join(ROOT, "figs")
 os.makedirs(FIG, exist_ok=True)
@@ -172,7 +172,7 @@ def fig_subtypes():
     sub = json.load(open(p))
     rows = sub["rows"]
     cache = np.load(os.path.join(DATA, "cache32.npy"), mmap_mode="r")
-    vox = os.listdir(r"D:\CodeProjects\research-paper\data\aircraftverse_2k\voxels")
+    vox = os.listdir(os.path.join(os.path.dirname(ROOT), "data", "aircraftverse_2k", "voxels"))
     order = sorted(vox)
     want = {
         "winged (7.5%)": lambda t: t.get("Wing", 0) > 0,

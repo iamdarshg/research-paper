@@ -12,7 +12,7 @@ import json
 import os
 import numpy as np
 
-DATA = r"D:\CodeProjects\research-paper\research_programme\data"
+DATA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 BOOT_B = 2000
 BOOT_SEED = 20261130
 MIN_CLUSTERS = 4

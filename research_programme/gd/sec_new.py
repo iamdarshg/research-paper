@@ -10,7 +10,7 @@ import io
 import json
 import os
 
-ROOT = r"D:\CodeProjects\research-paper\research_programme"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 OUT = os.path.join(ROOT, "manuscript", "main.tex")
 

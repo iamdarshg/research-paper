@@ -29,7 +29,7 @@ import numpy as np
 from scipy import ndimage
 
 CONN26 = np.ones((3, 3, 3), dtype=bool)
-ROOT = r"D:\CodeProjects\research-paper\data\aircraftverse_2k"
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "aircraftverse_2k")
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                    "data", "corpus96_census.json")
 

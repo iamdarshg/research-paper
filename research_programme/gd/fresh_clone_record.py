@@ -28,8 +28,12 @@ import io
 import os
 import re
 
-PROG = r"D:\CodeProjects\research-paper\research_programme"
-LOG = r"D:\tmp\freshclone5_run.log"
+# Resolve from this file, not from the authoring tree. The hard-coded path made this
+# script write FRESH_CLONE.md into the live research tree when run from the release
+# worktree, which the approved handoff forbids.
+PROG = os.path.dirname(os.path.abspath(__file__))
+PROG = os.path.dirname(PROG)
+LOG = os.environ.get("FRESH_CLONE_LOG", r"D:\tmp\freshclone5_run.log")
 OUT = os.path.join(PROG, "FRESH_CLONE.md")
 
 
@@ -86,7 +90,12 @@ def main():
     failed = re.findall(r"^FAILED (\S+)", log, flags=re.M)
     target = ("tests\\test_fresh_clone_record.py::"
               "test_the_recorded_commit_exists_and_is_not_in_the_future")
-    if non_zero == [3] and failed == [target]:
+    # Index the failing command rather than assuming 3: the documented command order
+    # changed, and a hard-coded index rejected a clean log whose only failure WAS the
+    # self-referential test.
+    pytest_cmd = next((i + 1 for i, ln in enumerate(
+        [l for l in log.splitlines() if l.startswith("command:")]) if "pytest" in ln), None)
+    if pytest_cmd is not None and non_zero == [pytest_cmd] and failed == [target]:
         self_ref = True
     elif non_zero:
         raise SystemExit("ERROR: commands %s exited non-zero in the recorded clone; this "

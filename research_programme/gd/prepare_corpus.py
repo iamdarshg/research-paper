@@ -25,7 +25,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from gd.descriptors import describe, DESC_NAMES, to_vector  # noqa: E402
 
-ROOT = r"D:\CodeProjects\research-paper"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOX = os.path.join(ROOT, "data", "aircraftverse_2k", "voxels")
 OUT = os.path.join(ROOT, "research_programme", "data")
 os.makedirs(OUT, exist_ok=True)

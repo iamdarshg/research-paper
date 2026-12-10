@@ -22,7 +22,7 @@ import io
 import os
 import re
 
-PROG = r"D:\CodeProjects\research-paper\research_programme"
+PROG = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEX = os.path.join(PROG, "manuscript", "main.tex")
 README = os.path.join(PROG, "README.md")
 

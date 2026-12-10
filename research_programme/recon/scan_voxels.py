@@ -6,7 +6,7 @@ import time
 
 import numpy as np
 
-ROOT = r"D:\CodeProjects\research-paper"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOX = os.path.join(ROOT, "data", "aircraftverse_2k", "voxels")
 OUT = os.path.join(ROOT, "research_programme", "recon", "dataset_stats.json")
 

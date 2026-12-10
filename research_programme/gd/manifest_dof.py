@@ -17,7 +17,7 @@ import json
 import os
 from collections import Counter, defaultdict
 
-ROOT = r"D:\CodeProjects\research-paper"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAN = os.path.join(ROOT, "data", "aircraftverse_2k", "aircraftverse_manifest.jsonl")
 OUT = os.path.join(ROOT, "research_programme", "data", "manifest_dof.json")
 
