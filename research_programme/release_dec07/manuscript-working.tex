@@ -138,6 +138,28 @@ Figure~\ref{fig:portfolio} shows seventeen generated shapes at each of three gui
 \label{fig:portfolio}
 \end{figure}
 
+\begin{table}[htbp]
+\centering\small
+\caption{Every generator result in one place. Intervals are exact 95\% binomial; the reference column is the rate reached by real latents decoded the same way where one exists. Reads with Figure~\ref{fig:portfolio}.}
+\label{tab:results}
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Criterion & Measurement & Pass & Total & 95\% interval & vs.~reference \\
+\midrule
+Connectivity & pooled over development and confirmation blocks & 55 & 70 & 67.1--87.5\% & 77.5\% inside \\
+Connectivity & unit sampling temperature (control) & 11 & 40 & 14.6--43.9\% & far below \\
+Density & 20-seed forward test, median occupancy & -- & -- & 0.82--2.64\% band & 0.95\% inside \\
+Density & independent 40-draw run, median occupancy & -- & -- & -- & 0.71\% below \\
+Steering & arm count, six-arm class, pooled & 30 & 32 & 79.2--99.2\% & label round-trip \\
+Steering & arm count, four-arm class, pooled & 28 & 32 & 71.0--96.5\% & label round-trip \\
+Aircraft-likeness & alignment-invariant overlap, mean & -- & 20 & 0.189--0.358 & 0.273 vs.\ 0.3946 \\
+Aircraft-likeness & median of the same twenty & -- & 20 & -- & 0.211 vs.\ 0.3946 \\
+Fluid evaluation & effective Reynolds number reached & -- & 12 & -- & 277 vs.\ 10$^6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
 
 First, freeze immutable source/checkpoint/data/sample identities and a common genuinely unexposed evaluation population. Reshuffling already inspected development rows does not create an untouched test. State whether separation is by source-design ancestry, geometry cluster or row, and audit near duplicates across the boundary.
 

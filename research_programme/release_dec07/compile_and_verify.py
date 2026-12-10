@@ -24,7 +24,7 @@ PDFLATEX = Path(r'C:\ProgramData\TinyTeX\bin\windows\pdflatex.exe')
 
 DOCS = {
     'manuscript-working': [
-        'that is 80.0%', 'What the generator produces', 'the panel is the first seventeen draws', 'A designer of a civilian multirotor wants to ask', 'answers with measurements rather than projections', 'unreproduced control rather than a verified one', 'What would change the answer', 'deficit localises to peak magnitude rather than topology', 'none is a parameter setting', 'That mean is itself a mixture', 'the aggregate describes neither mode', 'The misses are one-sided', 'tendency toward sparsity rather than scatter', 'convergence flag is false for this run', 'state after a fixed number of steps rather than a converged solution', 'On a separate twelve-shape sample', 'not the alignment-invariant overlap on twenty', 'generated geometry has since been passed to the fluid evaluator', 'the one fluid evaluation of generated geometry that was attempted', 'the single fluid evaluation of generated geometry is non-claim-bearing', 'with both of those properties qualified', 'so this is round-trip fidelity rather than independently verified', 'decodes near corpus-scale density', 'that is marginal rather than established', 'The pipeline works end to end, with one qualification', 'decodes to near-corpus density', 'so density remains marginal', 'just below the band', 'the twenty-seed forward pass does not replicate at n=40', 'appeared to pass while reporting 61.1', 'could look like a goalpost move', '8,681,669 parameters', '12 of 40 shapes pass in the first version', 'A generated sample at 0.24', '1.22% to 1.25%', '0.70, 0.64, 0.55, 0.82, 1.04', 'midpoint averages 2.03', 'span 0.24 to 3.7', 'the decoded midpoint is higher in every case', 'six arms reaches 15 of 16', '34 of 40 are connected', 'from 1.83', 'submission decision is negative', 'the exclusion list, so that no work is spent', 'not an artefact of sampling settings', '30 of 32 draws pooled over two disjoint seed blocks', '55 of 70 = 78.6', 'a negative control rather than a strong causal test', 'scaling by 1.5 raises median occupancy', '30.8 against 37.7', 'magnitude deficit at the peaks', 'far above the 27.5% at unit sampling temperature', 'containing the 77.5% reached by real latents', 'the generated population reaches 0.241', 'The self-test gives 0.395', 'scores 0.132 and 0.511 on the same aligned metric', '(11 of 40, 95% interval 14.6', '32 of 40 = 80.0% (95% interval 64.4',
+        'that is 80.0%', 'Every generator result in one place', 'What the generator produces', 'the panel is the first seventeen draws', 'A designer of a civilian multirotor wants to ask', 'answers with measurements rather than projections', 'unreproduced control rather than a verified one', 'What would change the answer', 'deficit localises to peak magnitude rather than topology', 'none is a parameter setting', 'That mean is itself a mixture', 'the aggregate describes neither mode', 'The misses are one-sided', 'tendency toward sparsity rather than scatter', 'convergence flag is false for this run', 'state after a fixed number of steps rather than a converged solution', 'On a separate twelve-shape sample', 'not the alignment-invariant overlap on twenty', 'generated geometry has since been passed to the fluid evaluator', 'the one fluid evaluation of generated geometry that was attempted', 'the single fluid evaluation of generated geometry is non-claim-bearing', 'with both of those properties qualified', 'so this is round-trip fidelity rather than independently verified', 'decodes near corpus-scale density', 'that is marginal rather than established', 'The pipeline works end to end, with one qualification', 'decodes to near-corpus density', 'so density remains marginal', 'just below the band', 'the twenty-seed forward pass does not replicate at n=40', 'appeared to pass while reporting 61.1', 'could look like a goalpost move', '8,681,669 parameters', '12 of 40 shapes pass in the first version', 'A generated sample at 0.24', '1.22% to 1.25%', '0.70, 0.64, 0.55, 0.82, 1.04', 'midpoint averages 2.03', 'span 0.24 to 3.7', 'the decoded midpoint is higher in every case', 'six arms reaches 15 of 16', '34 of 40 are connected', 'from 1.83', 'submission decision is negative', 'the exclusion list, so that no work is spent', 'not an artefact of sampling settings', '30 of 32 draws pooled over two disjoint seed blocks', '55 of 70 = 78.6', 'a negative control rather than a strong causal test', 'scaling by 1.5 raises median occupancy', '30.8 against 37.7', 'magnitude deficit at the peaks', 'far above the 27.5% at unit sampling temperature', 'containing the 77.5% reached by real latents', 'the generated population reaches 0.241', 'The self-test gives 0.395', 'scores 0.132 and 0.511 on the same aligned metric', '(11 of 40, 95% interval 14.6', '32 of 40 = 80.0% (95% interval 64.4',
         'label round-trip', 'locally convex', '96 of 96', '37 × 39 × 13', '0.016% to 0.877%', '41% of shapes', '80% of 20 draws', '17 of 20 at 0.7', 'not globally so', 'degrades gracefully on average',
         '168 times slower', 
         'free generation from a', 'three critical errors',
@@ -58,7 +58,7 @@ def unescaped_percent(src: str) -> list[int]:
     return [src.count('\n', 0, m.start()) + 1 for m in re.finditer(r'(?<!\\)%', src)]
 
 
-REQUIRED = {'manuscript-working': 118, 'supplement-working': 15}
+REQUIRED = {'manuscript-working': 119, 'supplement-working': 15}
 
 
 def index_trace_values() -> list[str]:
@@ -254,6 +254,46 @@ def manuscript_has_a_figure() -> list[str]:
     return [f'figure {r!r} not found' for r in refs if not (HERE / r).exists()]
 
 
+def results_table_matches_records() -> list[str]:
+    """The consolidated results table must agree with the claim audit.
+
+    A summary table is the easiest place for a number to drift: it copies values
+    that live in records. Each entry below is recomputed from fastrun-arm/ and
+    must appear in the table's source.
+    """
+    import json as _json
+
+    tex = HERE / 'manuscript-working.tex'
+    arms = HERE / 'fastrun-arm'
+    if not tex.exists() or not arms.exists():
+        return []
+    src = tex.read_text(encoding='utf-8')
+    start = src.find('\\label{tab:results}')
+    if start < 0:
+        return ['results table (label tab:results) missing']
+    table = src[start:src.find('\\end{tabular}', start)]
+
+    problems = []
+    audit = arms / 'claim-audit.json'
+    if audit.exists():
+        pooled = _json.loads(audit.read_text(encoding='utf-8')).get('pooled', {})
+        for key, k, n in (('connectivity_T07', '55', '70'), ('steering_arms6', '30', '32'),
+                          ('steering_arms4', '28', '32')):
+            entry = pooled.get(key)
+            if not entry:
+                continue
+            row = f"{entry['k']} & {entry['n']}"
+            if row not in table:
+                problems.append(f'table does not carry {row} for {key}')
+    craft = sorted(arms.glob('craft-confirmation-*.json'))
+    if craft:
+        d = _json.loads(craft[-1].read_text(encoding='utf-8'))
+        for lit in (f"{d['mean']:.3f}", f"{d['median']:.3f}", f"{d['selftest']:.4f}"):
+            if lit not in table:
+                problems.append(f'table does not carry craft value {lit}')
+    return problems
+
+
 def decision_docs_consistent() -> list[str]:
     """The go/no-go, claim table and index must carry the flags their records contain.
 
@@ -393,6 +433,8 @@ def main() -> int:
         failures.append(f'qualifier: {gap}')
     for gap in abstract_states_each_result_once():
         failures.append(f'abstract: {gap}')
+    for gap in results_table_matches_records():
+        failures.append(f'results-table: {gap}')
     for gap in manuscript_has_a_figure():
         failures.append(f'figures: {gap}')
     for gap in citations_resolve():
