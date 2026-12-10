@@ -248,6 +248,24 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 149 — the abstract opened on bugs rather than the design question
+
+The handoff is explicit about audience and framing: *write for aerospace engineers, leading with the design question, what the designer can specify, what the system delivers and what not to trust.* Checked the two places that decide the first impression.
+
+**The introduction already does this well** - it opens with a designer asking for longer endurance or greater range and states plainly that the interface does not return a flightworthy or manufacturable aircraft.
+
+**The abstract did not.** It opened: *"We rebuild and retrain the spatial generator rather than inherit it, and report what survives measurement. Three defects accounted for the earlier failure..."* So the first words an aerospace engineer meets are a list of implementation bugs - classifier-free guidance disabled, an autocast path, misapplied dihedral augmentation. Accurate, and backward for the audience.
+
+Now opens:
+
+> "A designer of a civilian multirotor wants to ask for more endurance or more speed and receive geometry whose relevant characteristics move in that direction. This paper asks how far a latent-diffusion generator over aircraft-like voxel occupancy takes that request, and answers with measurements rather than projections."
+
+The defects follow; the measurements follow those; the verdict closes it, unchanged. 394 words, guarded.
+
+Committed as `114687e`; gate at 116/15 strings.
+
+**This is a framing defect rather than an accuracy defect,** which is why no previous round caught it: every figure and caveat in the abstract was correct. What was wrong was the order in which a reader meets them.
+
 ## Goal round 148 — the README named a go/no-go but never said what it decided
 
 Fourth round on the same file, and the missing piece was the most obvious one: the README **listed** a go/no-go document in its pointer table but never stated the verdict. A reader opening the repository could see "go/no-go" as a link and reasonably assume the paper was ready for submission.
