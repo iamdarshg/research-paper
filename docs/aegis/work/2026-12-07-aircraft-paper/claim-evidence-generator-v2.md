@@ -258,6 +258,14 @@ Consecutive nearest-neighbour retrieval separates the eight diagnostic samples i
 
 A single mean over both conflates recall with invention. The abstract and conclusion now say so; the body already did.
 
+## One figure set is not traceable to a record
+
+The retrieval-matched perturbation control (0.132/0.511 for a nearest real design perturbed 5 %, against 0.131/0.437 for generated samples) appears in the manuscript and the supplement but **no committed record and no script produce it**. It was introduced as prose in commit `7bde96e`, which touched only documents.
+
+It is now labelled as an unreproduced control. The conclusion it supported - that the aligned metric has large per-sample variance - is supported independently by the real-to-real spread (0.379 and 0.552), which is in the same paragraph.
+
+This is the only numerical claim in the paper that cannot be traced to evidence, and it is marked rather than removed because removing it would also remove the record of a claim that was made.
+
 ## How to read C7
 
 C7 is the only positive generation-side claim available, and it is deliberately narrow: the model **responds to an arm-count condition**, measured against a fixed estimator, with chance at 25 %. It is not a claim that conditioned samples are good aircraft, and it does not survive alone for a "steerable generative design" headline until C8 is resolved.
