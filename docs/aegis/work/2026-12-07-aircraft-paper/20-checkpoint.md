@@ -248,6 +248,22 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 153 — the paper never told a designer how to use it
+
+The handoff asks the paper to lead with "what the designer can specify, what the system delivers and what not to trust". The discussion section described the interface, then argued about whether evidence supports strong claims. It never gave a designer a usable instruction.
+
+Added three sentences of working guidance:
+
+1. **Requesting an arm count changes the output in the direction asked** - for the classes the corpus separates - and is worth testing on generated shapes rather than trusted as a prediction.
+2. **Requesting performance targets is not yet supported** by any verified evidence.
+3. **A generated shape is a startable configuration, not a design** - rotor positions, hub placement, gross proportions are readable; nothing establishes occupancy worth structurising, and no fluid quantity from this pipeline should be read as aerodynamics.
+
+**Every clause checked against the records**: arm-count pooled 30/32 (six-arm) and 28/32 (four-arm); class separation 0.144 and 0.432 against 0.003 and 0.009, so the guidance names exactly the classes the corpus separates - the six- and four-arm classes are 41\% and 25\% of shapes. Guarded.
+
+Committed as `c0c7e4a`; gate at 121/15 strings.
+
+**This closes a gap the paper's structure made invisible.** Every section was about evidence quality; none was about the reader's decision. The handoff's phrasing - "what not to trust" - is exactly the instruction to write that section, and it had been in front of me since round 1.
+
 ## Goal round 152 — the new table was never mentioned
 
 Round 151 added Table 2 and I never pointed the prose at it. Its caption read "Reads with Figure 1", but no sentence in the body said "Table 2". An uncited float is one a reader skips and a reviewer flags - and it is the specific failure mode of adding a summary table late.
