@@ -1,0 +1,96 @@
+name: Research paper (build, verify, test)
+
+# Runs the research paper's own reproduction commands, so a merge to main cannot
+# ship a manuscript whose numbers disagree with the committed artefacts. Every
+# step below is one of the commands the programme README documents; when one of
+# them fails locally it fails here too.
+
+on:
+  push:
+    branches: [main, master, 'codex/**']
+    paths:
+      - 'research_programme/**'
+      - '.github/workflows/research-paper.yml'
+  pull_request:
+    paths:
+      - 'research_programme/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: research-paper-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: research_programme
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          # The research suite needs torch/numpy for the numpy-only checks and for
+          # tests that skip when a checkpoint is absent.
+          pip install numpy scipy matplotlib pymupdf pytest
+          # CPU-only torch: the suite imports it but skips anything needing a checkpoint.
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Verify every pinned number against its artefact
+        run: python gd/verify_numbers.py
+
+      - name: Verify the strict pins
+        run: python gd/verify_numbers_strict.py
+
+      - name: Audit every self-described count
+        run: python gd/audit_deliverables.py
+
+      - name: Self-tests
+        run: |
+          python gd/topo_stats.py --selftest
+          python gd/analyze.py --selftest
+
+      - name: Run the research test suite
+        run: python -m pytest tests/ -q --no-header
+
+      # The release-dec07 gate compiles both PDFs, so it needs a TeX engine.
+      - name: Install TinyTeX for the release gate
+        run: |
+          # Puts pdflatex on PATH, which is what compile_and_verify.py resolves first.
+          wget -qO- "https://yihui.org/tinytex/install-bin-unix.sh" | sh
+          echo "$HOME/.TinyTeX/bin/x86_64-linux" >> "$GITHUB_PATH"
+          # TinyTeX ships a base set; the manuscript needs these on top of it.
+          export PATH="$HOME/.TinyTeX/bin/x86_64-linux:$PATH"
+          tlmgr install booktabs amsmath hyperref microtype geometry || true
+
+      # The release-dec07 paper has its own gate: a nine-check build that compiles
+      # both PDFs and refuses to pass if any claim drifts from its record.
+      - name: Gate the release-dec07 manuscript
+        working-directory: .
+        run: |
+          python -m pip install pymupdf
+          python research_programme/release_dec07/build_generator_manifest.py
+          python research_programme/release_dec07/compile_and_verify.py
+
+      - name: Upload the compiled manuscripts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: manuscripts
+          path: |
+            research_programme/manuscript/main.pdf
+            research_programme/release_dec07/manuscript-working.pdf
+            research_programme/release_dec07/supplement-working.pdf
+          if-no-files-found: warn

@@ -20,7 +20,25 @@ from pathlib import Path
 import pymupdf
 
 HERE = Path(__file__).resolve().parent
-PDFLATEX = Path(r'C:\ProgramData\TinyTeX\bin\windows\pdflatex.exe')
+def _find_pdflatex() -> Path:
+    """Locate pdflatex without hard-coding this machine's TinyTeX install.
+
+    The same defect the programme's older build had: a path that only exists on one
+    host. CI runs on Linux, where TinyTeX lands under ~/.TinyTeX.
+    """
+    import shutil as _sh
+    found = _sh.which('pdflatex')
+    if found:
+        return Path(found)
+    for cand in (Path(r'C:\ProgramData\TinyTeX\bin\windows\pdflatex.exe'),
+                 Path.home() / '.TinyTeX' / 'bin' / 'x86_64-linux' / 'pdflatex',
+                 Path('/usr/bin/pdflatex')):
+        if cand.exists():
+            return cand
+    return Path('pdflatex')
+
+
+PDFLATEX = _find_pdflatex()
 
 DOCS = {
     'manuscript-working': [
