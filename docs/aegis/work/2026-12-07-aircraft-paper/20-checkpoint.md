@@ -248,6 +248,18 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 152 — the new table was never mentioned
+
+Round 151 added Table 2 and I never pointed the prose at it. Its caption read "Reads with Figure 1", but no sentence in the body said "Table 2". An uncited float is one a reader skips and a reviewer flags - and it is the specific failure mode of adding a summary table late.
+
+The generator section now opens by naming it: "Table 2 collects every generator result in this section, with its interval and the reference it is measured against; the paragraphs that follow discuss each row."
+
+Gated: every `fig:` and `tab:` label must appear in a `\ref`. Proved by repointing the reference at a nonexistent label - exit 2, "tab:results is defined but never referenced from the text".
+
+Committed as `53d4fc9`.
+
+**Three rounds, one artefact.** Figure added (150), numbers tabulated (151), and only then noticed that neither was wired into the argument (152). Each round made the paper more readable to its audience; none of them was findable by a check on the existing text, because the defect was in what was missing.
+
 ## Goal round 151 — the evidence was in prose across eight pages
 
 Last round added the figure. The same argument applies to numbers: the paper had one table, about the older CFD population, while every generator result sat in running prose.
