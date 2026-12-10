@@ -248,6 +248,27 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 154 — findings stated, but nothing said what would prove them wrong
+
+The handoff asks for "one strong, falsifiable contribution". Searched the manuscript for falsification language: **zero occurrences** of *falsif*, *would fail*, *trigger*, *we would conclude*. The paper reported measured findings and never named the conditions under which they would be wrong.
+
+A finding that carries an interval is not the same as a falsifiable claim. The interval says how uncertain the measurement is; the falsification condition says what result would make the conclusion false.
+
+**Added section 8.2, four concrete conditions:**
+
+| conclusion | falsified if |
+|---|---|
+| density | a non-training setting moves the 40-draw median above 0.82\% with distribution and connectivity unchanged |
+| connectivity | the pooled interval excludes 77.5\% on the same blocks, or real latents fall below it when recomputed |
+| steering | a label-blind estimator disagrees with the harmonic one on the same draws |
+| aircraft-likeness | an independent metric with a passing self-test places the generated population inside the corpus spread |
+
+Each is testable, each is tied to a recorded quantity, and the section closes by noting that two need only the released evidence, one needs a new estimator and one a new metric - *"the difference between a measured claim and a claim that only sounds measured"*.
+
+The insertion surfaced a doubled `\subsection{` opener, caught by the LaTeX build at line 185.
+
+Committed as `715ca92`; gate at 123/15 strings.
+
 ## Goal round 153 — the paper never told a designer how to use it
 
 The handoff asks the paper to lead with "what the designer can specify, what the system delivers and what not to trust". The discussion section described the interface, then argued about whether evidence supports strong claims. It never gave a designer a usable instruction.
