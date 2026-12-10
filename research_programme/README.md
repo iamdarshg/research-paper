@@ -50,6 +50,12 @@ the commit series that ends here; #55 is this checklist. Issue #56 carries revie
 The deliverable since 2026-12-07 is the steerable latent-diffusion paper. Read these, not the
 topology material further down, unless you are specifically auditing that earlier analysis.
 
+**Submission status: NO-GO.** The generator produces connected, condition-responsive bodies at
+corpus density, but not the arrangements real designs take (mean similarity 0.273 against a
+0.3946 real-to-real reference, median 0.211, a mixture of near-copies and novel shapes), and the
+one fluid evaluation attempted is non-claim-bearing at an effective Reynolds number of 277 with
+an unconverged solver. Nothing here is submitted and no order to publish has been placed.
+
 | If you want to | Read |
 |---|---|
 | the paper | `release_dec07/manuscript-working.pdf` (16 pp) and `release_dec07/supplement-working.pdf` (7 pp) |

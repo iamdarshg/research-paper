@@ -306,6 +306,13 @@ def decision_docs_consistent() -> list[str]:
                 continue
             problems.append(f'README names {rel!r} which does not exist')
 
+    # The README must state the submission status; a repository that only links a
+    # go/no-go document leaves a reader to assume the paper is ready.
+    if readme.exists():
+        rtext2 = readme.read_text(encoding='utf-8')
+        if 'Submission status: NO-GO' not in rtext2:
+            problems.append('README does not state the current submission status (NO-GO)')
+
     goal = HERE.parent / 'GOAL.md'
     if goal.exists():
         gtext = goal.read_text(encoding='utf-8')
