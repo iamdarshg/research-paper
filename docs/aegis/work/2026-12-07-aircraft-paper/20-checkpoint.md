@@ -248,6 +248,16 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 155 — the abstract undersold the one thing that makes a negative result a contribution
+
+Round 154 added the falsification conditions. The abstract still summarised the contribution as "a measured account of which defects cost the earlier system, what a corrected prior can and cannot do, and the specific evidence still required" - accurate, and missing the property that turns a negative result into a contribution rather than a confession.
+
+Now: "...and the specific evidence still required - **with each conclusion stated in a form that names the result which would falsify it**."
+
+17 pages; Figure 1 and Table 2 intact; gate at 124/15 strings. Committed as `0687f51`.
+
+**This is the last of a sequence where the paper's own strongest asset was absent from the place readers look first.** Rounds 149-155 in order: abstract opened on bugs (149), no figure (150), no results table (151), table unreferenced (152), no guidance for the designer (153), no falsification conditions (154), and now falsifiability not in the abstract (155). Each was a gap between what the paper *contained* and what its front matter *said*.
+
 ## Goal round 154 — findings stated, but nothing said what would prove them wrong
 
 The handoff asks for "one strong, falsifiable contribution". Searched the manuscript for falsification language: **zero occurrences** of *falsif*, *would fail*, *trigger*, *we would conclude*. The paper reported measured findings and never named the conditions under which they would be wrong.
