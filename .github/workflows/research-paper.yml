@@ -54,6 +54,11 @@ jobs:
       - name: Verify the strict pins
         run: python gd/verify_numbers_strict.py
 
+      - name: Explain the collected-test count
+        run: |
+          python -m pytest tests/ --collect-only -q 2>&1 | tail -5
+          python gd/testcount.py
+
       - name: Audit every self-described count
         run: python gd/audit_deliverables.py
 

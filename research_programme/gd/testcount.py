@@ -60,7 +60,15 @@ def collected_tests(prog: str = PROG, strict: bool = False):
         cmd = [sys.executable, "-m", "pytest", "tests/", "--collect-only", "-q"]
         source = "all-on-disk"
     out = subprocess.run(cmd, cwd=prog, capture_output=True, text=True, timeout=900)
-    m = re.search(r"(\d+) tests? collected", (out.stdout or "") + (out.stderr or ""))
+    text = (out.stdout or "") + (out.stderr or "")
+    # A collection count that differs between platforms is not a fact about the package.
+    # The documents pin this number, so when pytest reports skips or errors at collection
+    # time, say so instead of quoting a total that excludes them.
+    if os.environ.get("TESTCOUNT_EXPLAIN"):
+        for line in text.splitlines():
+            if any(k in line.lower() for k in ("skip", "error", "collected")):
+                print("  [collect] " + line.strip()[:160])
+    m = re.search(r"(\d+) tests? collected", text)
     if not m:
         tail = ((out.stdout or "") + (out.stderr or ""))[-1500:]
         raise SystemExit("could not parse a collection count:\n" + tail)
