@@ -287,6 +287,25 @@ def decision_docs_consistent() -> list[str]:
             if tok not in itext:
                 problems.append(f'SCRIPT-INVENTORY.md lacks {tok!r}')
 
+    # Claims that a result never happened, contradicted by the records. These must not
+    # appear in ANY of the documents - the mirror of the needle check.
+    forbidden = {
+        'no generated geometry has been passed': 'the fluid evaluation did happen',
+        'no generated geometry has been submitted': 'the fluid evaluation did happen',
+        'no generated geometry has been evaluated': 'the fluid evaluation did happen',
+    }
+    probes = [(docs / name, name) for name in list(targets)]
+    probes += [(HERE / 'manuscript-working.tex', 'manuscript-working.tex'),
+               (HERE / 'supplement-working.tex', 'supplement-working.tex')]
+    for path, name in probes:
+        if not path.exists():
+            problems.append(f'{name} missing (forbidden-phrase check cannot run)')
+            continue
+        text = path.read_text(encoding='utf-8')
+        for phrase, why in forbidden.items():
+            if phrase in text:
+                problems.append(f'{name} still asserts {phrase!r} - {why}')
+
     for name, needles in targets.items():
         path = docs / name
         if not path.exists():
