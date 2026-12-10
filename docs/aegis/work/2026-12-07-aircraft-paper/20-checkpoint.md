@@ -248,6 +248,24 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 144b — two papers, and the release candidate still pointed at the older one
+
+Re-read the approved handoff and followed its source pointers rather than trusting my memory of them.
+
+The handoff says: *"this approved direction supersedes older pivots"* and states that topology, metric-blindness and the identifiability gap are **supporting evidence only**, not the frame. That matches what I have been building.
+
+**But `RELEASE_CANDIDATE.md` declares "Paper of record: `manuscript/main.tex`"**, and `main.tex` (25,799 words, last touched 2026-12-06) is titled **"Broken Airframes That Score as Excellent — topological integrity, ..."** — the superseded pivot.
+
+So the repository contains two complete papers with contradictory framing, and the file that names "the paper of record" names the one the approved direction retired. Anyone following that pointer would read the wrong 26,000 words.
+
+**Handled by notice, not by rewrite.** RELEASE_CANDIDATE.md is generated (`make_release_candidate.py` refuses to emit it if a claim cites missing evidence) and records what that earlier analysis established, including its pre-registered hypotheses and their dispositions. Rewriting it would destroy that record. Instead it now carries an explicit supersession notice naming the current paper, its supplement, and the four documents beside them.
+
+**Added a gate check** that `GOAL.md` still describes an aircraft generative-design paper, since a pivot that moves the paper must move the goal text too. Proved it fires: replacing *aircraft* and *generative* in GOAL.md fails with exit 2 naming the absent token.
+
+`STATUS.md` exists only in evidence snapshots; `Research-Paper-Original-Goal.md` was never committed here. Both checked rather than assumed.
+
+Committed as `840dcf8`.
+
 ## Goal round 144 — closing verification of the whole deliverable set
 
 Ran the end-to-end check a reviewer would run, from a cold clone under a non-UTF-8 console:
