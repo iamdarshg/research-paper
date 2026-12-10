@@ -248,6 +248,20 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 148 — the README named a go/no-go but never said what it decided
+
+Fourth round on the same file, and the missing piece was the most obvious one: the README **listed** a go/no-go document in its pointer table but never stated the verdict. A reader opening the repository could see "go/no-go" as a link and reasonably assume the paper was ready for submission.
+
+Added the status as the third line of the Start-here section:
+
+> **Submission status: NO-GO.** The generator produces connected, condition-responsive bodies at corpus density, but not the arrangements real designs take (mean 0.273 against a 0.3946 real-to-real reference, median 0.211, a mixture of near-copies and novel shapes), and the one fluid evaluation attempted is non-claim-bearing at an effective Reynolds number of 277 with an unconverged solver. Nothing here is submitted.
+
+Gated: the README must carry that status line. Proved by replacing it with "Status: pending" - exit 2, "README does not state the current submission status (NO-GO)".
+
+Committed as `27d8901`.
+
+**The sequence across four rounds is diagnostic of my own blind spot.** I fixed pointers (145), rows (146), guidance (147), and only then noticed the repository never says the paper is not ready (148). Each round I copied the structure of what was there and corrected its content; none of them asked what a first-time reader most needs to know.
+
 ## Goal round 147 — the README's guidance sections were wholly about the old paper
 
 Rounds 145 and 146 fixed the README's pointer tables. This round read the README's **guidance**, and found that both "Start here" and "Reproduce" described only the topology paper:
