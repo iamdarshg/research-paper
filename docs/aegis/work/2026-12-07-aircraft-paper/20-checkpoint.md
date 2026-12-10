@@ -248,6 +248,21 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 136 — the abstract stated the same result twice, and the second time without its caveats
+
+Read the abstract as a cold reader rather than as an auditor. The similarity result appeared in **two consecutive sentences**:
+
+1. "reaches a mean of 0.273 over twenty shapes (median 0.211) with an interval of 0.189-0.358... That mean is itself a mixture: near-copies... and genuinely novel shapes (0.13-0.38)" - correct and qualified.
+2. "Similarity to the corpus reaches 0.273 against a 0.3946 real-to-real reference on a validated metric, so the shapes are flat, connected and radial..." - a leftover from an earlier abstract, restating the same figure with **neither the median nor the mixture**.
+
+**Every guard held and the defect survived anyway.** Both sentences were individually pinned: 0.273 was pinned by "reaches a mean of 0.273 over twenty shapes (median 0.211)", and the second sentence was outside that pin. Duplication between guarded claims is invisible to per-claim checks, and the second copy is where the caveats get dropped.
+
+Removed the duplicate, keeping "flat, connected and radial, but not shown to be the arrangements real designs take". Added `abstract_states_each_result_once()`: no four-decimal figure may be asserted twice in the abstract. Proved it fires - reinserting a second 0.3946 gives exit 2, "abstract asserts 2 0.3946 times".
+
+Committed as `8fef6bf`; gate at 114/15 strings.
+
+**This is the class the needle approach cannot reach**: it verifies that each claim is present, not that a claim appears once in its most-qualified form.
+
 ## Goal round 135 — process narration in the manuscript, and an 83-word conclusion sentence
 
 After 134 rounds of correcting content, read the manuscript as a reader would rather than as an auditor.
