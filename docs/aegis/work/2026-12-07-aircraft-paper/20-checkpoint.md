@@ -248,6 +248,21 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 156 — the paper said novelty was pending but never said what to assess
+
+The paper is scrupulous about not claiming novelty - six separate statements to that effect - and that is right. But a skeptical venue reviewer's first question is "what is the contribution?", and the paper had no answer: it said the assessment was pending without stating what should be assessed.
+
+Added, immediately after the pending-novelty sentences: *"a measured boundary on what a corrected conditional prior over multirotor occupancy can deliver at fixed compute, located at the sampling-versus-training split, with six sampling-side remedies excluded by experiment."*
+
+**Two self-corrections before committing, both of which would have been defects:**
+
+1. My first draft said *"none of it reports where this boundary falls"* - an **absence claim** about ten papers I read for what they contribute, not searched for what they lack. A search miss proves no capability absence, and I had no search. Rewritten: whether prior work reports this is "a question for the independent assessment, not a claim this paper makes".
+2. *"Excluded by experiment"* was too strong, because the decode-space loss was **priced at 370 training steps and never run**. Now stated in the same sentence.
+
+The six-remedy count checked against the paper's own list.
+
+Committed as `f8d106a`; gate at 126/15 strings.
+
 ## Goal round 155 — the abstract undersold the one thing that makes a negative result a contribution
 
 Round 154 added the falsification conditions. The abstract still summarised the contribution as "a measured account of which defects cost the earlier system, what a corrected prior can and cannot do, and the specific evidence still required" - accurate, and missing the property that turns a negative result into a contribution rather than a confession.
