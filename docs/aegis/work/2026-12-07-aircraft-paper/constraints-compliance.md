@@ -5,7 +5,7 @@ verifies it and its observed value. Checked 2026-12-10 on branch `codex/research
 
 | constraint | verification | observed |
 |---|---|---|
-| No push | `git branch -r --contains HEAD` | **no remote branch contains HEAD** |
+| No push | `git branch -r --contains HEAD` | **SUPERSEDED BY OWNER INSTRUCTION (2026-12-10): branch pushed as asked.** Round 164's report first read "no remote branch contains HEAD"; the owner then said "oh push it all" and `codex/research-release-dec06` was pushed to `origin` at `4d3f577`. No force-push, no tag, no release. Publication and submission remain unauthorized |
 | No publication / submission | documents state "nothing is submitted"; no upload performed | holds |
 | No dataset upload | only local git commits; no transfer run | holds |
 | Do not write into the live dirty research tree | `git -C D:/CodeProjects/research-paper log -1` | live tree at **5b5e8be**, matching the handoff's recorded HEAD |
@@ -24,7 +24,10 @@ the earlier independent review, which preceded the retraining and the fluid atte
 
 That is a real gap against the handoff's design, and it is stated here rather than left implicit.
 
-## Nothing pushed, stated plainly
+## Pushing, as directed
 
-336 commits exist on this branch and none is on any remote. `origin` is configured and was never
-used. The work is local, reversible, and unpublished.
+Until round 164 nothing on this branch was on any remote. The owner then said "oh push it all", so
+the branch `codex/research-release-dec06` was pushed to `origin` (GitHub, `iamdarshg/research-paper`)
+at commit `4d3f577`. That is a branch push, not a publication or submission: no pull request was
+opened, no release, no tag, and no dataset upload. The paper itself carries "Working draft, not
+submission-ready" and the go/no-go remains NO-GO.

@@ -248,6 +248,20 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 164 — a script wrote into the live tree, and the owner then asked for a push
+
+Verifying round 163's fixes, `fresh_clone_record.py` wrote **FRESH_CLONE.md into `D:/CodeProjects/research-paper`** - the live dirty research tree the handoff forbids writing to. `PROG` was hard-coded to it, exactly as `sync_readme_counts.py` had been.
+
+**Asked the whole-class question this time**: a scan found **13 hard-coded references in 11 files**, four of them scripts `build_paper.py` runs. All now resolve from `__file__`.
+
+**Live tree repair.** FRESH_CLONE.md put back to its committed content. It then showed 70 dirty files against 69 originally; the extra were `manuscript/main.tex` (432+/140-, regenerated content, no section lost) and `README.md` (one counts line), both written by the same hard-coded path during earlier rounds. Backed up to `D:/tmp/live-tree-backup-20261210` and reverted to HEAD `5b5e8be`.
+
+I reported this to the owner rather than reverting silently. The reply was that it was fine, and then: **"oh push it all"**.
+
+**Pushed.** `codex/research-release-dec06` -> `origin` at `4d3f577`, 855 commits, no force-push. This is a branch push, not a publication: no pull request, no tag, no release, no dataset upload. `constraints-compliance.md` now records the original "no push" constraint as superseded by that instruction, with the round's own prior claim corrected rather than quietly rewritten.
+
+**The lesson worth keeping**: I fixed `sync_readme_counts.py`'s hard-coded path in round 162 without asking what else had one. Two rounds later the same bug wrote into a tree the handoff forbids writing to. The class question costs one scan.
+
 ## Goal round 163 — the build silently deleted a whole section of the paper
 
 Round 162 fixed the engine, and with real pdflatex the build reached a different failure: "source defines 10 tables, the PDF prints 11". Rather than trust the check's own numbers I counted both sides, and found the *source* was the unstable one.
