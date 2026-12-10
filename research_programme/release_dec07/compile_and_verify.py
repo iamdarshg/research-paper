@@ -254,6 +254,26 @@ def manuscript_has_a_figure() -> list[str]:
     return [f'figure {r!r} not found' for r in refs if not (HERE / r).exists()]
 
 
+def floats_are_referenced() -> list[str]:
+    """Every figure and table label must be referenced from the prose.
+
+    An uncited float is skipped by readers and rejected by reviewers. Table 2 was
+    added and then never mentioned; only its caption pointed at the figure.
+    """
+    import re as _re
+
+    tex = HERE / 'manuscript-working.tex'
+    if not tex.exists():
+        return []
+    src = tex.read_text(encoding='utf-8')
+    labels = _re.findall(r'\\label\{(fig:[^}]*|tab:[^}]*)\}', src)
+    problems = []
+    for lab in labels:
+        if f'\\ref{{{lab}}}' not in src:
+            problems.append(f'{lab} is defined but never referenced from the text')
+    return problems
+
+
 def results_table_matches_records() -> list[str]:
     """The consolidated results table must agree with the claim audit.
 
@@ -433,6 +453,8 @@ def main() -> int:
         failures.append(f'qualifier: {gap}')
     for gap in abstract_states_each_result_once():
         failures.append(f'abstract: {gap}')
+    for gap in floats_are_referenced():
+        failures.append(f'floats: {gap}')
     for gap in results_table_matches_records():
         failures.append(f'results-table: {gap}')
     for gap in manuscript_has_a_figure():
