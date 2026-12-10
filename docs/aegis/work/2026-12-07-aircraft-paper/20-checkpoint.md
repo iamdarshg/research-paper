@@ -248,6 +248,20 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 137 — the rule generalises, and the block above the abstract had the same defect
+
+Round 136 added a check that no figure appears twice in the abstract. This round generalised it from *duplication* to *qualification*: a headline figure must not appear in a sentence that drops its median, mixture, sample size or interval.
+
+**The rule immediately found the same defect one block higher.** The title-block summary - the paragraph above the abstract - said "on a validated metric they reach 0.273 against a 0.3946 reference" with none of the qualifications the abstract carries. So a reader who stops at the summary gets the unqualified number, exactly as with the duplicated abstract sentence last round.
+
+Fixed, and the rule now accepts an interval or an explicit below-reference statement as a qualification, so legitimate summary forms are not flagged. Two sentences were flagged at first and both turned out to be valid summaries of that form - the rule was over-strict on its first pass, which is the right direction to err.
+
+Proved the rule fires: stripping the qualifier again gives exit 2 naming 0.273.
+
+Committed as `b0d829e`.
+
+**The same defect has now appeared in three places** - abstract paragraph, title block, and originally a duplicate sentence - all stating the one figure that most needs its caveats. That figure is the paper's headline claim against its title, so it is unsurprising and it is reason to keep the rule narrow and exact.
+
 ## Goal round 136 — the abstract stated the same result twice, and the second time without its caveats
 
 Read the abstract as a cold reader rather than as an auditor. The similarity result appeared in **two consecutive sentences**:
