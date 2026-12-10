@@ -294,6 +294,16 @@ def decision_docs_consistent() -> list[str]:
         if 'main.tex' in line and 'superseded' not in line and 'topology' not in line:
             problems.append(f'{entry.name} names manuscript/main.tex as the paper of record without noting it is superseded')
 
+    # Every file path the README names must resolve, or a reader follows a dead pointer.
+    import re as _re
+    readme = HERE.parent / 'README.md'
+    if readme.exists():
+        rtext = readme.read_text(encoding='utf-8')
+        for rel in sorted(set(_re.findall(r'`([\w./\-]+\.(?:tex|pdf|py|md|json))`', rtext))):
+            if any((c / rel).exists() for c in (HERE.parent, HERE.parent / 'gd', HERE)):
+                continue
+            problems.append(f'README names {rel!r} which does not exist')
+
     goal = HERE.parent / 'GOAL.md'
     if goal.exists():
         gtext = goal.read_text(encoding='utf-8')

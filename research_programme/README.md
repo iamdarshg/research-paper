@@ -32,7 +32,7 @@ and no order to publish has been placed.
 | the supplement (current) | `release_dec07/supplement-working.tex` → `supplement-working.pdf` |
 | claim table, evidence index, reviewer ledger, go/no-go | `docs/aegis/work/2026-12-07-aircraft-paper/` |
 | the earlier topology paper (superseded 2026-12-07) | `manuscript/main.tex` → `manuscript/main.pdf` - retained as the record of that analysis, not the deliverable |
-| the supplement | `manuscript/supplementary.tex` → `manuscript/supplementary.pdf` |
+| the earlier supplement (superseded 2026-12-07) | `manuscript/supplementary.tex` → `manuscript/supplementary.pdf` |
 | rebuild it | `python gd/build_paper.py` (aborts if any pinned value disagrees) |
 | what shipped, verbatim | `FRESH_CLONE.md` — a log of a real `git clone`, not a claim about one |
 | the reviewable candidate, as one document | `RELEASE_CANDIDATE.md` — the hypotheses, their dispositions, the sign-off list |
