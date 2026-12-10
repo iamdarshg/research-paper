@@ -248,6 +248,20 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 135 — process narration in the manuscript, and an 83-word conclusion sentence
+
+After 134 rounds of correcting content, read the manuscript as a reader would rather than as an auditor.
+
+**Leaked process narration.** The reproducibility paragraph contained "its recorded hash was **re-verified in this review**" and "the final authorship, disclosure and venue policy statement **require author confirmation**" - working-session language that reads as if the text were addressed to a colleague mid-review rather than to a reader. Both tightened, with every substantive disclosure kept: the trainer path write and its retained backup, the AI-assistance statement, the no-acceptance claim.
+
+**Long sentences.** Measured every sentence: median 18 words (fine), seven over 60. The worst was **83 words in the conclusion**, bundling four separate claims - similarity mean, median, the mixture, and the flatness comparison - into one sentence that a reader must parse as a single unit. Split into three with the same figures.
+
+Now max 75, six over 60.
+
+**The split triggered a guard**, which is the mechanism doing its job: rewording a pinned sentence must fail the build until the pin is updated deliberately rather than incidentally.
+
+Committed as `321b621`; 16 pages, gate at 114/15 strings.
+
 ## Goal round 134 — every figure traced to a record, except one
 
 Collected every three-decimal figure in the manuscript and checked it against every float stored in the result records: 19 had no exact match. Rather than assume those were derived, I recomputed each.
