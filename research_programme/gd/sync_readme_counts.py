@@ -20,6 +20,11 @@ import re
 import sys
 
 import pymupdf
+# Resolve git from PATH: the Windows installer path hard-coded here made every
+# census test fail on any other host, including CI.
+import shutil as _shutil
+_GIT = _shutil.which("git") or r"D:\Git\cmd\git.exe"
+
 
 PROG = os.path.dirname(os.path.abspath(__file__))
 # The path used to be hard-coded to the authoring tree, so in any other worktree this
@@ -59,7 +64,7 @@ def data_file_census():
     so that is the one stated.
     """
     import subprocess
-    r = subprocess.run([r"D:\Git\cmd\git.exe", "-C", PROG, "ls-files", "--", "data/"],
+    r = subprocess.run([_GIT, "-C", PROG, "ls-files", "--", "data/"],
                        capture_output=True, text=True)
     if r.returncode != 0:
         raise SystemExit("ERROR: git could not list tracked data files: %s" % r.stderr.strip())
@@ -84,7 +89,7 @@ def commits_ahead():
     review, which is the opposite of what the sentence is for.
     """
     import subprocess
-    r = subprocess.run([r"D:\Git\cmd\git.exe", "-C", PROG, "rev-list", "--count",
+    r = subprocess.run([_GIT, "-C", PROG, "rev-list", "--count",
                         "origin/main..HEAD"], capture_output=True, text=True)
     if r.returncode != 0 or not r.stdout.strip().isdigit():
         raise SystemExit("ERROR: cannot count commits ahead of origin/main: %s"

@@ -7,6 +7,11 @@ is a number that is already wrong.
 """
 import os
 import subprocess
+# Resolve git from PATH: the Windows installer path hard-coded here made every
+# census test fail on any other host, including CI.
+import shutil as _shutil
+_GIT = _shutil.which("git") or r"D:\Git\cmd\git.exe"
+
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROG = os.path.dirname(HERE)
@@ -18,7 +23,7 @@ def _census():
     A sentence of the form "T of P present" cannot hold in both trees, and it did not: the README
     said 98 of 138 while the clone that ships it contains 98 files and no more.
     """
-    r = subprocess.run([r"D:\Git\cmd\git.exe", "-C", PROG, "ls-files", "--", "data/"],
+    r = subprocess.run([_GIT, "-C", PROG, "ls-files", "--", "data/"],
                        capture_output=True, text=True)
     trackable = [l for l in r.stdout.splitlines() if l.strip()]
     return len(trackable)
@@ -61,7 +66,7 @@ def test_the_sync_script_writes_the_same_census_the_test_measures():
 
 
 def _commits_ahead():
-    r = subprocess.run([r"D:\Git\cmd\git.exe", "-C", PROG, "rev-list", "--count",
+    r = subprocess.run([_GIT, "-C", PROG, "rev-list", "--count",
                         "origin/main..HEAD"], capture_output=True, text=True)
     return int(r.stdout.strip())
 
