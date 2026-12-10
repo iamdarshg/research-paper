@@ -341,6 +341,9 @@ def decision_docs_consistent() -> list[str]:
         'evidence-index-v1.md': [
             'lbm_converged', '0.211', 'one-sided', 'marginal',
         ],
+        'constraints-compliance.md': [
+            'No push', 'Do not write into the live dirty research tree', 'vacuously satisfied',
+        ],
         'reviewer-ledger.md': [
             'lbm_converged', 'median 0.211', 'one-sided', 'near-copies',
         ],
