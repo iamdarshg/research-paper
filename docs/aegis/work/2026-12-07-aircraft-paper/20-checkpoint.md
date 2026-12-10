@@ -248,6 +248,24 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 133 — the paper diagnosed the failure but never said what would fix it
+
+Checked whether the conclusion's problem statements had a corresponding "what next". Searched for the phrasing: **zero occurrences** of future work, next step, required work, or what remains.
+
+The substance existed but was scattered - the deficit is "a training-time question" in one section, occupancy needs "a latent geometry change or a training objective in decode space" in another, and the conclusion offered three things "to the next study" without ordering them.
+
+Added **"What would change the answer"**: three changes in the order the evidence suggests they matter.
+
+1. A training objective in decode space - the deficit localises to peak magnitude (30.8 against 37.7) and no sampling setting moves it.
+2. A latent space where real designs stay separated - real-to-real interpolation is graceful on average (2.03 against 2.47) but fails on particular pairs.
+3. A fluid evaluation at flight-regime Reynolds - the one attempt ran at 277 with the convergence flag false.
+
+Closing that two are model changes and one is an experiment, **none a parameter setting** - which is the paper's most useful practical output, because it tells a successor where not to spend effort.
+
+Every figure checked against its record. The literal `\n` escaping bit for the second time and was caught by the LaTeX build at line 140; the check exists precisely because I have now made this mistake twice.
+
+Committed as `04b606a`; 16 pages, gate at 113/15 strings.
+
 ## Goal round 132 — the bibliography was sound, so it became a check
 
 Audited the compiled PDFs as artefacts rather than as text: fonts, unresolved references, placeholders, and citation resolution.
