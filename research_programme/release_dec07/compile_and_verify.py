@@ -300,7 +300,9 @@ def decision_docs_consistent() -> list[str]:
     if readme.exists():
         rtext = readme.read_text(encoding='utf-8')
         for rel in sorted(set(_re.findall(r'`([\w./\-]+\.(?:tex|pdf|py|md|json))`', rtext))):
-            if any((c / rel).exists() for c in (HERE.parent, HERE.parent / 'gd', HERE)):
+            # README paths may be relative to the programme root, gd/, the release
+            # directory, or the repository root (docs/ lives there).
+            if any((c / rel).exists() for c in (HERE.parent.parent, HERE.parent, HERE.parent / 'gd', HERE)):
                 continue
             problems.append(f'README names {rel!r} which does not exist')
 

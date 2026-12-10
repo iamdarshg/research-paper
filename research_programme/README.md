@@ -33,9 +33,10 @@ and no order to publish has been placed.
 | claim table, evidence index, reviewer ledger, go/no-go | `docs/aegis/work/2026-12-07-aircraft-paper/` |
 | the earlier topology paper (superseded 2026-12-07) | `manuscript/main.tex` → `manuscript/main.pdf` - retained as the record of that analysis, not the deliverable |
 | the earlier supplement (superseded 2026-12-07) | `manuscript/supplementary.tex` → `manuscript/supplementary.pdf` |
-| rebuild it | `python gd/build_paper.py` (aborts if any pinned value disagrees) |
+| rebuild the current paper | `python research_programme/release_dec07/compile_and_verify.py` (nine checks; compiles both PDFs and compares them with the manifest) |
+| rebuild the earlier topology paper | `python gd/build_paper.py` (aborts if any pinned value disagrees) |
 | what shipped, verbatim | `FRESH_CLONE.md` — a log of a real `git clone`, not a claim about one |
-| the reviewable candidate, as one document | `RELEASE_CANDIDATE.md` — the hypotheses, their dispositions, the sign-off list |
+| the reviewable candidate, as one document | `RELEASE_CANDIDATE.md` — the hypotheses, their dispositions, the sign-off list; **covers the superseded topology paper**, see its supersession notice |
 
 `main` still carries the older `paper/` draft and the November handoff material. That is a
 different document with a different framing and it is **not** an earlier version of this one; do
@@ -44,7 +45,22 @@ not read it as the same paper, and do not merge the two.
 Open defect reports are issues #53, #54 and #55 on this repository. #53 and #54 are addressed in
 the commit series that ends here; #55 is this checklist. Issue #56 carries review.
 
-## Start here
+## Start here (current paper)
+
+The deliverable since 2026-12-07 is the steerable latent-diffusion paper. Read these, not the
+topology material further down, unless you are specifically auditing that earlier analysis.
+
+| If you want to | Read |
+|---|---|
+| the paper | `release_dec07/manuscript-working.pdf` (16 pp) and `release_dec07/supplement-working.pdf` (7 pp) |
+| the submission decision and why | `docs/aegis/work/2026-12-07-aircraft-paper/submission-gonogo-v2.md` |
+| the claim-by-claim evidence trail (C1-C11) | `docs/aegis/work/2026-12-07-aircraft-paper/claim-evidence-generator-v2.md` |
+| every record and what it pins | `docs/aegis/work/2026-12-07-aircraft-paper/evidence-index-v1.md` |
+| the independent review, its findings and remedies | `docs/aegis/work/2026-12-07-aircraft-paper/reviewer-ledger.md` |
+| what a clone can and cannot reproduce | `release_dec07/SCRIPT-INVENTORY.md` |
+| rebuild and verify everything (nine checks) | `python research_programme/release_dec07/compile_and_verify.py` |
+
+## Start here (superseded topology paper, before 2026-12-07)
 
 | If you want to | Read |
 |---|---|
