@@ -345,6 +345,23 @@ def main() -> int:
         for f in failures:
             print('  -', f)
         return 2
+    # Percent checks run BEFORE the early return, so their failures are reported with
+    # the others rather than silently dropped after `return 2`.
+    for name in DOCS:
+        tex = HERE / f'{name}.tex'
+        psrc = tex.read_text(encoding='utf-8')
+        bad = unescaped_percent(psrc)
+        if bad:
+            failures.append(f'{name}.tex: unescaped % on lines {bad}')
+        over = overescaped_percent(psrc)
+        if over:
+            failures.append(f'{name}.tex: over-escaped % on lines {over}')
+    if failures:
+        print('REFUSING TO VERIFY:')
+        for f in failures:
+            print('  -', f)
+        return 2
+
     for name, needles in DOCS.items():
         tex = HERE / f'{name}.tex'
         src = tex.read_text(encoding='utf-8')
