@@ -248,6 +248,23 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 142 — last round's fix was itself dead code
+
+Round 141 found that percent-check failures were collected after the early `return 2` and silently dropped. The fix moved the checks "before the early return".
+
+**It did not.** I appended the block at the end of `main`, which is after the first `return 2`, so the new block was never reached either. The mutation test I ran last round passed for a different reason than I assumed - it checked that *some* percent report appeared, and the report came from the ORIGINAL code path further down, not from the block I added.
+
+**How it surfaced:** I added named-check output to the success path, then broke two independent defects at once - a stale go/no-go verdict and an unescaped percent - and only one reported. Breaking two things at once is what made the missing second report visible; a single mutation would have passed again.
+
+| test | before | after |
+|---|---|---|
+| two independent defects | 1 reported | **2 reported**, exit 2 |
+| success output | "ALL CHECKS PASSED" | names all nine checks that ran |
+
+**Third repair-introduced defect of this session that landed in the wrong place.** The lesson is specific: when a fix is about *ordering*, the verification must assert the order, not the behaviour. I verified behaviour last round and it passed.
+
+Committed as `fc12ca8`.
+
 ## Goal round 141 — a check that caught the defect and then threw away the report
 
 After eight decorative checks found by mutation, I audited the gate's own structure: is every check defined, wired, and able to report?
