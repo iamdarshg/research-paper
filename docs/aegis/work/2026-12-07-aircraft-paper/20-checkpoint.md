@@ -248,6 +248,27 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 143 — all nine checks mutation-tested, individually and in combination
+
+Rounds 140 to 142 kept finding checks that passed for the wrong reason. This round did the exhaustive version: drive **every** check to failure, one at a time and then simultaneously.
+
+| defect introduced | reported by |
+|---|---|
+| stale fluid claim in the go/no-go | decision-documents |
+| mixture token removed from the claim table | decision-documents |
+| craft median altered in the ledger | decision-documents |
+| unescaped `%` in the manuscript | percent-escapes |
+| citation key replaced with a ghost | citations (both directions) |
+| figure duplicated in the abstract | abstract-once |
+| qualifier stripped from the title block | qualifiers |
+| pinned script edited after manifest build | manifest-hashes |
+
+**Four defects in four documents reported together in one run**, and a citation break plus a duplication reported together. Nothing is silently dropped and nothing is unreachable.
+
+**One message was unusable.** The qualifier check reported the sentence "head", which because of how the split partitions the file began at `\documentclass` and hid the offending claim. It now prints the 100 characters around the figure: "near: ...-like: on a validated metric they reach a mean of 0.273 against a 0.3946 reference...". A report that names the check but not the defect still costs a manual search.
+
+Committed as `7ac3791`; nine checks, all live, all named.
+
 ## Goal round 142 — last round's fix was itself dead code
 
 Round 141 found that percent-check failures were collected after the early `return 2` and silently dropped. The fix moved the checks "before the early return".
