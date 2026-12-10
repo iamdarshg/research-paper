@@ -236,6 +236,37 @@ def headline_figures_carry_qualifiers() -> list[str]:
     return problems
 
 
+def claim_citations_are_pinned() -> list[str]:
+    """Every record the claim table cites must be pinned by the manifest.
+
+    The table named pilot_epoch3000_v2/accepted-gate.json, which does not exist, and
+    two run directories were outside the manifest entirely. A citation to an unpinned
+    or absent record is a claim whose evidence cannot be checked by the release.
+    """
+    import json as _json
+    import re as _re
+
+    man_path = HERE / 'generator-manifest.json'
+    table = HERE.parent.parent / 'docs' / 'aegis' / 'work' / '2026-12-07-aircraft-paper' / 'claim-evidence-generator-v2.md'
+    if not man_path.exists() or not table.exists():
+        return ['manifest or claim table missing']
+    man = _json.loads(man_path.read_text(encoding='utf-8'))
+    pinned = {f for v in man['runs'].values() for f in v['files']}
+
+    problems = []
+    refs = set(_re.findall(r'`([\w\-/\.\*]+\.(?:json|npy|pt|md))`', table.read_text(encoding='utf-8')))
+    for ref in sorted(refs):
+        # a wildcard citation resolves if the pinned set holds any matching file
+        stem = ref.split('/')[-1].split('*')[0].rstrip('-')
+        name = stem or ref.split('/')[-1]
+        if any(name in f for f in pinned):
+            continue
+        if (HERE / ref).exists():
+            continue          # a protocol or document, not a run record
+        problems.append(f'claim table cites {ref!r}, which is neither pinned nor present')
+    return problems
+
+
 def manuscript_has_a_figure() -> list[str]:
     """A generative-design paper for engineers must show what it generates.
 
@@ -462,6 +493,8 @@ def main() -> int:
         failures.append(f'floats: {gap}')
     for gap in results_table_matches_records():
         failures.append(f'results-table: {gap}')
+    for gap in claim_citations_are_pinned():
+        failures.append(f'citations-pinned: {gap}')
     for gap in manuscript_has_a_figure():
         failures.append(f'figures: {gap}')
     for gap in citations_resolve():

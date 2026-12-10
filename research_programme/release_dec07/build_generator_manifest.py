@@ -20,6 +20,10 @@ RUNS = {
                       '(0.723 vs 0.399), not by directory.',
     'fastrun-conn': 'x0 smoothness regulariser, stopped at 538 epochs (produced filaments; refuted)',
     'fastrun-arm': 'arm-count conditioning, 4,840 epochs, loss 1.063 -> 0.227; steering-test.json',
+    'fastrun-arm/cfd-generated': 'the one fluid evaluation of generated geometry: 6 generated vs 6 real, '
+                                 'D3Q27 LBM, effective Reynolds 277, convergence and claim-bearing flags false',
+    'pilot_epoch3000_v2': 'development diagnostics from the 3,000-epoch pilot: guidance (CFG) strength sweep, '
+                          'decode-space diagnostic, and the recorded acceptance gates',
 }
 # Discovered, not hand-listed: a hand-maintained list silently fell 12 scripts
 # behind, including the ones behind the CFD run and the claim audit.

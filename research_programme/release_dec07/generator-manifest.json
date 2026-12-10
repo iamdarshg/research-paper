@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-10T08:17:53+0530",
+  "created": "2026-12-10T08:26:14+0530",
   "runs": {
     "fastrun": {
       "present": true,
@@ -191,6 +191,98 @@
         "n_params": 8237867,
         "last_loss": 0.23984095361083746
       }
+    },
+    "fastrun-arm/cfd-generated": {
+      "present": true,
+      "purpose": "the one fluid evaluation of generated geometry: 6 generated vs 6 real, D3Q27 LBM, effective Reynolds 277, convergence and claim-bearing flags false",
+      "files": {
+        "cfd-first-20261209T230831.json": {
+          "bytes": 56966,
+          "sha256": "84500cd7be34f507f7d50343d665fec7307ec096caa9f5c1d5ac2f8217ca0204"
+        }
+      }
+    },
+    "pilot_epoch3000_v2": {
+      "present": true,
+      "purpose": "development diagnostics from the 3,000-epoch pilot: guidance (CFG) strength sweep, decode-space diagnostic, and the recorded acceptance gates",
+      "files": {
+        "admission.json": {
+          "bytes": 605,
+          "sha256": "eb5708832c39a8b403c525f6b75d2d4f7c2e2c890dfc4568d95a93aef249b44f"
+        },
+        "cases.json": {
+          "bytes": 1071,
+          "sha256": "9164298acfabedec967e28e6d81aca9a5ce0006bd4115c7bfca597bfd52ded62"
+        },
+        "cfg-strength-sweep.json": {
+          "bytes": 978,
+          "sha256": "f0912f08f4215716147d219a010d8aaa6705520ce4e008bd86759c3621e6cae3"
+        },
+        "child.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "child.stdout.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "conditioning-vs-prior.json": {
+          "bytes": 982,
+          "sha256": "c390294676b9bc75c00fb23240b4b514b0a4f1f831acb9914d79f24f833320dc"
+        },
+        "dash.npy": {
+          "bytes": 110720,
+          "sha256": "7f37c1fba94f8213115539855b86a56d063820a3a81662e54ad7f789ad0eb3fd"
+        },
+        "decode-space-diagnostic.json": {
+          "bytes": 782,
+          "sha256": "30f9c28620bd9eaca9d65a2df3fc088c253edbe0538222ed628525f660986d3c"
+        },
+        "descriptor-comparison.json": {
+          "bytes": 1099,
+          "sha256": "9693ad584eda2c57a50587c45162c9f857cef1e19841a63e1b36fc5315c5d5ba"
+        },
+        "endurance_hover.npy": {
+          "bytes": 110720,
+          "sha256": "fdb7855911d88c5f39ba3b4dd35fe756f87010527605cde7a9a03c250cd259e2"
+        },
+        "guidance-heldout.json": {
+          "bytes": 2875,
+          "sha256": "983a89e2a3a37329e5b835899e2fecf80e0834a22c04498360d0d4831923ead8"
+        },
+        "inference-inputs.json": {
+          "bytes": 36857,
+          "sha256": "fb5b243ba239debe24a6cec53d1d491396648b3e7ed0ba4c0a7ba83e4a5675d2"
+        },
+        "latent-diagnostic-noisenoise.json": {
+          "bytes": 3183,
+          "sha256": "79c3f4e9b8299a4be295ac061762cf9d3ddd8efc2aded53e77b6e51ef84ee04b"
+        },
+        "launch.json": {
+          "bytes": 44,
+          "sha256": "6e68ca90204431b6219b90ee5872b56aba00489f2da61acce48e1131aad14475"
+        },
+        "long_range_cruise.npy": {
+          "bytes": 110720,
+          "sha256": "13854ccd51ff2c686e836c0ad541d21e50cb71d6e473c6966b256e64443fbfab"
+        },
+        "outputs.json": {
+          "bytes": 1828,
+          "sha256": "ca4d36d217b3abd853bb677b6ee1a629619981b936a502b66fb90e5eef6e0acb"
+        },
+        "preflight.json": {
+          "bytes": 3196,
+          "sha256": "05626355e068bdf0455c25c3468649fce33ab05c83a22234907adb08db95c717"
+        },
+        "projections.svg": {
+          "bytes": 35240,
+          "sha256": "92d749cff1e62b2038a22530f7f4ffa2ae8c826f5d019b5cb51a6aefd2423467"
+        },
+        "terminal.json": {
+          "bytes": 1970,
+          "sha256": "0f03573c2413fb43d751e64f4d93647d15d52ba20e35e3e44c161fd5914565dd"
+        }
+      }
     }
   },
   "scripts": {
@@ -202,10 +294,10 @@
     "audit_sampler.py": "7b33dfc4b86518483e2da5a544804b107ac03426a366f7e6006094ac5a7131ff",
     "build_arm_labels.py": "36843d1f334b9f7179a0c71884264bb1f26fdd1a2067995be66dfb32cff28cb2",
     "build_cond_rows.py": "09b054e0b0313835962561acf3f70f81edce67a6dafa3d41c517aba0e70e2438",
-    "build_generator_manifest.py": "c23abc142254ed59cc689486045d2c416580dabfc152b1f23d759ab19cfcca8b",
+    "build_generator_manifest.py": "39ede7962a626c56a9d13f02fde896b1fc2c8fdb7c41495c242f8c3d213ebb3a",
     "cfd_first_generated.py": "4c8500cdd59b6ae0c36f774f411260d5d41c8e6f2ab19d43843009ae7fea6e69",
     "claim-audit.py": "f13b748405100eb15d73fea6ff4eade52983954f375fc1af27f732d9c88930a7",
-    "compile_and_verify.py": "30470155e092a164461aaabf2a41b70c181a6e317198513d1f505e1be8d342a8",
+    "compile_and_verify.py": "8189f3c02a3efd689a7ea7533bd20005636179d9cc40aaeaaad98f38f962bef7",
     "connectivity_n40.py": "2becea67e211957061fdaf98bac088854332917cff3e4d190da1020407bcb652",
     "diag_conditioning.py": "7843582b098b4323e3acdf35213119f11957cfabade42b4eeb96ee15fd3594f1",
     "diag_decode_space.py": "33c2fc033b71ad4630b61a379eeaab08ff9a80f7297358ae11ab1d19fcca0bf8",

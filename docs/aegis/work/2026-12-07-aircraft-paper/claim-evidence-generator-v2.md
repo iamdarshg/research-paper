@@ -4,7 +4,7 @@ Status as of 2026-12-09 ~07:00 IST. Every row names the artefact that would fals
 
 | # | Claim | Standing | Evidence | Falsified by |
 |---|---|---|---|---|
-| C1 | The handed-over pipeline produced effectively empty samples (0.016 % occupancy against 1.8 % corpus) | SUPPORTED | `pilot_epoch3000_v2/accepted-gate.json`, `pilot-protocol-v2.md` pre-registered gates; `decode-space-diagnostic.json` | any reproduction reaching corpus occupancy |
+| C1 | The handed-over pipeline produced effectively empty samples (0.016 % occupancy against 1.8 % corpus) | SUPPORTED | `pilot_epoch3000_v2/decode-space-diagnostic.json`; the pre-registered gates it was judged against are in `pilot_epoch3000_v2/retrain/inputs/pilot-protocol-v2.md` | any reproduction reaching corpus occupancy |
 | C2 | The decoder and whitening are correct; the latent mean decodes to corpus-level occupancy | SUPPORTED | `decode-space-diagnostic.json`: mean 1.02 %, threshold sweep -2..+1 moves it <0.12 pp | a decoder that maps the mean to near-empty |
 | C3 | Classifier-free guidance was disabled in the runner (`w=1.0` hard-coded) and enabling it raises occupancy 54x on unchanged weights | SUPPORTED | `cfg-strength-sweep.json` (0.016 % at w=1 to 0.877 % at w=8); runner fix + `test_pilot_safety.py` regression test | guidance having no effect |
 | C4 | bf16 autocast made 3x3x3 Conv3d 168x slower on this GPU; disabling it gave ~70x epoch speedup | SUPPORTED | measured 387 ms vs 2.3 ms; 97 s/epoch -> 0.8-1.5 s/epoch | a re-measure showing parity |
