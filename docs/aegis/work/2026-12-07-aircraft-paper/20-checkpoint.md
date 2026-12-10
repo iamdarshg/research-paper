@@ -248,6 +248,22 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 163 — the build silently deleted a whole section of the paper
+
+Round 162 fixed the engine, and with real pdflatex the build reached a different failure: "source defines 10 tables, the PDF prints 11". Rather than trust the check's own numbers I counted both sides, and found the *source* was the unstable one.
+
+**`main.tex` has 11 table environments before the build and 10 after it.** The build was editing its own source.
+
+`gd/sec_res48.py` replaces its 48-cubed subsection with a window that ends at `\section{Discussion}`. **Everything between that subsection and the Discussion is discarded on every build** - including the entire out-of-sample attacker section and `tab:attackers`. The paper cites the table; the table stops existing.
+
+The build's own comment already warned about exactly this: sec_res48 rewrites everything up to `\section{Discussion}`, "which is the range later subsections live in, so any section inserted into that range must be regenerated AFTER it or it is silently clobbered." The warning described the mechanism and did not prevent it, because the script that does the clobbering runs first.
+
+**Fixed** by ending the replacement window at the next sectioning command, so the script replaces only the subsection it owns. Verified: 11 tables before and after, `sec:oos` and `tab:attackers` preserved, and **`build_paper.py` now exits 0 in a fresh clone** - the documented build command has not passed before this round.
+
+Also cleaned **25.8 GB** of accumulated temp clones, which had filled the volume and started failing clones with "no space left on device". That debris was mine, from this session's verification runs.
+
+Committed as `26b3730`.
+
 ## Goal round 162 — the README's test command was red; three documented commands failed in a clone
 
 Rounds 160 and 161 were about links. This round ran the README's own reproduction block, which the workspace prompt had asked for and I had never executed.
