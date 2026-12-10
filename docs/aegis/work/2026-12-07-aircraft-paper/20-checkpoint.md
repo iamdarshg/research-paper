@@ -248,6 +248,16 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 159 — the verdict had two reasons and there were three
+
+Round 158 established that no independent reviewer has seen this evidence. The go/no-go verdict still framed the answer as "one scientific gap with two parts" - complete about the substance, silent about the process.
+
+Added as a distinct third reason: the handoff requires reviewers insulated from the authors; this evidence has not had one; the review in the ledger closed before the retraining and the fluid attempt; and the build gate verifies numbers against records but **cannot judge whether the paper is worth publishing**. Verdict stays NO-GO on process as well as substance.
+
+**Checked whether the manuscript already said this - it does.** "That review does not substitute for a source-complete review of the paper as a whole, which remains outstanding." So the paper was honest and only the decision document was not, which is the same asymmetry as rounds 139 and 140: the narrative lags the artefact.
+
+Committed as `2530517`; the reason is gated so it cannot be quietly dropped.
+
 ## Goal round 158 — the handoff constraints, verified, including the one I did not meet
 
 Went back to the handoff's own constraint list and checked each against the repository rather than reporting from memory.
