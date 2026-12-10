@@ -248,6 +248,29 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 162 — the README's test command was red; three documented commands failed in a clone
+
+Rounds 160 and 161 were about links. This round ran the README's own reproduction block, which the workspace prompt had asked for and I had never executed.
+
+**In this worktree**: `pytest tests/` gave **5 failed, 282 passed**. Cause: claims C27-C29 in `CLAIMS_EVIDENCE_MATRIX.md` had carried **no status line in any form since 2026-12-03**, so `make_release_candidate.py` refused to emit and the document on disk could not be regenerated. Added statuses grounded in the verifier that does pass (155/155 values, 27/27 predicates), classified the three in the generator, updated the README's stale C1-C26 range, and moved my round-144 supersession notice **out of the generated file and into the generator** - hand edits to that output are now forbidden by its own byte-match test, so the notice belonged one level up.
+
+**In a fresh clone**, three of five documented commands exited 1:
+
+| command | cause |
+|---|---|
+| `gd/build_paper.py` | resolved the **WindowsApps tectonic alias** from PATH, which left `Section ??` in the rebuilt PDF four times |
+| `pytest` | the same C27-C29 defect |
+| `gd/audit_deliverables.py` | downstream of the failed build |
+
+**Two were hard-coded-path bugs, the same class as round 143's:**
+
+1. `build_paper.py` found a store-aliased stub before a real distribution. A TinyTeX `pdflatex` is installed but not on PATH; the build now prefers it, and the `??` references disappear.
+2. `sync_readme_counts.py` had `PROG` hard-coded to `D:\CodeProjects\research-paper\research_programme`, so **in any other worktree it measured the live tree** and reported its census. Now derived from `__file__`.
+
+Committed as `dc67e0a`.
+
+**Still open, and stated rather than buried**: with real pdflatex the build now reaches a different failure - the figure map reports 8 claims not borne out and the PDF prints 11 tables where the source defines 10. That is a substantive discrepancy in the older topology paper, not a path bug, and it is not fixed.
+
 ## Goal round 161 — the supplement's reproduction command did not run
 
 Last round found citations pointing outside the manifest. This round ran the thing the supplement tells a reader to run, from the directory it names:
