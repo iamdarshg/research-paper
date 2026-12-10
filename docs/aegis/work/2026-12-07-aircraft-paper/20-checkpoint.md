@@ -248,6 +248,28 @@ Admission 4.20 GiB normal, GPU idle. Chose to gather one more measurement rather
 
 **Stopping rule declared BEFORE seeing the result**, so the decision is not made after the fact: evaluate at a distinct record (`acceptance-v3.json`). Continue training only if median generated occupancy has at least doubled since the 172-epoch value (0.086 % -> >= 0.17 %). If it has not roughly doubled, the rate of progress over 89 -> 172 -> ~255 epochs is too slow to reach the 1 % floor within any practical budget, and the honest conclusions are "this setup does not produce aircraft-like volumes" plus a written report, not more compute.
 
+## Goal round 151 — the evidence was in prose across eight pages
+
+Last round added the figure. The same argument applies to numbers: the paper had one table, about the older CFD population, while every generator result sat in running prose.
+
+**Added Table 2** - every generator finding with pass/total, exact 95\% interval and the reference or control it is measured against:
+
+| criterion | result |
+|---|---|
+| connectivity, pooled | 55/70, 67.1-87.5\%, real reference 77.5\% inside |
+| connectivity, unit temperature | 11/40, 14.6-43.9\% |
+| density, 20-seed forward | median inside band 0.82-2.64\% |
+| density, 40-draw run | 0.71\%, below |
+| steering, six-arm / four-arm | 30/32 and 28/32 |
+| aircraft-likeness, mean / median | 0.273 and 0.211 against 0.3946 |
+| fluid evaluation | Reynolds 277 vs.\ 10^6 |
+
+**Every figure verified against its record before committing**, then gated: the table must carry what the claim audit computes. Proved by drifting the connectivity count (55 to 54) and the craft median (0.211 to 0.212) - both fail with exit 2 naming the missing value.
+
+The check caught my own first version: the table showed only the interval 0.189-0.358, not the mean. Adding both point values made the table better as well as checkable.
+
+Committed as `a90475d`; 16 pages, Figure 1 and Table 2, gate at 119/15 strings.
+
 ## Goal round 150 — sixteen pages, no figure of a generated shape
 
 Read the manuscript as an aerospace engineer: graphs, tables, what the thing looks like. **A generative-design paper contained zero images.** 54 image objects only after the fix; before it, none. Every claim about geometry - connected, multi-lobed, radial, flat - was numeric.
