@@ -267,7 +267,7 @@ liu2023meshdiffusion,wu2021deepcad,xu2022skexgen,khan2024cadsignet,zhang2023vecs
 cheng2023sdfusion,xu2024brepgen,liu2025hola}. Memorisation and nearest-neighbour
 contamination are known hazards in this setting
 \citep{pu2025memorization3d,carlini2023extracting,liang2022hubness}, which is why our
-evaluation enforces family-level split isolation rather than a row split.
+evaluation separates clusters of similar voxel shapes rather than splitting rows at random.
 
 \subsection{Aircraft design with learned models}\label{sec:rw_aircraft}
 Learned aircraft design spans inverse design, surrogate-accelerated optimisation and
@@ -375,7 +375,7 @@ its score model and its decoder. So we hold the decoder fixed and swap only what
 latent space, using four samplers whose inputs are matched by construction. Each is a
 falsification instrument, and the constant emitter is there to keep us honest about what
 connectivity alone can prove. Everything after this paragraph exists to make that comparison
-auditable: the latent spectrum and its gain, the corruption battery, the leakage-free family
+auditable: the latent spectrum and its gain, the corruption battery, the geometry-cluster
 split, and the statistics used to read the results.
 
 \subsection{Matched-sampler decomposition}
@@ -527,7 +527,7 @@ Both witnesses and the control are generated and checked by
 \texttt{data/arrangement\_witness.json}; the script exits non-zero if any
 of the five checks fails, including the control check.
 
-\subsection{Leakage-free splitting}
+\subsection{Geometry-cluster splitting}
 
 The corpus contains near-duplicate geometries, so a random row split would place a shape's
 near-twin in training and inflate apparent novelty---a known hazard for 3D generative
@@ -549,9 +549,10 @@ effective number of independent held-out units is of order $83$, not $831$, and 
 computed by resampling shapes would be badly over-confident. This is why the uncertainty we
 report is clustered on training seed and on the $(\text{width},\text{seed})$ cell rather
 than on samples, and it is a limitation we cannot repair without discarding the family
-structure that makes the split leakage-free. No family spans the split: the $660$ training
-and $83$ held-out families are disjoint, which is the property the construction exists to
-guarantee.
+structure used to define this split. No assigned cluster spans the $32^3$ split: the $660$
+training and $83$ held-out clusters are disjoint. These are algorithmic groups, not independently
+identified aircraft families. This check does not rule out related geometries in different
+clusters or overlap between one resolution's training set and another's holdout.
 
 \subsection{Controlled corruption for metric calibration}
 
@@ -1648,7 +1649,7 @@ claim: a reader is entitled to ask whether the collapse is an artefact of a grid
 that a body is a few hundred voxels. Raising the grid is the obvious test, and the corpus
 makes it cheap, because the $96^3$ originals pool exactly to $48^3$. We therefore retrained
 the whole ladder at $48^3$: six widths, two training seeds, twenty-five epochs, the same
-decoder width and $\beta$, $128$ samples per arm per cell, and a fresh leakage-free family
+decoder width and $\beta$, $128$ samples per arm per cell, and a separate geometry-cluster
 split computed at this resolution (the split is a function of the grid: $852$ families here
 against $743$ at $32^3$). Table~\ref{tab:res48} and Figure~\ref{fig:res48} report it.
 
@@ -1892,11 +1893,9 @@ intended to reject a solid ellipsoid, and we show there that it rejects two thir
 \subsection{Why the attackers are not a substitute for a held-out split}
 
 An attacker battery tests the acceptance criteria; a held-out split tests the model. Both
-are necessary and they are not interchangeable. The split used throughout this paper is
-family-disjoint rather than shape-disjoint, because near-duplicate airframes cluster: a
-shape-level split would place a design and its variants on opposite sides and inflate
-every held-out number. We report this because the family construction is itself a
-hyperparameter, and Section~\ref{sec:limits} records that the committed split realises a
+are necessary and they are not interchangeable. Each resolution's split groups shapes by coarse voxel similarity rather than assigning
+individual shapes at random. This limits one route to contamination but does not establish
+transfer to an independent aircraft family. The clustering rule is itself a hyperparameter, and Section~\ref{sec:limits} records that the committed split realises a
 larger held-out fraction than the 15\% the procedure targeted.
 
 \section{Two downstream validity gates, audited}\label{sec:gates}
@@ -2556,7 +2555,7 @@ wider denominator; counting prose alone the figure is 109 of 458 (23.8\%).
 Splits are committed as arrays so every reported number is traceable to one immutable partition.
 The unit-test suite
 pins the coordinate conventions (axis $0=x$, $1=y$, $2=z$), the sampler contracts, the
-metric definitions and the leakage-free split.
+metric definitions and the committed geometry-cluster split.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
