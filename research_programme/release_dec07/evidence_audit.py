@@ -10,10 +10,19 @@ import pickletools
 import statistics
 import struct
 import zipfile
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 MAX_FILE_BYTES = 96 * 1024**2
 MAX_HEADER_BYTES = 10_000
+# Hashes of the original capture manifests, not regenerated checkout manifests.
+_CAPTURE_MANIFESTS = {
+    "evidence-v2": "b8a5ba2e5f091b9f3d31a0a169d17d82698862ee1ea86e365bc0016c2674ae52",
+    "evidence-addendum-v1": "22179355d3861ba312c9d49b0ab617ebb4fac3c4075ccfc244f70d2366009046",
+}
+_CAPTURE_ROOT = PureWindowsPath(
+    "D:/CodeProjects/research-paper-codex-release-dec06/docs/aegis/work/"
+    "2026-12-07-aircraft-paper"
+)
 
 
 def sha256(path: Path) -> str:
@@ -27,23 +36,48 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _copied_source(path: Path, record: dict, *, allow_archive: bool) -> Path:
+    root = path.parent
+    source = Path(record["snapshot"]).resolve()
+    if not source.is_relative_to(root):
+        rel = record.get("relativePath", "")
+        parts = rel.split("/")
+        if (not allow_archive or not parts
+                or any(part in {"", ".", ".."} or ":" in part or chr(92) in part
+                       for part in parts)
+                or PureWindowsPath(record["snapshot"]) !=
+                   _CAPTURE_ROOT.joinpath(root.name, *parts)):
+            raise ValueError("copied path is outside snapshot")
+        source = root.joinpath(*parts).resolve()
+    if source == root or not source.is_relative_to(root):
+        raise ValueError("copied path is outside snapshot")
+    return source
+
+
 def verify_copied_manifest(path: Path) -> int:
-    """Verify copied inputs only; metadata-only and external hashes are not copies."""
+    """Verify frozen copies; only exact published manifest identities can be relocated."""
     path = Path(path).resolve()
-    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    raw = path.read_bytes()
+    data = json.loads(raw.decode("utf-8-sig"))
     if len(data["records"]) > 100:
         raise ValueError("manifest record cap exceeded")
-    count = 0
+    expected = _CAPTURE_MANIFESTS.get(path.parent.name)
+    allow_archive = hashlib.sha256(raw).hexdigest() == expected
+    if (expected and not allow_archive and b"\r" not in raw
+            and hashlib.sha256(raw.replace(b"\n", b"\r\n")).hexdigest() == expected):
+        raise ValueError("checkout normalized this frozen manifest; stage the original "
+                         "evidence bundle and verify its recorded hashes")
+    seen = set()
     for record in data["records"]:
         if not record.get("snapshot") or record.get("status", "pinned-copy") != "pinned-copy":
             continue
-        source = Path(record["snapshot"]).resolve()
-        if not source.is_relative_to(path.parent):
-            raise ValueError("copied path is outside snapshot")
+        source = _copied_source(path, record, allow_archive=allow_archive)
+        if source in seen:
+            raise ValueError("duplicate copied path")
         if sha256(source) != record["sha256"]:
             raise ValueError(f"hash mismatch: {source.name}")
-        count += 1
-    return count
+        seen.add(source)
+    return len(seen)
 
 
 def _npy_header(stream):

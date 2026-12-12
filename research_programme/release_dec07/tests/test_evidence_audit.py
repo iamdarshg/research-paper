@@ -269,5 +269,41 @@ class EvidenceAuditTests(unittest.TestCase):
         self.assertNotIn("12 / 12", text)
 
 
+
+
+class RelocatedEvidenceTests(unittest.TestCase):
+    def test_frozen_windows_manifest_uses_only_staged_hashed_copy(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as directory:
+            for name in ("evidence-v2", "evidence-addendum-v1"):
+                with self.subTest(snapshot=name):
+                    root = Path(directory) / name
+                    root.mkdir()
+                    data = root / "record.json"
+                    data.write_bytes(b'{"sample": 1}')
+                    relative_path = "record.json"
+                    captured_path = str(audit._CAPTURE_ROOT / name / relative_path)
+                    record = {"relativePath": relative_path, "snapshot": captured_path,
+                              "sha256": hashlib.sha256(data.read_bytes()).hexdigest()}
+                    raw = json.dumps({"records": [record]}, indent=2).encode().replace(b"\n", b"\r\n")
+                    manifest = root / "manifest.json"
+                    manifest.write_bytes(raw)
+                    pin = hashlib.sha256(raw).hexdigest()
+                    with self.assertRaisesRegex(ValueError, "outside snapshot"):
+                        audit.verify_copied_manifest(manifest)
+                    with patch.dict(audit._CAPTURE_MANIFESTS, {name: pin}):
+                        self.assertEqual(audit.verify_copied_manifest(manifest), 1)
+                        manifest.write_bytes(raw.replace(b"\r\n", b"\n"))
+                        with self.assertRaisesRegex(ValueError, "stage the original"):
+                            audit.verify_copied_manifest(manifest)
+                        manifest.write_bytes(raw)
+                        data.write_bytes(b'{"sample": 2}')
+                        with self.assertRaisesRegex(ValueError, "hash mismatch"):
+                            audit.verify_copied_manifest(manifest)
+                        data.unlink()
+                        with self.assertRaises(FileNotFoundError):
+                            audit.verify_copied_manifest(manifest)
+
+
 if __name__ == "__main__":
     unittest.main()
