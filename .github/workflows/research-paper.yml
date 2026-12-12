@@ -87,19 +87,19 @@ jobs:
       # The release-dec07 paper has its own gate: a nine-check build that compiles
       # both PDFs and refuses to pass if any claim drifts from its record.
       - name: Gate the release-dec07 manuscript
+        id: release_gate
         working-directory: .
         run: |
           python -m pip install pymupdf
           python research_programme/release_dec07/build_generator_manifest.py
           python research_programme/release_dec07/compile_and_verify.py
 
-      - name: Upload the compiled manuscripts
-        if: always()
+      - name: Upload verified release-dec07 drafts
+        if: steps.release_gate.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
-          name: manuscripts
+          name: release-dec07-verified-drafts
           path: |
-            research_programme/manuscript/main.pdf
             research_programme/release_dec07/manuscript-working.pdf
             research_programme/release_dec07/supplement-working.pdf
-          if-no-files-found: warn
+          if-no-files-found: error
