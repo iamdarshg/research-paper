@@ -8,6 +8,21 @@ HERE=Path(__file__).resolve().parent
 CASES=json.loads((HERE/'civilian_reference_cases.json').read_text())['cases']
 SPEED_BINS=(0.,175.,200.,float("inf"))
 ALTITUDE_BINS=(-float("inf"),0.,1000.,3000.,6000.,float("inf"))
+POSITIVE_LIFT_FLOOR=1e-6
+
+def coefficient_outputs(cl,cd):
+    cl,cd=float(cl),float(cd)
+    if not np.isfinite(cl) or not np.isfinite(cd):raise ValueError('nonfinite lift/drag coefficient')
+    return {'CL':cl,'CD':cd,'CD_over_CL':cd/cl if cl>POSITIVE_LIFT_FLOOR else None}
+
+def boundary_condition(spec):
+    return dict(spec['operating_conditions'],altitude_m=None,ambient_pressure_pa=None)
+
+def coefficient_error(reference,prediction,identity,declared):
+    if identity!=declared:raise ValueError('coefficient case, geometry or boundary-condition mismatch')
+    y=coefficient_outputs(reference['CL'],reference['CD'])
+    p=coefficient_outputs(prediction['CL'],prediction['CD'])
+    return {k:abs(y[k]-p[k]) if y[k] is not None and p[k] is not None else None for k in y}
 
 def file_sha(path):
     with Path(path).open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
@@ -65,7 +80,8 @@ def mapped_bins(records,key,edges,metric_keys):
     return {'unknown_case_ids':missing,'bins':[
         {'lower_inclusive':fmt(edges[i]),'upper_exclusive':fmt(edges[i+1]),'case_ids':[r['case'] for r in data.get(i,[])],
          'case_count':len(data.get(i,[])),
-         'metrics':{k:float(np.mean([r['values'][k] for r in data[i]])) if i in data else None for k in metric_keys}}
+         'metric_counts':{k:sum(r['values'][k] is not None for r in data.get(i,[])) for k in metric_keys},
+         'metrics':{k:float(np.mean(v)) if (v:=[r['values'][k] for r in data.get(i,[]) if r['values'][k] is not None]) else None for k in metric_keys}}
         for i in range(len(edges)-1)]}
 
 def temporal_average(values):
@@ -89,22 +105,24 @@ def main():
         case=r['case']; path=a.archives/f'run_{case}.zip'
         if not path.exists():continue
         x,p,u=load_case(path,r)
-        cond=dict(r['operating_conditions'],altitude_m=None)
+        cond=boundary_condition(r)
         ident={'case':case,'geometry_sha256':r['geometry_sha256'],'condition':cond,'coordinate_sha256':coordinate_sha(x)}
-        v=summaries(p,u)
-        for k in ('CL','CD'):v[k]=r['aerodynamic_conditions'][k]
+        field_diagnostics=summaries(p,u)
+        v=coefficient_outputs(**{k.lower():r['aerodynamic_conditions'][k] for k in ('CL','CD')})
         # Instrument control only, not a model prediction.
         native_control=score((x,p,u),(x,p,u),ident,ident)
-        rows.append(dict(case=case,split=r['publisher_split'],condition=cond,values=v,identity=ident,identity_control=native_control))
+        rows.append(dict(case=case,split=r['publisher_split'],condition=cond,values=v,field_diagnostics=field_diagnostics,identity=ident,identity_control=native_control))
     if not rows:raise SystemExit('no exact publisher archives available')
-    keys=('mean_pressure_pa','mean_speed_mps','CD')
+    keys=('CL','CD','CD_over_CL')
     report={'scope':'published reference replay only; no new CFD solve, no prediction quality claim',
             'cases':rows,'by_speed_mps':mapped_bins(rows,'speed_mps',SPEED_BINS,keys),
             'by_altitude_m':mapped_bins(rows,'altitude_m',ALTITUDE_BINS,keys),
+            'efficiency_ratio_policy':'mean of defined per-case CD/CL; null for nonpositive lift or an empty bin',
+            'pressure_policy':'ambient pressure is an altitude/boundary-condition input; local pressure summaries are diagnostics only',
             'temporal':'not available: no same-case ordered solver history in the verified inputs',
             'payload':'not evaluated: no validated mass/structure/payload model'}
     a.output.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
-    print(f"{len(rows)} reference cases replayed on {sum(r['values']['point_count'] for r in rows):,} native points")
+    print(f"{len(rows)} reference cases replayed on {sum(r['field_diagnostics']['point_count'] for r in rows):,} native points")
     print('speed bin counts:',[r['case_count'] for r in report['by_speed_mps']['bins']])
     print('known altitude cases:',len(rows)-len(report['by_altitude_m']['unknown_case_ids']))
 

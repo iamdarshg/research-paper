@@ -9,17 +9,21 @@
         "alpha_deg": 4.012888224998793,
         "mach": 0.5380047748533627,
         "reynolds": 6287579.356875464,
-        "altitude_m": null
+        "altitude_m": null,
+        "ambient_pressure_pa": null
       },
       "values": {
+        "CL": 0.24716642941411296,
+        "CD": 0.016165446251264346,
+        "CD_over_CL": 0.06540308200261323
+      },
+      "field_diagnostics": {
         "point_count": 1954089,
         "averaging": "unweighted point sample; not a volume mean",
         "mean_pressure_pa": 96596.78612779248,
         "mean_speed_mps": 169.6477413465078,
         "std_pressure_pa": 5454.625155804257,
-        "std_speed_mps": 43.277960945911396,
-        "CL": 0.24716642941411296,
-        "CD": 0.016165446251264346
+        "std_speed_mps": 43.277960945911396
       },
       "identity": {
         "case": 1426,
@@ -29,7 +33,8 @@
           "alpha_deg": 4.012888224998793,
           "mach": 0.5380047748533627,
           "reynolds": 6287579.356875464,
-          "altitude_m": null
+          "altitude_m": null,
+          "ambient_pressure_pa": null
         },
         "coordinate_sha256": "c349f58ea089db688249f72fc1babee629ca722125c4aec8d284a872c1c5f3e1"
       },
@@ -46,17 +51,21 @@
         "alpha_deg": -3.7688055970537055,
         "mach": 0.5327923722903869,
         "reynolds": 6579762.018680399,
-        "altitude_m": null
+        "altitude_m": null,
+        "ambient_pressure_pa": null
       },
       "values": {
+        "CL": -0.21730188632138095,
+        "CD": 0.014531172764125506,
+        "CD_over_CL": null
+      },
+      "field_diagnostics": {
         "point_count": 2030214,
         "averaging": "unweighted point sample; not a volume mean",
         "mean_pressure_pa": 96617.83979831336,
         "mean_speed_mps": 167.48721738189028,
         "std_pressure_pa": 5327.633960774554,
-        "std_speed_mps": 43.29579667016246,
-        "CL": -0.21730188632138095,
-        "CD": 0.014531172764125506
+        "std_speed_mps": 43.29579667016246
       },
       "identity": {
         "case": 13766,
@@ -66,7 +75,8 @@
           "alpha_deg": -3.7688055970537055,
           "mach": 0.5327923722903869,
           "reynolds": 6579762.018680399,
-          "altitude_m": null
+          "altitude_m": null,
+          "ambient_pressure_pa": null
         },
         "coordinate_sha256": "cdfc92747fcc768b9fa7feb2183a508256636ea6bcee817c39cfa961ecd23727"
       },
@@ -83,17 +93,21 @@
         "alpha_deg": -0.5262719028498566,
         "mach": 0.6202270173498791,
         "reynolds": 7211124.436024081,
-        "altitude_m": null
+        "altitude_m": null,
+        "ambient_pressure_pa": null
       },
       "values": {
+        "CL": -0.03503148150413108,
+        "CD": 0.010522945503830691,
+        "CD_over_CL": null
+      },
+      "field_diagnostics": {
         "point_count": 1885488,
         "averaging": "unweighted point sample; not a volume mean",
         "mean_pressure_pa": 95353.15846525252,
         "mean_speed_mps": 198.1440889019962,
         "std_pressure_pa": 5868.784851636754,
-        "std_speed_mps": 46.936901557249634,
-        "CL": -0.03503148150413108,
-        "CD": 0.010522945503830691
+        "std_speed_mps": 46.936901557249634
       },
       "identity": {
         "case": 27240,
@@ -103,7 +117,8 @@
           "alpha_deg": -0.5262719028498566,
           "mach": 0.6202270173498791,
           "reynolds": 7211124.436024081,
-          "altitude_m": null
+          "altitude_m": null,
+          "ambient_pressure_pa": null
         },
         "coordinate_sha256": "ddb7da28b8bf853ed00d643346f92b682b5849c1976e7180a9d92c34a0cfce59"
       },
@@ -120,17 +135,21 @@
         "alpha_deg": 30.0,
         "mach": 0.77739041527894,
         "reynolds": 11136549.891898302,
-        "altitude_m": null
+        "altitude_m": null,
+        "ambient_pressure_pa": null
       },
       "values": {
+        "CL": 0.7624947257221596,
+        "CD": 0.48819764864421283,
+        "CD_over_CL": 0.6402636400951368
+      },
+      "field_diagnostics": {
         "point_count": 2777802,
         "averaging": "unweighted point sample; not a volume mean",
         "mean_pressure_pa": 93911.15388358876,
         "mean_speed_mps": 142.1195182966145,
         "std_pressure_pa": 22891.36434534052,
-        "std_speed_mps": 85.40329424416942,
-        "CL": 0.7624947257221596,
-        "CD": 0.48819764864421283
+        "std_speed_mps": 85.40329424416942
       },
       "identity": {
         "case": 61,
@@ -140,7 +159,8 @@
           "alpha_deg": 30.0,
           "mach": 0.77739041527894,
           "reynolds": 11136549.891898302,
-          "altitude_m": null
+          "altitude_m": null,
+          "ambient_pressure_pa": null
         },
         "coordinate_sha256": "8bd7fe9456ab5079cfb4a4b216e75a851428bc01d7e208ed107df1169d7b3013"
       },
@@ -158,10 +178,15 @@
         "upper_exclusive": 175.0,
         "case_ids": [],
         "case_count": 0,
+        "metric_counts": {
+          "CL": 0,
+          "CD": 0,
+          "CD_over_CL": 0
+        },
         "metrics": {
-          "mean_pressure_pa": null,
-          "mean_speed_mps": null,
-          "CD": null
+          "CL": null,
+          "CD": null,
+          "CD_over_CL": null
         }
       },
       {
@@ -172,10 +197,15 @@
           13766
         ],
         "case_count": 2,
+        "metric_counts": {
+          "CL": 2,
+          "CD": 2,
+          "CD_over_CL": 1
+        },
         "metrics": {
-          "mean_pressure_pa": 96607.31296305291,
-          "mean_speed_mps": 168.56747936419902,
-          "CD": 0.015348309507694925
+          "CL": 0.014932271546366005,
+          "CD": 0.015348309507694925,
+          "CD_over_CL": 0.06540308200261323
         }
       },
       {
@@ -186,10 +216,15 @@
           61
         ],
         "case_count": 2,
+        "metric_counts": {
+          "CL": 2,
+          "CD": 2,
+          "CD_over_CL": 1
+        },
         "metrics": {
-          "mean_pressure_pa": 94632.15617442064,
-          "mean_speed_mps": 170.13180359930536,
-          "CD": 0.24936029707402177
+          "CL": 0.3637316221090143,
+          "CD": 0.24936029707402177,
+          "CD_over_CL": 0.6402636400951368
         }
       }
     ]
@@ -207,10 +242,15 @@
         "upper_exclusive": 0.0,
         "case_ids": [],
         "case_count": 0,
+        "metric_counts": {
+          "CL": 0,
+          "CD": 0,
+          "CD_over_CL": 0
+        },
         "metrics": {
-          "mean_pressure_pa": null,
-          "mean_speed_mps": null,
-          "CD": null
+          "CL": null,
+          "CD": null,
+          "CD_over_CL": null
         }
       },
       {
@@ -218,10 +258,15 @@
         "upper_exclusive": 1000.0,
         "case_ids": [],
         "case_count": 0,
+        "metric_counts": {
+          "CL": 0,
+          "CD": 0,
+          "CD_over_CL": 0
+        },
         "metrics": {
-          "mean_pressure_pa": null,
-          "mean_speed_mps": null,
-          "CD": null
+          "CL": null,
+          "CD": null,
+          "CD_over_CL": null
         }
       },
       {
@@ -229,10 +274,15 @@
         "upper_exclusive": 3000.0,
         "case_ids": [],
         "case_count": 0,
+        "metric_counts": {
+          "CL": 0,
+          "CD": 0,
+          "CD_over_CL": 0
+        },
         "metrics": {
-          "mean_pressure_pa": null,
-          "mean_speed_mps": null,
-          "CD": null
+          "CL": null,
+          "CD": null,
+          "CD_over_CL": null
         }
       },
       {
@@ -240,10 +290,15 @@
         "upper_exclusive": 6000.0,
         "case_ids": [],
         "case_count": 0,
+        "metric_counts": {
+          "CL": 0,
+          "CD": 0,
+          "CD_over_CL": 0
+        },
         "metrics": {
-          "mean_pressure_pa": null,
-          "mean_speed_mps": null,
-          "CD": null
+          "CL": null,
+          "CD": null,
+          "CD_over_CL": null
         }
       },
       {
@@ -251,14 +306,21 @@
         "upper_exclusive": null,
         "case_ids": [],
         "case_count": 0,
+        "metric_counts": {
+          "CL": 0,
+          "CD": 0,
+          "CD_over_CL": 0
+        },
         "metrics": {
-          "mean_pressure_pa": null,
-          "mean_speed_mps": null,
-          "CD": null
+          "CL": null,
+          "CD": null,
+          "CD_over_CL": null
         }
       }
     ]
   },
+  "efficiency_ratio_policy": "mean of defined per-case CD/CL; null for nonpositive lift or an empty bin",
+  "pressure_policy": "ambient pressure is an altitude/boundary-condition input; local pressure summaries are diagnostics only",
   "temporal": "not available: no same-case ordered solver history in the verified inputs",
   "payload": "not evaluated: no validated mass/structure/payload model"
 }

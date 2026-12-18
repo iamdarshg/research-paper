@@ -8,21 +8,24 @@ not a new aerodynamic solver, and not a payload or drag optimization routine.
 
 `cfd_validation.py` verifies SHA-256 of the original archives and STL, reads
 native XYZ supports and solver pressure/velocity tensors with the restricted
-tensor reader, and records a zero-error identity control. It reports spatial
-sample means, unless cell volumes are explicitly supplied to the averaging
-function. These are **not** time means or physical volume averages. Its speed
-bins average cases equally, not points pooled across meshes; changes in shape
-and operating conditions are confounded. No verified cases specify altitude,
-and none of the inputs supply same-case ordered residuals or force histories.
-Missing altitude bands remain explicitly empty; do not infer altitude from
-speed or Mach. `temporal_average` accepts ordered same-case sample sequences
+tensor reader, and records a zero-error identity control. The headline
+outputs are `CL`, `CD`, and per-case `CD_over_CL` where `CL > 1e-6`;
+zero/negative lift is not scored as positive-lift efficiency. Regime means
+weight each case equally and show each metric's valid count. Ambient pressure
+is an altitude/boundary-condition **input**, not a prediction target.
+Native local pressure and velocity are retained only as field diagnostics.
+Their unweighted sample means are not time means or physical volume averages.
+No verified cases specify altitude or supply same-case ordered residuals or
+force histories. Missing ambient pressure and altitude bands remain null;
+do not infer them from speed or Mach. `temporal_average` accepts ordered same-case sample sequences
 for later evaluation, but does not certify convergence.
 
 `compare_cfd_paths.py` accepts separate voxel and procedural field predictions
 on the **same known held-out native mesh**, insisting on identical case,
-geometry SHA, ordered coordinate SHA and operating conditions. Supply
-`xyz`, `pressure_pa`, and `velocity_mps` in each predictor NPZ and its
-sibling JSON containing those declared identities (see `compare`).
+geometry SHA, ordered coordinate SHA and operating conditions. Supply a JSON per predictor with an `identity` object (case, geometry SHA,
+coordinate SHA, condition) and `coefficients` with predicted `CL` and `CD`.
+The validator derives `CD_over_CL`. Optionally pass an NPZ plus its sibling
+JSON with `xyz`, `pressure_pa`, and `velocity_mps` for field diagnostics.
 No field predictions were produced by the geometry models in this experiment.
 An inferred/procedurally changed shape cannot inherit its source CFD values.
 For CFD on any new surface, obtain a verified solver-ready mesh, matching field

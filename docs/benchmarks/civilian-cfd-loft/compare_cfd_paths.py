@@ -2,21 +2,26 @@
 import argparse,json
 from pathlib import Path
 import numpy as np
-from cfd_validation import CASES,coordinate_sha,load_case,score,summaries
+from cfd_validation import CASES,boundary_condition,coefficient_error,coordinate_sha,load_case,score,summaries
 
 def compare(spec,archive, voxel, loft):
     x,p,u=load_case(archive,spec)
-    condition=spec['operating_conditions']
+    condition=boundary_condition(spec)
     identity={'case':spec['case'],'geometry_sha256':spec['geometry_sha256'],
               'coordinate_sha256':coordinate_sha(x),'condition':condition}
     reports={}
     for route,path in (('voxel',voxel),('procedural',loft)):
         # Sidecar must be supplied by the predictor, not invented from array sizes.
-        declared=json.loads(path.with_suffix('.json').read_text())
-        with np.load(path,allow_pickle=False) as data:
-            values=(data['xyz'],data['pressure_pa'],data['velocity_mps'])
-            reports[route]={'field_error':score((x,p,u),values,identity,declared),
-                            'spatial_means':summaries(*values[1:])}
+        prediction=json.loads(path.with_suffix('.json').read_text())
+        declared=prediction['identity']
+        r={'coefficient_absolute_errors':coefficient_error(
+            spec['aerodynamic_conditions'],prediction['coefficients'],identity,declared)}
+        if path.suffix=='.npz':
+            with np.load(path,allow_pickle=False) as data:
+                values=(data['xyz'],data['pressure_pa'],data['velocity_mps'])
+                r['optional_field_diagnostics']={'field_error':score((x,p,u),values,identity,declared),
+                                                  'spatial_means':summaries(*values[1:])}
+        reports[route]=r
     return {'identity':identity,'paths':reports,
             'scope':'field predictions on one known native civilian mesh, not a solver run on generated geometry'}
 
