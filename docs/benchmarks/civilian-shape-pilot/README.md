@@ -18,11 +18,19 @@ The initial sideways G99 numbers in the historical receipts are **not** a transf
 
 ## Inputs, provenance, and execution
 
-No meshes, archives, volume fields, binary checkpoints or private data are distributed here. Get each mesh from its source and check the hashes; the snapshot weights are regenerated locally. The evaluation set is absent from this pilot's training; absence from the original paper's training corpus has not been established.
+No meshes, archives, volume fields, binary checkpoints or private data are distributed in Git. Run the geometry-only downloader from this folder (Python 3.12+, with `zstandard` for AeroVerse):
 
-- [Emmi-Wing](https://huggingface.co/datasets/mistralai/Emmi-Wing), revision 883f11a05a0ce9ab7957e295cbd4a03f66d49f06, CC BY-NC 4.0. Put training archives in `emmi-pilot/release-pilot/run_<case>.zip`, and the publisher evaluation scan at `emmi-pilot/run_61.zip`. Only the `wing.stl` member is read by the provided build script; exact member hashes and splits are listed in `emmi-pilot/civilian_wing_condition_labels.json`. No aerodynamic labels are used or shipped.
+```sh
+python -m pip install zstandard
+python download_pilot_inputs.py --plan
+python download_pilot_inputs.py
+```
+
+The exact pilot needs approximately 290 MB of uncached transfer: 42 MB for four Emmi STL members (not their full archives), 42 MB for the pinned AeroVerse prefix, and 206 MB for the CRM-HL STL. Use `--only emmi`, `--only aeroverse`, or `--only crm` for one source at a time. The downloader rejects servers that ignore a requested byte range, verifies SHA-256, and reuses existing verified files. It recreates minimal Emmi ZIPs containing only the original `wing.stl`; these are not the full training archives. The snapshot weights are regenerated locally. The evaluation set is absent from this pilot's training; absence from the original paper's training corpus has not been established.
+
+- [Emmi-Wing](https://huggingface.co/datasets/mistralai/Emmi-Wing), revision 883f11a05a0ce9ab7957e295cbd4a03f66d49f06, CC BY-NC 4.0. If fetching manually, put training archives in `emmi-pilot/release-pilot/run_<case>.zip`, and the publisher evaluation scan at `emmi-pilot/run_61.zip`. Only the `wing.stl` member is read by the provided build script; exact member hashes and splits are listed in `emmi-pilot/civilian_wing_condition_labels.json`. No aerodynamic labels are used or shipped.
 - [AeroVerse](https://huggingface.co/datasets/fyyqwq/AeroVerse), revision 108b2bcf01d62e7a0fc5b7c9fd47d4cdfe68952e. Use only the conventional civilian G99 turboprop OBJ entries in `aeroversesources/sample_manifest.json`, saved under the listed local names. No other categories are required.
-- [HiLiftAeroML](https://huggingface.co/datasets/nvidia/HiLiftAeroML), CC BY 4.0. Put the original published `geo_LHC001_AoA_4` STL at `crmhl.stl`. Its exact hash appears in the CRM-HL receipt. No CFD archive is needed.
+- [HiLiftAeroML](https://huggingface.co/datasets/nvidia/HiLiftAeroML), CC BY 4.0. If fetching manually, put the original published `geo_LHC001_AoA_4` STL at `crmhl.stl`. Its exact hash appears in the CRM-HL receipt. No CFD archive is needed.
 
 From `emmi-pilot/`, in an isolated Python environment with NumPy, SciPy, VTK and CPU PyTorch (pilot used Python 3.12, VTK 9.3.1 and PyTorch 2.7.1+cpu):
 
