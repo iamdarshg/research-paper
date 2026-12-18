@@ -1,0 +1,55 @@
+{
+  "case": 61,
+  "source_geometry_sha256": "4be6ce1cb77124eb14ba9a2177fb35921411ad888f86ec13efaebadeb55866e5",
+  "scope": "geometry-only masked-station replay; not an independent family test or CFD validation of the generated surface",
+  "observed_sections": 5,
+  "hidden_sections": 4,
+  "metrics": {
+    "linear": [
+      {
+        "station": 0.2,
+        "symmetric_mean_fraction_of_input_span": 3.702215823653138e-05,
+        "p95_fraction_of_input_span": 7.552951552376792e-05
+      },
+      {
+        "station": 0.4,
+        "symmetric_mean_fraction_of_input_span": 8.668167947294409e-05,
+        "p95_fraction_of_input_span": 0.00011979940970042315
+      },
+      {
+        "station": 0.6,
+        "symmetric_mean_fraction_of_input_span": 0.000340545656970104,
+        "p95_fraction_of_input_span": 0.0007607028750387105
+      },
+      {
+        "station": 0.8,
+        "symmetric_mean_fraction_of_input_span": 6.308284756793254e-05,
+        "p95_fraction_of_input_span": 0.00012948586357228729
+      }
+    ],
+    "cubic": [
+      {
+        "station": 0.2,
+        "symmetric_mean_fraction_of_input_span": 4.953036320836521e-05,
+        "p95_fraction_of_input_span": 9.39171915491562e-05
+      },
+      {
+        "station": 0.4,
+        "symmetric_mean_fraction_of_input_span": 0.0001027077810865127,
+        "p95_fraction_of_input_span": 0.00010968253496034746
+      },
+      {
+        "station": 0.6,
+        "symmetric_mean_fraction_of_input_span": 0.0003492852507766233,
+        "p95_fraction_of_input_span": 0.0007771548236531356
+      },
+      {
+        "station": 0.8,
+        "symmetric_mean_fraction_of_input_span": 0.00010327474520865276,
+        "p95_fraction_of_input_span": 0.00022106651032114476
+      }
+    ]
+  },
+  "comparison_to_voxel_model": "not scored: the voxel experiment uses a different observation mask",
+  "cfd_validation": "pending exact generated geometry mesh, solver fields and convergence receipt"
+}
