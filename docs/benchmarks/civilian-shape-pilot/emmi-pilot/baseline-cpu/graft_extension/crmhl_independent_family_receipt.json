@@ -1,0 +1,86 @@
+{
+  "case": "geo_LHC001_AoA_4",
+  "sha256": "ab0f59a9e20f792db86bc387ff67b672193b0804d875371bb12c6e2c4008e3ce",
+  "dataset": "https://huggingface.co/datasets/nvidia/HiLiftAeroML",
+  "bounds": [
+    [
+      92.50301361083984,
+      2625.935546875
+    ],
+    [
+      0.0,
+      1159.928466796875
+    ],
+    [
+      17.681682586669922,
+      728.4610595703125
+    ]
+  ],
+  "triangles": 668138,
+  "source_frame": "XYZ; X length, Y semispan, Z height",
+  "grid_shape": [
+    32,
+    32,
+    32
+  ],
+  "positive_voxels": 239,
+  "masked_positive_voxels": 163,
+  "family": "NASA CRM-HL (not Emmi or G99; pilot never trained on this)",
+  "scope": "Single native half-span surface geometry; no mirroring, CFD target, retraining or method selection on CRM-HL.",
+  "summary": {
+    "mean_single_28": {
+      "loss": 1.8514833052953084,
+      "positive_bce": 2.519021908442179,
+      "negative_bce": 0.03550724312663078,
+      "iou": 0.3238993518979985,
+      "high_confidence_misses": 55.333333333333336,
+      "extras": 65.66666666666667,
+      "positives": 163.0
+    },
+    "three_seed_28": {
+      "loss": 1.5824580192565918,
+      "positive_bce": 1.9821147918701172,
+      "negative_bce": 0.03072732500731945,
+      "iou": 0.314410480349345,
+      "high_confidence_misses": 45,
+      "extras": 66,
+      "positives": 163
+    },
+    "mean_single_112": {
+      "loss": 2.753793398539225,
+      "positive_bce": 4.39493187268575,
+      "negative_bce": 0.038096011926730476,
+      "iou": 0.31595484583036454,
+      "high_confidence_misses": 71.0,
+      "extras": 68.66666666666667,
+      "positives": 163.0
+    },
+    "three_seed_112": {
+      "loss": 2.362131118774414,
+      "positive_bce": 3.6198830604553223,
+      "negative_bce": 0.03184588626027107,
+      "iou": 0.3246753246753247,
+      "high_confidence_misses": 67,
+      "extras": 68,
+      "positives": 163
+    },
+    "all_four_checkpoints": {
+      "loss": 1.5225982666015625,
+      "positive_bce": 1.9150562286376953,
+      "negative_bce": 0.026006309315562248,
+      "iou": 0.3392070484581498,
+      "high_confidence_misses": 41,
+      "extras": 64,
+      "positives": 163
+    },
+    "one_voxel_dilation": {
+      "loss": 1.5323421955108643,
+      "positive_bce": 0.8654088973999023,
+      "negative_bce": 0.33757737278938293,
+      "iou": 0.21597633136094674,
+      "high_confidence_misses": 0,
+      "extras": 175,
+      "positives": 163
+    }
+  }
+}

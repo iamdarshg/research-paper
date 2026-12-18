@@ -1,0 +1,41 @@
+[
+  {
+    "path": "records/transport_turboprop/G99/G99_907/mesh.obj",
+    "local": "G99-G99_907.obj",
+    "sha256": "d2c59a854a7c2221ac91bcb20a9ae274071d4f4ae7f0435f650056e23f80d15f",
+    "meta": {
+      "source_id": "G99",
+      "configuration_family": "conventional",
+      "source_aircraft_type": "Turboprop transport",
+      "source_layout_profile": "Conventional layout",
+      "rcaide_profile_key": "turboprop_transport",
+      "type_assignment": "inherited_from_source_scenario"
+    }
+  },
+  {
+    "path": "records/transport_turboprop/G99/G99_908/mesh.obj",
+    "local": "G99-G99_908.obj",
+    "sha256": "db131b7698620491b532d7c9b55d72980d4d73985390587389d7a52af5ed4631",
+    "meta": {
+      "source_id": "G99",
+      "configuration_family": "conventional",
+      "source_aircraft_type": "Turboprop transport",
+      "source_layout_profile": "Conventional layout",
+      "rcaide_profile_key": "turboprop_transport",
+      "type_assignment": "inherited_from_source_scenario"
+    }
+  },
+  {
+    "path": "records/transport_turboprop/G99/G99_909/mesh.obj",
+    "local": "G99-G99_909.obj",
+    "sha256": "611114a5bb8fd798fe99156acdc725384001bfff00b8863fdb00e7188b538be4",
+    "meta": {
+      "source_id": "G99",
+      "configuration_family": "conventional",
+      "source_aircraft_type": "Turboprop transport",
+      "source_layout_profile": "Conventional layout",
+      "rcaide_profile_key": "turboprop_transport",
+      "type_assignment": "inherited_from_source_scenario"
+    }
+  }
+]

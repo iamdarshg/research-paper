@@ -1,0 +1,173 @@
+{
+  "scope": "unchanged grafted civilian geometry-only pilot, three training examples, original masks, no holdout used for model selection, no aerodynamics",
+  "steps": [
+    28,
+    56,
+    84,
+    112
+  ],
+  "means": {
+    "28": {
+      "Emmi_case61_complete": 0.5147907435894012,
+      "AeroVerse_civil_G99": 0.8719518780708313,
+      "Emmi_case61_off_scaffold": 0.5087899764378866,
+      "Emmi_case61_scaffold_region": 1.0470715761184692,
+      "train": 0.5599481463432312
+    },
+    "56": {
+      "Emmi_case61_complete": 0.3176066180070241,
+      "AeroVerse_civil_G99": 0.904525637626648,
+      "Emmi_case61_off_scaffold": 0.3112507263819377,
+      "Emmi_case61_scaffold_region": 0.8274436791737875,
+      "train": 0.33918002247810364
+    },
+    "84": {
+      "Emmi_case61_complete": 0.41964523990948993,
+      "AeroVerse_civil_G99": 1.013085385163625,
+      "Emmi_case61_off_scaffold": 0.40005337198575336,
+      "Emmi_case61_scaffold_region": 0.9862070083618164,
+      "train": 0.44027774532636005
+    },
+    "112": {
+      "Emmi_case61_complete": 0.24898156026999155,
+      "AeroVerse_civil_G99": 1.0330880880355835,
+      "Emmi_case61_off_scaffold": 0.26381831367810565,
+      "Emmi_case61_scaffold_region": 0.623094360033671,
+      "train": 0.25391362607479095
+    }
+  },
+  "rows": [
+    {
+      "seed": 12,
+      "step": 28,
+      "train": 0.5515727996826172,
+      "checkpoint": "seed-12-step-28.pt",
+      "sha256": "0c9b709196496faffc47d363a1f9e6bf960e653df0e0966905fde92ab40de1db",
+      "Emmi_case61_complete": 0.4842783510684967,
+      "AeroVerse_civil_G99": 1.057586908340454,
+      "Emmi_case61_off_scaffold": 0.33296430110931396,
+      "Emmi_case61_scaffold_region": 1.0805519819259644
+    },
+    {
+      "seed": 12,
+      "step": 56,
+      "train": 0.3463582694530487,
+      "checkpoint": "seed-12-step-56.pt",
+      "sha256": "7433cfde21832c4be6f54f173b74fb7c619085ed9bf84138ab02583ab66e168a",
+      "Emmi_case61_complete": 0.3169633150100708,
+      "AeroVerse_civil_G99": 0.8328894376754761,
+      "Emmi_case61_off_scaffold": 0.3078751266002655,
+      "Emmi_case61_scaffold_region": 0.7859376668930054
+    },
+    {
+      "seed": 12,
+      "step": 84,
+      "train": 0.28506314754486084,
+      "checkpoint": "seed-12-step-84.pt",
+      "sha256": "6b9b0755c395a851b9a6e5359b2c0e599ae83ea1bf2e52ad8995b6d874f7a103",
+      "Emmi_case61_complete": 0.28172731399536133,
+      "AeroVerse_civil_G99": 1.095705509185791,
+      "Emmi_case61_off_scaffold": 0.3305770456790924,
+      "Emmi_case61_scaffold_region": 0.8186778426170349
+    },
+    {
+      "seed": 12,
+      "step": 112,
+      "train": 0.2690727114677429,
+      "checkpoint": "seed-12-step-112.pt",
+      "sha256": "b7758adf490fbe616b26434cd1c5d0b7ae38dd8a6e1e6eb3fa26c46139b1773a",
+      "Emmi_case61_complete": 0.2571792006492615,
+      "AeroVerse_civil_G99": 1.0875502824783325,
+      "Emmi_case61_off_scaffold": 0.2695828974246979,
+      "Emmi_case61_scaffold_region": 0.7028011679649353
+    },
+    {
+      "seed": 23,
+      "step": 28,
+      "train": 0.5655117630958557,
+      "checkpoint": "seed-23-step-28.pt",
+      "sha256": "f5488ab3f343b9912a913a7cce18b6138a3b09ba39610b7c3fc4fec9327cfb88",
+      "Emmi_case61_complete": 0.5190818309783936,
+      "AeroVerse_civil_G99": 0.8143500089645386,
+      "Emmi_case61_off_scaffold": 0.5690559148788452,
+      "Emmi_case61_scaffold_region": 0.8915069103240967
+    },
+    {
+      "seed": 23,
+      "step": 56,
+      "train": 0.30845534801483154,
+      "checkpoint": "seed-23-step-56.pt",
+      "sha256": "a920f72623e0245780118d91ac5372944c25a2c2bf7e17904fefead0c81b913d",
+      "Emmi_case61_complete": 0.2919664978981018,
+      "AeroVerse_civil_G99": 0.9519965648651123,
+      "Emmi_case61_off_scaffold": 0.31298449635505676,
+      "Emmi_case61_scaffold_region": 0.769534170627594
+    },
+    {
+      "seed": 23,
+      "step": 84,
+      "train": 0.6244161128997803,
+      "checkpoint": "seed-23-step-84.pt",
+      "sha256": "d7d54b8771c244a9342b178b8f13ee0cca475d95281ac1cc8fd064a4f47f0e90",
+      "Emmi_case61_complete": 0.5696289539337158,
+      "AeroVerse_civil_G99": 1.0751919746398926,
+      "Emmi_case61_off_scaffold": 0.3597961664199829,
+      "Emmi_case61_scaffold_region": 0.8588827252388
+    },
+    {
+      "seed": 23,
+      "step": 112,
+      "train": 0.2601515054702759,
+      "checkpoint": "seed-23-step-112.pt",
+      "sha256": "cccc7f13d6eca902430f047a00838921b265b93f54ce2665ab7b3450a3a56e44",
+      "Emmi_case61_complete": 0.24994179606437683,
+      "AeroVerse_civil_G99": 0.978182315826416,
+      "Emmi_case61_off_scaffold": 0.28625231981277466,
+      "Emmi_case61_scaffold_region": 0.5206114053726196
+    },
+    {
+      "seed": 37,
+      "step": 28,
+      "train": 0.5627598762512207,
+      "checkpoint": "seed-37-step-28.pt",
+      "sha256": "9226bb138ab7b270e6c4776199e62015f4968c0dc8c740862cd363df04b5a36f",
+      "Emmi_case61_complete": 0.5410120487213135,
+      "AeroVerse_civil_G99": 0.7439187169075012,
+      "Emmi_case61_off_scaffold": 0.6243497133255005,
+      "Emmi_case61_scaffold_region": 1.1691558361053467
+    },
+    {
+      "seed": 37,
+      "step": 56,
+      "train": 0.36272644996643066,
+      "checkpoint": "seed-37-step-56.pt",
+      "sha256": "3dc3b02c86af7cb347d17af6567ce2d3f9b76040fb569632fd7249b3a568ffc4",
+      "Emmi_case61_complete": 0.3438900411128998,
+      "AeroVerse_civil_G99": 0.9286909103393555,
+      "Emmi_case61_off_scaffold": 0.3128925561904907,
+      "Emmi_case61_scaffold_region": 0.9268592000007629
+    },
+    {
+      "seed": 37,
+      "step": 84,
+      "train": 0.4113539755344391,
+      "checkpoint": "seed-37-step-84.pt",
+      "sha256": "2d9c422247fcdd7f54cd1a9d1d932aba2eb5ee675937b38312d9976169181bb9",
+      "Emmi_case61_complete": 0.4075794517993927,
+      "AeroVerse_civil_G99": 0.8683586716651917,
+      "Emmi_case61_off_scaffold": 0.5097869038581848,
+      "Emmi_case61_scaffold_region": 1.2810604572296143
+    },
+    {
+      "seed": 37,
+      "step": 112,
+      "train": 0.23251666128635406,
+      "checkpoint": "seed-37-step-112.pt",
+      "sha256": "9d02cfc18a624e815e7efece1d556f02c2320744e691d0a2f7dc1cea87137de8",
+      "Emmi_case61_complete": 0.23982368409633636,
+      "AeroVerse_civil_G99": 1.033531665802002,
+      "Emmi_case61_off_scaffold": 0.23561972379684448,
+      "Emmi_case61_scaffold_region": 0.6458705067634583
+    }
+  ]
+}

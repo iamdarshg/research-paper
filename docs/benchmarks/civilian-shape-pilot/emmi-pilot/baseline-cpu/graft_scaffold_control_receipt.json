@@ -1,0 +1,75 @@
+{
+  "scope": "geometry only; synthetic scaffold verified identical across cases; no equivalent scaffold for AeroVerse",
+  "metrics": [
+    "all masked",
+    "masked excluding scaffold"
+  ],
+  "scaffold_voxels": 317,
+  "results": [
+    {
+      "seed": 12,
+      "scores": {
+        "wing_only": [
+          2.4589478969573975,
+          0.8927615284919739
+        ],
+        "wing_only_plus_fixed_scaffold": [
+          0.636184573173523,
+          0.8927615284919739
+        ],
+        "grafted": [
+          0.4842783510684967,
+          0.33296430110931396
+        ]
+      }
+    },
+    {
+      "seed": 23,
+      "scores": {
+        "wing_only": [
+          13.729859352111816,
+          0.5873047113418579
+        ],
+        "wing_only_plus_fixed_scaffold": [
+          0.6751910448074341,
+          0.5873047113418579
+        ],
+        "grafted": [
+          0.5190818309783936,
+          0.5690559148788452
+        ]
+      }
+    },
+    {
+      "seed": 37,
+      "scores": {
+        "wing_only": [
+          9.222578048706055,
+          0.33256256580352783
+        ],
+        "wing_only_plus_fixed_scaffold": [
+          0.26251155138015747,
+          0.33256256580352783
+        ],
+        "grafted": [
+          0.5410120487213135,
+          0.6243497133255005
+        ]
+      }
+    }
+  ],
+  "mean": {
+    "wing_only": [
+      8.470461765925089,
+      0.6042096018791199
+    ],
+    "wing_only_plus_fixed_scaffold": [
+      0.5246290564537048,
+      0.6042096018791199
+    ],
+    "grafted": [
+      0.5147907435894012,
+      0.5087899764378866
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.stl
+*.obj
+*.npz
+*.pt
+*.tmp
+*.zip
+*.png
+emmi-pilot/baseline-cpu/graft_extension/partial.json
+emmi-pilot/release-pilot/
+emmi-pilot/civil-graft-batch/

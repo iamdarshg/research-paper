@@ -1,0 +1,85 @@
+{
+  "scope": "civilian geometry denoising smoke, uses the pinned paper balanced BCE + soft Dice metric helpers; no original research model or aerodynamic comparison",
+  "train_cases": [
+    1426,
+    13766,
+    27240
+  ],
+  "held_out_emmi": [
+    61
+  ],
+  "held_out_aeroverse": [
+    "records/transport_turboprop/G99/G99_907/mesh.obj",
+    "records/transport_turboprop/G99/G99_908/mesh.obj",
+    "records/transport_turboprop/G99/G99_909/mesh.obj"
+  ],
+  "seeds": [
+    12,
+    23,
+    37
+  ],
+  "results": [
+    {
+      "seed": 12,
+      "arm": "wing_only",
+      "train_loss": 0.9840967059135437,
+      "Emmi_case61_complete": 2.4589478969573975,
+      "AeroVerse_civil_G99": 3.8852124214172363,
+      "Emmi_case61_off_scaffold": 0.8927615284919739
+    },
+    {
+      "seed": 12,
+      "arm": "grafted",
+      "train_loss": 0.5243098735809326,
+      "Emmi_case61_complete": 0.4842783510684967,
+      "AeroVerse_civil_G99": 3.3202896118164062,
+      "Emmi_case61_off_scaffold": 0.33296430110931396
+    },
+    {
+      "seed": 23,
+      "arm": "wing_only",
+      "train_loss": 0.4056917726993561,
+      "Emmi_case61_complete": 13.729859352111816,
+      "AeroVerse_civil_G99": 14.770112991333008,
+      "Emmi_case61_off_scaffold": 0.5873047113418579
+    },
+    {
+      "seed": 23,
+      "arm": "grafted",
+      "train_loss": 0.5607725381851196,
+      "Emmi_case61_complete": 0.5190818309783936,
+      "AeroVerse_civil_G99": 2.33225679397583,
+      "Emmi_case61_off_scaffold": 0.5690559148788452
+    },
+    {
+      "seed": 37,
+      "arm": "wing_only",
+      "train_loss": 0.5249443054199219,
+      "Emmi_case61_complete": 9.222578048706055,
+      "AeroVerse_civil_G99": 10.542411804199219,
+      "Emmi_case61_off_scaffold": 0.33256256580352783
+    },
+    {
+      "seed": 37,
+      "arm": "grafted",
+      "train_loss": 0.5476669073104858,
+      "Emmi_case61_complete": 0.5410120487213135,
+      "AeroVerse_civil_G99": 1.5719019174575806,
+      "Emmi_case61_off_scaffold": 0.6243497133255005
+    }
+  ],
+  "summary": {
+    "Emmi_case61_complete": {
+      "wing_only": 8.470461765925089,
+      "grafted": 0.5147907435894012
+    },
+    "AeroVerse_civil_G99": {
+      "wing_only": 9.732579072316488,
+      "grafted": 2.4081494410832724
+    },
+    "Emmi_case61_off_scaffold": {
+      "wing_only": 0.6042096018791199,
+      "grafted": 0.5087899764378866
+    }
+  }
+}

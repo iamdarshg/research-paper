@@ -1,0 +1,370 @@
+{
+  "scope": "geometry only; fixed uniform probability mixtures, no retraining or evaluation fitting; repeated exploratory benchmark, not a new independent family",
+  "metrics": {
+    "Emmi_case61_full": {
+      "mean_single_28": {
+        "loss": 0.5147907435894012,
+        "positive_bce": 0.29072320461273193,
+        "negative_bce": 0.09901357442140579,
+        "iou": 0.5733145102448723,
+        "high_confidence_misses": 8.666666666666666,
+        "extras": 180.66666666666666,
+        "positives": 301.0
+      },
+      "three_seed_28": {
+        "loss": 0.48652416467666626,
+        "positive_bce": 0.24109125137329102,
+        "negative_bce": 0.0791916698217392,
+        "iou": 0.6021505376344086,
+        "high_confidence_misses": 6,
+        "extras": 164,
+        "positives": 301
+      },
+      "three_seed_mirror_28": {
+        "loss": 0.5681622624397278,
+        "positive_bce": 0.36959823966026306,
+        "negative_bce": 0.06467688828706741,
+        "iou": 0.5938967136150235,
+        "high_confidence_misses": 8,
+        "extras": 125,
+        "positives": 301
+      },
+      "mean_single_112": {
+        "loss": 0.24898156026999155,
+        "positive_bce": 0.11223068336645763,
+        "negative_bce": 0.05939615145325661,
+        "iou": 0.7564860502302105,
+        "high_confidence_misses": 1.6666666666666667,
+        "extras": 81.66666666666667,
+        "positives": 301.0
+      },
+      "three_seed_112": {
+        "loss": 0.23566855490207672,
+        "positive_bce": 0.09844426065683365,
+        "negative_bce": 0.046137094497680664,
+        "iou": 0.776595744680851,
+        "high_confidence_misses": 1,
+        "extras": 75,
+        "positives": 301
+      },
+      "three_seed_mirror_112": {
+        "loss": 0.40845948457717896,
+        "positive_bce": 0.2994304597377777,
+        "negative_bce": 0.033269431442022324,
+        "iou": 0.6513513513513514,
+        "high_confidence_misses": 1,
+        "extras": 69,
+        "positives": 301
+      },
+      "all_four_checkpoints": {
+        "loss": 0.32165467739105225,
+        "positive_bce": 0.11284618079662323,
+        "negative_bce": 0.051283083856105804,
+        "iou": 0.707196029776675,
+        "high_confidence_misses": 0,
+        "extras": 102,
+        "positives": 301
+      },
+      "all_four_checkpoints_mirror": {
+        "loss": 0.44813188910484314,
+        "positive_bce": 0.27937182784080505,
+        "negative_bce": 0.04086193069815636,
+        "iou": 0.6894736842105263,
+        "high_confidence_misses": 0,
+        "extras": 79,
+        "positives": 301
+      }
+    },
+    "Emmi_case61_wing_region": {
+      "mean_single_28": {
+        "loss": 0.5087899764378866,
+        "positive_bce": 0.13494558384021124,
+        "negative_bce": 0.03893439285457134,
+        "iou": 0.5025216256451623,
+        "high_confidence_misses": 0.0,
+        "extras": 85.66666666666667,
+        "positives": 90.0
+      },
+      "three_seed_28": {
+        "loss": 0.51478511095047,
+        "positive_bce": 0.11148905009031296,
+        "negative_bce": 0.0300426222383976,
+        "iou": 0.524390243902439,
+        "high_confidence_misses": 0,
+        "extras": 74,
+        "positives": 90
+      },
+      "three_seed_mirror_28": {
+        "loss": 0.5393130779266357,
+        "positive_bce": 0.1699063777923584,
+        "negative_bce": 0.02455354481935501,
+        "iou": 0.5869565217391305,
+        "high_confidence_misses": 0,
+        "extras": 48,
+        "positives": 90
+      },
+      "mean_single_112": {
+        "loss": 0.26381831367810565,
+        "positive_bce": 0.08916040385762851,
+        "negative_bce": 0.01776801763723294,
+        "iou": 0.7228816228816228,
+        "high_confidence_misses": 0.6666666666666666,
+        "extras": 30.666666666666668,
+        "positives": 90.0
+      },
+      "three_seed_112": {
+        "loss": 0.2519734799861908,
+        "positive_bce": 0.06708825379610062,
+        "negative_bce": 0.014399485662579536,
+        "iou": 0.7478260869565218,
+        "high_confidence_misses": 0,
+        "extras": 25,
+        "positives": 90
+      },
+      "three_seed_mirror_112": {
+        "loss": 0.30826595425605774,
+        "positive_bce": 0.14251820743083954,
+        "negative_bce": 0.011906404979526997,
+        "iou": 0.7678571428571429,
+        "high_confidence_misses": 0,
+        "extras": 22,
+        "positives": 90
+      },
+      "all_four_checkpoints": {
+        "loss": 0.372056782245636,
+        "positive_bce": 0.08285672217607498,
+        "negative_bce": 0.018774688243865967,
+        "iou": 0.6692913385826772,
+        "high_confidence_misses": 0,
+        "extras": 37,
+        "positives": 90
+      },
+      "all_four_checkpoints_mirror": {
+        "loss": 0.40260958671569824,
+        "positive_bce": 0.13945713639259338,
+        "negative_bce": 0.015743711963295937,
+        "iou": 0.7610619469026548,
+        "high_confidence_misses": 0,
+        "extras": 23,
+        "positives": 90
+      }
+    },
+    "AeroVerse_G99": {
+      "mean_single_28": {
+        "loss": 0.8719518780708313,
+        "positive_bce": 0.7744785944620768,
+        "negative_bce": 0.08382735153039296,
+        "iou": 0.44031487437278183,
+        "high_confidence_misses": 48.0,
+        "extras": 461.0,
+        "positives": 562.0
+      },
+      "three_seed_28": {
+        "loss": 0.7646546363830566,
+        "positive_bce": 0.5641265511512756,
+        "negative_bce": 0.06955777853727341,
+        "iou": 0.454,
+        "high_confidence_misses": 29,
+        "extras": 438,
+        "positives": 562
+      },
+      "three_seed_mirror_28": {
+        "loss": 0.7913341522216797,
+        "positive_bce": 0.6188647747039795,
+        "negative_bce": 0.05265568569302559,
+        "iou": 0.4630225080385852,
+        "high_confidence_misses": 29,
+        "extras": 371,
+        "positives": 562
+      },
+      "mean_single_112": {
+        "loss": 1.0330880880355835,
+        "positive_bce": 1.2340604066848755,
+        "negative_bce": 0.08741256097952525,
+        "iou": 0.4807158112944456,
+        "high_confidence_misses": 69.33333333333333,
+        "extras": 395.3333333333333,
+        "positives": 562.0
+      },
+      "three_seed_112": {
+        "loss": 0.8762522339820862,
+        "positive_bce": 0.9314943552017212,
+        "negative_bce": 0.07517073303461075,
+        "iou": 0.492600422832981,
+        "high_confidence_misses": 56,
+        "extras": 384,
+        "positives": 562
+      },
+      "three_seed_mirror_112": {
+        "loss": 0.891707181930542,
+        "positive_bce": 0.9451440572738647,
+        "negative_bce": 0.045509692281484604,
+        "iou": 0.49474912485414235,
+        "high_confidence_misses": 48,
+        "extras": 295,
+        "positives": 562
+      },
+      "all_four_checkpoints": {
+        "loss": 0.7344903945922852,
+        "positive_bce": 0.5995283126831055,
+        "negative_bce": 0.05886353179812431,
+        "iou": 0.48651452282157676,
+        "high_confidence_misses": 39,
+        "extras": 402,
+        "positives": 562
+      },
+      "all_four_checkpoints_mirror": {
+        "loss": 0.7771308422088623,
+        "positive_bce": 0.671172022819519,
+        "negative_bce": 0.042174406349658966,
+        "iou": 0.48089887640449436,
+        "high_confidence_misses": 36,
+        "extras": 328,
+        "positives": 562
+      }
+    }
+  },
+  "aero_per_geometry": {
+    "records/transport_turboprop/G99/G99_907/mesh.obj": {
+      "mean_single_28": {
+        "loss": 0.8189673821131388,
+        "positive_bce": 0.6568434536457062,
+        "negative_bce": 0.11079248289267223,
+        "iou": 0.43244282140697426,
+        "high_confidence_misses": 17.333333333333332,
+        "extras": 212.0,
+        "positives": 222.0
+      },
+      "mean_single_112": {
+        "loss": 1.0508187214533489,
+        "positive_bce": 1.2460704445838928,
+        "negative_bce": 0.11196316281954448,
+        "iou": 0.47349179237236,
+        "high_confidence_misses": 25.333333333333332,
+        "extras": 173.66666666666666,
+        "positives": 222.0
+      },
+      "three_seed_112": {
+        "loss": 0.8556934595108032,
+        "positive_bce": 0.8726372122764587,
+        "negative_bce": 0.09536509215831757,
+        "iou": 0.4872448979591837,
+        "high_confidence_misses": 19,
+        "extras": 170,
+        "positives": 222
+      },
+      "three_seed_mirror_112": {
+        "loss": 0.9145132899284363,
+        "positive_bce": 0.9744701981544495,
+        "negative_bce": 0.05739351734519005,
+        "iou": 0.49266862170087977,
+        "high_confidence_misses": 20,
+        "extras": 119,
+        "positives": 222
+      },
+      "all_four_checkpoints": {
+        "loss": 0.6898032426834106,
+        "positive_bce": 0.5071263909339905,
+        "negative_bce": 0.07436032593250275,
+        "iou": 0.47901234567901235,
+        "high_confidence_misses": 14,
+        "extras": 183,
+        "positives": 222
+      }
+    },
+    "records/transport_turboprop/G99/G99_908/mesh.obj": {
+      "mean_single_28": {
+        "loss": 0.8839954535166422,
+        "positive_bce": 0.7894528210163116,
+        "negative_bce": 0.07482939834396045,
+        "iou": 0.44128890463615184,
+        "high_confidence_misses": 14.0,
+        "extras": 131.33333333333334,
+        "positives": 163.0
+      },
+      "mean_single_112": {
+        "loss": 0.9663801987965902,
+        "positive_bce": 1.099998116493225,
+        "negative_bce": 0.0749180590113004,
+        "iou": 0.4746455347141845,
+        "high_confidence_misses": 17.666666666666668,
+        "extras": 116.66666666666667,
+        "positives": 163.0
+      },
+      "three_seed_112": {
+        "loss": 0.8500803709030151,
+        "positive_bce": 0.8748958110809326,
+        "negative_bce": 0.06513796746730804,
+        "iou": 0.48717948717948717,
+        "high_confidence_misses": 15,
+        "extras": 110,
+        "positives": 163
+      },
+      "three_seed_mirror_112": {
+        "loss": 0.8263940811157227,
+        "positive_bce": 0.8358250856399536,
+        "negative_bce": 0.03841859847307205,
+        "iou": 0.4980237154150198,
+        "high_confidence_misses": 11,
+        "extras": 90,
+        "positives": 163
+      },
+      "all_four_checkpoints": {
+        "loss": 0.7417353391647339,
+        "positive_bce": 0.6030568480491638,
+        "negative_bce": 0.05166595056653023,
+        "iou": 0.47686832740213525,
+        "high_confidence_misses": 12,
+        "extras": 118,
+        "positives": 163
+      }
+    },
+    "records/transport_turboprop/G99/G99_909/mesh.obj": {
+      "mean_single_28": {
+        "loss": 0.9298613468805949,
+        "positive_bce": 0.9082313378651937,
+        "negative_bce": 0.06604665021101634,
+        "iou": 0.4508949382301366,
+        "high_confidence_misses": 16.666666666666668,
+        "extras": 117.66666666666667,
+        "positives": 177.0
+      },
+      "mean_single_112": {
+        "loss": 1.0741292238235474,
+        "positive_bce": 1.3424557447433472,
+        "negative_bce": 0.0755346342921257,
+        "iou": 0.4968527346926595,
+        "high_confidence_misses": 26.333333333333332,
+        "extras": 105.0,
+        "positives": 177.0
+      },
+      "three_seed_112": {
+        "loss": 0.9272099137306213,
+        "positive_bce": 1.0574370622634888,
+        "negative_bce": 0.06515521556138992,
+        "iou": 0.505338078291815,
+        "high_confidence_misses": 22,
+        "extras": 104,
+        "positives": 177
+      },
+      "three_seed_mirror_112": {
+        "loss": 0.9233617782592773,
+        "positive_bce": 1.009034276008606,
+        "negative_bce": 0.040805231779813766,
+        "iou": 0.49429657794676807,
+        "high_confidence_misses": 17,
+        "extras": 86,
+        "positives": 177
+      },
+      "all_four_checkpoints": {
+        "loss": 0.7845723032951355,
+        "positive_bce": 0.7121729850769043,
+        "negative_bce": 0.050675418227910995,
+        "iou": 0.5071942446043165,
+        "high_confidence_misses": 13,
+        "extras": 101,
+        "positives": 177
+      }
+    }
+  }
+}

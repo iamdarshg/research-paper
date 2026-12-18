@@ -1,0 +1,22 @@
+[
+  {
+    "case": 1426,
+    "publisher_split": "train",
+    "geometry_sha256": "fbccacb2dca332e6c97571f1003dff1892dcccd5026b944c78a1ec203a8defc5"
+  },
+  {
+    "case": 13766,
+    "publisher_split": "train",
+    "geometry_sha256": "e12ed41e4c2a276882f24111ca9c432f25cde4b2a862d2fafed5e4944154340a"
+  },
+  {
+    "case": 27240,
+    "publisher_split": "train",
+    "geometry_sha256": "c6285d292622fc5664ebbf2bf8df852e9a681dcb645cf0182541dab0c3e4e497"
+  },
+  {
+    "case": 61,
+    "publisher_split": "evaluation",
+    "geometry_sha256": "4be6ce1cb77124eb14ba9a2177fb35921411ad888f86ec13efaebadeb55866e5"
+  }
+]
