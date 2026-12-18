@@ -12,3 +12,5 @@ emmi-pilot/release-pilot/
 emmi-pilot/civil-graft-batch/
 hilift-stls/
 hilift-window-*/
+hilift-xyz-cache/
+*.bits

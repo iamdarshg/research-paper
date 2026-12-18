@@ -24,3 +24,34 @@ Use `--case` for a small smoke test before running a full epoch. The caller can 
 The 1,800 case paths total 367,769,805,710 bytes. They resolve to 180 distinct STL hashes totaling 36,776,980,571 bytes; use `--unique` for geometry-only use, not to collapse distinct angle conditions in a flow experiment.
 
 The catalog is not a split. For experiments, retain the publisher's geometry-level split and pass only cases belonging to the intended partition; angles of a geometry are not independent families. `index_release.py` regenerates the catalog from the pinned publisher tree without fetching meshes.
+
+## Fetch each mesh only once for repeated training
+
+Use this path for multiple epochs instead of streaming raw STLs on every pass.
+The cache requires NumPy and VTK. It stores the normalized native-coordinate
+**3D binary surface** (32 × 32 × 32), not raw triangles, original measurement
+scale or CFD fields. A record takes 4,128 bytes including its integrity checksum.
+All 180 distinct meshes take 743,040 bytes of record payload plus filesystem
+overhead. The one-time HiLift source transfer is still up to 36.8 GB. Peak raw
+scratch is one STL; the raw input is removed even when conversion fails normally.
+
+```sh
+# No downloads
+python cache_hilift_xyz.py --all-unique --plan
+
+# Small test first; the second run reuses the verified XYZ record.
+python cache_hilift_xyz.py --case geo_LHC001_AoA_4
+python cache_hilift_xyz.py --case geo_LHC001_AoA_4
+
+# Explicit one-time conversion for all distinct meshes
+python cache_hilift_xyz.py --all-unique
+```
+
+For training, select the intended split from the source manifest, map each
+case's published hash to its cache path with `record_path(cache, sha256,
+STL_RECIPE, SHAPE)`, and use `read_record(path, SHAPE)`. No network is needed
+in the training loop. Angle aliases share the same shape record; retain separate
+case metadata for any later aerodynamic work. The cache identity includes the
+source hash, geometry recipe and dimensions; a new resolution needs a new
+conversion. The binary format is also reusable for independently prepared
+Emmi and civilian AeroVerse XYZ grids with their own recipe IDs.
