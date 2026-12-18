@@ -6,6 +6,19 @@ from scipy.interpolate import PchipInterpolator
 from scipy.spatial import cKDTree
 from cfd_validation import CASES,file_sha
 
+def training_objective(geometry_loss,*,cfd_prediction=None,cfd_identities=None,cfd_labels=None,cfd_weight=0.):
+    """Shared masked CL/CD head for a learned procedural adapter; replay stays geometry-only."""
+    if not cfd_weight or cfd_prediction is None or cfd_labels is None:
+        return geometry_loss
+    import sys
+    baseline=Path(__file__).resolve().parent.parent/'civilian-shape-pilot'/'emmi-pilot'/'baseline-cpu'
+    sys.path.insert(0,str(baseline))
+    try:
+        from cfd_coefficient_loss import add_cfd_coefficient_loss
+        return add_cfd_coefficient_loss(geometry_loss,cfd_prediction,cfd_identities,cfd_labels,weight=cfd_weight)[0]
+    finally:
+        sys.path.remove(str(baseline))
+
 def closed_curve(poly,y,n=128):
     import vtk
     plane=vtk.vtkPlane();plane.SetOrigin(0.,float(y),0.);plane.SetNormal(0.,1.,0.)

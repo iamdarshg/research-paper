@@ -9,6 +9,7 @@ import torch
 from torch import nn
 import torch.nn.functional as F
 from paper_metric_excerpt import balanced_voxel_bce_with_logits, soft_dice_loss_with_logits
+from cfd_coefficient_loss import add_cfd_coefficient_loss
 torch.set_num_threads(2)
 N=32
 def emmi(i):
@@ -49,10 +50,11 @@ def aero(p):
             paint(a+(b-a)*i/k+(c-a)*j/k)
     assert occ.sum()>15 and np.all(np.ptp(np.argwhere(occ),axis=0)>2)
     return occ.astype('float32')
-def loss(logits,y,mask):
+def loss(logits,y,mask, *, cfd_prediction=None, cfd_identities=None, cfd_labels=None, cfd_weight=0.):
     keep=mask.bool()
     t=y[keep].view(1,-1); logits=logits[keep].view(1,-1)
-    return balanced_voxel_bce_with_logits(logits,t)+soft_dice_loss_with_logits(logits,t)
+    geometry=balanced_voxel_bce_with_logits(logits,t)+soft_dice_loss_with_logits(logits,t)
+    return add_cfd_coefficient_loss(geometry,cfd_prediction,cfd_identities,cfd_labels,weight=cfd_weight)[0]
 def tensors(vols):
     y=torch.tensor(np.stack(vols))[:,None]
     m=torch.zeros_like(y);m[:,:,5:28,4:28,6:26]=1
