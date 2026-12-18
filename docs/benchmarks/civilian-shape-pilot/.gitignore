@@ -10,3 +10,5 @@ __pycache__/
 emmi-pilot/baseline-cpu/graft_extension/partial.json
 emmi-pilot/release-pilot/
 emmi-pilot/civil-graft-batch/
+hilift-stls/
+hilift-window-*/

@@ -30,7 +30,7 @@ The exact pilot needs approximately 290 MB of uncached transfer: 42 MB for four 
 
 - [Emmi-Wing](https://huggingface.co/datasets/mistralai/Emmi-Wing), revision 883f11a05a0ce9ab7957e295cbd4a03f66d49f06, CC BY-NC 4.0. If fetching manually, put training archives in `emmi-pilot/release-pilot/run_<case>.zip`, and the publisher evaluation scan at `emmi-pilot/run_61.zip`. Only the `wing.stl` member is read by the provided build script; exact member hashes and splits are listed in `emmi-pilot/civilian_wing_condition_labels.json`. No aerodynamic labels are used or shipped.
 - [AeroVerse](https://huggingface.co/datasets/fyyqwq/AeroVerse), revision 108b2bcf01d62e7a0fc5b7c9fd47d4cdfe68952e. Use only the conventional civilian G99 turboprop OBJ entries in `aeroversesources/sample_manifest.json`, saved under the listed local names. No other categories are required.
-- [HiLiftAeroML](https://huggingface.co/datasets/nvidia/HiLiftAeroML), CC BY 4.0. If fetching manually, put the original published `geo_LHC001_AoA_4` STL at `crmhl.stl`. Its exact hash appears in the CRM-HL receipt. No CFD archive is needed.
+- [HiLiftAeroML](https://huggingface.co/datasets/nvidia/HiLiftAeroML), CC BY 4.0. If fetching manually, put the original published `geo_LHC001_AoA_4` STL at `crmhl.stl`. Its exact hash appears in the CRM-HL receipt. No CFD archive is needed. For the full native STL release, use the [separate five-case streamer](HILIFT_STLS.md).
 
 From `emmi-pilot/`, in an isolated Python environment with NumPy, SciPy, VTK and CPU PyTorch (pilot used Python 3.12, VTK 9.3.1 and PyTorch 2.7.1+cpu):
 
