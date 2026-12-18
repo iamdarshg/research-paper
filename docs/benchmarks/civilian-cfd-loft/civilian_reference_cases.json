@@ -1,0 +1,82 @@
+{
+  "publisher": "https://huggingface.co/datasets/mistralai/Emmi-Wing",
+  "scope": "independent civilian public wing cases only; observed fields, no new solver, no payload inference",
+  "cases": [
+    {
+      "case": 1426,
+      "publisher_split": "train",
+      "source_archive_sha256": "8c1e85ce49c900149ca824c67b19de9c0ce29c2bc5d8aa617ccfbdb8971046e8",
+      "geometry_sha256": "fbccacb2dca332e6c97571f1003dff1892dcccd5026b944c78a1ec203a8defc5",
+      "operating_conditions": {
+        "speed_mps": 186.1655116800296,
+        "alpha_deg": 4.012888224998793,
+        "mach": 0.5380047748533627,
+        "reynolds": 6287579.356875464
+      },
+      "aerodynamic_conditions": {
+        "CL": 0.24716642941411296,
+        "CD": 0.016165446251264346,
+        "L_over_D": 15.2897993394263
+      },
+      "geometry_native_xyz": true,
+      "wing_only": true
+    },
+    {
+      "case": 13766,
+      "publisher_split": "train",
+      "source_archive_sha256": "4ce475c3da2beec79f7dc933524463f41f1daa762fb615dc3076256e14b8cb2e",
+      "geometry_sha256": "e12ed41e4c2a276882f24111ca9c432f25cde4b2a862d2fafed5e4944154340a",
+      "operating_conditions": {
+        "speed_mps": 184.3618667393631,
+        "alpha_deg": -3.7688055970537055,
+        "mach": 0.5327923722903869,
+        "reynolds": 6579762.018680399
+      },
+      "aerodynamic_conditions": {
+        "CL": -0.21730188632138095,
+        "CD": 0.014531172764125506,
+        "L_over_D": -14.954187789842734
+      },
+      "geometry_native_xyz": true,
+      "wing_only": true
+    },
+    {
+      "case": 27240,
+      "publisher_split": "train",
+      "source_archive_sha256": "7f494850a0749e1bbc1651f2dfaf94aa449e1b5ed4a109540291b06945fd5b55",
+      "geometry_sha256": "c6285d292622fc5664ebbf2bf8df852e9a681dcb645cf0182541dab0c3e4e497",
+      "operating_conditions": {
+        "speed_mps": 214.6168313732711,
+        "alpha_deg": -0.5262719028498566,
+        "mach": 0.6202270173498791,
+        "reynolds": 7211124.436024081
+      },
+      "aerodynamic_conditions": {
+        "CL": -0.03503148150413108,
+        "CD": 0.010522945503830691,
+        "L_over_D": -3.329056630710336
+      },
+      "geometry_native_xyz": true,
+      "wing_only": true
+    },
+    {
+      "case": 61,
+      "publisher_split": "evaluation",
+      "source_archive_sha256": "28fb0f93ea38ea6c91e3c2cae6c1f432691cbde6e33d962291f6b2f37df06364",
+      "geometry_sha256": "4be6ce1cb77124eb14ba9a2177fb35921411ad888f86ec13efaebadeb55866e5",
+      "operating_conditions": {
+        "speed_mps": 269.0,
+        "alpha_deg": 30.0,
+        "mach": 0.77739041527894,
+        "reynolds": 11136549.891898302
+      },
+      "aerodynamic_conditions": {
+        "CL": 0.7624947257221596,
+        "CD": 0.48819764864421283,
+        "L_over_D": 1.561856612459533
+      },
+      "geometry_native_xyz": true,
+      "wing_only": true
+    }
+  ]
+}
