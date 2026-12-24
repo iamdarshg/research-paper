@@ -253,4 +253,4 @@ Key dependencies include PyTorch, NumPy, SciPy, scikit-image, TensorBoard, and `
 
 ## Bottom Line
 
-This repo is release-ready as an honest proof of concept. It is not publication-ready evidence of conditioned aircraft generation.
+This repository is a proof of concept, not a verified publication release. The current manuscript and release acceptance remain on hold pending independent evidence and review; do not treat repository smoke checks as publication-ready validation.
