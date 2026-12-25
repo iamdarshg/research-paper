@@ -57,3 +57,14 @@ The separately assigned bibliography reviewer identified the matching Ivan Sosno
 ## Third exact identity recovered, 16:47 IST
 
 The Jameson entry's exact title and author match the [NASA report catalogue](https://ntrs.nasa.gov/citations/19950005464) and [Texas A&M institutional bibliography](https://scholars.library.tamu.edu/vivo/display/n582327SE). Both identify the work as a 1994 report, not the previously listed 1995 conference proceedings. NASA identifies NASA-CR-195882 and RIACS-TR-94-17. Corrected bibliographic metadata and entry type only, retained all 45 keys and exact title and author. Main commit `7d6600fd31cf09b3b25beaf0d06b932cffa15958`; independently re-read bibliography blob `c91b92f55fb25dd669cdff8f620297aab830770b`. Five other identities remain HOLD. An Oh candidate matches all five authors and year in the KAIST institutional bibliography and author lab list but has a different title and venue, so it remains a candidate rather than an exact identity. No technical claim or publication acceptance is implied.
+
+## Independent metadata locator follow-up, December 26, 2026
+
+Exact main `47141b718aa2ed394ae0434ee66bcb96028511da`, bibliography blob `c91b92f55fb25dd669cdff8f620297aab830770b`. The following additional registry metadata contradictions constrain the existing HOLD entries; they do not supply replacement references:
+
+- `geier2015cascaded`: the claimed volume 300, pp. 516-542 overlaps the independently registered pp. 533-573 of a different article ([Crossref record](https://api.crossref.org/works/10.1016/j.jcp.2015.07.058)).
+- `steinmetz2022generative`: article number 103168 is registered in volume 144, not claimed volume 145, with different authors and title ([Crossref record](https://api.crossref.org/works/10.1016/j.cad.2021.103168)).
+- `chen2019aerospace`: the article numbered 121 is registered in issue 11, not claimed issue 12, with different authors and title ([Crossref record](https://api.crossref.org/works/10.3390/aerospace6110121)).
+- `oh2019deep`: the previously noted five-author candidate is independently confirmed by [Crossref](https://api.crossref.org/works/10.1115/1.4044229), but its title and venue differ from the entry. It remains a candidate, not a verified identity.
+
+All five remaining identities, including `wang2023physics`, remain HOLD. Nothing changed in the bibliography, manuscript, scientific claims, or release disposition.
