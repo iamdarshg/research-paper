@@ -20,3 +20,9 @@
 Verification was limited to Git metadata, workflow metadata, archive identity and byte hashing without inspecting the PDF contents. The ZIP digest and raw PDF Git blob were calculated separately; neither is inferred from the other. Source-to-generated-artifact identity is supported for this exact revision only.
 
 Remaining gates: independent page/content review and all existing scientific/evidence/publication acceptance gates. Absent evidence remains FAIL/HOLD. Do not infer these gates passed from a PDF build or a matching file hash. No external submission or publication is authorized.
+
+## Independent mechanical render review
+
+The identical PDF was independently rendered at 398 × 515 pixels per page. All 14 pages rendered, were nonblank, and all extracted text-block bounds fell inside the corresponding page. The mechanical render receipt SHA-256 is `e7804b5c4b85040aee359fe38d830b5bdee5891be29e396b8713764bcf626322`.
+
+**New layout issue, OPEN:** page 14 contains just the two-line running heading and one three-line numbered reference; nonwhite pixel fraction 0.00519. The final bibliography tail is unusually sparse. This finding is not an instruction to change journal template geometry or delete a citation. Full aesthetic/legibility review, correction and verification remain open; no scientific or publication gate is passed by this mechanical check.
