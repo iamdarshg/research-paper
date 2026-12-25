@@ -1,0 +1,29 @@
+# Bibliography identity audit — December 25, 2026
+
+**Editorial correction only. Publication and scientific acceptance remain on hold.**
+
+Exact pre-edit bibliography Git blob `c1e3cfc2d2f211efe7ae6e02604ace70ce62799e`, SHA-256 `ed1f83a46e57660f1f4899d69a32c1ed6ee7efea3017fe46e1546061131e5096`. The actual metadata-only BibTeX parser returned exit 0 for 45 unique citation keys, 38 unique syntactically valid DOI fields and no missing author, title or year; independent parser reproduced those counts. A syntax pass is not an identity pass.
+
+Direct public [Crossref metadata](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) and [DataCite metadata](https://support.datacite.org/docs/how-do-i-query-the-rest-api-and-whats-in-the-response) returned 34 of 38 DOI records. A second independent check confirmed that four identifiers referred to different titles and first authors; four more returned HTTP 404 through the DOI resolver as well. The latter are unresolved, not proven permanently invalid. Existing journal/preprint-year or name-format differences were not silently changed.
+
+| Citation key | Original identifier | Verified disposition |
+|---|---|---|
+| roache1994verification | `10.2514/3.12010` | Confirmed different record; identifier removed, intended citation identity still requires verification |
+| jameson1995optimum | `10.2514/6.1995-2432` | Confirmed different record; identifier removed, intended citation identity still requires verification |
+| steinmetz2022generative | `10.1016/j.cad.2021.103168` | Confirmed different record; identifier removed, intended citation identity still requires verification |
+| geier2015cascaded | `10.1016/j.jcp.2015.07.039` | Confirmed different record; identifier removed, intended citation identity still requires verification |
+| sosnovik2019neural | `10.1007/s00158-019-02271-x` | HTTP 404 from registry/resolver; omitted broken link; identity HOLD |
+| chen2019aerospace | `10.3390/aerospace6120121` | HTTP 404 from registry/resolver; omitted broken link; identity HOLD |
+| oh2019deep | `10.1007/s00366-018-0664-z` | HTTP 404 from registry/resolver; omitted broken link; identity HOLD |
+| wang2023physics | `10.1016/j.paerosci.2022.100868` | HTTP 404 from registry/resolver; omitted broken link; identity HOLD |
+| premnath2009cascaded | `10.1103/PhysRevE.80.036702` | Exact registry title restored; identifier, authors, journal, volume, issue, article number, year and all other fields unchanged |
+
+Source correction commit `345bf2a05057a53e5879c6f7965895c612fc93ff`; exact remote new bibliography blob `0dce7d552e11900d2ce73f2798994fd43d7a0a0a`; candidate SHA-256 `5c1a5356efd769f0b076d592dfc1db8a5dc993c1dd9fc9303bc36f00a84ea5da`.
+
+Independent diff: nine lines removed, one added; 45 keys/types/author/year/other fields retained. Candidate metadata-only BibTeX parser exit 0, 45 ordered keys, 30 remaining DOI fields. This is eight link removals and one exact title correction, **not** eight complete citation validations. No replacement scientific sources or scientific claims were evaluated.
+
+Evidence: structural audit receipt SHA-256 `b7fd92bad1778d436a893dbd6be6dafb57676ecb28d23367526a53617536b73f`; public registry audit receipt SHA-256 `8c01838642c913a6f8b3cf788d48c79fb4396ddd5e710e89c04138894141c0ac`.
+
+Remaining: the eight intended citation identities and relevant claim-evidence checks are still OPEN. Keep all prior publication, scientific and page-quality holds. No external submission authorized.
+
+The existing [internal PDF build](https://github.com/iamdarshg/research-paper/actions/runs/51696167117) succeeded for the correction commit. The Git comparison to its immediate generated-PDF head showed only `paper/research-paper.pdf` changed. The new PDF's visual review is separate; do not carry forward the prior PDF hash or render verdict.
