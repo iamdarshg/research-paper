@@ -68,3 +68,7 @@ Exact main `47141b718aa2ed394ae0434ee66bcb96028511da`, bibliography blob `c91b92
 - `oh2019deep`: the previously noted five-author candidate is independently confirmed by [Crossref](https://api.crossref.org/works/10.1115/1.4044229), but its title and venue differ from the entry. It remains a candidate, not a verified identity.
 
 All five remaining identities, including `wang2023physics`, remain HOLD. Nothing changed in the bibliography, manuscript, scientific claims, or release disposition.
+
+### Additional publisher-locator cross-check (26 December 2026)
+
+- `oh2019deep`: the asserted 2019 journal locator, *Engineering with Computers* 35, pp. 1279–1293, overlaps the registered article by Sumit Kumar, Ghanshyam G. Tejani and Seyedali Mirjalili, volume 35(4), pp. 1269–1296, DOI [10.1007/s00366-018-0662-y](https://doi.org/10.1007/s00366-018-0662-y). The [publisher's issue contents](https://link.springer.com/journal/366/volumes-and-issues/35-4) and independent [Crossref record](https://api.crossref.org/works/10.1007/s00366-018-0662-y) corroborate the locator conflict. This is **not** a replacement citation or evidence of the intended work. Identity remains HOLD; bibliography and manuscript unchanged.
